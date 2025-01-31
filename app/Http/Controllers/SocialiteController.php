@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Laravel\Socialite\Facades\Socialite;
+use Auth;
+use Illuminate\Support\Str;
+use Carbon\Carbon;
+use App\Models\User;
+use Session;
+use Illuminate\Auth\Events\Registered;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Support\Facades\Hash;
+use Cookie;
+
+class SocialiteController extends Controller
+{
+    public function loginGoogle(){
+    
+        return Socialite::driver('google')->redirect(); 
+}
+public function googleRedirect(Request $request)
+{
+    
+    try{
+
+    $get_user = Socialite::driver('google')->stateLess()->user();
+
+    $user  =  User::where(['email' => $get_user->getEmail()])->first();
+    if(Session::has('type')){
+        $userVerify = User::find(Auth::Id());
+        if(Auth::user()->email != $get_user->getEmail()){
+            return redirect()->route('user.dashboard')->with('error', 'You verification email does not match to this account email address!');
+        }
+        $userVerify->email_verified = 'verified';
+        $userVerify->update();
+        return redirect()->route('user.dashboard')->with('message', 'Your Email Verified Successfully. Thanks!');
+    }
+
+    if (!$user)
+    {
+
+        $ref_id = Session::has('referral_id')? Session::get('referral_id'): 0;
+        $password = Str::random(12);
+      
+        $user = User::create([
+            'name' => $get_user->getName(),
+            'username' => getUserName($get_user->getName()),
+            'email' => $get_user->getEmail(),
+            'referral_id' => $ref_id ?? '0',
+            'auth_provider'     => 'google',
+            'password' => Hash::make($password),
+            'role' => 'user',
+            'ip_address' => getUserIpAddr(),
+            'email_verified' => 'verified'
+        ]);
+        
+        
+        event(new Registered($user));
+        referrals($user->referral_id, $user->id);
+        
+        $user->assignRole('user');
+        
+
+       }
+
+   
+
+    Auth::login($user);
+    checkReward(Auth::Id());
+    if(Auth::user()->hasRole('User')){
+        return redirect()->route('user.dashboard');
+    }
+    elseif(Auth::user()->hasRole('Admin')){
+        return redirect()->route('admin.dashboard');
+    }
+    else{
+        Auth::guard('web')->logout();
+        return redirect()->route('login')->with('error', 'You Are Not Allowed To Login Here');
+    }
+}
+catch(Exception $e){
+dd($e->getMessage());
+}
+}
+
+public function verifyEmail(){
+    $user = User::find(Auth::Id());
+    Session::put('type', 'verification');
+    return Socialite::driver('google')->redirect(); 
+}
+
+}

@@ -1,0 +1,35 @@
+<table>
+    <thead >
+        <tr>
+        <th>#</th>
+        <th>Username</th>
+        <th>Amount</th>
+        <th>Charges</th>
+        <th>Currency</th>
+        <th>Account Type</th>
+        <th>Account Number</th>
+        <th>Profile Account Number</th>
+        <th>Status</th>
+        <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach($withdraw_data as $data)
+        <tr>
+        <td>{{$data->trx}}</td>
+                <td>{{$data->User->username ?? ''}}</td>
+                <td>{{number_format($data->amount,4)}}</td>
+                <td>{{number_format($data->charges,4)}}</td>
+                <td>{{$data->currency}}</td>
+                <td>{{$data->account_type}}</td>
+                <td>{{$data->account_number}}</td>
+                @php
+			    $account = DB::table('accounts')->where('user_id',$data->user_id)->where('account_type',$data->account_type)->first();
+			    @endphp
+                <td>{{$account->account_number ?? ''}}</td>
+                <td>{{$data->status}}</td>
+                <td>{{$data->created_at}}</td>
+        </tr>
+        @endforeach
+    </tbody>
+</table>

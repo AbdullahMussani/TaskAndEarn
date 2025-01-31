@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Models;
+
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
+use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class User extends Authenticatable
+{
+    use HasApiTokens, HasFactory, Notifiable,HasRoles;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'name',
+        'email',
+        'username',
+        'password',
+        'referral_id',
+        'auth_provider',
+        'role',
+        'ip_address',
+        'email_verified',
+    ];
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var array<int, string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+    ];
+
+
+    public function clicks()
+    {
+        return $this->hasMany(TaskView::class);
+    }
+
+    public function Parent()
+    {
+        return $this->belongsTo('App\Models\User', 'referral_id', 'id');
+    }
+
+
+    public function referrals(): HasMany
+    {
+        return $this->hasMany(User::class, 'referral_id');
+    }
+
+    public function userPlan()
+    {
+        return $this->belongsTo('App\Models\Plan', 'plan');
+    }
+
+    public function promo()
+    {
+        return $this->hasOne('App\Models\Promo', 'user_id');
+    }
+
+    public function addPromo()
+    {
+        return $this->hasOne('App\Models\PromoUse', 'user_id');
+    }
+
+    public function account()
+    {
+        return $this->hasMany('App\Models\Account', 'user_id');
+    }
+   
+
+
+}

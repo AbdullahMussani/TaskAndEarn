@@ -1,0 +1,126 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+Route::get('/','FrontController@index')->name('home');
+
+Route::get('/privacy','FrontController@privacy')->name('privacy');
+Route::get('/tos','FrontController@tos')->name('tos');
+
+Route::get('/google/login','SocialiteController@loginGoogle')->name('google.login');
+
+Route::get('/auth/google/callback', 'SocialiteController@googleRedirect')->name('google.redirect');
+Route::get('/verify/email','SocialiteController@verifyEmail')->name('verify.email');
+
+
+Route::get('/dashboard', function () {
+    return view('user.earning');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+
+
+Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')->group(function() {
+    Route::get('/','UserController@dashboard')->name('dashboard');
+ 
+    Route::get('back-to-admin-account', 'UserController@userLoginAdmin')->name('login.admin');
+
+    Route::get('/profile','UserController@profile')->name('profile');
+    Route::post('/change-password','UserController@changePassword')->name('change.password');
+
+
+  
+
+
+    Route::get('/watch/{id}','UserController@watchTask')->name('task.watch');
+    Route::post('/task/confirm/{id}','UserController@taskConfirm')->name('task.confirm');
+
+    Route::get('/reload/captcha','UserController@reloadCaptcha')->name('reload.captcha');
+    Route::get('/balance','UserController@balance')->name('balance');
+
+    Route::post('/withdraw-request','UserController@withdraw')->name('withdraw');
+
+    Route::get('/referrals','UserController@referrals')->name('referrals');
+
+    Route::get('/cards','UserController@cards')->name('cards');
+    Route::get('/card/{plan}/upgrade', 'UserController@purchase')->name('plans.upgrade');
+    Route::get('/upgrade-card/{plan}','UserController@upgradePlan')->name('upgrade.plan');
+    Route::post('/purchase-card/{id}','UserController@purchasePlan')->name('purchase.plan');
+
+    Route::post('/account/update','UserController@accountUpdate')->name('account.update');
+
+    Route::post('/avatar/update','UserController@avatarUpdate')->name('avatar.update');
+
+    Route::post('/pioneer-achiver/store','UserController@pioneerAchiver')->name('pioneer.achiver');
+
+
+});
+
+Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->group(function() {
+    Route::get('/dashboard','UserController@dashboard')->name('dashboard');
+
+    Route::get('/testing','UserController@testing')->name('testing');
+
+
+    Route::post('/add-promo','UserController@addPromo')->name('add.promo');
+    Route::get('/users','UserController@users')->name('users');
+    Route::get('/users/ajax','UserController@usersAjax')->name('users.ajax');
+
+    Route::get('/user-login/{id}', 'UserController@loginToUserAccount')->name('login.user');
+    Route::post('/users/update/parent','UserController@changeParent')->name('change.parent');
+
+    Route::get('/roles','PermissionController@index')->name('role');
+    Route::post('/roles/store','PermissionController@store')->name('roles.store');
+    Route::post('/roles/update','PermissionController@update')->name('roles.edit');
+
+    Route::get('/roles', 'PermissionController@index')->name('role');
+    Route::get('/roles/edit/{id}','PermissionController@edit')->name('roles.edit');
+    Route::post('/roles/store', 'PermissionController@store')->name('roles.store');
+    Route::post('/roles/update/{id}','PermissionController@update')->name('roles.update');
+
+    Route::get('/setting', 'SettingController@setting')->name('setting');
+    Route::post('/setting/update', 'SettingController@settingUpdate')->name('setting.update');
+
+    Route::get('/tasks','TaskController@index')->name('tasks');
+    Route::get('/tasks/disable','TaskController@disableTasks')->name('tasks.disable');
+    Route::get('/tasks/ajax','TaskController@tasksAjax')->name('tasks.ajax');
+
+    Route::get('/tasks/create','TaskController@create')->name('task.create');
+    Route::post('/task/store','TaskController@store')->name('task.store');
+    Route::get('/task/edit/{id}','TaskController@edit')->name('task.edit');
+    Route::post('/task/update/{id}','TaskController@update')->name('task.update');
+    Route::get('/task/delete/{id}','TaskController@delete')->name('task.delete');
+    Route::get('/task/ativate/{id}','TaskController@activate')->name('task.activate');
+    Route::get('/task/disable/{id}','TaskController@disable')->name('task.disable');
+
+    Route::get('/withdrawals','WithdrawController@index')->name('withdraw');
+    Route::get('/withdrawals/approved','WithdrawController@approvedWithdraw')->name('withdraw.approved');
+    Route::get('/withdrawals/rejected','WithdrawController@rejectedWithdraw')->name('withdraw.rejected');
+    Route::post('/download-csv/withdrawal','WithdrawController@downloadWithdrawal')->name('withdrawal.download');
+
+
+    Route::get('/withdraw/approve{id}','WithdrawController@approve')->name('approve.withdraw');
+    Route::post('/withdraw/reject','WithdrawController@reject')->name('reject.withdraw');
+
+    Route::get('/tasks/verification','TaskController@taskVerfication')->name('task.verification');
+    Route::get('/tasks/verification/approve/{id}','TaskController@taskVerficationApprove')->name('task.verification.approve');
+    Route::get('/tasks/verification/reject/{id}','TaskController@taskVerficationReject')->name('task.verification.reject');
+
+
+    Route::get('/pioneer-achievers','UserController@pioneerAchievers')->name('pioneer.achiever');
+
+
+});
+
+require __DIR__.'/auth.php';

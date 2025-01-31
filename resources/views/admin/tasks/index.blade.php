@@ -1,0 +1,109 @@
+@extends('layouts.admin')
+@section('title','Tasks')
+@section('content')
+
+<div class="content">
+<nav class="mb-3" aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+    <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
+    <li class="breadcrumb-item active">Tasks</li>
+    </ol>
+</nav>
+<div class="mb-9">
+<div class="row g-3 mb-4">
+<div class="col-auto">
+    <h2 class="mb-0">Active Tasks</h2>
+</div>
+</div>
+<a href="{{route('admin.task.create')}}" class="btn btn-sm btn-primary"><span class="fas fa-plus me-2"></span> ADD NEW</a>
+<a href="{{route('admin.tasks')}}" class="btn btn-sm btn-success"><span class="fas fa-arrow-up me-2"></span> Active Tasks</a>
+<a href="{{route('admin.tasks.disable')}}" class="btn btn-sm btn-danger"><span class="fas fa-arrow-up me-2"></span> Disable Tasks</a>
+
+<div class="card mt-2">
+    <div class="card-body">
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover ajaxtable" id="ajaxtable">
+            <thead>
+            <th>#</th>
+                <th>Title</th>
+                <th>Task Type</th>
+                <th>Social Media</th>
+                <th>Link</th>
+                <th>Total Views</th>
+                <th>View By</th>
+                <th>Earning</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </thead>
+        </table>   
+        </div>
+    </div>
+</div>
+</div>
+
+@endsection
+@section('js')
+
+<script>
+$(document).ready(function () {
+getAjaxDataTable();
+function getAjaxDataTable() {
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    $('.ajaxtable').DataTable({
+        processing: true,
+        serverSide: true,
+        autoWidth: false,
+        pageLength: 10,
+        scrollX: false,
+        "order": [[ 0, "asc" ]],
+        ajax: "{{ route('admin.tasks.ajax') }}",
+        data: {},
+        columns: [
+            {data: 'id', name: 'id'},
+            {data: 'title', name: 'title'},
+            {data: "task_type", name: 'task_type'},
+            {data: "social_media", name: 'social_media'},
+            {data: "link", name: 'link'},
+            {data: "views", name: 'views'},
+            {data: "viewBy", name: 'viewBy'},
+            {data: "amount", render: $.fn.dataTable.render.number(',', '.', 6, ''), name: 'amount'},
+
+            {data: "created_at", "title": "Created At", "orderable": true, "searchable": true,
+            'render': function (data, type, row) {
+                var created_date = new Date(row.created_at);
+                            return created_date.toISOString().slice(0, 10);
+                    }
+            },
+            {data: "status", name: 'status',
+                'render': function (data, type, row) {
+                    if(row.status == 'active'){
+                      return '<span class="badge bg-success">Active</span>';
+                    }
+                    else if(row.status == 'cancel'){
+                        return '<span class="badge bg-danger">Cancel</span>';
+                    }
+                    else if(row.status == 'revert'){
+                        return '<span class="badge bg-warning">Revert</span>';
+                    }
+                    else if(row.status == 'pending'){
+                        return '<span class="badge bg-primary">Pending</span>';
+                    }
+                    else if(row.status == 'on_hold'){
+                        return '<span class="badge bg-info">Under Process</span>';
+                    }
+                }
+            },
+            {data: "action", name: 'action'},
+        ]
+    });
+}
+
+});
+
+</script>
+@endsection

@@ -1,0 +1,208 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\User;
+use App\Models\Task;
+use App\Models\TaskView;
+use App\Models\Promo;
+use App\Models\PioneerForm;
+use App\Models\Referral;
+use App\Models\Transaction;
+use Str;
+use App\Models\Withdraw;
+use Illuminate\Support\Facades\Auth;
+class UserController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware(['permission:browse_admin']);
+       
+
+    }
+    public function dashboard(){
+       
+        $users = User::count();
+        $cardUsers = User::where('plan','!=',0)->count();
+        $task = Task::where('status','active')->count();
+        $taskAmt = Task::where('status','active')->sum('amount');
+
+        $withdraw = Withdraw::where('status','approved')->sum('amount');
+        if(Auth::user()->hasRole('Admin')){
+            return view('admin.dashboard',get_defined_vars());
+        }
+        else{
+            return redirect()->route('user.dashboard');
+        }
+       
+    }
+
+    public function users(){
+        $users = User::withCount('referrals')->get();
+        return view('admin.users',get_defined_vars());
+    }
+
+    public function usersAjax(){
+        $users = User::orderBy('id','DESC');
+        return datatables()->of($users)
+        ->addIndexColumn()
+        ->addColumn('plan', function($row) {
+            $plan = '';
+            $plan = '<span class="badge badge-phoenix badge-phoenix-success">'.$row->userPlan->title ?? ''.'</span>';
+            return  $plan;
+        })
+        ->addColumn('parentId', function($row) {
+            $parentId = '';
+            $parentId = $row->Parent->username ?? ''; 
+            return  $parentId;
+        })
+
+        ->addColumn('role', function($row) {
+            $role = '';
+             if(!empty($row->getRoleNames())){
+                foreach($row->getRoleNames() as $v){
+                $role = '<span class="badge badge-phoenix badge-phoenix-warning">'.$v ?? ''.'</span>';
+                }
+            }
+            return  $role;
+        })
+        ->addColumn('promo', function($row) {
+            $promo = '';
+            if(isset($$row->promo)){
+                $promo = ' <span class="badge badge-phoenix badge-phoenix-primary">'.$row->promo->status.' </span>';
+            }
+            else{
+                $promo = ' <span class="badge badge-phoenix badge-phoenix-primary">N/A </span>';
+
+            }
+          
+           
+            return  $promo;
+        })
+        ->addColumn('action', function($row) {
+            $btn = '';
+            $login = '';
+            $login = ' <a href="'.route('admin.login.user',$row->id).'" class="btn btn-sm btn-danger">Login</a>';
+            $btn = '<div class="btn-group me-1">
+                    <button class="btn dropdown-toggle mb-1 btn-primary" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</button>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item addPromo" data-userid="'.$row->id.'" data-user="'.$row->username.'" data-action="'.route('admin.add.promo').'">Add Promo</a>
+                        <a class="dropdown-item changeBtn" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.parent').'">Change Parent</a>
+                       </div>
+                    </div>';
+        
+                    return '<div class="btn-group">'.$login.$btn.'</div>';
+
+        })
+       
+        ->rawColumns(['parentId','role','promo','plan','action'])
+        ->toArray();
+    }
+    public function changeParent(Request $request){
+       $user = User::find($request->id);
+       $checkParent = User::where('username',$request->parent_id)->first();
+       if(!isset($checkParent)){
+        return redirect()->back()->with('error','This parent username cannot exist');
+       }
+       $checkReferral = User::where('referral_id',$user->id)->first();
+       if(isset($checkReferral)){
+        return redirect()->back()->with('error','You cannot change parent of this account!');
+       }
+       $referral = Referral::where('child_id',$user->id)->get();
+       $referral->each->delete();
+       $user->referral_id = $checkParent->id;
+       $user->update();
+       referrals($user->referral_id, $user->id);
+       return redirect()->back()->with('message','Parent change successfully!');
+
+    }
+
+    public function loginToUserAccount($id){
+        $adminid = Auth::user()->id;
+        $role = Auth::user()->role;
+
+        session()->put('adminUserType', Auth::user()->role);
+        session()->put('adminUserObj', Auth::user());
+        \Auth::loginUsingId($id);
+        session()->put('back_to_admin', true);
+        session()->put('Admin_Id', $adminid);
+        if($role){
+        session()->put('role', $role);
+        }
+        return redirect()->route('user.dashboard');
+    }
+
+    public function addPromo(Request $request){
+        $request->validate([
+            'discount' => ['required', 'string', 'max:255'],
+            'code' => ['required', 'string', 'max:255'],
+        ]);
+
+        $user = User::find($request->id);
+        $checkPromo = Promo::where('user_id',$user->id)->first();
+        if(isset($checkPromo)){
+            return redirect()->back()->with('error','Promo Code Already Exist!');
+
+        }
+        $promo = new Promo();
+        $promo->user_id = $user->id;
+        $promo->discount = $request->discount;
+        $promo->code = $request->code;
+        $promo->save();
+
+        return redirect()->back()->with('message','Promo Code Added Successfully!');
+
+
+    }
+
+    public function testing(){
+    //     User::chunk(500, function ($tokens) {
+    //     foreach($users as $user){
+    //         $taskAmt = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');
+    //         $withdraw = Withdraw::where('user_id',$user->id)->whereIn('status',['approved','pending'])->sum(\DB::raw('amount + charges'));
+    //         $upgradePlan = Transaction::where('user_id',$user->id)->where('remarks','upgrade_plan')->sum('amount');
+
+    //         $countRef = User::where('referral_id',$user->id)->count();
+    //         $reff = floor($countRef  / 5);
+    //         $totalEarn = $taskAmt + $reff;
+            
+    //         $remBalance = $totalEarn - $withdraw;
+
+    //         $user->total_earning = $taskAmt + $reff;
+    //         $user->referral_income = $reff;
+    //         $user->balance = $remBalance - $upgradePlan;
+    //         $user->reff_lvl1 = $countRef;
+    //         $user->update();
+
+    //         $trasnaction = Transaction::where('user_id',$user->id)->where('remarks','referral_reward')->get();
+    //         $trasnaction->each->delete();
+
+    //         for ($i = 1; $i <= $reff; $i++) {
+    //             $transaction = new Transaction();
+    //             $transaction->user_id = $user->id;
+    //             $transaction->amount = 1;
+    //             $transaction->charge = 0;
+    //             $transaction->post_balance += 1;
+    //             $transaction->trx_type = '+';
+    //             $transaction->details = '1$ reward on 5 referrals';
+    //             $transaction->trx = getTrx();
+    //             $transaction->remarks = 'referral_reward';
+    //             $transaction->save();
+    //         }
+    //     }
+    // });  
+        
+        
+    }
+
+
+    public function pioneerAchievers(){
+        $pioneerAchievers = PioneerForm::get();
+        return view('admin.pioneer-achievers',get_defined_vars());
+    }
+   
+
+
+}

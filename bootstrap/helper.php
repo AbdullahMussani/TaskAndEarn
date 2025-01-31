@@ -1,0 +1,123 @@
+<?php
+use Carbon\Carbon;
+use App\Models\User;
+use App\Models\Referral;
+use App\Models\Setting;
+use App\Models\Transaction;
+use Illuminate\Support\Facades\Auth;
+use Cohensive\OEmbed\Facades\OEmbed;
+ function setting()
+ {
+     return Setting::pluck('value', 'key')->toArray();
+ }
+
+
+ function getUserIpAddr(){
+    $ipaddress = '';
+    if (isset($_SERVER['HTTP_CLIENT_IP']))
+        $ipaddress = $_SERVER['HTTP_CLIENT_IP'];
+    else if(isset($_SERVER['HTTP_X_FORWARDED_FOR']))
+        $ipaddress = $_SERVER['HTTP_X_FORWARDED_FOR'];
+    else if(isset($_SERVER['HTTP_X_FORWARDED']))
+        $ipaddress = $_SERVER['HTTP_X_FORWARDED'];
+    else if(isset($_SERVER['HTTP_FORWARDED_FOR']))
+        $ipaddress = $_SERVER['HTTP_FORWARDED_FOR'];
+    else if(isset($_SERVER['HTTP_FORWARDED']))
+        $ipaddress = $_SERVER['HTTP_FORWARDED'];
+    else if(isset($_SERVER['REMOTE_ADDR']))
+        $ipaddress = $_SERVER['REMOTE_ADDR'];
+    else
+        $ipaddress = 'UNKNOWN';    
+    return $ipaddress;
+ }
+
+ function checkReward($id){
+    $user = User::find($id);
+    $countRef = User::where('referral_id',$user->id)->count();
+    $rewardAmount = floor($countRef  / 5);
+    $alreadyRewarded = Transaction::where('user_id', $user->id)->where('remarks','referral_reward')->count() + 1;
+    if($user->status == 'active'){
+        if($rewardAmount > 0 && $alreadyRewarded == $rewardAmount) {
+            $user->total_earning += 1;
+            $user->referral_income += 1;
+            $user->balance += 1;
+            $user->update();
+            $transaction = new Transaction();
+            $transaction->user_id = $user->id;
+            $transaction->amount = 1;
+            $transaction->charge = 0;
+            $transaction->post_balance += 1;
+            $transaction->trx_type = '+';
+            $transaction->details = '1$ reward on 5 referrals';
+            $transaction->trx = getTrx();
+            $transaction->remarks = 'referral_reward';
+            $transaction->save();
+
+        }
+    }
+    
+ }
+
+ function getTrx($length = 12)
+{
+    $characters = 'ABCDEFGHJKMNOPQRSTUVWXYZ123456789';
+    $charactersLength = strlen($characters);
+    $randomString = '';
+    for ($i = 0; $i < $length; $i++) {
+        $randomString .= $characters[rand(0, $charactersLength - 1)];
+    }
+    return $randomString;
+}
+
+
+function getUserName($name)
+{
+   $myStr = $name;
+   $result = mb_substr($myStr, 0, 10);
+   $username = Str::slug($result) . (User::max('id') + random_int(99, 9999));
+   return $username;
+}
+
+function getVideo($value){
+    $embed = OEmbed::get($value);
+    if($embed){
+        return $embed->html();
+    }
+}
+
+function referrals($parentId, $id){
+    $user1_parent = User::where('id', $parentId)->first();
+        if(isset($user1_parent)){
+            $referral = new Referral();
+            $referral->parent_id = $user1_parent->id;
+            $referral->child_id = $id;
+            $referral->level = 'level1';
+            $referral->save();
+            $user1_parent->reff_lvl1 += 1;
+            $user1_parent->update();
+        }
+      
+        if(isset($user1_parent->referral_id)){
+            $user2_parent = User::where('id', $user1_parent->referral_id)->first();
+            if(isset($user2_parent)){
+                $referral = new Referral();
+                $referral->parent_id = $user2_parent->id;
+                $referral->child_id = $id;
+                $referral->level = 'level2';
+                $referral->save();
+            }
+            if(isset($user2_parent->referral_id)){
+                $user3_parent = User::where('id', $user2_parent->referral_id)->first();
+                if(isset($user3_parent)){
+                $referral = new Referral();
+                $referral->parent_id = $user3_parent->id;
+                $referral->child_id = $id;
+                $referral->level = 'level3';
+                $referral->save();
+                }
+            }
+    
+        }
+    
+    }
+ ?>
