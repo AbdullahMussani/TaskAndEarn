@@ -6,11 +6,13 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Task;
+use Illuminate\Support\Facades\Hash;
 use App\Models\TaskView;
 use App\Models\Promo;
 use App\Models\PioneerForm;
 use App\Models\Referral;
 use App\Models\Transaction;
+use Illuminate\Validation\Rules;
 use Str;
 use App\Models\Withdraw;
 use Illuminate\Support\Facades\Auth;
@@ -90,6 +92,8 @@ class UserController extends Controller
                     <div class="dropdown-menu">
                         <a class="dropdown-item addPromo" data-userid="'.$row->id.'" data-user="'.$row->username.'" data-action="'.route('admin.add.promo').'">Add Promo</a>
                         <a class="dropdown-item changeBtn" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.parent').'">Change Parent</a>
+                        <a class="dropdown-item changePassword" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.password').'">Change Password</a>
+
                        </div>
                     </div>';
         
@@ -100,6 +104,19 @@ class UserController extends Controller
         ->rawColumns(['parentId','role','promo','plan','action'])
         ->toArray();
     }
+
+    public function changePassword(Request $request){
+        $request->validate([
+            'id' => 'required',
+            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        ]);
+        $user = User::find($request->id);
+        $user->fill([
+         'password' => Hash::make($request->password)
+         ])->save();
+         return redirect()->back()->with('message', 'Password Change Successfully');
+    }
+
     public function changeParent(Request $request){
        $user = User::find($request->id);
        $checkParent = User::where('username',$request->parent_id)->first();
@@ -158,6 +175,24 @@ class UserController extends Controller
     }
 
     public function testing(){
+        $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->where('id','<',380)->get();
+        foreach($tasks as $data){
+            $task = new Task();
+            $task->title =  $data->title;
+            $task->social_media =  $data->social_media;
+            $task->task_type =  $data->task_type;
+            $task->code =  $data->code;
+            $task->amount =  0.0041;
+            $task->duration =  $data->duration;
+            $task->link =  $data->link;
+            $task->status =  'active';
+            $task->save();
+
+            $data->status = 'disable';
+            $data->update();
+
+        }
+        dd('done');
     //     User::chunk(500, function ($tokens) {
     //     foreach($users as $user){
     //         $taskAmt = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');

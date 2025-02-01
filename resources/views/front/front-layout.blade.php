@@ -148,7 +148,7 @@
      @yield('content')
 	 
 	 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
-<a href="https://chat.whatsapp.com/C5OxekT6MG008oEBNNSC4K" class="float" target="_blank">
+<a href="https://whatsapp.com/channel/0029Vb3sZFu9sBIDAkaS1t3c" class="float" target="_blank">
 <i class="fa fa-whatsapp my-float"></i>
 </a>
     <!-- footer -->

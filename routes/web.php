@@ -76,6 +76,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::post('/add-promo','UserController@addPromo')->name('add.promo');
     Route::get('/users','UserController@users')->name('users');
     Route::get('/users/ajax','UserController@usersAjax')->name('users.ajax');
+    Route::post('/change-password','UserController@changePassword')->name('change.password');
 
     Route::get('/user-login/{id}', 'UserController@loginToUserAccount')->name('login.user');
     Route::post('/users/update/parent','UserController@changeParent')->name('change.parent');

@@ -3,6 +3,21 @@
 @section('content')
 
 <div class="content">
+@if(Session::has('message'))
+		<div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+			<strong>Message!</strong> {{ Session::get('message') }}
+			
+			</div>
+		@endif
+    @if (count($errors) > 0)
+        <div class="alert alert-danger ">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 <div class="card">
     <div class="card-body">
     <div class="table-responsive">
@@ -50,6 +65,40 @@
       <div class="form-group">
             <label class="font-weight-bold mt-2">@lang('Parent Username') <span class="text-danger">*</span></label>
             <input type="text" name="parent_id" class="form-control" placeholder="Enter Parent Username"  required>
+        </div>
+      </div>
+      <div class="modal-footer">
+      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
+      <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- Change Password -->
+<div class="modal fade" id="changePasswordModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Change Password</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <form action="" method="post">
+       @csrf
+        <input class="userId" type="hidden" name="id" id="">
+        <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Username')</label>
+            <input type="text" name="username" id="" class="form-control username" readonly placeholder=""  required>
+        </div>
+      <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('New Password') <span class="text-danger">*</span></label>
+            <input type="password" name="password" class="form-control" placeholder="Enter New Password"  required>
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Confirm Password') <span class="text-danger">*</span></label>
+            <input type="password" name="password_confirmation" class="form-control" placeholder="Enter Confirm Password"  required>
         </div>
       </div>
       <div class="modal-footer">
@@ -164,6 +213,18 @@ function getAjaxDataTable() {
             modal.find('form').attr('action', $(this).data('action'));
             $('#userId').val($(this).data('id'));
             $('#username').val($(this).data('username'));
+          
+            modal.modal('show');
+        });
+</script>
+
+<script>
+    "use strict";
+    $(document).on('click', '.changePassword', function(){
+            var modal = $('#changePasswordModal');
+            modal.find('form').attr('action', $(this).data('action'));
+            $('.userId').val($(this).data('id'));
+            $('.username').val($(this).data('username'));
           
             modal.modal('show');
         });
