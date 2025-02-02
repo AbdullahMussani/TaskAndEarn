@@ -334,18 +334,15 @@ else{
         $totalAmt = $totalWithdraw + $request->amount;
         $userPlan = Plan::find($user->plan);
         $threeX = $userPlan->amount * 3; 
-        if($totalAmt > $threeX ){
-            return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
-
-        }
-        if($request->amount > 5){
-            return redirect()->back()->with('error','Maximum Withdraw Limit is 5$');
-        }
 
         if($user->plan == 0){
             return redirect()->back()->with('error','Please First Upgrade Your Plan. Thanks!');
         }
 
+        if($totalAmt > $threeX ){
+            return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
+
+        }
         $tasks = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->count();
          
         if ($tasks < $user->userPlan->watch_videos) {
