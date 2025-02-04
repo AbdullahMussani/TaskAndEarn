@@ -47,7 +47,7 @@ class AutoTaskApprove extends Command
     {
         try{
            
-            $tasks = TaskView::where('status','pending')->get();
+    TaskView::where('status','pending')->chunk(500, function ($tasks) {
             foreach($tasks as $task){
             $task->status = 'approved';
             $task->update();
@@ -126,6 +126,7 @@ class AutoTaskApprove extends Command
         }
 
     }
+});
     Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and cron run successfully');
     
 }
