@@ -101,6 +101,22 @@
                                         <input type="text" class="form__input" readonly value="{{$data->account_number ?? ''}}">
                                         </div> 
                                     </div>
+                                    
+                                    @endif
+                                    @if($data->account_type == 'bank')
+                                    <div class="col-12 mt-2">
+                                        <div class="form-group">
+                                        <label class="form-label text-white"  for=""><img src="{{asset('uploads/cms/banks.png')}}" width="30" height="30" alt=""> {{ str_replace('_', ' ', $data->bank_name) }}</label>
+                                        <input type="text" class="form__input" readonly value="{{$data->account_title ?? ''}}">
+                                        </div> 
+                                    </div>
+
+                                    <div class="col-12 mt-2">
+                                        <div class="form-group">
+                                        <label class="form-label text-white"  for="">Account Number</label>
+                                        <input type="text" class="form__input" readonly value="{{$data->account_number ?? ''}}">
+                                        </div> 
+                                    </div>
                                     @endif
                                     @endforeach
                                 </div>
@@ -238,10 +254,33 @@
                                         </label>
                                         </div>                                                            
                                         </div>
+
+                                        
                                         <div class="account">
+                                        <div class="form-group bankTransfer" style="display:none;">
+                                            <label class="form-label text-white"  for="">Select Bank</label>
+                                            <select  id="bank" name="bank_name" class="form__select text-white bg-dark" >
+                                            <option value="" selected disabled="">Select ...</option>
+                                            <option value="Habib_Bank_Limited">Habib Bank Limited</option>
+                                            <option value="National_Bank_of_Pakistan">National Bank of Pakistan</option>
+                                            <option value="United_Bank_Limited">United Bank Limited</option>
+                                            <option value="Bank_AL_Habib">Bank AL Habib</option>
+                                            <option value="Muslim_Commercial_Bank">Muslim Commercial Bank</option>
+                                            <option value="Allied_Bank_Limited">Allied Bank Limited</option>
+                                            <option value="Meezan_Bank_Limited">Meezan Bank Limited</option>
+                                            <option value="Dubai_Islamic_Bank Pakistan Limited">Dubai Islamic Bank Pakistan Limited</option>
+                                            <option value="Bank_Alfalah_Limited">Bank Alfalah Limited</option>
+                                            <option value="The_Bank_of_Punjab">The Bank of Punjab</option>
+                                            <option value="Sindh_Bank_Limited">Sindh Bank Limited</option>
+                                            <option value="Bank_of_Khyber">Bank of Khyber</option>
+                                            <option value="Zarai_Taraqiati_Bank_Limited">Zarai Taraqiati Bank Limited</option>
+
+                                            </select>
+                                            <x-input-error :messages="$errors->get('bank_name')" class="mt-2 text-danger" />
+                                        </div>  
                                         <div class="form-group">
                                             <label class="form-label text-white"  for="">Account Title</label>
-                                            <input type="text" class="form__input" name="account_title" value=""  placeholder="Enter Account Name">
+                                            <input type="text" class="form__input accTitle" name="account_title" value=""  placeholder="Enter Account Name">
                                             <x-input-error :messages="$errors->get('account_title')" class="mt-2 text-danger" />
                                         </div>  
                                         <div class="form-group">
@@ -250,6 +289,8 @@
                                             <x-input-error :messages="$errors->get('account_number')" class="mt-2 text-danger" />
                                         </div>  
                                         </div>
+
+                                        
 
                                         <div class="paypal" style="display:none;">
                                         <div class="form-group">
@@ -325,18 +366,29 @@
         $('#account2').prop('disabled', 'disabled');
         $('#account3').prop('disabled', 'disabled');
   $('input[type="radio"]').change(function() {
-    if ($(this).val() === 'easypaisa' || $(this).val() === 'jazzcash') {
+    if ($(this).val() === 'easypaisa' || $(this).val() === 'jazzcash' || $(this).val() === 'bank') {
       $('.account').show();
       $('.paypal').hide();
       $('.usdt').hide();
+      $('.bankTransfer').hide();
+      $('.accTitle').prop('disabled', false);
+      $('#account1').prop('disabled', false);
       $('#account2').prop('disabled', 'disabled');
       $('#account3').prop('disabled', 'disabled');
-   
+      $('#bank').prop('disabled', 'disabled');
+      if ($(this).val() === 'bank' ){
+        $('.bankTransfer').show();
+        $('#bank').prop('disabled', false);
+        $('.accTitle').prop('disabled', false);
+      }
     } 
+    
     else if ($(this).val() === 'paypal') {
         $('.account').hide();
         $('.paypal').show();
         $('.usdt').hide();
+        $('#bank').prop('disabled', 'disabled');
+        $('.accTitle').prop('disabled', 'disabled');
         $('#account1').prop('disabled', 'disabled');
         $('#account3').prop('disabled', 'disabled');
         $('#account2').prop('disabled', false);
@@ -345,6 +397,8 @@
         $('.account').hide();
         $('.paypal').hide();
         $('.usdt').show();
+        $('.accTitle').prop('disabled', 'disabled');
+        $('#bank').prop('disabled', 'disabled');
         $('#account1').prop('disabled', 'disabled');
         $('#account2').prop('disabled', 'disabled');
         $('#account3').prop('disabled', false);

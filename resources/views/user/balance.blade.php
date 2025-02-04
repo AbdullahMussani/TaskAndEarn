@@ -76,7 +76,7 @@
                 <th>Charges</th>
                 <th>Currency</th>
                 <th>Account Type</th>
-				<th>Account Number/th>
+				        <th>Account Number</th>
                 <th>Status</th>
                 <th>Remarks</th>
                 <th>Date</th>
@@ -125,37 +125,46 @@
 					<button class="modal__close" type="button" data-bs-dismiss="modal" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.41,12l6.3-6.29a1,1,0,1,0-1.42-1.42L12,10.59,5.71,4.29A1,1,0,0,0,4.29,5.71L10.59,12l-6.3,6.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l6.29,6.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z"/></svg></button>
 
 					<h4 class="modal__title">Withdraw Balance</h4>
-                    <form action="{{route('user.withdraw')}}" method="post" >
-                        @csrf
-				     <div class="form-group">
-                        <label class="form-label text-white" for="">Available Balance</label>
-                        <input type="text" class="form__input" readonly value="{{number_format(Auth::user()->balance,2)}}">
-                     </div>
+          <form action="{{route('user.withdraw')}}" method="post" >
+            @csrf
+				    <div class="form-group">
+                <label class="form-label text-white" for="">Available Balance</label>
+                <input type="text" class="form__input" readonly value="{{number_format(Auth::user()->balance,2)}}">
+            </div>
 
-                     <div class="form-group">
-                        <label class="form-label text-white" for="">Amount</label>
-                        <input type="text" class="form__input" placeholder="Enter Amount" value="" name="amount" required>
-                        <small class="text-danger">NOTE! 0.5% fee deducted on every transaction.</small>
-                     </div>
+            <div class="form-group">
+              <label class="form-label text-white" for="">Amount</label>
+              <input type="text" class="form__input" placeholder="Enter Amount" value="" name="amount" required>
+              <small class="text-danger">NOTE! 0.5% fee deducted on every transaction.</small>
+            </div>
 
 					 <div class="form-group">
-                        <label class="form-label text-white" for="">Payment Method</label>
-						<select name="account_type"  class="form__select text-danger" id="select-data" required>
+            <label class="form-label text-white" for="">Payment Method</label>
+						<select name="account_type"  class="form__select text-danger" id="payment-method" required>
 						<option selected="" disabled="" value="">Choose...</option>
-							<option value="jazzcash">Jazz Cash</option>
-							<option value="easypaisa">Easy Paisa</option>
+            @foreach($paymentMethods as $data)
+							<option value="{{$data->id}}">{{ucfirst($data->account_type)}}</option>
+            @endforeach
 						</select>
-                     </div>
-                     <div class="form-group">
-                        <label class="form-label text-white" for="">Account Number</label>
-                        <input type="text" class="form__input account" placeholder="Account Number" value="" readonly name="account_number" required>
-					  <span class="text-danger">If payment method not exist click here to add 	<a href="{{route('user.profile')}}">Add Payment Method </a></span>
-                     </div>
-					
-                     <div class="form-group mt-3" >
-                        <button type="submit" class="btn btn-primary ">Submit</button>
-                     </div>
-                     </form>
+            </div>
+            <div class="table-responsive">
+            <table class="table table-dark mt-3" id="payment-method-details">
+              <thead class="thead-dark">
+                <tr>
+                  <th>Type</th>
+                  <th>Account Title</th>
+                  <th>Account Number</th>
+                </tr>
+              </thead>
+              <tbody>
+              </tbody>
+            </table>
+            </div>
+              <div class="form-group mt-3" >
+                <button type="submit" class="btn btn-primary ">Submit </button>
+                <a class="btn btn-danger" href="{{route('user.profile')}}">Add New Payment Method </a>
+              </div>
+              </form>
 				</div>
 			</div>
 		</div>
@@ -165,7 +174,7 @@
 
 
 	<!-- detail Model -->
-<div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+<div class="modal fade " id="detailModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
@@ -183,15 +192,29 @@
 @section('js')
 <script>
   $(document).ready(function() {
-    $('#select-data').on('change', function() {
-      var selecteddata = $(this).val();
-      if (selecteddata == 'jazzcash') {
-        $('.account').val({{$jazzcash->account_number ?? ''}});
-      } else if (selecteddata == 'easypaisa') {
-        $('.account').val({{$easypaisa->account_number ?? ''}});
+  $('#payment-method').on('change', function() {
+    var paymentMethodId = $(this).val();
+    $.ajax({
+      type: 'GET',
+      url: '/get-payment-method-details/' + paymentMethodId,
+      success: function(data) {
+        var html = '';
+        html += '<tr>';
+        if(data.account_type == 'bank'){
+          html += '<td>' + data.bank_name + '</td>';
+        }
+        else{
+          html += '<td>' + data.account_type + '</td>';
+        }
+        html += '<td>' + data.account_title + '</td>';
+        html += '<td>' + data.account_number + '</td>';
+        html += '</tr>';
+        $('#payment-method-details tbody').html(html);
       }
     });
   });
+});
+
 </script>
 
 <script>

@@ -31,6 +31,8 @@
                 <th>Charges</th>
                 <th>Currency</th>
                 <th>Account Type</th>
+                <th>Bank Name</th>
+                <th>Account title</th>
                 <th>Account Number</th>
                 <th>Status</th>
                 <th>Remarks</th>
@@ -48,6 +50,8 @@
                 <td>{{number_format($data->charges,4)}}</td>
                 <td>{{$data->currency}}</td>
                 <td>{{$data->account_type}}</td>
+                <td>{{ str_replace('_', ' ', $data->accounts->bank_name ?? 'n/a') }}</td>
+                <td>{{$data->accounts->account_title ?? 'n/a'}}</td>
                 <td>{{$data->account_number}}</td>
               
                 <td><span class="badge bg-danger">{{$data->status}}</span></td>

@@ -29,6 +29,7 @@ Route::get('/dashboard', function () {
     return view('user.earning');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+Route::get('/get-payment-method-details/{id}','User\UserController@getUserAccount');
 
 
 Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')->group(function() {
@@ -48,6 +49,7 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
 
     Route::get('/reload/captcha','UserController@reloadCaptcha')->name('reload.captcha');
     Route::get('/balance','UserController@balance')->name('balance');
+
 
     Route::post('/withdraw-request','UserController@withdraw')->name('withdraw');
 

@@ -13,4 +13,9 @@ class Withdraw extends Model
     {
         return $this->belongsTo('App\Models\User', 'user_id');
     }
+
+    public function accounts()
+    {
+        return $this->belongsTo('App\Models\Account', 'account_id');
+    }
 }

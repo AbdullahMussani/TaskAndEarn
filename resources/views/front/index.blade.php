@@ -81,7 +81,6 @@
 				<!-- section title -->
 				<div class="col-12 col-md-10 offset-md-1 col-lg-6 offset-lg-0 align-self-center">
 					<div class="section__title section__title--grid-right  text-center">
-				
 						<h2 class="animated wow fadeInUp animate-charcter" data-wow-duration="1s" data-wow-delay=".5s">Invite more users & <span>earn more income</span></h2>
 						<h6 class="text-white">Refer 5 friends to Task & Earn and get rewarded with $1!</h6>
 						<h6 class="text-white">Share the opportunity with your network and start earning today!</h6>
@@ -92,12 +91,8 @@
 						</ul>
 						<a href="{{route('register')}}" class="hero__btn mt-2"><span>Sign Up</span></a>
 					</div>
-
-					
 				</div>
 				<!-- end section title -->
-
-				
 			</div>
 		</div>
 	</section>
@@ -110,12 +105,8 @@
 					<div class="section__title section__title--grid-right">
 						<h2 class="animated wow fadeInUp animate-charcter" data-wow-duration="1s" data-wow-delay=".5s">About Us</h2>
 						<p>At Task & Earn, our mission is simple – to connect people like you with opportunities to earn money through easy online tasks. We understand the value of flexibility and convenience, so we’ve created a platform where anyone can earn extra income, regardless of experience or background.
-
-Our platform is trusted by users worldwide, and we’re committed to providing a safe, transparent, and rewarding experience for everyone. From surveys and social media tasks to content creation and product testing, Task & Earn offers something for everyone.</p>
-						
+                     Our platform is trusted by users worldwide, and we’re committed to providing a safe, transparent, and rewarding experience for everyone. From surveys and social media tasks to content creation and product testing, Task & Earn offers something for everyone.</p>	
 					</div>
-
-					
 				</div>
 				<!-- end section title -->
 
@@ -187,11 +178,7 @@ Our platform is trusted by users worldwide, and we’re committed to providing a
 									<div id="collapse2" class="collapse" data-bs-parent="#accordion">
 										<p>We offer a variety of social media tasks, including surveys, youtube channel subscribe, post likes, watch videos, product reviews, and more.</p>
 									</div>
-								</div>
-
-							
-
-								
+								</div>	
 							</div>
 
 							<div class="col-12 col-lg-6">
@@ -233,12 +220,7 @@ Our platform is trusted by users worldwide, and we’re committed to providing a
 									<div id="collapse5" class="collapse" data-bs-parent="#accordion">
 										<p>Tasks are usually reviewed within 24–48 hours. Once approved, the earnings are credited to your account instantly.</p>
 									</div>
-								</div>
-
-						
-
-								
-
+								</div>								
 							</div>
 						</div>
 					</div>
@@ -251,7 +233,7 @@ Our platform is trusted by users worldwide, and we’re committed to providing a
 
 
 
-	<!-- promos -->
+<!-- promos -->
 <div id="myModal" style="z-index:10000" class="modal fade">
    <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
@@ -275,8 +257,7 @@ Our platform is trusted by users worldwide, and we’re committed to providing a
                     </div>
 					<div class="carousel-item">
                     <img src="{{asset('front/images/offers/promo4.jpg')}}" class="d-block w-100" alt="offer">
-                    </div>
-                    
+                    </div> 
                 </div>
                 <button class="carousel-control-prev " type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -287,14 +268,12 @@ Our platform is trusted by users worldwide, and we’re committed to providing a
                     <span class="visually-hidden">Next</span>
                 </button>
                 </div>
-        </div>
-    </div>
-</div>
+			</div>
+		</div>
+	</div>
 
 <!-- end model -->
-
 @endsection
-
 @section('js')
 <script>
     $(document).ready(function(){

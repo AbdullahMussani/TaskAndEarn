@@ -127,18 +127,18 @@
               </div>
             </li>
           </ul>
-                         @else
-						 <a href="{{route('register')}}" class="header__cta mx-2">
-						 <i class="fa-regular fa-user"></i>
-							<span class="mx-2">Sign Up</span>
-                        </a>
-						<a href="{{route('login')}}" class="header__cta">
-						<i class="fa fa-sign-in" aria-hidden="true"></i>
-							 
-							<span class="mx-2"> Sign In</span>
-                        </a>
-                        @endif
-						<!-- end wallet -->
+				@else
+				<a href="{{route('register')}}" class="header__cta mx-2">
+				<i class="fa-regular fa-user"></i>
+				<span class="mx-2">Sign Up</span>
+			</a>
+			<a href="{{route('login')}}" class="header__cta">
+			<i class="fa fa-sign-in" aria-hidden="true"></i>
+					
+				<span class="mx-2"> Sign In</span>
+			</a>
+			@endif
+			<!-- end wallet -->
 					</div>
 				</div>
 			</div>

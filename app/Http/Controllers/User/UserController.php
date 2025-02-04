@@ -306,6 +306,8 @@ else{
 
     public function balance(){
         $withdrawals = Withdraw::where('user_id',Auth::Id())->get();
+        $paymentMethods = Account::where('user_id',Auth::Id())->get();
+
         $jazzcash = Account::where('user_id',Auth::Id())->where('account_type','jazzcash')->first();
         $easypaisa = Account::where('user_id',Auth::Id())->where('account_type','easypaisa')->first();
         $withdrawAmt = Withdraw::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
@@ -314,12 +316,21 @@ else{
         return view('user.balance',get_defined_vars());
     }
 
+    public function getUserAccount($id){
+        $paymentMethod = Account::find($id);
+        return response()->json([
+        'account_type' => $paymentMethod->account_type ?? '',
+          'bank_name' => $paymentMethod->bank_name ?? '',
+          'account_title' => $paymentMethod->account_title,
+          'account_number' => $paymentMethod->account_number,
+        ]);
+    }
+
     public function withdraw(Request $request){
-        
+       
         $request->validate([
             'amount' => ['required', 'string', 'max:555'],
             'account_type' => ['required', 'string', 'max:255'],
-            'account_number' => ['required', 'string', 'max:255'],
         ]);
 
         $user = User::find(Auth::Id());
@@ -360,7 +371,7 @@ else{
         if($user->status == 'blocked' ){
             return redirect()->back()->with('error','Your account is blocked!');
         }
-        $checkAccount = Account::where('user_id',Auth::Id())->where('account_type',$request->account_type)->first();
+        $checkAccount = Account::find($request->account_type);
         if(!isset($checkAccount)){
             return redirect()->back()->with('error','Your account is invalid!');
         }
@@ -372,8 +383,9 @@ else{
         $withdrawal->amount = $remaining;
         $withdrawal->charges = $charges;
         $withdrawal->currency = 'usdt';
-        $withdrawal->account_type = $request->account_type;
-        $withdrawal->account_number = $request->account_number;
+        $withdrawal->account_id = $checkAccount->id;
+        $withdrawal->account_type = $checkAccount->account_type;
+        $withdrawal->account_number = $checkAccount->account_number;
         $withdrawal->trx = getTrx();
         $withdrawal->save();
 
@@ -483,6 +495,7 @@ else{
     }
 
     public function accountUpdate(Request $request){
+       
         $request->validate([
             'account_type' => ['required', 'string', 'max:555'],
         ]);
@@ -494,6 +507,14 @@ else{
 
         else if($request->account_type == 'usdt'){
             $request->validate([
+                'account_number' => ['required', 'string', 'max:255'],
+            ]);
+        }
+
+        else if($request->account_type == 'bank'){
+            $request->validate([
+                'bank_name' => ['required', 'string', 'max:555'], 
+                'account_title' => ['required', 'string', 'max:555'],          
                 'account_number' => ['required', 'string', 'max:255'],
             ]);
         }
@@ -514,6 +535,7 @@ else{
         }
         $account = new Account();
         $account->user_id = $user->id;
+        $account->bank_name = $request->bank_name;
         $account->account_type = $request->account_type;
         $account->account_title = $request->account_title;
         $account->account_number = $request->account_number;
