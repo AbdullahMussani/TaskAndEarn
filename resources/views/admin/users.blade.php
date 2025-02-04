@@ -172,7 +172,7 @@ function getAjaxDataTable() {
             {data: "parentId", name: 'parentId', defaultContent: 'n/a'},
             {data: "email", name: 'email'},
             {data: "plan", name: 'plan'},
-            {data: "reff_lvl1", name: 'reff_lvl1'},
+            {data: "reff_lvl1", name: 'reff_lvl1', "orderable": true},
             {data: "balance", name: 'balance'},
             {data: "role", name: 'role'},
            

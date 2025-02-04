@@ -68,6 +68,11 @@ class User extends Authenticatable
         return $this->hasMany(User::class, 'referral_id');
     }
 
+    public function userReferrals()
+        {
+            return $this->hasMany(Referral::class,'parent_id');
+        }
+
     public function userPlan()
     {
         return $this->belongsTo('App\Models\Plan', 'plan');
@@ -87,6 +92,12 @@ class User extends Authenticatable
     {
         return $this->hasMany('App\Models\Account', 'user_id');
     }
+
+    public function withdrawals()
+    {
+        return $this->hasMany(Withdraw::class);
+    }
+
    
 
 

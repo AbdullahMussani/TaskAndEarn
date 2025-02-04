@@ -12,6 +12,9 @@ use App\Models\Promo;
 use App\Models\PioneerForm;
 use App\Models\Referral;
 use App\Models\Transaction;
+use App\Export\ReferralExport;
+use Validator;
+use Excel;
 use Illuminate\Validation\Rules;
 use Str;
 use App\Models\Withdraw;
@@ -42,7 +45,6 @@ class UserController extends Controller
     }
 
     public function users(){
-        $users = User::withCount('referrals')->get();
         return view('admin.users',get_defined_vars());
     }
 
@@ -175,6 +177,12 @@ class UserController extends Controller
     }
 
     public function testing(){
+    
+        $from = '2025-01-01 00:00:00';
+        $to   = '2025-01-31 23:59:59';
+        $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');
+        return  $get_withdraw_report;
+        dd($topReferrers);
         $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->where('id','<',380)->get();
         foreach($tasks as $data){
             $task = new Task();

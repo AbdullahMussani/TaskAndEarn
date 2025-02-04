@@ -278,7 +278,7 @@
 								</div>
 								
 								@empty
-								<p class="text-danger fw-bold">You can't watch any task today.</p>
+								<p class="text-danger fw-bold">You have not watched any task today.</p>
                                 @endforelse
 							</div>
 						</div>

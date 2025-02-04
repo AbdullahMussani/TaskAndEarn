@@ -153,7 +153,15 @@
                                 <!-- end -->
                                  <!-- Wallet Tab -->
                                 <div class="tab-pane fade" id="tab-wallet" role="tabpanel" aria-labelledby="profile-tab">
-                                <h6 class="fw-bold text-info">Note! To receive withdrawals, please add your valid JazzCash, EasyPaisa, Paypal or USDT Wallet address to your profile. This will enable us to process your withdrawals securely and efficiently.</h6>
+                                <p>To facilitate secure and efficient withdrawals, please ensure that you have added a valid payment method to your profile. We currently support the following payment methods:</p>
+                                <ul>
+                                    <li>JazzCash</li>
+                                    <li>Easypaisa</li>
+                                    <li>Paypal</li>
+                                    <li>USDT Wallet</li>
+                                    <li>Bank Transfer</li>
+                                </ul>
+                                <p class="fw-bold text-danger">Please note that only one payment method can be added to your profile. This will enable us to process your withdrawals accurately and promptly.</p>
                                 <form action="{{route('user.account.update')}}" method="post">
                                 @csrf
                                     <div class="payouts-list">
@@ -210,6 +218,20 @@
                                         <img src="{{asset('uploads/cms/usdt.png')}}">
                                         <div class="payouts-name">
                                         USDT   </div>
+                                        <div class="payouts-text">
+                                            Min withdrawal amount: 5$                                                                 
+                                        </div>
+                                        </label>
+                                        </div>    
+                                        <div class="item">
+                                         <input type="radio" name="account_type"
+                                                id="system_payouts_5"
+                                                value="bank">
+                                        <label for="system_payouts_5" >
+                                        <div class="imitation-radio-btn"></div>
+                                        <img src="{{asset('uploads/cms/banks.png')}}">
+                                        <div class="payouts-name">
+                                        Bank Transfer   </div>
                                         <div class="payouts-text">
                                             Min withdrawal amount: 5$                                                                 
                                         </div>
