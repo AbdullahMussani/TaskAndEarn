@@ -55,6 +55,12 @@
 
 						<!-- navigation -->
 						<ul class="header__nav" id="header__nav">
+						@if(isset(Auth::user()->id) && Auth::user()->hasRole('Admin'))
+					
+                            <li>
+								<a href="{{route('admin.dashboard')}}">Dashboard</a>
+							</li>
+						@endif
                         @if(isset(Auth::user()->id) && Auth::user()->hasRole('User'))
                         <li>
 								<a href="/">Home</a>
