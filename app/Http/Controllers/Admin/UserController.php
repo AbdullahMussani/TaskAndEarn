@@ -178,20 +178,26 @@ class UserController extends Controller
 
     public function testing(){
     
-        $from = '2025-01-01 00:00:00';
-        $to   = '2025-01-31 23:59:59';
-        $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');
-        return  $get_withdraw_report;
-        dd($topReferrers);
-        $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->where('id','<',380)->get();
+        // $from = '2025-01-01 00:00:00';
+        // $to   = '2025-01-31 23:59:59';
+        // $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');
+        // return  $get_withdraw_report;
+        // dd($topReferrers);
+        $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->where('id','<',650)->get();
         foreach($tasks as $data){
             $task = new Task();
             $task->title =  $data->title;
             $task->social_media =  $data->social_media;
             $task->task_type =  $data->task_type;
             $task->code =  $data->code;
-            $task->amount =  0.0041;
-            $task->duration =  $data->duration;
+            $task->amount =  0.031;
+            if($data->duration > 200){
+                $task->duration = 180;
+            }
+            else{
+                $task->duration = $data->duration;
+            }
+           
             $task->link =  $data->link;
             $task->status =  'active';
             $task->save();
