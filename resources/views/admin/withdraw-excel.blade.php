@@ -7,6 +7,8 @@
         <th>Charges</th>
         <th>Currency</th>
         <th>Account Type</th>
+        <th>Bank Name</th>
+        <th>Account Name</th>
         <th>Account Number</th>
         <th>Profile Account Number</th>
         <th>Status</th>
@@ -22,6 +24,8 @@
                 <td>{{number_format($data->charges,4)}}</td>
                 <td>{{$data->currency}}</td>
                 <td>{{$data->account_type}}</td>
+                <td>{{ str_replace('_', ' ', $data->accounts->bank_name ?? 'n/a') }}</td>
+                <td>{{$data->accounts->account_title ?? 'n/a'}}</td>
                 <td>{{$data->account_number}}</td>
                 @php
 			    $account = DB::table('accounts')->where('user_id',$data->user_id)->where('account_type',$data->account_type)->first();

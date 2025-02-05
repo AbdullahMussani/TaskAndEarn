@@ -131,6 +131,7 @@
                 <option value="pending">Pending</option>
                 <option value="approved">Approved</option>
                 <option value="cancel">Rejected</option>
+                <option value="paid">Paid</option>
             </select>
         </div>
       </div>
