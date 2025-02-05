@@ -1,8 +1,7 @@
-@extends('front.front-layout')
-@section('title','Balance')
-@section('content')
 
-<!-- leaderboard -->
+@extends('front.front-layout')
+@section('title','Deposits')
+@section('content')
 <section class="section section--first">
 		<!-- section head -->
 		<div class="section__head">
@@ -12,7 +11,7 @@
 					<div class="col-12">
 						<ul class="breadcrumbs">
 							<li class="breadcrumbs__item"><a href="{{route('user.dashboard')}}">Dashboard</a></li>
-							<li class="breadcrumbs__item breadcrumbs__item--active">Balance</li>
+							<li class="breadcrumbs__item breadcrumbs__item--active">Deposits</li>
 						</ul>
 					</div>
 					<!-- end breadcrumb -->
@@ -20,7 +19,7 @@
 					<!-- section title -->
 					<div class="col-12">
 						<div class="section__title section__title--left section__title--page">
-							<h1>Balance <small class="text-danger">({{Auth::user()->username}})</small></h1>
+							<h1>Deposits <small class="text-danger">({{Auth::user()->username}})</small></h1>
 						</div>
 					</div>
 					<!-- end section title -->
@@ -33,29 +32,27 @@
 		</div>
 		<!-- end section head -->
 
-
-        <!-- features -->
 	<section class="section">
 		<div class="container">
 			<div class="row">
 				<div class="col-12 col-lg-4">
 					<div class="features features--first">
-						<h3 class="features__title">Total Earning</h3>
-						<p class="features__text">{{number_format(Auth::user()->total_earning,6)}}</p>
+						<h3 class="features__title">Total Deposits</h3>
+						<p class="features__text">{{number_format($deposits->sum('amount'),2)}}</p>
 					</div>
 				</div>
 
 				<div class="col-12 col-lg-4">
 					<div class="features features--yellow">
-						<h3 class="features__title">Available Balance</h3>
-						<p class="features__text">{{number_format(Auth::user()->balance,6)}}</p>
+						<h3 class="features__title">Pending Deposits</h3>
+						<p class="features__text">{{number_format($pendingDeposits,2)}}</p>
 					</div>
 				</div>
 
 				<div class="col-12 col-lg-4">
 					<div class="features features--nephrite">
-						<h3 class="features__title">Total Withdraw</h3>
-						<p class="features__text">{{number_format($totalApp,2)}}</p>
+						<h3 class="features__title">Approved Deposits</h3>
+						<p class="features__text">{{number_format($approveddeposits,2)}}</p>
 					</div>
 				</div>
 			</div>
@@ -64,7 +61,16 @@
 	<!-- end features -->
 
     <div class="container">
-    <button   type="button" data-bs-toggle="modal" class="btn btn-success" data-bs-target="#modal-wallet">Withdraw Balannce</button>
+    @if (count($errors) > 0)
+        <div class="alert alert-danger ">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+    <button   type="button" data-bs-toggle="modal" class="btn btn-success" data-bs-target="#modal-wallet"><i class="fa-solid fa-plus"></i> Add Deposit</button>
     <div class="card mt-2">
     <div class="card-body">
         <div class="table-responsive">
@@ -73,10 +79,9 @@
             <tr>
                 <th>#</th>
                 <th>Amount</th>
-                <th>Charges</th>
                 <th>Currency</th>
-                <th>Account Type</th>
-				        <th>Account Number</th>
+                <th>Payment Method</th>
+                <th>Transaction Id</th>
                 <th>Status</th>
                 <th>Remarks</th>
                 <th>Attachment</th>
@@ -85,20 +90,21 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($withdrawals as $data)
+            @foreach($deposits as $data)
             <tr>
                 <td>{{$data->trx}}</td>
-                <td>{{number_format($data->amount,4)}}</td>
-                <td>{{number_format($data->charges,4)}}</td>
-                <td>{{$data->currency}}</td>
-                <td>{{$data->account_type ?? ''}}</td>
-                <td>{{$data->account_number ?? ''}}</td>
+                <td>{{number_format($data->amount,2)}}</td>
+                <td>USD</td>
+                <td>{{$data->payment_method ?? ''}}</td>
+                <td>{{$data->trans_id ?? ''}}</td>
                 @if($data->status == 'pending')
                 <td><span class="badge bg-primary">Pending</span></td>
                 @elseif($data->status == 'cancel')
                 <td><span class="badge bg-danger">Cancel</span></td>
+                @elseif($data->status == 'approved')
+                <td><span class="badge bg-success">Approved</span></td>
                 @else
-                  <td><span class="badge bg-success">{{$data->status}}</span></td>
+                  <td><span class="badge bg-warning">{{$data->status}}</span></td>
                 @endif
                 <td><button class="btn-info btn badge detailBtn"
                         data-admin_feedback="{{$data->admin_feedback}}"><i
@@ -130,45 +136,48 @@
 				<div class="modal__content">
 					<button class="modal__close" type="button" data-bs-dismiss="modal" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.41,12l6.3-6.29a1,1,0,1,0-1.42-1.42L12,10.59,5.71,4.29A1,1,0,0,0,4.29,5.71L10.59,12l-6.3,6.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l6.29,6.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z"/></svg></button>
 
-					<h4 class="modal__title">Withdraw Balance</h4>
-          <form action="{{route('user.withdraw')}}" method="post" >
+					<h4 class="modal__title">Add Deposit</h4>
+          <form action="{{route('user.add.deposit')}}" method="post" enctype="multipart/form-data">
             @csrf
-				    <div class="form-group">
-                <label class="form-label text-white" for="">Available Balance</label>
-                <input type="text" class="form__input" readonly value="{{number_format(Auth::user()->balance,2)}}">
-            </div>
 
-            <div class="form-group">
-              <label class="form-label text-white" for="">Amount</label>
+            <div class="form-group mb-2">
+              <label class="form-label text-white" for="">Amount <span class="text-danger">*</span></label>
               <input type="text" class="form__input" placeholder="Enter Amount" value="" name="amount" required>
-              <small class="text-danger">NOTE! 0.5% fee deducted on every transaction.</small>
             </div>
 
-					 <div class="form-group">
-            <label class="form-label text-white" for="">Payment Method</label>
-						<select name="account_type"  class="form__select text-danger" id="payment-method" required>
-						<option selected="" disabled="" value="">Choose...</option>
-            @foreach($paymentMethods as $data)
-							<option value="{{$data->id}}">{{ucfirst($data->account_type)}}</option>
-            @endforeach
-						</select>
+			      <div class="form-group mb-2">
+            <label class="form-label text-white" for="">Payment Method <span class="text-danger">*</span></label>
+            <select name="payment_method"  class="form__select text-success" id="payment-method" required>
+                <option selected="" disabled="" value="">Choose...</option>
+                <option value="bank-transfer">Bank Transfer</option>
+                <option value="usdt-wallet">USDT Wallet</option>
+            </select>
             </div>
-            <div class="table-responsive">
-            <table class="table table-dark mt-3" id="payment-method-details">
-              <thead class="thead-dark">
-                <tr>
-                  <th>Type</th>
-                  <th>Account Title</th>
-                  <th>Account Number</th>
-                </tr>
-              </thead>
-              <tbody>
-              </tbody>
-            </table>
+     
+            <div class="text-success" id="bank-details" style="display:none;">
+            <p>Bank Name: Habib Metro Politen</p>
+            <p>Account Title: Task Media Management </p>
+            <p>Account Number: 6983129319714149394</p>
+            <p>IBAN: PK88MPBL9831737140149394</p>
             </div>
+            
+            <div   class="text-success"  id="usdt-wallet-details" style="display:none;">
+            <p>USDT Wallet Address: TE7Am7swdEnBUr9H1TFLfAfskbYZwkwKuM</p>
+            </div>
+
+            <div class="form-group mb-2">
+              <label class="form-label text-white" for="">Transaction ID <span class="text-danger">*</span></label>
+              <input type="text" class="form__input" placeholder="Enter Transaction ID" value="" name="trans_id" required>
+            </div>
+
+            <div class="form-group mb-2">
+              <label class="form-label text-white" for="">Proof <span class="text-danger">*</span></label>
+              <input type="file" class="form__input"  name="attachment" required>
+            </div>
+           
               <div class="form-group mt-3" >
                 <button type="submit" class="btn btn-primary ">Submit </button>
-                <a class="btn btn-danger" href="{{route('user.profile')}}">Add New Payment Method </a>
+
               </div>
               </form>
 				</div>
@@ -197,31 +206,19 @@
 
 @section('js')
 <script>
-  $(document).ready(function() {
-  $('#payment-method').on('change', function() {
-    var paymentMethodId = $(this).val();
-    $.ajax({
-      type: 'GET',
-      url: '/get-payment-method-details/' + paymentMethodId,
-      success: function(data) {
-        var html = '';
-        html += '<tr>';
-        if(data.account_type == 'bank'){
-          html += '<td>' + data.bank_name + '</td>';
-        }
-        else{
-          html += '<td>' + data.account_type + '</td>';
-        }
-        html += '<td>' + data.account_title + '</td>';
-        html += '<td>' + data.account_number + '</td>';
-        html += '</tr>';
-        $('#payment-method-details tbody').html(html);
-      }
-    });
-  });
-});
-
-</script>
+      $(document).ready(function() {
+        $('#payment-method').on('change', function() {
+          var selectedMethod = $(this).val();
+          if (selectedMethod === 'bank-transfer') {
+            $('#bank-details').show();
+            $('#usdt-wallet-details').hide();
+          } else if (selectedMethod === 'usdt-wallet') {
+            $('#bank-details').hide();
+            $('#usdt-wallet-details').show();
+          }
+        });
+      });
+    </script>
 
 <script>
     "use strict";

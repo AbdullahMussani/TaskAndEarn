@@ -12,6 +12,7 @@ use App\Models\Promo;
 use App\Models\PioneerForm;
 use App\Models\Referral;
 use App\Models\Transaction;
+use Spatie\Permission\Models\Role;
 use App\Export\ReferralExport;
 use Validator;
 use Excel;
@@ -19,6 +20,7 @@ use Illuminate\Validation\Rules;
 use Str;
 use App\Models\Withdraw;
 use Illuminate\Support\Facades\Auth;
+use DB;
 class UserController extends Controller
 {
     public function __construct()
@@ -33,7 +35,9 @@ class UserController extends Controller
         $cardUsers = User::where('plan','!=',0)->count();
         $task = Task::where('status','active')->count();
         $taskAmt = Task::where('status','active')->sum('amount');
-
+        $cardPurchase = Transaction::where('remarks','upgrade_plan')->count();
+        $totaltaskEarning = TaskView::where('status','approved')->sum('amount');
+        $totalReffEarning = Transaction::where('remarks','referral_reward')->sum('amount');
         $withdraw = Withdraw::where('status','approved')->sum('amount');
         if(Auth::user()->hasRole('Admin')){
             return view('admin.dashboard',get_defined_vars());
@@ -95,6 +99,8 @@ class UserController extends Controller
                         <a class="dropdown-item addPromo" data-userid="'.$row->id.'" data-user="'.$row->username.'" data-action="'.route('admin.add.promo').'">Add Promo</a>
                         <a class="dropdown-item changeBtn" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.parent').'">Change Parent</a>
                         <a class="dropdown-item changePassword" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.password').'">Change Password</a>
+                        <a class="dropdown-item "  href="'.route('admin.edit.role',$row->id).'">Edit Role</a>
+
 
                        </div>
                     </div>';
@@ -252,6 +258,28 @@ class UserController extends Controller
         return view('admin.pioneer-achievers',get_defined_vars());
     }
    
+
+    public function editRole($id){
+        $roles = Role::all();
+        $user = User::find($id);
+        return view('admin.edit-role',get_defined_vars());
+    }
+
+    public function updateRole(Request $request, $id){
+        $this->validate($request, [
+            'name' => 'required',
+          
+        ]);
+    
+        DB::table('model_has_roles')->where('model_id',$id)->delete();
+    
+        $user = User::find($id);
+        $user->name = $request->name;
+        $user->assignRole($request->role);
+        $user->role = $request->role;
+        $user->update();
+        return redirect()->route('admin.users')->with('message','Role Updated Successfully');
+    }
 
 
 }

@@ -71,9 +71,7 @@
 							<li>
 								<a href="{{route('user.cards')}}">Cards</a>
 							</li>
-                            <li>
-								<a href="{{route('user.balance')}}">Balance</a>
-							</li>
+                     
 							<li>
 								<a href="{{route('user.referrals')}}">Referrals</a>
 							</li>

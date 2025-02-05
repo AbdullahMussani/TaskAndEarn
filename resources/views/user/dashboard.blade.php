@@ -63,42 +63,37 @@
 			<button class="btn-close" type="button" data-bs-dismiss="alert" aria-label="Close"></button>
 		</div>
 		   @endif
-		
-			<div class="row mt-4">
+		   <div class="btn-group mt-4 mb-0">
+			@can('user_browse_deposits')
+		   <a class="btn btn-success" href="{{route('user.deposits')}}"> <i class="fa-solid fa-landmark"></i> Deposits</a>
+		    @endcan  
+			@can('user_browse_withdrawals')
+		   <a class="btn btn-danger" href="{{route('user.withdrawals')}}"><i class="fa-solid fa-wallet"></i> Withdrawals</a>
+		   @endcan 
+		   </div>
+			<div class="row">
 				<!-- col-1 -->
-			
 				<div class="col-12 col-xl-6">
 					<div class="card card-custom text-white accordion__card">
 						<div class="card-body">
 							<div class="d-flex justify-content-sm-between justify-content-flex-start align-items-sm-center align-items-start flex-sm-row flex-column flex-wrap">
 								<div class="mb-4 mb-sm-0">
-									<div class="text-white">
-							        <span class="font-weight-bolder font-size-h3">${{number_format(Auth::user()->balance,6)}}</span>
+									<div class="text-danger">
+							        <span class="font-weight-bolder font-size-h3">${{number_format(Auth::user()->balance,6)}} <i class="fa-solid fa-arrow-down"></i></span>
 									</div>
 									<div class="font-weight-bold  font-size-sm">Balance</div>
 								</div>
 								<div class="d-flex align-items-center">
 								<div class="mb-4 mb-md-0">
-									<div class="text-inverse-white">
-										<span class="fw-bolder fs-h3">${{number_format(Auth::user()->total_earning ,6)}}</span></span>
+									<div class="text-inverse-white text-success">
+										<span class="fw-bolder fs-h3">${{number_format($totalEarning ,6)}} <i class="fa-solid fa-arrow-up"></i></span></span>
 									</div>
 									<div class="fw-bold fs-sm">
 										Total Earning                     
 									</div>
 								</div>
 								</div>
-								<div class="d-flex align-items-center">
-								<div class="mb-4 mb-md-0">
-									<div class="text-inverse-white">
-										<span class="fw-bolder fs-h3">${{number_format($totalWithdraw ,2)}}</span></span>
-									</div>
-									<div class="fw-bold fs-sm">
-										Total Withdraw                     
-									</div>
-								</div>
-								</div>
 							</div>
-
 						</div>
 					</div>
 				</div>
@@ -110,31 +105,79 @@
 							<div class="d-flex flex-column flex-md-row justify-content-between">
 
 								<div class="mb-4 mb-md-0">
-									<div class="text-inverse-white">
-										<span class="fw-bolder fs-h3">${{number_format($todayEarning + $todayReffEarning ,7)}}</span></span>
+									<div class="text-inverse-white text-success">
+										<span class="fw-bolder fs-h3">${{number_format(Auth::user()->total_deposits,2)}} <i class="fa-solid fa-arrow-up"></i></span></span>
 									</div>
 									<div class="fw-bold fs-sm">
-										Earned today                     
+									   Deposit Balance                   
 									</div>
 								</div>
 
-
-								<div class="mb-4 mb-md-0">
-									<div class="text-inverse-white">
-										<span class="font-weight-bolder font-size-h3">${{number_format($totalEarning ,6)}}</span>
+								<div>
+									<div class="text-inverse-white text-danger">
+										<span class="font-weight-bolder font-size-h3">${{number_format($totalWithdraw,2)}} <i class="fa-solid fa-arrow-down"></i></span>
 									</div>
 									<div class="font-weight-bold font-size-sm">
-										Task Earning                                                 
+										 Total Withdrawal                   
 									</div>
 								</div>
 
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+          <!-- section 2  -->
+		  <div class="row">
+				<!-- col-1 -->
+				<div class="col-12 col-xl-6">
+					<div class="card card-custom text-white accordion__card">
+						<div class="card-body">
+							<div class="d-flex justify-content-sm-between justify-content-flex-start align-items-sm-center align-items-start flex-sm-row flex-column flex-wrap">
+								<div class="mb-4 mb-sm-0">
+									<div class="text-success">
+							        <span class="font-weight-bolder font-size-h3">${{number_format($totalTaskEarning,6)}} <i class="fa-solid fa-arrow-up"></i></span>
+									</div>
+									<div class="font-weight-bold  font-size-sm">Total Task Earning</div>
+								</div>
+								<div class="d-flex align-items-center">
+								<div class="mb-4 mb-md-0">
+									<div class="text-inverse-white text-success">
+										<span class="fw-bolder fs-h3">${{number_format($todayEarning ,6)}} <i class="fa-solid fa-arrow-up"></i></span></span>
+									</div>
+									<div class="fw-bold fs-sm">
+										Today Task Earning                     
+									</div>
+								</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- col-2 -->
+				<div class="col-12 col-xl-6 mt-xl-0">
+					<div class="card card-custom text-white accordion__card">
+						<div class="card-body">
+
+							<div class="d-flex flex-column flex-md-row justify-content-between">
+
+								<div class="mb-4 mb-md-0">
+									<div class="text-inverse-white text-success">
+										<span class="fw-bolder fs-h3">{{$lvl1Reff ?? '0'}}</span></span>
+									</div>
+									<div class="fw-bold fs-sm">
+										Lvl1 Referrals                 
+									</div>
+								</div>
 
 								<div>
 									<div class="text-inverse-white">
-										<span class="font-weight-bolder font-size-h3">${{number_format(Auth::user()->referral_income,4)}}</span>
+										<span class="font-weight-bolder font-size-h3">${{number_format(Auth::user()->referral_income,2)}}</span>
 									</div>
 									<div class="font-weight-bold font-size-sm">
-										 Referral Earning                   
+										Reff Earning                    
 									</div>
 								</div>
 
@@ -145,7 +188,7 @@
 				</div>
 			</div>
 		
-			<!-- section 2 -->
+			<!-- section 3 -->
 			<div class="row mt-4">
 				<div class="col-12 col-lg-6">
 					<div class="card card-custom text-white accordion__card text-white">

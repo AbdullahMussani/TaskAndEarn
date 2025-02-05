@@ -50,7 +50,6 @@
             <div class="col-md-6 mt-2">
                 <div class="card">
                     <div class="card-body">
-                        <p class="text-danger">To upgrade your card amount will be debit from your referral balance.</p>
                         <h6 class="fw-bold">Title  <i class="fa fa-play px-2"></i> <small> {{ucfirst($plan->title ?? '')}}</small></h6>
                         <h6 class="fw-bold">Buying Amount  <i class="fa fa-play px-2"></i> <small> ${{$plan->amount ?? ''}}</small></h6>
                         <h6 class="fw-bold">Videos Watch  <i class="fa fa-play px-2"></i> <small> {{$plan->watch_videos ?? ''}}</small></h6>
@@ -59,8 +58,19 @@
                         <form action="{{route('user.purchase.plan',$plan->id)}}" method="post" id="formRegister">
                             @csrf
                             <div class="form-group mb-2">
-                                <label class="form-label text-white" for="">Available Reff Balance</label>
-                                <input type="text" class="form__input" id="reff-balance" readonly value="{{number_format(Auth::user()->balance,4)}}">
+                                <label class="form-label text-white" for="">Payment Method</label>
+                                 <select name="payment_method" class="form__select text-danger" id="payment-method" required>
+                                 <option selected="" disabled="" value="">Choose...</option>
+                                 <option value="deposit">Deposit Balance</option>
+                                 <option value="balance">Earning Balance</option>
+                                 </select>
+                            </div>
+                            <div id="depositBalance" style="display:none;">
+                            <p class="text-danger"> <strong >Available Balance:</strong>  {{Auth::user()->total_deposits ?? '0'}}</p>
+                            </div>
+                                
+                            <div id="reffBalance" style="display:none;">
+                                <p class="text-danger"> <strong >Available Balance:</strong> {{Auth::user()->balance ?? '0'}}</p>
                             </div>
 
                             <div class="form-group mb-2">
@@ -87,25 +97,19 @@
 </section>
 @endsection
 @section('js')
-
 <script>
-    $(document).on('click','#btn-submit', function(){
-	$reffBalance = {{number_format(Auth::user()->balance,4)}};
-	$amount = $('#amount').val();
-	if($reffBalance == "" || $amount == "" )
-	{
-		toastr.warning('Please fill out the required fields.');
-		return false;
-	}
+      $(document).ready(function() {
+        $('#payment-method').on('change', function() {
+          var selectedMethod = $(this).val();
+          if (selectedMethod === 'deposit') {
+            $('#depositBalance').show();
+            $('#reffBalance').hide();
+          } else if (selectedMethod === 'balance') {
+            $('#depositBalance').hide();
+            $('#reffBalance').show();
+          }
+        });
+      });
+    </script>
 
-    if($amount > $reffBalance )
-	{
-		toastr.warning('Your referral amount is not enough to purchase this card.');
-		return false;
-	}
-
-
-	$('#formRegister').submit();
-})   
-</script>
 @endsection

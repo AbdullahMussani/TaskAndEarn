@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Task;
+use App\Models\Withdraw;
+use App\Models\Deposit;
+use App\Models\TaskView;
+use App\Models\Plan;
+use App\Models\Account;
+use Image;
+use Illuminate\Support\Facades\Storage;
+class DepositController extends Controller
+{
+
+    public function __construct()
+    {
+        $this->middleware(['permission:user_browse_deposits']);
+    }
+    public function index(){
+        $deposits = Deposit::where('user_id',Auth::Id())->get();
+        $pendingDeposits = Deposit::where('user_id',Auth::Id())->where('status','pending')->sum('amount');
+        $approveddeposits = Deposit::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
+        return view('user.deposits',get_defined_vars());
+    }
+
+    public function addDeposit(Request $request){
+        $request->validate([
+            'amount' => 'required|numeric|min:1|max:10000',
+            'payment_method' => ['required', 'string', 'max:255'],
+            'trans_id' => ['required', 'string', 'max:255'],
+            'attachment' => 'image|mimes:jpeg,png,jpg|max:2048',
+        ]);
+
+        if($request->amount < 5){
+            return redirect()->back()->with('error','Mini Deposit Limit is 5$');
+        }
+
+        if(Deposit::where('user_id', Auth::Id())->where('created_at', '>', \Carbon\Carbon::now()->subMinutes(5))->count()) {
+            return redirect()->back()->with('error', 'You can make only 1 deposit every 5 mints. please wait 5 mints to make new deposit');
+        }
+
+        $deposit = new Deposit();
+        $deposit->user_id = Auth::Id();
+        $deposit->payment_method = $request->payment_method;
+        $deposit->trx = getTrx();
+        $deposit->amount = $request->amount;
+        $deposit->trans_id = $request->trans_id;
+
+        if($request->hasfile('attachment')){
+            $string = mt_rand(300000, 400000);
+            $image = $request->file('attachment');
+            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+            $img = Image::make($image);
+            $filePath = 'uploads/deposits/'. $name;
+            Storage::disk('s3')->put($filePath, file_get_contents($image));
+            $deposit->attachment = 'uploads/deposits/'.$name;
+            $deposit->save();
+        }
+
+        return redirect()->route('user.deposits')->with('message','Deposit Created Successfully.Thanks!');
+    }
+}

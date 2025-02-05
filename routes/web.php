@@ -40,18 +40,10 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
     Route::get('/profile','UserController@profile')->name('profile');
     Route::post('/change-password','UserController@changePassword')->name('change.password');
 
-
-  
-
-
     Route::get('/watch/{id}','UserController@watchTask')->name('task.watch');
     Route::post('/task/confirm/{id}','UserController@taskConfirm')->name('task.confirm');
 
     Route::get('/reload/captcha','UserController@reloadCaptcha')->name('reload.captcha');
-    Route::get('/balance','UserController@balance')->name('balance');
-
-
-    Route::post('/withdraw-request','UserController@withdraw')->name('withdraw');
 
     Route::get('/referrals','UserController@referrals')->name('referrals');
 
@@ -66,6 +58,12 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
 
     Route::post('/pioneer-achiver/store','UserController@pioneerAchiver')->name('pioneer.achiver');
 
+    Route::get('/deposits','DepositController@index')->name('deposits');
+    Route::post('/deposit/add-new','DepositController@addDeposit')->name('add.deposit');
+
+    Route::get('/withdrawals','WithdrawalController@index')->name('withdrawals');
+    Route::post('/withdraw-request','WithdrawalController@withdrawRequest')->name('withdraw.request');
+
 
 });
 
@@ -77,6 +75,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
 
     Route::post('/add-promo','UserController@addPromo')->name('add.promo');
     Route::get('/users','UserController@users')->name('users');
+    Route::get('/edit/role/{id}','UserController@editRole')->name('edit.role');
+    Route::post('/update/role/{id}','UserController@updateRole')->name('update.role');
+
     Route::get('/users/ajax','UserController@usersAjax')->name('users.ajax');
     Route::post('/change-password','UserController@changePassword')->name('change.password');
 
@@ -107,13 +108,18 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/task/ativate/{id}','TaskController@activate')->name('task.activate');
     Route::get('/task/disable/{id}','TaskController@disable')->name('task.disable');
 
+    Route::get('/manage-deposits','DepositController@pendingDeposits')->name('pending.deposits');
+    Route::get('/approved-deposits','DepositController@approvedDeposits')->name('approved.deposits');
+    Route::get('/rejected-deposits','DepositController@rejectedDeposits')->name('rejected.deposits');
+
+    Route::get('/deposit/approve/{id}','DepositController@depositApprove')->name('deposit.approve');
+    Route::post('/deposit/reject','DepositController@depositReject')->name('deposit.reject');
+
     Route::get('/withdrawals','WithdrawController@index')->name('withdraw');
     Route::get('/withdrawals/approved','WithdrawController@approvedWithdraw')->name('withdraw.approved');
     Route::get('/withdrawals/rejected','WithdrawController@rejectedWithdraw')->name('withdraw.rejected');
     Route::get('/withdrawals/paids','WithdrawController@WithdrawPaid')->name('withdraw.paid');
-
     Route::post('/download-csv/withdrawal','WithdrawController@downloadWithdrawal')->name('withdrawal.download');
-
 
     Route::get('/withdraw/approve{id}','WithdrawController@approve')->name('approve.withdraw');
     Route::post('/withdraw/reject','WithdrawController@reject')->name('reject.withdraw');
