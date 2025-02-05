@@ -48,7 +48,11 @@
 							<img src="https://taskandearn.s3.us-east-1.amazonaws.com/{{setting()['logo'] ?? '' }}"  alt="logo">
 						</a>
 						<!-- end logo -->
-
+						@if(isset(Auth::user()->id))
+						 <ul>
+							<li><p class="text-danger fw-bold mt-3">{{Auth::user()->username}}</p></li>
+						 </ul>
+						 @endif
 						<!-- tagline -->
 						<span class="header__tagline"></span>
 						<!-- end tagline -->

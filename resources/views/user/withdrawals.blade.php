@@ -20,7 +20,7 @@
 					<!-- section title -->
 					<div class="col-12">
 						<div class="section__title section__title--left section__title--page">
-							<h1>Withdrawals <small class="text-danger">({{Auth::user()->username}})</small></h1>
+							<h1>Withdrawals</h1>
 						</div>
 					</div>
 					<!-- end section title -->
