@@ -172,7 +172,7 @@ return [
         App\Providers\RouteServiceProvider::class,
         Yajra\DataTables\DataTablesServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
-    
+        Intervention\Image\ImageServiceProvider::class,
  
      
 
@@ -194,6 +194,7 @@ return [
         'OEmbed' => 'Cohensive\OEmbed\Facades\OEmbed',
         'Excel' => Maatwebsite\Excel\Facades\Excel::class,
         'DataTables' => Yajra\DataTables\Facades\DataTables::class,
+        'Image' => Intervention\Image\Facades\Image::class,
         
     ])->toArray(),
 
