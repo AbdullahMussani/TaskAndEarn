@@ -127,7 +127,7 @@ class AutoTaskApprove extends Command
 
     }
 });
-    Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and cron run successfully');
+    Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and task approved cron run successfully');
     
 }
     catch (\Exception $ex) {
