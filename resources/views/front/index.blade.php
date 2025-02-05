@@ -39,6 +39,17 @@
 		</div>
 	</section>
 	<!-- end hero -->
+	<section class="promotion-banner mt-4">
+		<div class="container-fluid p-0">
+		    <div class="row m-0">
+			<div class="col-12 p-0">
+			<div class="promotion-image">
+				<img src="https://taskandearn.s3.us-east-1.amazonaws.com/uploads/promotions/promotioanlbanner.jpg" alt="Promotion Image" class="img-fluid w-100 mt-4">
+			</div>
+			</div>
+		</div>
+		</div>
+	</section>
 
 	<!-- features -->
 	<section class="section">

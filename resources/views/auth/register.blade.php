@@ -10,7 +10,7 @@
 		
 				<div class="form__logo-wrap">
 					<a href="/" class="form__logo">
-						<img src="{{asset (setting()['logo'] ?? '' ) }}" alt="logo">
+						<img src="https://taskandearn.s3.us-east-1.amazonaws.com/{{setting()['logo'] ?? '' }}" alt="logo">
 					</a>
 					<span class="form__tagline"></span>
 				</div>

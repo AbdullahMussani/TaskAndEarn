@@ -8,8 +8,7 @@ use App\Models\Setting;
 use Illuminate\Support\Facades\File;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
-use Intervention\Image\Facades\Image as Image;
-
+use Image;
 use Illuminate\Support\Facades\Storage;
 class SettingController extends Controller
 {
@@ -41,13 +40,15 @@ class SettingController extends Controller
                     if (File::exists($ex_path)) {
                         File::delete($ex_path);
                     }
-            $string = mt_rand(300000, 400000);
-            $image = $request->file($key);
-            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-            $image->move(public_path('uploads/cms'), $name);
-              Setting::where('key', '=', $key)->update([
-                'value' => "uploads/cms/".$name
-            ]);
+                    $string = mt_rand(300000, 400000);
+                    $image = $request->file($key);
+                    $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+                    $img = Image::make($image);
+                    $filePath = 'uploads/cms/'. $name;
+                    Storage::disk('s3')->put($filePath, file_get_contents($image));
+                    Setting::where('key', '=', $key)->update([
+                      'value' => "uploads/cms/".$name
+                  ]);
 
                 }
             }

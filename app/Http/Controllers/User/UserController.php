@@ -9,6 +9,7 @@ use App\Models\Task;
 use App\Models\Withdraw;
 use App\Models\PioneerForm;
 use App\Models\Plan;
+use Illuminate\Support\Facades\Storage;
 use App\Models\Referral;
 use App\Models\Transaction;
 use App\Models\ReffEarning;
@@ -24,6 +25,7 @@ use Illuminate\Validation\Rules;
 use Cohensive\OEmbed\Facades\OEmbed;
 use Cohensive\OEmbed\Embed;
 use Session;
+use Image;
 use Illuminate\Support\Facades\File;
 
 class UserController extends Controller
@@ -552,10 +554,13 @@ else{
         ]);
         $user = User::where('id' , Auth::Id())->first();
         if($request->hasfile('avatar')){
+              $string = mt_rand(300000, 400000);
               $image = $request->file('avatar');
-              $imageName = time().'.'.$image->getClientOriginalExtension();
-              $image->move(public_path('uploads/users'), $imageName);
-              $user->avatar = 'uploads/users/'.$imageName;
+              $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+              $img = Image::make($image);
+              $filePath = 'uploads/users/'. $name;
+              Storage::disk('s3')->put($filePath, file_get_contents($image));
+              $user->avatar = 'uploads/users/'.$name;
               $user->update();
           }else {
               $user->update();

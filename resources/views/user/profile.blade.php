@@ -36,7 +36,7 @@
                         <div class="card-body pt-15">
                             <div class="text-center mb-12">
                                 <div class="symbol symbol-60 symbol-circle symbol-xl-90">
-                                    <div class="symbol-label uploadedAvatar" style="background-image:url({{asset(Auth::user()->avatar)}})"></div>
+                                    <div class="symbol-label uploadedAvatar" style="background-image:url(https://taskandearn.s3.us-east-1.amazonaws.com/{{Auth::user()->avatar}})"></div>
                                    
                                 </div>
                                 <form id="upload-avatar" action="{{route('user.avatar.update')}}" method="post" enctype="multipart/form-data" >
@@ -279,7 +279,7 @@
                                             <x-input-error :messages="$errors->get('bank_name')" class="mt-2 text-danger" />
                                         </div>  
                                         <div class="form-group">
-                                            <label class="form-label text-white"  for="">Account Title</label>
+                                            <label class="form-label text-white"  for="">Account Name</label>
                                             <input type="text" class="form__input accTitle" name="account_title" value=""  placeholder="Enter Account Name">
                                             <x-input-error :messages="$errors->get('account_title')" class="mt-2 text-danger" />
                                         </div>  

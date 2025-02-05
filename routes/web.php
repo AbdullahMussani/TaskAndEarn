@@ -110,11 +110,14 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/withdrawals','WithdrawController@index')->name('withdraw');
     Route::get('/withdrawals/approved','WithdrawController@approvedWithdraw')->name('withdraw.approved');
     Route::get('/withdrawals/rejected','WithdrawController@rejectedWithdraw')->name('withdraw.rejected');
+    Route::get('/withdrawals/paids','WithdrawController@WithdrawPaid')->name('withdraw.paid');
+
     Route::post('/download-csv/withdrawal','WithdrawController@downloadWithdrawal')->name('withdrawal.download');
 
 
     Route::get('/withdraw/approve{id}','WithdrawController@approve')->name('approve.withdraw');
     Route::post('/withdraw/reject','WithdrawController@reject')->name('reject.withdraw');
+    Route::post('/withdraw/paid','WithdrawController@paidWithdraw')->name('paid.withdraw');
 
     Route::get('/tasks/verification','TaskController@taskVerfication')->name('task.verification');
     Route::get('/tasks/verification/approve/{id}','TaskController@taskVerficationApprove')->name('task.verification.approve');

@@ -12,6 +12,8 @@ use App\Models\Task;
 use App\Export\WithdrawExport;
 use Validator;
 use Excel;
+use Image;
+use Illuminate\Support\Facades\Storage;
 class WithdrawController extends Controller
 {
 
@@ -34,6 +36,11 @@ class WithdrawController extends Controller
     public function rejectedWithdraw(){
         $withdrawals = Withdraw::where('status','cancel')->orderBy('id','desc')->get();
         return view('admin.withdrawals.rejected',get_defined_vars());
+    }
+
+    public function WithdrawPaid(){
+        $withdrawals = Withdraw::where('status','paid')->orderBy('id','desc')->get();
+        return view('admin.withdrawals.paid',get_defined_vars());
     }
 
     public function approve($id){
@@ -70,6 +77,25 @@ class WithdrawController extends Controller
         $to   = $request->to;
         $get_withdraw_report = Excel::download(new WithdrawExport($from, $to, $request->status ), date('d-M-Y').'_withdraw.csv');
         return  $get_withdraw_report;
+
+    }
+
+    public function paidWithdraw(Request $request){
+        $withdraw = Withdraw::find($request->id);
+        if($request->hasfile('attachment')){
+            $string = mt_rand(300000, 400000);
+            $image = $request->file('attachment');
+            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+            $img = Image::make($image);
+            $filePath = 'uploads/withdrawals/'. $name;
+            Storage::disk('s3')->put($filePath, file_get_contents($image));
+            $withdraw->attachment = 'uploads/withdrawals/'.$name;
+            $withdraw->update();
+        }
+        $withdraw->status = $request->status;
+        $withdraw->update();
+        return redirect()->back()->with('message','Withdrawal has been Paid.');
+
 
     }
 

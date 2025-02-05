@@ -17,6 +17,7 @@
 <div class="btn-group">
     <a href="{{route('admin.withdraw')}}" class="btn btn-primary">Pending</a>
     <a href="{{route('admin.withdraw.approved')}}" class="btn btn-success">Approved</a>
+    <a href="{{route('admin.withdraw.paid')}}" class="btn btn-warning">Paid</a>
     <a href="{{route('admin.withdraw.rejected')}}" class="btn btn-danger">Rejected</a>
 </div>
 <div class="card mt-2">
@@ -36,8 +37,7 @@
                 <th>Account Number</th>
                 <th>Status</th>
                 <th>Date</th>
-                
-               
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -54,7 +54,8 @@
                 <td>{{$data->account_number}}</td>
                 <td><span class="badge bg-success">{{$data->status}}</span></td>
                 <td>{{$data->created_at}}</td>
-              
+                <td><a class="btn btn-outline-success btn-sm paidBtn" data-id="{{$data->id}}" data-username="{{$data->User->username}}"  data-amount="{{number_format($data->amount + $data->charges,2)}}"   data-action="{{route('admin.paid.withdraw')}}" > <i class="fas fa-ban"></i> Add Paid</a>
+                </td>
             </tr>
             @endforeach
            
@@ -68,25 +69,35 @@
 
 
 <!-- Rejected Model -->
-<div class="modal fade" id="rejectedModal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="paidModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Reject Withdraw Confirmation</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title" id="exampleModalLabel">Paid Withdraw Confirmation (<small class="username text-danger"></small>)</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-      <form action="" method="post">
+      <form action="" method="post"  enctype="multipart/form-data">
        @csrf
-        <input type="hidden" name="id" id="depositId">
-      <p>@lang('Are you sure to') <span class="font-weight-bold">@lang('reject')</span> $<span class="font-weight-bold withdraw-amount text-success"></span> @lang('Withdraw') <span class="font-weight-bold withdraw-user"></span>?</p>
-
-      <div class="form-group">
-            <label class="font-weight-bold mt-2">@lang('Reason for Rejection')</label>
-            <textarea name="message" id="message" placeholder="Reason for Rejection" class="form-control" rows="5"></textarea>
+        <input type="hidden" name="id" id="withdrawId">
+        <div class="form-group mb-2 mt-2">
+            <label for="">Amount</label>
+            <input type="text"  readonly value="" class="form-control withdrawAmount">
         </div>
+
+        <div class="form-group mb-2 mt-2">
+            <label for="">Attachment</label>
+            <input type="file" name="attachment" class="form-control" required>
+        </div>
+
+        <div class="form-group mb-2 mt-2">
+            <label for="">Status</label>
+            <input type="text" name="status" value="paid" readonly class="form-control" required>
+        </div>
+        
+       
       </div>
       <div class="modal-footer">
-      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
+      <button class="btn btn-outline-success" type="submit" >Paid</button>  
       <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
       </form>
     </div>
@@ -97,12 +108,12 @@
 @section('js')
 <script>
     "use strict";
-    $('.rejectBtn').on('click', function () {
-            var modal = $('#rejectedModal');
+    $('.paidBtn').on('click', function () {
+            var modal = $('#paidModal');
             modal.find('form').attr('action', $(this).data('action'));
-            $('#depositId').val($(this).data('id'));
-            modal.find('.withdraw-amount').text($(this).data('amount'));
-            modal.find('.withdraw-user').text($(this).data('username'));
+            $('#withdrawId').val($(this).data('id'));
+            modal.find('.username').text($(this).data('username'));
+            modal.find('.withdrawAmount').val($(this).data('amount'));
             modal.modal('show');
         });
     </script>

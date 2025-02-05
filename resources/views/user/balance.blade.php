@@ -79,6 +79,7 @@
 				        <th>Account Number</th>
                 <th>Status</th>
                 <th>Remarks</th>
+                <th>Attachment</th>
                 <th>Date</th>
                
             </tr>
@@ -91,17 +92,22 @@
                 <td>{{number_format($data->charges,4)}}</td>
                 <td>{{$data->currency}}</td>
                 <td>{{$data->account_type ?? ''}}</td>
-				<td>{{$data->account_number ?? ''}}</td>
-				@if($data->status == 'pending')
-				<td><span class="badge bg-primary">Pending</span></td>
-				@elseif($data->status == 'cancel')
-				<td><span class="badge bg-danger">Cancel</span></td>
-			    @else
-                <td><span class="badge bg-success">{{$data->status}}</span></td>
-				@endif
+                <td>{{$data->account_number ?? ''}}</td>
+                @if($data->status == 'pending')
+                <td><span class="badge bg-primary">Pending</span></td>
+                @elseif($data->status == 'cancel')
+                <td><span class="badge bg-danger">Cancel</span></td>
+                @else
+                  <td><span class="badge bg-success">{{$data->status}}</span></td>
+                @endif
                 <td><button class="btn-info btn badge detailBtn"
                         data-admin_feedback="{{$data->admin_feedback}}"><i
                 class="fas fa-info"></i></button></td>
+                @if(isset($data->attachment))
+                <td><a target="_blank" href="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}"><img width="80" height="80" src="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}" alt=""></a></td>
+                @else 
+                <td>N/A</td>
+                @endif
                 <td>{{$data->created_at}}</td>
             </tr>
             @endforeach

@@ -16,8 +16,8 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css" integrity="sha512-58P9Hy7II0YeXLv+iFiLCv1rtLW47xmiRpC1oFafeKNShp8V5bKV/ciVtYqbk2YfxXQMt58DjNfkXFOn62xE+g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<!-- Favicons -->
-	<link rel="icon" type="image/png" href=" {{asset( setting()['favicon'] ?? '')  }}" sizes="32x32">
-	<link rel="apple-touch-icon" href="{{asset( setting()['favicon'] ?? '')  }}">
+	<link rel="icon" type="image/png" href="https://taskandearn.s3.us-east-1.amazonaws.com/{{setting()['favicon'] ?? '' }}" sizes="32x32">
+	<link rel="apple-touch-icon" href="https://taskandearn.s3.us-east-1.amazonaws.com/{{setting()['favicon'] ?? '' }}">
 	<link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
 	<meta name="description" content="Your Gateway to Earning Money Online!">
 	<meta name="keywords" content="">
@@ -45,7 +45,7 @@
 
 						<!-- logo -->
 						<a href="/" class="header__logo">
-							<img src="{{asset( setting()['logo'] ?? '' ) }}"  alt="logo">
+							<img src="https://taskandearn.s3.us-east-1.amazonaws.com/{{setting()['logo'] ?? '' }}"  alt="logo">
 						</a>
 						<!-- end logo -->
 
@@ -105,7 +105,7 @@
         <ul class="navbar-nav navbar-nav-icons bg-dark flex-row">
             <li class="nav-item dropdown"><a class="nav-link lh-1 pe-0" id="navbarDropdownUser" href="#!" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-haspopup="true" aria-expanded="false">
                 <div class="avatar avatar-l ">
-                  <img class="rounded-circle " width="40" height="40" src="{{asset(Auth::user()->avatar)}}" alt="logo" />
+                  <img class="rounded-circle " width="40" height="40" src="https://taskandearn.s3.us-east-1.amazonaws.com/{{Auth::user()->avatar}}" alt="logo" />
                 </div>
               </a>
               <div class="dropdown-menu dropdown-menu-end navbar-dropdown-caret py-0 dropdown-profile shadow border" aria-labelledby="navbarDropdownUser">
@@ -113,7 +113,7 @@
                   <div class="card-body p-0">
                     <div class="text-center pt-4 pb-3">
                       <div class="avatar avatar-xl text-white ">
-                        <img class="rounded-circle " width="30" src="{{asset(Auth::user()->avatar)}}" alt="avatar" />
+                        <img class="rounded-circle " width="30" src="https://taskandearn.s3.us-east-1.amazonaws.com/{{Auth::user()->avatar}}" alt="avatar" />
                       </div>
                       <h6 class="mt-2  text-white">{{Auth::user()->name}}</h6>
                       <h6 class="mt-2  text-white">{{Auth::user()->username}}</h6>

@@ -17,6 +17,7 @@
 <div class="btn-group">
     <a href="{{route('admin.withdraw')}}" class="btn btn-primary">Pending</a>
     <a href="{{route('admin.withdraw.approved')}}" class="btn btn-success">Approved</a>
+    <a href="{{route('admin.withdraw.paid')}}" class="btn btn-warning">Paid</a>
     <a href="{{route('admin.withdraw.rejected')}}" class="btn btn-danger">Rejected</a>
 </div>
 <button data-bs-toggle="modal" data-bs-target="#downloadCsv" class="btn btn-sm btn-warning"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
