@@ -29,6 +29,7 @@ class DepositController extends Controller
     }
 
     public function addDeposit(Request $request){
+    
         $request->validate([
             'amount' => 'required|numeric|min:1|max:10000',
             'payment_method' => ['required', 'string', 'max:255'],
@@ -36,7 +37,14 @@ class DepositController extends Controller
             'attachment' => 'image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
-        if($request->amount < 5){
+        if($request->currency == "PKR"){
+            $amount = round($request->amount / 270,3);
+        }
+        else{
+            $amount = round($request->amount,2); 
+        }
+
+        if($amount < 5){
             return redirect()->back()->with('error','Mini Deposit Limit is 5$');
         }
 
@@ -48,7 +56,14 @@ class DepositController extends Controller
         $deposit->user_id = Auth::Id();
         $deposit->payment_method = $request->payment_method;
         $deposit->trx = getTrx();
-        $deposit->amount = $request->amount;
+        $deposit->currency = $request->currency;
+        if($request->currency == "PKR"){
+           $deposit->rate = 270;
+        }
+        else{
+            $deposit->rate = 1;
+        }
+        $deposit->amount = $amount;
         $deposit->trans_id = $request->trans_id;
 
         if($request->hasfile('attachment')){

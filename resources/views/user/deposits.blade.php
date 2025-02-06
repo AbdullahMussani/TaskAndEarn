@@ -93,7 +93,7 @@
             @foreach($deposits as $data)
             <tr>
                 <td>{{$data->trx}}</td>
-                <td>{{number_format($data->amount,2)}}</td>
+                <td>${{number_format($data->amount,2)}}</td>
                 <td>USD</td>
                 <td>{{$data->payment_method ?? ''}}</td>
                 <td>{{$data->trans_id ?? ''}}</td>
@@ -141,9 +141,19 @@
             @csrf
 
             <div class="form-group mb-2">
-              <label class="form-label text-white" for="">Amount <span class="text-danger">*</span></label>
-              <input type="text" class="form__input" placeholder="Enter Amount" value="" name="amount" required>
+            <label class="form-label text-white" for="">Currency <span class="text-danger">*</span></label>
+            <select name="currency"  class="form__select text-success" id="currency" required>
+                <option value="PKR">PKR</option>
+                <option value="USD">USD</option>
+            </select>
             </div>
+
+            <div class="form-group mb-2">
+              <label class="form-label text-white" for="">Amount <span class="text-danger">*</span></label>
+              <input type="text" class="form__input" id="amount" placeholder="Enter Amount" value="" name="amount" required>
+            </div>
+            <p class="text-danger" id="result"></p>
+            <p class="text-danger">Mini Deposit Limit is 5$.</p>
 
 			      <div class="form-group mb-2">
             <label class="form-label text-white" for="">Payment Method <span class="text-danger">*</span></label>
@@ -205,6 +215,31 @@
 @endsection
 
 @section('js')
+<script>
+  $('#currency').on('change', function() {
+  var selectedCurrency = $(this).val();
+  var amount = $('#amount').val();
+
+  if (selectedCurrency === 'PKR') {
+    var usdAmount = amount / 270;
+    $('#result').text(usdAmount.toFixed(2) + ' USD');
+  } else if (selectedCurrency === 'USD') {
+    $('#result').text(amount + ' USD');
+  }
+});
+
+$('#amount').on('input', function() {
+  var selectedCurrency = $('#currency').val();
+  var amount = $(this).val();
+
+  if (selectedCurrency === 'PKR') {
+    var usdAmount = amount / 270;
+    $('#result').text(usdAmount.toFixed(2) + ' USD');
+  } else if (selectedCurrency === 'USD') {
+    $('#result').text(amount + ' USD');
+  }
+});
+</script>
 <script>
       $(document).ready(function() {
         $('#payment-method').on('change', function() {

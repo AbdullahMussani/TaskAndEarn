@@ -4,7 +4,7 @@
 
 <div class="content">
 <div class="mb-8">
-    <h2 class="mb-2">Dashboard</h2>
+    <h2 class="mb-2">Dashboard </h2>
 </div>
 
     <div class="row">
