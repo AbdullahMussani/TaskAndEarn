@@ -223,6 +223,7 @@ class UserController extends Controller
          $adView->user_id = $user->id;
          $adView->task_id = $ptc->id;
          $adView->amount = $ptc->amount;
+         $adView->status = 'approved';
          $adView->vdt = Date('Y-m-d');
          $adView->save();
          if(isset($user->referral_id)){
@@ -337,7 +338,7 @@ class UserController extends Controller
 
                 }
                 if($checkPromo->user_id == $user->id){
-                    $discount = $plan->amount * (25/100); 
+                    $discount = $plan->amount * ($checkPromo->discount/100); 
                     $amount = $plan->amount - $discount;
                     
                   
