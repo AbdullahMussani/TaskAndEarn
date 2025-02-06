@@ -20,7 +20,7 @@
             <div class="card">
                 <div class="card-body">
                     <h5 class="card-title">Total Deposits</h5>
-                    <h6 class="card-subtitle mb-2 text-muted">{{ $totalUsers ?? '0' }}</h6>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ number_format($totalDeposits,2 ?? '0.00') }}</h6>
                 </div>
             </div>
         </div>
