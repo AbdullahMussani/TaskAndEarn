@@ -106,7 +106,7 @@
 
 								<div class="mb-4 mb-md-0">
 									<div class="text-inverse-white text-success">
-										<span class="fw-bolder fs-h3">${{number_format(Auth::user()->total_deposits,2)}} <i class="fa-solid fa-arrow-up"></i></span></span>
+										<span class="fw-bolder fs-h3">${{number_format($totalDeposit,2)}} <i class="fa-solid fa-arrow-up"></i></span></span>
 									</div>
 									<div class="fw-bold fs-sm">
 									   Deposit Balance                   

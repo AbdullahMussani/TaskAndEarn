@@ -52,6 +52,12 @@ class DepositController extends Controller
             return redirect()->back()->with('error', 'You can make only 1 deposit every 5 mints. please wait 5 mints to make new deposit');
         }
 
+        $checkTrans = Deposit::where('trans_id',$request->trans_id)->first();
+        if(isset($checkTrans)){
+            return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
+
+        }
+
         $deposit = new Deposit();
         $deposit->user_id = Auth::Id();
         $deposit->payment_method = $request->payment_method;

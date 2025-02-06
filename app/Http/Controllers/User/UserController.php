@@ -151,9 +151,14 @@ class UserController extends Controller
 
         $task = Task::where('id',$id)->where('status','active')->firstOrFail();
         $viewads = TaskView::where('user_id',auth()->user()->id)->get();
-       
-    
-     
+        $plan = Plan::find(Auth::user()->plan);
+        $countTodayTasks = TaskView::where('user_id', Auth::Id())
+        ->whereDate('created_at', Carbon::today())
+        ->count();
+        $remainingTasks = $plan->watch_videos - $countTodayTasks;
+        if($remainingTasks < 1){
+        return redirect()->back()->with('error','Opps! Your limit is over.');
+        }
         // if($viewads->count() == $limit->ad_limit){
          
         //     return redirect()->back()->with('error','Opps! Your limit is over. You cannot see more ads today');
