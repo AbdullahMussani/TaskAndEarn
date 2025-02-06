@@ -11,6 +11,7 @@ use App\Models\TaskView;
 use App\Models\Promo;
 use App\Models\PioneerForm;
 use App\Models\Referral;
+use App\Models\Deposit;
 use App\Models\Transaction;
 use Spatie\Permission\Models\Role;
 use App\Export\ReferralExport;
