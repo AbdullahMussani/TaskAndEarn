@@ -78,7 +78,7 @@ class UserController extends Controller
         })
         ->addColumn('promo', function($row) {
             $promo = '';
-            if(isset($$row->promo)){
+            if(isset($row->promo)){
                 $promo = ' <span class="badge badge-phoenix badge-phoenix-primary">'.$row->promo->status.' </span>';
             }
             else{
