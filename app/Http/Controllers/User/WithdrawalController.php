@@ -32,7 +32,7 @@ class WithdrawalController extends Controller
     }
 
 
-    public function withdraw(Request $request){
+    public function withdrawRequest(Request $request){
        
         $request->validate([
             'amount' => ['required', 'string', 'max:555'],
@@ -42,7 +42,6 @@ class WithdrawalController extends Controller
         $user = User::find(Auth::Id());
         if($user->auth_provider == null &&  $user->email_verified != 'verified'){
             return redirect()->back()->with('error','Your Email Address is unverified. Please first Verify Your email address!');
-
         }
        
         $totalAmt = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','pending'])->sum('amount');
