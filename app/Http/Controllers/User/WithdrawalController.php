@@ -40,6 +40,11 @@ class WithdrawalController extends Controller
             'account_type' => ['required', 'string', 'max:255'],
         ]);
 
+        $today = Carbon::now()->dayOfWeek;
+        if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY) {
+            return redirect()->back()->with('error','Withdrawals are not allowed on weekends.');
+        } 
+
         $user = User::find(Auth::Id());
         if($user->auth_provider == null &&  $user->email_verified != 'verified'){
             return redirect()->back()->with('error','Your Email Address is unverified. Please first Verify Your email address!');

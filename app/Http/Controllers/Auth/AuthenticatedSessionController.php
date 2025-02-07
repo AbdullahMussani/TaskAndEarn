@@ -35,6 +35,10 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
      
        if(Auth::user()->hasRole('User')){
+        if(Auth::user()->status == 'blocked'){
+            Auth::guard('web')->logout();
+            return redirect()->route('login')->with('error', 'You are blocked by the admin.');
+           }
         return redirect()->route('user.dashboard');
        }
        elseif(Auth::user()->hasRole('Admin')){

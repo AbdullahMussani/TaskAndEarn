@@ -37,6 +37,19 @@
         <!-- features -->
 	<section class="section">
 		<div class="container">
+      <p class="text-warning">السّلام علیکم 🌟
+
+پیارے ممبران،
+
+پہلے جو پیغام دیا گیا تھا وہ صرف ایک مشورہ تھا، جس کی بنیاد پر مینجمنٹ نے فیصلہ لیا تھا کہ کمپنی ہفتہ اور اتوار کو ٹاسک اور وڈراولز بند کرے گی۔ لیکن اب مینجمنٹ نے حتمی فیصلہ کر لیا ہے کہ آپ باقی تمام کام جیسے جوائننگز، ٹاسک وغیرہ اپنی روٹین کے مطابق کر سکتے ہیں، صرف وڈراولز ہفتہ اور اتوار کو نہیں ہوں گے۔
+
+آپ کے تعاون کا شکریہ!</p>
+<p class="text-warning">
+Dear Community,
+The previous message was based on a suggestion, which led management to decide that tasks and withdrawals would be off on Saturday and Sunday. However, the final decision is now made: you can continue all activities like joinings and tasks as usual, but withdrawals will not be processed on Saturday and Sunday.
+
+Thank you for your cooperation!
+</p>
 			<div class="row">
 				<div class="col-12 col-lg-4">
 					<div class="features features--first">

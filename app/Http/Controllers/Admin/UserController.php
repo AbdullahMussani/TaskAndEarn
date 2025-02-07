@@ -102,7 +102,7 @@ class UserController extends Controller
                         <a class="dropdown-item changeBtn" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.parent').'">Change Parent</a>
                         <a class="dropdown-item changePassword" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.password').'">Change Password</a>
                         <a class="dropdown-item "  href="'.route('admin.edit.role',$row->id).'">Edit Role</a>
-
+                    
 
                        </div>
                     </div>';

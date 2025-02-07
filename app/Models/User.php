@@ -29,6 +29,8 @@ class User extends Authenticatable
         'role',
         'ip_address',
         'email_verified',
+        'total_earning',
+        'balance',
     ];
 
     /**
