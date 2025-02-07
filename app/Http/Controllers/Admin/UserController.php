@@ -185,6 +185,11 @@ class UserController extends Controller
     }
 
     public function testing(){
+        $taskView = TaskView::where('status','pending')->get();
+        foreach($taskView as $data){
+            $data->status = 'approved';
+            $data->update();
+        }
     dd('done');
         // $from = '2025-01-01 00:00:00';
         // $to   = '2025-01-31 23:59:59';
