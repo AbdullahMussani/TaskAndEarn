@@ -31,7 +31,6 @@
                 <th>Currency</th>
                 <th>Rate</th>
                 <th>Amount</th>
-                <th>Currency</th>
                 <th>Payment Method</th>
                 <th>Transaction Id</th>
                 <th>Status</th>
@@ -50,7 +49,6 @@
                 <td>{{$data->currency ?? ''}}</td>
                 <td>{{$data->rate ?? ''}}</td>
                 <td>{{number_format($data->amount,2)}}</td>
-                <td>USD</td>
                 <td>{{$data->payment_method ?? ''}}</td>
                 <td>{{$data->trans_id ?? ''}}</td>
                 @if($data->status == 'pending')

@@ -48,7 +48,6 @@
                 <td>{{$data->currency ?? ''}}</td>
                 <td>{{$data->rate ?? ''}}</td>
                 <td>{{number_format($data->amount,2)}}</td>
-                <td>USD</td>
                 <td>{{$data->payment_method ?? ''}}</td>
                 <td>{{$data->trans_id ?? ''}}</td>
                

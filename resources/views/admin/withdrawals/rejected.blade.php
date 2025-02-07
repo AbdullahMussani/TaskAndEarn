@@ -121,7 +121,9 @@
 @section('js')
 <script>
     "use strict";
-    $('.rejectBtn').on('click', function () {
+
+    $(document).on("click",".rejectBtn",function(e){
+  
             var modal = $('#rejectedModal');
             modal.find('form').attr('action', $(this).data('action'));
             $('#depositId').val($(this).data('id'));
@@ -133,7 +135,8 @@
 
 <script>
     "use strict";
-    $('.detailBtn').on('click', function () {
+    $(document).on("click",".detailBtn",function(e){
+   
             var modal = $('#detailModal');
             var feedback = $(this).data('admin_feedback');
             modal.find('.feedback').html(`<p> ${feedback} </p>`);

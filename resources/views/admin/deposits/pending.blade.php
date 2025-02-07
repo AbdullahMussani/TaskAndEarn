@@ -72,6 +72,8 @@
                     <div class="btn-group">
                         <a href="{{route('admin.deposit.approve',$data->id)}}" onclick="confirmation(event)"  class="btn btn-success"><i class="fa-solid fa-check-circle"></i> Approved</a>
                         <a class="btn btn-outline-danger btn-sm rejectBtn" data-id="{{$data->id}}" data-username="{{$data->user->username}}"  data-amount="{{number_format($data->amount,2)}}"   data-action="{{route('admin.deposit.reject')}}" > <i class="fas fa-ban"></i> Reject</a>
+                        <a class="btn btn-outline-primary btn-sm editBtn" data-id="{{$data->id}}" data-transid="{{$data->trans_id}}" data-user="{{$data->user->username}}"  data-amt="{{number_format($data->amount,2)}}"   data-route="{{route('admin.deposit.update',$data->id)}}" > <i class="fas fa-pencil"></i> Edit</a>
+
                     </div>
                 </td>
             </tr>
@@ -111,6 +113,45 @@
     </div>
   </div>
 </div>
+
+<!-- edit deposit -->
+ <!-- Rejected Model -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Edit Deposit</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <form action="" method="post">
+       @csrf
+        <input type="hidden" name="id" id="depositId">
+
+      <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Username')</label>
+            <input type="text" readonly class="form-control deposit-user" name="username" value="" required>
+           
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Amount') <span class="text-danger">*</span></label>
+            <input type="text" class="form-control deposit-amt" name="amount" value="" required>
+        </div>
+        <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Transaction Id') <span class="text-danger">*</span></label>
+            <input type="text" class="form-control deposit-transid" name="trans_id" value="" required>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
+      <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
 
 <!-- CSV Download Model -->
 <div class="modal fade" id="downloadCsv" tabindex="-1" aria-hidden="true">
@@ -158,12 +199,26 @@
 @section('js')
 <script>
     "use strict";
-    $('.rejectBtn').on('click', function () {
+    $(document).on("click",".rejectBtn",function(e){
+    
             var modal = $('#rejectedModal');
             modal.find('form').attr('action', $(this).data('action'));
             $('#depositId').val($(this).data('id'));
             modal.find('.withdraw-amount').text($(this).data('amount'));
             modal.find('.deposit-user').text($(this).data('username'));
+            modal.modal('show');
+        });
+    </script>
+    <script>
+    "use strict";
+    $(document).on("click",".editBtn",function(e){
+
+            var modal = $('#editModal');
+            modal.find('form').attr('action', $(this).data('route'));
+            $('#depositId').val($(this).data('id'));
+            modal.find('.deposit-amt').val($(this).data('amt'));
+            modal.find('.deposit-user').val($(this).data('user'));
+            modal.find('.deposit-transid').val($(this).data('transid'));
             modal.modal('show');
         });
     </script>

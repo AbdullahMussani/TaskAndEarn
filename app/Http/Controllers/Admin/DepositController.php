@@ -60,4 +60,13 @@ class DepositController extends Controller
         $deposit->update();
         return redirect()->back()->with('message','This Deposit Rejected Successfully!');
     }
+
+    public function depositUpdate(Request $request, $id){
+        $deposit = Deposit::find($id);
+        $deposit->amount = $request->amount;
+        $deposit->trans_id = $request->trans_id;
+        $deposit->update();
+        return redirect()->back()->with('message','This Deposit Updated Successfully!');
+
+    }
 }

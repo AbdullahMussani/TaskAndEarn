@@ -147,7 +147,7 @@
 @section('js')
 <script>
     "use strict";
-    $('.rejectBtn').on('click', function () {
+    $(document).on("click",".rejectBtn",function(e){
             var modal = $('#rejectedModal');
             modal.find('form').attr('action', $(this).data('action'));
             $('#depositId').val($(this).data('id'));

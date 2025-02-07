@@ -108,7 +108,7 @@
 @section('js')
 <script>
     "use strict";
-    $('.paidBtn').on('click', function () {
+    $(document).on("click",".paidBtn",function(e){
             var modal = $('#paidModal');
             modal.find('form').attr('action', $(this).data('action'));
             $('#withdrawId').val($(this).data('id'));
