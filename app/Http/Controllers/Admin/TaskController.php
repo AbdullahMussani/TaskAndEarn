@@ -82,17 +82,17 @@ class TaskController extends Controller
             'link' => ['required', 'string', 'max:555'],
         ]);
 
-        $task = new Task();
-        $task->title =  $request->title;
-        $task->social_media =  $request->social_media;
-        $task->task_type =  $request->task_type;
-        $task->code =  $request->code;
-        $task->code_number =  $request->code_number;
-        $task->amount =  $request->amount;
-        $task->duration =  $request->duration;
-        $task->link =  $request->link;
-        $task->status =  'active';
-        $task->save();
+        $task = Task::create([
+        'title' => $request->title,
+        'social_media' => $request->social_media,
+        'task_type' => $request->task_type,
+        'code' => $request->code,
+        'code_number' => $request->code_number,
+        'amount' => $request->amount,
+        'duration' => $request->duration,
+        'link' => $request->link,
+        'status' => 'active',
+        ]);
         return redirect()->route("admin.tasks")->with('message','This Task Created Successfully!');;
     }
 
@@ -108,22 +108,23 @@ class TaskController extends Controller
         'social_media' => ['required', 'string', 'max:255'],
         'task_type' => ['required', 'string', 'max:255'],
         'code' => ['required', 'string', 'max:255'],
-       'duration' => ['required', 'string', 'max:255'],
+        'duration' => ['required', 'string', 'max:255'],
         'amount' => ['required'],
         'link' => ['required', 'string', 'max:555'],
     ]);
-
     $task = Task::find($id);
-    $task->title =  $request->title;
-    $task->social_media =  $request->social_media;
-    $task->task_type =  $request->task_type;
-    $task->code =  $request->code;
-    $task->code_number =  $request->code_number;
-    $task->amount =  $request->amount;
-    $task->duration =  $request->duration;
-    $task->link =  $request->link;
-    $task->status =  'active';
-    $task->update();
+    $task->update([
+        'title' => $request->title,
+        'social_media' => $request->social_media,
+        'task_type' => $request->task_type,
+        'code' => $request->code,
+        'code_number' => $request->code_number,
+        'amount' => $request->amount,
+        'duration' => $request->duration,
+        'link' => $request->link,
+        'status' => 'active',
+    ]);
+
     return redirect()->route("admin.tasks")->with('message','This Task Updated Successfully!');
     }
 

@@ -109,6 +109,33 @@
   </div>
 </div>
 
+
+<!-- Add To Block -->
+<div class="modal fade" id="blockModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Change Password</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <form action="" method="post">
+       @csrf
+        <input class="" type="hidden" value="" name="id" id="usrId" required>
+  
+        <div class="form-group">
+            <label class="font-weight-bold mt-2">Reason <span class="text-danger">*</span></label>
+            <textarea class="form-control" name="remarks" required id=""></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
+      <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
 <!-- Promo Model -->
 <div class="modal fade" id="addPromoModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
@@ -133,9 +160,7 @@
             <label class="font-weight-bold mt-2">@lang('Code')<span class="text-danger">*</span></label>
             <input type="text" name="code" class="form-control" placeholder="Enter Promo Code"  required>
         </div>
-      </div>
-     
-      
+      </div> 
       <div class="modal-footer">
       <button class="btn btn-outline-primary" type="submit" >Submit</button>  
       <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
@@ -217,6 +242,17 @@ function getAjaxDataTable() {
             modal.modal('show');
         });
 </script>
+
+<script>
+    "use strict";
+    $(document).on('click', '.blockBtn', function(){
+            var modal = $('#blockModal');
+            modal.find('form').attr('action', $(this).data('link'));
+            $('#usrId').val($(this).data('usrid'));
+            modal.modal('show');
+        });
+</script>
+
 
 <script>
     "use strict";

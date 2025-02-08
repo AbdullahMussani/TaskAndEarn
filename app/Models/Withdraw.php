@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class Withdraw extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'amount',
+        'account_type',
+    ];
 
     public function User()
     {

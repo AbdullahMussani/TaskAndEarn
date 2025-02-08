@@ -80,6 +80,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
 
     Route::get('/users/ajax','UserController@usersAjax')->name('users.ajax');
     Route::post('/change-password','UserController@changePassword')->name('change.password');
+    Route::post('/user/block','UserController@userBlock')->name('user.block');
+    Route::get('/user/activate/{id}','UserController@userActivate')->name('user.activate');
+
 
     Route::get('/user-login/{id}', 'UserController@loginToUserAccount')->name('login.user');
     Route::post('/users/update/parent','UserController@changeParent')->name('change.parent');

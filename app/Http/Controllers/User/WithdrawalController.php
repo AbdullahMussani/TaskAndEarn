@@ -45,6 +45,10 @@ class WithdrawalController extends Controller
             return redirect()->back()->with('error','Withdrawals are not allowed on weekends.');
         } 
 
+        if(Auth::user()->status == 'blocked'){
+            return redirect()->back()->with('error','You Account is blocked!');
+        }
+
         $user = User::find(Auth::Id());
         if($user->auth_provider == null &&  $user->email_verified != 'verified'){
             return redirect()->back()->with('error','Your Email Address is unverified. Please first Verify Your email address!');
@@ -61,16 +65,11 @@ class WithdrawalController extends Controller
             return redirect()->back()->with('error','Please First Upgrade Your Plan. Thanks!');
         }
 
-        if($totalAmt > $threeX ){
-            return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
-
-        }
+       
         $tasks = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->count();
          
         if ($tasks < $user->userPlan->watch_videos) {
-            if($user->email != 'testing@gmail.com'){
             return redirect()->back()->with('error','Please first complete your given task.');
-            }
         }
         if($request->amount > Auth::user()->balance ){
             return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
@@ -79,10 +78,12 @@ class WithdrawalController extends Controller
         if($request->amount < 5 ){
             return redirect()->back()->with('error','Minimum withdraw limit is $5!');
         }
-  
-        if($user->status == 'blocked' ){
-            return redirect()->back()->with('error','Your account is blocked!');
+        
+        if($totalAmt > $threeX ){
+            return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
+
         }
+        
         $checkAccount = Account::find($request->account_type);
         if(!isset($checkAccount)){
             return redirect()->back()->with('error','Your account is invalid!');

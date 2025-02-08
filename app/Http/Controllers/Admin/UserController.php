@@ -102,8 +102,8 @@ class UserController extends Controller
                         <a class="dropdown-item changeBtn" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.parent').'">Change Parent</a>
                         <a class="dropdown-item changePassword" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.password').'">Change Password</a>
                         <a class="dropdown-item "  href="'.route('admin.edit.role',$row->id).'">Edit Role</a>
-                    
-
+                        <a class="dropdown-item " onclick="confirmation(event)"  href="'.route('admin.user.activate',$row->id).'">Activate</a>
+                        <a class="dropdown-item blockBtn" data-usrid="'.$row->id.'"  data-link="'.route('admin.user.block').'">Block</a>
                        </div>
                     </div>';
         
@@ -287,6 +287,33 @@ class UserController extends Controller
         $user->role = $request->role;
         $user->update();
         return redirect()->route('admin.users')->with('message','Role Updated Successfully');
+    }
+
+    public function userBlock(Request $request){
+        $this->validate($request, [
+            'id' => 'required',
+            'remarks' => 'required',
+        ]);
+
+        $user = User::find($request->id);
+        if($user->status == 'blocked'){
+            return redirect()->back()->with('error','This User Already Blocked');
+        }
+        $user->status = 'blocked';
+        $user->remarks = $request->remarks;
+        $user->update();
+        return redirect()->route('admin.users')->with('message','User Blocked Successfully');
+
+    }
+
+    public function userActivate($id){
+        $user = User::find($id);
+        if($user->status == 'active'){
+            return redirect()->back()->with('error','This User Already Active');
+        }
+        $user->status = 'active';
+        $user->update();
+        return redirect()->route('admin.users')->with('message','User Activate Successfully');
     }
 
    

@@ -68,10 +68,7 @@ class UserController extends Controller
         $countTodayTasks = TaskView::where('user_id', $user->id)
         ->whereDate('created_at', Carbon::today())
         ->count();
-        $remainingTasks = $plan->watch_videos - $countTodayTasks;
-
-
-     
+        $remainingTasks = $plan->watch_videos - $countTodayTasks;     
         $level = auth()->user()->plan;
         $progress = [
             0 => 0,
@@ -148,7 +145,9 @@ class UserController extends Controller
     }
 
     public function watchTask($id){
-
+        if(Auth::user()->status == 'blocked'){
+            return redirect()->back()->with('error','You Account is blocked!');
+        }
         $task = Task::where('id',$id)->where('status','active')->firstOrFail();
         $viewads = TaskView::where('user_id',auth()->user()->id)->get();
         $plan = Plan::find(Auth::user()->plan);
@@ -180,12 +179,6 @@ class UserController extends Controller
         return view('user.watch-task',get_defined_vars());
     }
 
-    public function reloadCaptcha(){
-        return response()->json(['captcha'=>captcha_img('math')]);
-    }
-
-    
-
     public function taskConfirm(Request $request, $id)
     {
        $request->validate([
@@ -193,6 +186,10 @@ class UserController extends Controller
         ]);
         
         $user = auth()->user();
+
+        if(Auth::user()->status == 'blocked'){
+            return redirect()->back()->with('error','You Account is blocked!');
+        }
      
         // if($id != $user->id){
         //     return redirect()->back()->with('error','Opps! You are not aligable for this link');

@@ -38,6 +38,10 @@ class DepositController extends Controller
             'attachment' => 'image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
+        if(Auth::user()->status == 'blocked'){
+            return redirect()->back()->with('error','You Account is blocked!');
+        }
+
         if($request->currency == "PKR"){
             $amount = round($request->amount / 270,3);
         }
