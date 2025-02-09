@@ -181,11 +181,12 @@ class UserController extends Controller
 
     public function taskConfirm(Request $request, $id)
     {
-       $request->validate([
-         'captcha' => 'required|captcha'
-       ],
-        ['captcha.captcha'=>'Invalid captcha code.']);
-        
+        try {
+            request()->validate(['captcha' => 'required|captcha']);
+        }catch (\Exception $e){
+            file_put_contents('log.log', ' captcha problem '.$e,8);
+            return back()->with('error', 'Invalid captcha code');
+        }
         $user = auth()->user();
 
         if(Auth::user()->status == 'blocked'){
