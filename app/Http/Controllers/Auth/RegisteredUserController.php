@@ -32,12 +32,6 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $checkIp = User::where('ip_address',getUserIpAddr())->first();
-
-        if(isset($checkIp)){
-            return redirect()->back()->with('error','Do not register with same IP address. Your device ip address already exist!');
-        } 
-
         if(isset($request->referral_id)) {
             $chckReferral = User::where('username',$request->referral_id)->first();
             if(!isset($chckReferral)){
@@ -74,8 +68,6 @@ class RegisteredUserController extends Controller
             'username' => getUserName($request->name),
             'password' => Hash::make($request->password),
             'role' => 'user',
-            'ip_address' => getUserIpAddr(),
-        
         ]);
 
         event(new Registered($user));

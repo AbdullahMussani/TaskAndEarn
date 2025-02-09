@@ -201,7 +201,7 @@
                     <strong>{{ $errors->first('g-recaptcha-response') }}</strong>
                 </span>
             @endif
-            <button type="submit" id="confirm" class="btn btn-success mt-3">@lang('Confirm Earn')</button>
+            <button type="submit" class="btn btn-success mt-3">@lang('Confirm Earn')</button>
         </form>
        
         </div>
@@ -221,23 +221,19 @@
 
 let player;
 let allowPause = false;
-
-// This function will be called when the YouTube IFrame API is ready.
 function onYouTubeIframeAPIReady() {
     player = new YT.Player('player', {
         height: '360',
         width: '100%',
-        videoId: '{{$url}}', // Replace with the actual video ID
+        videoId: '{{$url}}',
         events: {
             'onStateChange': onPlayerStateChange
         }
     });
 }
 
-// This function is called when the player's state changes.
 function onPlayerStateChange(event) {
     if (event.data == YT.PlayerState.PLAYING) {
-        // Allow pausing only after 20 seconds of playtime
         checkTimer();
         setTimeout(function() {
             allowPause = true;
@@ -245,25 +241,19 @@ function onPlayerStateChange(event) {
     }
 
     if (event.data == YT.PlayerState.PAUSED && !allowPause) {
-        // If user tries to pause before 20 seconds, resume playback
+   
         player.playVideo();
     }
 
-    // if (event.data === YT.PlayerState.ENDED) {
-
-    //   replayVideo();
-    // }
 }
 
 function replayVideo() {
-    // Your replay logic goes here
-   
-    // Example: reload the video
+
     player.playVideo();
   }
-// Using jQuery to load the player on document ready
+
 $(document).ready(function () {
-    // Initialize YouTube IFrame API
+
     onYouTubeIframeAPIReady();
 });
 
