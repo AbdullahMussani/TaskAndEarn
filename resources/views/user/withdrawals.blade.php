@@ -104,6 +104,8 @@ The approval time for withdrawals is *48 working hours*.
                 <td><span class="badge bg-primary">Pending</span></td>
                 @elseif($data->status == 'cancel')
                 <td><span class="badge bg-danger">Cancel</span></td>
+                @elseif($data->status == 'proccess')
+                <td><span class="badge bg-info">Verified</span></td>
                 @else
                   <td><span class="badge bg-success">{{$data->status}}</span></td>
                 @endif

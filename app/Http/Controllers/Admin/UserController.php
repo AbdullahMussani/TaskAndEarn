@@ -32,15 +32,7 @@ class UserController extends Controller
     }
     public function dashboard(){
        
-        $users = User::count();
-        $cardUsers = User::where('plan','!=',0)->count();
-        $task = Task::where('status','active')->count();
-        $totalDeposits = Deposit::where('status','approved')->sum('amount');
-        $taskAmt = Task::where('status','active')->sum('amount');
-        $cardPurchase = Transaction::where('remarks','upgrade_plan')->count();
-        $totaltaskEarning = TaskView::where('status','approved')->sum('amount');
-        $totalReffEarning = Transaction::where('remarks','referral_reward')->sum('amount');
-        $withdraw = Withdraw::where('status','approved')->sum('amount');
+    
         if(Auth::user()->hasRole('Admin')){
             return view('admin.dashboard',get_defined_vars());
         }
@@ -48,6 +40,30 @@ class UserController extends Controller
             return redirect()->route('user.dashboard');
         }
        
+    }
+
+    public function dashboardData(Request $request){
+        $totalUsers = User::count();
+        $cardUsers = User::where('plan','!=',0)->count();
+        $totalTasks = Task::where('status','active')->count();
+        $totalDeposits = Deposit::where('status','approved')->sum('amount');
+        $taskAmt = Task::where('status','active')->sum('amount');
+        $cardPurchase = Transaction::where('remarks','upgrade_plan')->count();
+        $totaltaskEarning = TaskView::where('status','approved')->sum('amount');
+        $totalReffEarning = Transaction::where('remarks','referral_reward')->sum('amount');
+        $totalWithdraw = Withdraw::where('status','approved')->sum('amount');
+
+        return response()->json([
+            'totalDeposit' => $totalDeposits,
+            'totalWithdraw' => $totalWithdraw,
+            'totalTasks' => $totalTasks,
+            'totalAmt' => $taskAmt,
+            'totalUsers' => $totalUsers,
+            'cardUsers' => $cardUsers,
+            'cardPurchase' => $cardPurchase,
+            'totalTaskEarning' => $totaltaskEarning,
+            'totalReffEarning' => $totalReffEarning,
+        ]);
     }
 
     public function users(){

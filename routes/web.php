@@ -69,6 +69,7 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
 
 Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->group(function() {
     Route::get('/dashboard','UserController@dashboard')->name('dashboard');
+    Route::get('/dashboard/data','UserController@dashboardData')->name('dashboard.data');
 
     Route::get('/testing','UserController@testing')->name('testing');
 
