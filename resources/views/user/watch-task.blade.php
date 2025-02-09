@@ -202,6 +202,7 @@
                     <span class="help-block text-danger">
                     <strong>{{ $errors->first('g-recaptcha-response') }}</strong>
                 </span>
+
                 @endif
                
             <button type="submit" class="btn btn-success mt-3">@lang('Confirm Earn')</button>
@@ -219,17 +220,7 @@
 @endsection
 
 @section('js')
-<script type="text/javascript">
-$(".btn-refresh").click(function(){
-  $.ajax({
-     type:'GET',
-     url:'/refresh_captcha',
-     success:function(data){
-        $(".captcha span").html(data.captcha);
-     }
-  });
-});
-</script>
+
 <script>
 let player;
 let allowPause = false;
