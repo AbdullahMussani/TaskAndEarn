@@ -127,7 +127,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
 
     Route::get('/withdrawals/paids','WithdrawController@WithdrawPaid')->name('withdraw.paid');
     Route::post('/download-csv/withdrawal','WithdrawController@downloadWithdrawal')->name('withdrawal.download');
-
+   
+    Route::get('/withdraw/verify{id}','WithdrawController@verify')->name('verify.withdraw');
     Route::get('/withdraw/approve{id}','WithdrawController@approve')->name('approve.withdraw');
     Route::post('/withdraw/reject','WithdrawController@reject')->name('reject.withdraw');
     Route::post('/withdraw/paid','WithdrawController@paidWithdraw')->name('paid.withdraw');

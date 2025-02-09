@@ -24,23 +24,40 @@ class WithdrawController extends Controller
 
     }
     public function index(){
-        $pendingWithdraw = Withdraw::where('status','pending')->orderBy('id','desc')->get();
+        $pendingWithdraw = Withdraw::where('status','pending')->orderBy('id','asc')->get();
         return view('admin.withdrawals.pending',get_defined_vars());
     }
 
     public function approvedWithdraw(){
-        $withdrawals = Withdraw::where('status','approved')->orderBy('id','desc')->get();
+        $withdrawals = Withdraw::where('status','approved')->orderBy('id','asc')->get();
         return view('admin.withdrawals.approved',get_defined_vars());
     }
 
     public function rejectedWithdraw(){
-        $withdrawals = Withdraw::where('status','cancel')->orderBy('id','desc')->get();
+        $withdrawals = Withdraw::where('status','cancel')->orderBy('id','asc')->get();
         return view('admin.withdrawals.rejected',get_defined_vars());
+    }
+
+    public function verifiedWithdraw(){
+        $withdrawals = Withdraw::where('status','proccess')->orderBy('id','asc')->get();
+        return view('admin.withdrawals.verified',get_defined_vars());
     }
 
     public function WithdrawPaid(){
         $withdrawals = Withdraw::where('status','paid')->orderBy('id','desc')->get();
         return view('admin.withdrawals.paid',get_defined_vars());
+    }
+
+    public function verify($id){
+        $withdraw = Withdraw::find($id);
+        if($withdraw->status == 'proccess'){
+            return redirect()->back()->with('error','This Withdraw Already Verified!');
+          }
+        $withdraw->status = 'proccess';
+        $withdraw->action_by = Auth::user()->username;;
+        $withdraw->action_date = Carbon::now();
+        $withdraw->update();
+        return redirect()->back()->with('message','Withdrawal has been Verified.');
     }
 
     public function approve($id){
@@ -93,6 +110,8 @@ class WithdrawController extends Controller
             $withdraw->update();
         }
         $withdraw->status = $request->status;
+        $withdraw->action_by = Auth::user()->username;;
+        $withdraw->action_date = Carbon::now();
         $withdraw->update();
         return redirect()->back()->with('message','Withdrawal has been Paid.');
 

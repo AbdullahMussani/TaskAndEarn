@@ -16,9 +16,10 @@
 </div>
 <div class="btn-group">
     <a href="{{route('admin.withdraw')}}" class="btn btn-primary">Pending</a>
+    <a href="{{route('admin.withdraw.verified')}}" class="btn btn-info">Verified</a>
     <a href="{{route('admin.withdraw.approved')}}" class="btn btn-success">Approved</a>
     <a href="{{route('admin.withdraw.paid')}}" class="btn btn-warning">Paid</a>
-    <a href="{{route('admin.withdraw.rejected')}}" class="btn btn-danger">Rejected</a>
+    <a href="{{route('admin.withdraw.rejected')}}" class="btn btn-danger">Rejected</a> 
 </div>
 <button data-bs-toggle="modal" data-bs-target="#downloadCsv" class="btn btn-sm btn-warning"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
 
@@ -59,7 +60,7 @@
                 <td>{{$data->created_at}}</td>
                 <td>
                     <div class="btn-group">
-                        <a href="{{route('admin.approve.withdraw',$data->id)}}" onclick="confirmation(event)"  class="btn btn-success">Approved</a>
+                        <a href="{{route('admin.verify.withdraw',$data->id)}}" onclick="confirmation(event)"  class="btn btn-info">Verify</a>
                         <a class="btn btn-outline-danger btn-sm rejectBtn" data-id="{{$data->id}}"  data-amount="{{number_format($data->amount + $data->charges,2)}}"   data-action="{{route('admin.reject.withdraw')}}" > <i class="fas fa-ban"></i> Reject</a>
                     </div>
                 </td>

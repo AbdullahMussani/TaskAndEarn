@@ -16,9 +16,10 @@
 </div>
 <div class="btn-group">
     <a href="{{route('admin.withdraw')}}" class="btn btn-primary">Pending</a>
+    <a href="{{route('admin.withdraw.verified')}}" class="btn btn-info">Verified</a>
     <a href="{{route('admin.withdraw.approved')}}" class="btn btn-success">Approved</a>
     <a href="{{route('admin.withdraw.paid')}}" class="btn btn-warning">Paid</a>
-    <a href="{{route('admin.withdraw.rejected')}}" class="btn btn-danger">Rejected</a>
+    <a href="{{route('admin.withdraw.rejected')}}" class="btn btn-danger">Rejected</a> 
 </div>
 <div class="card mt-2">
     <div class="card-body">
