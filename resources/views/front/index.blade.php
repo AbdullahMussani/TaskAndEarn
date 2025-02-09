@@ -337,7 +337,7 @@
     }
     function cashoutAnimationRender(item, length) {
 		
-      let dom = '<li><p><span class="flag-icon flag-icon-pk" style="margin-right: 5px;"></span><b>'+item.user.username+'</b></p><span class="v2-index-live-cashout-reward">$'+item.amount+'</span></li>'
+      let dom = '<li><p><span class="flag-icon flag-icon-pk" style="margin-right: 5px;"></span><b>'+item.user.username+'</b></p><span class="v2-index-live-cashout-reward">$'+parseFloat(item.amount).toFixed(2)+'</span></li>'
       $('.v2-index-live-cashout-scroll ul').prepend(dom).css({left: -170*length+'px'})
     }
     getData()
