@@ -193,20 +193,16 @@
             @endif
 
             <div class="form-group{{ $errors->has('captcha') ? ' has-error' : '' }}">
-            <div class="col-md-6">
-            <div class="captcha">
-                <span>{!! captcha_img() !!}</span>
-                <button type="button" class="btn btn-success btn-refresh"><i class="fa fa-refresh"></i></button>
-            </div>
-            <input id="captcha" type="text" class="form-control mt-2" placeholder="Enter Captcha" name="captcha">
-            @if ($errors->has('captcha'))
-                    <span class="help-block">
-                        <strong>{{ $errors->first('captcha') }}</strong>
-                    </span>
-                @endif
+            @if(config('services.recaptcha.key'))
+                <div class="g-recaptcha"
+                data-sitekey="{{config('services.recaptcha.key')}}">
                 </div>
-            </div>
-        
+                @endif
+                @if ($errors->has('g-recaptcha-response'))
+                    <span class="help-block text-danger">
+                    <strong>{{ $errors->first('g-recaptcha-response') }}</strong>
+                </span>
+                @endif
                
             <button type="submit" class="btn btn-success mt-3">@lang('Confirm Earn')</button>
         </form>
