@@ -37,6 +37,18 @@ class FrontController extends Controller
 
     }
 
+    public function myCaptcha()
+    {
+        return view('myCaptcha');
+    }
+
+  
+
+    public function refreshCaptcha()
+    {
+        return response()->json(['captcha'=> captcha_img()]);
+    }
+
    
    
 }

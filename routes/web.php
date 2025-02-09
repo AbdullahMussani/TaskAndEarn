@@ -24,6 +24,9 @@ Route::get('/google/login','SocialiteController@loginGoogle')->name('google.logi
 Route::get('/auth/google/callback', 'SocialiteController@googleRedirect')->name('google.redirect');
 Route::get('/verify/email','SocialiteController@verifyEmail')->name('verify.email');
 
+Route::get('my-captcha', 'FrontController@myCaptcha')->name('myCaptcha');
+Route::post('my-captcha', 'FrontController@myCaptchaPost')->name('myCaptcha.post');
+Route::get('refresh_captcha', 'FrontController@refreshCaptcha')->name('refresh_captcha');
 
 Route::get('/dashboard', function () {
     return view('user.earning');

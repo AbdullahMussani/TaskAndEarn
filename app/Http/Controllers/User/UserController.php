@@ -182,8 +182,9 @@ class UserController extends Controller
     public function taskConfirm(Request $request, $id)
     {
        $request->validate([
-         'g-recaptcha-response' => 'required',
-        ]);
+         'captcha' => 'required|captcha'
+       ],
+        ['captcha.captcha'=>'Invalid captcha code.']);
         
         $user = auth()->user();
 

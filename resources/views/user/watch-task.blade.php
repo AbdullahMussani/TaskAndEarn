@@ -191,16 +191,23 @@
                 <input type="text" class="form-control" name="code_number"  required id="">
             </div>
             @endif
-            @if(config('services.recaptcha.key'))
-                <div class="g-recaptcha"
-                data-sitekey="{{config('services.recaptcha.key')}}">
-                </div>
+
+            <div class="form-group{{ $errors->has('captcha') ? ' has-error' : '' }}">
+            <div class="col-md-6">
+            <div class="captcha">
+                <span>{!! captcha_img() !!}</span>
+                <button type="button" class="btn btn-success btn-refresh"><i class="fa fa-refresh"></i></button>
+            </div>
+            <input id="captcha" type="text" class="form-control mt-2" placeholder="Enter Captcha" name="captcha">
+            @if ($errors->has('captcha'))
+                    <span class="help-block">
+                        <strong>{{ $errors->first('captcha') }}</strong>
+                    </span>
                 @endif
-                @if ($errors->has('g-recaptcha-response'))
-                    <span class="help-block text-danger">
-                    <strong>{{ $errors->first('g-recaptcha-response') }}</strong>
-                </span>
-            @endif
+                </div>
+            </div>
+        
+               
             <button type="submit" class="btn btn-success mt-3">@lang('Confirm Earn')</button>
         </form>
        
@@ -216,9 +223,18 @@
 @endsection
 
 @section('js')
-
+<script type="text/javascript">
+$(".btn-refresh").click(function(){
+  $.ajax({
+     type:'GET',
+     url:'/refresh_captcha',
+     success:function(data){
+        $(".captcha span").html(data.captcha);
+     }
+  });
+});
+</script>
 <script>
-
 let player;
 let allowPause = false;
 function onYouTubeIframeAPIReady() {
@@ -282,57 +298,6 @@ function checkTimer(){
       }
 }
 </script>
-<script>
-    $('.reload').click(function(){
-        $.ajax({
-            url: "{{ route('user.reload.captcha') }}",
-            type: 'get',
-          
-            success:function(data){
-              
-                $('.captcha span').html(data.captcha);
-            }
-        });
-    });
-</script>
-<script>
-            "use strict";
 
-            document.addEventListener('contextmenu', function(e) {
-                e.preventDefault();
-                return ;
-            });
-
-            (function ($) {
-                $('#cap_result').on('input',function(){
-                    var val1 = document.getElementById("cap_number_1").value;
-                    var val2 = document.getElementById("cap_number_2").value;
-                    var val3 = document.getElementById("cap_result").value;
-                    var confirmButton = document.getElementById("confirm");
-
-                    var sum = parseInt(+val1 + +val2);
-
-                    if(sum==val3){
-                        confirmButton.setAttribute('type', 'submit');
-                        confirmButton.className = "btn btn-success";
-                    }else{
-                        confirmButton.setAttribute('type', 'button');
-                        confirmButton.className = "btn btn-danger";
-                    }
-                });
-               
-
-              
-
-
-
-            })(jQuery);
-
-        
-
-
-
-
-        </script>
 
 @endsection
