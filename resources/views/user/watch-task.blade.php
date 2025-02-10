@@ -204,6 +204,7 @@
                 </span>
 
                 @endif
+                <input type="hidden" value="{{$task->id}}" name="taskId" >
                
             <button type="submit" class="btn btn-success mt-3">@lang('Confirm Earn')</button>
         </form>

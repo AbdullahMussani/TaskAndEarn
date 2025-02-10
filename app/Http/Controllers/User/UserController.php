@@ -194,20 +194,22 @@ class UserController extends Controller
         $url = $task->link;
       
 
-       
+     
         return view('user.watch-task',get_defined_vars());
     }
 
     public function taskConfirm(Request $request, $id)
     {
         $request->validate([
-            'g-recaptcha-response' => 'required',
+            // 'g-recaptcha-response' => 'required',
+            'taskId' => 'required',
         ]);
         $user = auth()->user();
 
         if(Auth::user()->status == 'blocked'){
             return redirect()->back()->with('error','You Account is blocked!');
         }
+        
      
         // if($id != $user->id){
         //     return redirect()->back()->with('error','Opps! You are not aligable for this link');
@@ -223,10 +225,20 @@ class UserController extends Controller
 
         $ptc = Task::where('id',$id)->where('status','active')->firstOrFail();
         $viewads = TaskView::where('user_id',$user->id)->get();
-      
+       
+       
         if ($viewads->where('task_id',$ptc->id)->first()) {
            
             return redirect()->route('user.dashboard')->with('error','You already complete this task');
+        }
+
+        $plan = Plan::find(Auth::user()->plan);
+        $countTodayTasks = TaskView::where('user_id', Auth::Id())
+        ->whereDate('created_at', Carbon::today())
+        ->count();
+        $remainingTasks = $plan->watch_videos - $countTodayTasks;
+        if($remainingTasks < 1){
+        return redirect()->back()->with('error','Your Today Tasks Completed!');
         }
 
     
@@ -310,7 +322,24 @@ class UserController extends Controller
         }
     }
 
+    $checkWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->first();
+        $tasks = Task::where('status', 'active')
+        ->where(function ($query) use ($checkWithdraw) {
+            if (!isset($checkWithdraw)) {
+                $query->where('task_type','!=', 'review');
+            }
+        })
+        ->orderBy('task_type','asc')
+        ->get();
+        $userTasks = TaskView::where('user_id', $user->id)->get();
+    
+        $nextTask = $this->getCurrentTask($tasks, $userTasks);
+    
+        if(isset($nextTask)){
+            return redirect()->route('user.task.watch',$nextTask->id)->with('message','Your view has been counted! You have got '.$ptc->amount.'USD to your account balance');
+        }
         return redirect()->route('user.dashboard')->with('message','Your view has been counted! You have got '.$ptc->amount.'USD to your account balance');
+
     }
 
 
