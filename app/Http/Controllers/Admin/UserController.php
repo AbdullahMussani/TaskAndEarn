@@ -201,6 +201,15 @@ class UserController extends Controller
     }
 
     public function testing(){
+       
+        Task::chunk(500, function ($tasks) {
+           
+            foreach($tasks as $data){
+                $uid = Str::uuid();
+                $data->uid = $uid;
+                $data->update();
+            }
+        });
         dd('done');
        $tasks = Task::where('social_media','youtube')->where('task_type','video')->where('status','active')->take('100')->get();
       foreach($tasks as $data){
