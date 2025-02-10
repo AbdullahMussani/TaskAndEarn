@@ -201,7 +201,7 @@ class UserController extends Controller
     }
 
     public function testing(){
-        
+        dd('done');
        $tasks = Task::where('social_media','youtube')->where('task_type','video')->where('status','active')->take('100')->get();
       foreach($tasks as $data){
         $task = Task::create([
