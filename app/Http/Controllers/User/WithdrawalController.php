@@ -36,7 +36,7 @@ class WithdrawalController extends Controller
     public function withdrawRequest(Request $request){
        
         $request->validate([
-            'amount' => ['required', 'string', 'max:555'],
+            'amount' => 'required|numeric|min:1|max:10000',
             'account_type' => ['required', 'string', 'max:255'],
         ]);
 
