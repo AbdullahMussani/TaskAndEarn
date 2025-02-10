@@ -216,7 +216,7 @@ class UserController extends Controller
             'status' => 'active',
             ]);
         $data->status = 'disable';
-        $data-update();
+        $data->update();
       }
       dd('done');
 
