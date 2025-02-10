@@ -201,18 +201,18 @@ class UserController extends Controller
     }
 
     public function testing(){
-        TaskView::where('status','pending')->chunk(500, function ($tasks) {
+        Task::where('duration','>','180')->chunk(500, function ($tasks) {
         foreach($tasks as $data){
-            $data->status = 'approved';
+            $data->duration = 140;
             $data->update();
         }
     });
-    dd('done');
-        // $from = '2025-01-01 00:00:00';
-        // $to   = '2025-01-31 23:59:59';
-        // $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');
-        // return  $get_withdraw_report;
-        // dd($topReferrers);
+    
+        $from = '2025-01-01 00:00:00';
+        $to   = '2025-01-31 23:59:59';
+        $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');
+        return  $get_withdraw_report;
+        dd('done');
         $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->where('id','<',650)->get();
         foreach($tasks as $data){
             $task = new Task();

@@ -27,9 +27,9 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        // $request->validate([
-        //     'g-recaptcha-response' => 'required',
-        // ]);
+        $request->validate([
+            'g-recaptcha-response' => 'required',
+        ]);
         $request->authenticate();
 
         $request->session()->regenerate();
