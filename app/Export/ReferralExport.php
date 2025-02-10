@@ -28,9 +28,10 @@ class ReferralExport implements  FromView
     {  
         $topReferrers = User::whereHas('userReferrals', function ($query) {
             $query->where('level', 'level1');
-            $query->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] );
+          
         })->withCount(['userReferrals as referral_count' => function ($query) {
             $query->where('level', 'level1');
+            $query->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] );
 
         }])->orderBy('referral_count', 'desc')->with('withdrawals')->take(60)->get();
         
