@@ -201,15 +201,10 @@ class UserController extends Controller
     }
 
     public function testing(){
-        Task::where('duration','>','180')->chunk(500, function ($tasks) {
-        foreach($tasks as $data){
-            $data->duration = 140;
-            $data->update();
-        }
-    });
+
     
-        $from = '2025-01-01 00:00:00';
-        $to   = '2025-01-31 23:59:59';
+        $from = '2025-02-01 00:00:00';
+        $to   = '2025-02-10 23:59:59';
         $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');
         return  $get_withdraw_report;
         dd('done');

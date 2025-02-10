@@ -32,7 +32,7 @@ class ReferralExport implements  FromView
         })->withCount(['userReferrals as referral_count' => function ($query) {
             $query->where('level', 'level1');
 
-        }])->orderBy('referral_count', 'desc')->with('withdrawals')->take(10)->get();
+        }])->orderBy('referral_count', 'desc')->with('withdrawals')->take(60)->get();
         
         return view('admin.referral-excel', get_defined_vars());
 
