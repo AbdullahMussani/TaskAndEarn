@@ -51,7 +51,7 @@ class UserController extends Controller
         $cardPurchase = Transaction::where('remarks','upgrade_plan')->count();
         $totaltaskEarning = TaskView::where('status','approved')->sum('amount');
         $totalReffEarning = Transaction::where('remarks','referral_reward')->sum('amount');
-        $totalWithdraw = Withdraw::where('status','approved')->sum('amount');
+        $totalWithdraw = Withdraw::whereIn('status',['approved','paid'])->sum('amount');
 
         return response()->json([
             'totalDeposit' => $totalDeposits,
