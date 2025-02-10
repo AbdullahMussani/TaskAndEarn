@@ -69,6 +69,12 @@ class User extends Authenticatable
         return $this->hasMany(User::class, 'referral_id');
     }
 
+    public function transactions()
+{
+    return $this->hasMany(Transaction::class);
+}
+
+
     public function userReferrals()
         {
             return $this->hasMany(Referral::class,'parent_id');

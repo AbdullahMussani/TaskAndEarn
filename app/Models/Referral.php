@@ -18,4 +18,9 @@ class Referral extends Model
     {
         return $this->belongsTo('App\Models\User', 'child_id');
     }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class, 'user_id', 'id');
+    }
 }

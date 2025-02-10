@@ -202,6 +202,28 @@ class UserController extends Controller
 
     public function testing(){
   
+        $threshold = 20; // adjust the threshold as needed
+
+         $users = User::with('userReferrals', 'userReferrals.transactions')
+        ->whereHas('userReferrals', function ($query) {
+            $query->whereHas('transactions', function ($query) {
+                $query->where('remarks', 'upgrade_plan');
+            });
+        })
+        ->get();
+        foreach ($users as $user) {
+            $downlineUpgradeCardPurchases = $user->userReferrals->flatMap(function ($userReferrals) {
+                return $userReferrals->transactions->where('remarks', 'upgrade_plan');
+            });
+    
+            echo "$user->name: " . $downlineUpgradeCardPurchases->count() . " upgrade card purchases\n";
+    
+            foreach ($downlineUpgradeCardPurchases as $transaction) {
+                echo "  - " . $transaction->created_at . ": " . $transaction->amount . "\n";
+            }
+        }
+    
+dd($users);
         $from = '2025-02-01 00:00:00';
         $to   = '2025-02-10 23:59:59';
         $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');

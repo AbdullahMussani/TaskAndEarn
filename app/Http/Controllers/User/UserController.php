@@ -90,7 +90,7 @@ class UserController extends Controller
         $reffBonus = Transaction::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
         $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
         $totalDeposit = Deposit::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
-        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->sum(\DB::raw('amount + charges'));
+        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
         $todayEarning = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->where('status','approved')->sum('amount');
         $lvl1Reff = User::where('referral_id',$user->id)->count();
 

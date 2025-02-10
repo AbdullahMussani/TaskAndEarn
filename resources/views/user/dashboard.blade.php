@@ -79,7 +79,7 @@
 							<div class="d-flex justify-content-sm-between justify-content-flex-start align-items-sm-center align-items-start flex-sm-row flex-column flex-wrap">
 								<div class="mb-4 mb-sm-0">
 									<div class="text-danger">
-							        <span class="font-weight-bolder font-size-h3">$ <span id="balance"></span> <i class="fa-solid fa-arrow-down"></i></span>
+							        <span class="font-weight-bolder font-size-h3">$ {{ number_format(Auth::user()->balance ?? '0.00',4)}} <i class="fa-solid fa-arrow-down"></i></span>
 									</div>
 									<div class="font-weight-bold  font-size-sm">Balance</div>
 								</div>
