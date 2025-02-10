@@ -43,6 +43,7 @@ class ReferralExport implements  FromView
                $query->where('remarks', 'upgrade_plan');
            });
        })
+       
        ->get();
        
         return view('admin.referral-excel', get_defined_vars());

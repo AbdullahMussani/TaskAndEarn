@@ -14,10 +14,11 @@
                return $userReferrals->transactions->where('remarks', 'upgrade_plan');
            });
            @endphp
+           <tr>
            <td>{{$loop->iteration}}</td>
            <td>{{$user->name}}</td>
            <td>{{$downlineUpgradeCardPurchases->count()}}</td>
-           
+           </tr>
       @endforeach
        
     </tbody>
