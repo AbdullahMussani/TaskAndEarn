@@ -79,14 +79,14 @@
 							<div class="d-flex justify-content-sm-between justify-content-flex-start align-items-sm-center align-items-start flex-sm-row flex-column flex-wrap">
 								<div class="mb-4 mb-sm-0">
 									<div class="text-danger">
-							        <span class="font-weight-bolder font-size-h3">${{number_format(Auth::user()->balance,6)}} <i class="fa-solid fa-arrow-down"></i></span>
+							        <span class="font-weight-bolder font-size-h3">$ <span id="balance"></span> <i class="fa-solid fa-arrow-down"></i></span>
 									</div>
 									<div class="font-weight-bold  font-size-sm">Balance</div>
 								</div>
 								<div class="d-flex align-items-center">
 								<div class="mb-4 mb-md-0">
 									<div class="text-inverse-white text-success">
-										<span class="fw-bolder fs-h3">${{number_format($totalEarning ,6)}} <i class="fa-solid fa-arrow-up"></i></span></span>
+										<span class="fw-bolder fs-h3">$ <span id="total-earning"></span> <i class="fa-solid fa-arrow-up"></i></span></span>
 									</div>
 									<div class="fw-bold fs-sm">
 										Total Earning                     
@@ -106,16 +106,16 @@
 
 								<div class="mb-4 mb-md-0">
 									<div class="text-inverse-white text-success">
-										<span class="fw-bolder fs-h3">${{number_format($totalDeposit,2)}} <i class="fa-solid fa-arrow-up"></i></span></span>
+										<span class="fw-bolder fs-h3">$ <span id="total-deposit"></span> <i class="fa-solid fa-arrow-up"></i></span></span>
 									</div>
 									<div class="fw-bold fs-sm">
-									   Deposit Balance                   
+									   Total Deposits                   
 									</div>
 								</div>
 
 								<div>
 									<div class="text-inverse-white text-danger">
-										<span class="font-weight-bolder font-size-h3">${{number_format($totalWithdraw,2)}} <i class="fa-solid fa-arrow-down"></i></span>
+										<span class="font-weight-bolder font-size-h3">$ <span id="total-withdraw"></span> <i class="fa-solid fa-arrow-down"></i></span>
 									</div>
 									<div class="font-weight-bold font-size-sm">
 										 Total Withdrawal                   
@@ -138,14 +138,14 @@
 							<div class="d-flex justify-content-sm-between justify-content-flex-start align-items-sm-center align-items-start flex-sm-row flex-column flex-wrap">
 								<div class="mb-4 mb-sm-0">
 									<div class="text-success">
-							        <span class="font-weight-bolder font-size-h3">${{number_format($totalTaskEarning,6)}} <i class="fa-solid fa-arrow-up"></i></span>
+							        <span class="font-weight-bolder font-size-h3">$ <span id="totalTaskEarning"></span> <i class="fa-solid fa-arrow-up"></i></span>
 									</div>
 									<div class="font-weight-bold  font-size-sm">Total Task Earning</div>
 								</div>
 								<div class="d-flex align-items-center">
 								<div class="mb-4 mb-md-0">
 									<div class="text-inverse-white text-success">
-										<span class="fw-bolder fs-h3">${{number_format($todayEarning ,6)}} <i class="fa-solid fa-arrow-up"></i></span></span>
+										<span class="fw-bolder fs-h3">$ <span id="todayTaskEarning"></span> <i class="fa-solid fa-arrow-up"></i></span></span>
 									</div>
 									<div class="fw-bold fs-sm">
 										Today Task Earning                     
@@ -165,7 +165,7 @@
 
 								<div class="mb-4 mb-md-0">
 									<div class="text-inverse-white text-success">
-										<span class="fw-bolder fs-h3">{{$lvl1Reff ?? '0'}}</span></span>
+										<span class="fw-bolder fs-h3"> <span id="lvl1Reff"></span></span></span>
 									</div>
 									<div class="fw-bold fs-sm">
 										Lvl1 Referrals                 
@@ -174,7 +174,7 @@
 
 								<div>
 									<div class="text-inverse-white">
-										<span class="font-weight-bolder font-size-h3">${{number_format(Auth::user()->referral_income,2)}}</span>
+										<span class="font-weight-bolder font-size-h3">$ <span id="reff-earning"></span></span>
 									</div>
 									<div class="font-weight-bold font-size-sm">
 										Reff Earning                    
@@ -211,11 +211,11 @@
 
 							<div class="row mt-8">
 								<div class="col-7">
-									<span class="card-title font-weight-bolder text-dark-75 font-size-h4 mb-0 mt-6 d-block">{{ auth()->user()->clicks->count() }}</span>
+									<span class="card-title font-weight-bolder text-dark-75 font-size-h4 mb-0 mt-6 d-block" id="totalViews"></span>
 									<span class="font-weight-bold   font-size-sm">Total views</span>
 								</div>
 								<div class="col-5">
-									<span class="card-title font-weight-bolder text-dark-75 font-size-h4 mb-0 mt-6 d-block">{{ auth()->user()->clicks->where('vdt',Date('Y-m-d'))->count() }}</span>
+									<span class="card-title font-weight-bolder text-dark-75 font-size-h4 mb-0 mt-6 d-block" id="todayViews"></span>
 									<span class="font-weight-bold  font-size-sm">Today</span>
 								</div>
 							</div>
@@ -432,6 +432,28 @@ The company is organizing an event in Lahore and is giving you the opportunity t
 @endif
 @endsection
 @section('js')
+
+<script>
+    $(document).ready(function() {
+        $.ajax({
+            type: 'GET',
+            url: "{{ route('user.ajax.data') }}",
+            success: function(data) {
+				
+                $('#balance').text(parseFloat(data.userBalance).toFixed(4));
+                $('#total-earning').text(parseFloat(data.totalEarning).toFixed(4));
+                $('#total-deposit').text(parseFloat(data.totalDeposit).toFixed(2));
+                $('#total-withdraw').text(parseFloat(data.totalWithdraw).toFixed(2));
+                $('#totalTaskEarning').text(parseFloat(data.totalTaskEarning).toFixed(4));
+                $('#todayTaskEarning').text(parseFloat(data.todayEarning).toFixed(4));
+                $('#lvl1Reff').text(parseFloat(data.lvl1Reff).toFixed(2));
+                $('#reff-earning').text(parseFloat(data.reffEarning).toFixed(3));
+				$('#totalViews').text(data.totalViews);
+				$('#todayViews').text(data.todayViews);
+            }
+        });
+    });
+</script>
 
 <script type="text/javascript">
 	let $lastTime = $('#lastTime');

@@ -37,23 +37,14 @@ class UserController extends Controller
         $this->middleware(['permission:browse_user']);
     }
     public function dashboard(){
-        $totalDeposit = Deposit::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
-        $todayEarning = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->where('status','approved')->sum('amount');
-        $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
-        $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
+        $user = auth()->user();
         $checkWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->first();
         $view = TaskView::where('user_id',auth()->user()->id)->where('vdt',Date('Y-m-d'))->pluck('task_id')->toArray();
-        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->sum(\DB::raw('amount + charges'));
         $promoUsed = PromoUse::where('user_id',Auth::Id())->first();
         $viewTask = Task::whereIn('id',$view)->get();
         $plan = Plan::find(Auth::user()->plan);
-        $reffBonus = Transaction::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
-        $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
         $pioneerForm = PioneerForm::where('user_id',Auth::id())->first();
             
-        $user = auth()->user();
-        $lvl1Reff = User::where('referral_id',$user->id)->count();
-        
         $tasks = Task::where('status', 'active')
         ->where(function ($query) use ($checkWithdraw) {
             if (!isset($checkWithdraw)) {
@@ -90,6 +81,34 @@ class UserController extends Controller
         }
        
       
+    }
+
+    public function userData(Request $request){
+        $user = User::find(Auth::Id());
+        $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
+        $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
+        $reffBonus = Transaction::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
+        $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
+        $totalDeposit = Deposit::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
+        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->sum(\DB::raw('amount + charges'));
+        $todayEarning = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->where('status','approved')->sum('amount');
+        $lvl1Reff = User::where('referral_id',$user->id)->count();
+
+       
+
+        return response()->json([
+            'userBalance' => $user->balance,
+            'totalEarning' => $totalEarning,
+            'totalDeposit' => $totalDeposit,
+            'totalWithdraw' => $totalWithdraw,
+            'todayEarning' => $todayEarning,
+            'lvl1Reff' => $lvl1Reff,
+            'reffEarning' => $user->referral_income,
+            'totalTaskEarning' => $totalTaskEarning,
+            'totalViews' => auth()->user()->clicks->count(),
+            'todayViews' => auth()->user()->clicks->where('vdt',Date('Y-m-d'))->count() ,
+       
+        ]);
     }
 
 

@@ -37,7 +37,8 @@ Route::get('/get-payment-method-details/{id}','User\UserController@getUserAccoun
 
 Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')->group(function() {
     Route::get('/','UserController@dashboard')->name('dashboard');
- 
+    Route::get('user/data','UserController@userData')->name('ajax.data');
+
     Route::get('back-to-admin-account', 'UserController@userLoginAdmin')->name('login.admin');
 
     Route::get('/profile','UserController@profile')->name('profile');
