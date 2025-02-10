@@ -201,13 +201,7 @@ class UserController extends Controller
     }
 
     public function testing(){
-      $tasks = Task::where('duration','>',150)->where('status','active')->get();
-    foreach($tasks as $data){
-        $data->duration = 140;
-        $data->update();
-
-    }
-    dd('done');
+  
         $from = '2025-02-01 00:00:00';
         $to   = '2025-02-10 23:59:59';
         $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');
