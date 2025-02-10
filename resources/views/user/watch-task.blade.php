@@ -126,7 +126,7 @@
 					<!-- section title -->
 					<div class="col-12">
 						<div class="section__title section__title--left section__title--page">
-							<h1>{{$task->title}}</h1>
+							<h1><small class="text-success fw-bold">#{{$task->id}}</small> {{$task->title}}</h1>
 						</div>
 					</div>
 					<!-- end section title -->
@@ -183,7 +183,7 @@
     </div>
     </center>
     <div id="inputcaptchahidden" class="mt-4 d-none">
-        <form  class="form-inline" action="{{route('user.task.confirm',$task->id)}}" method="POST">
+        <form  class="form-inline" action="{{route('user.task.confirm',$task->uid)}}" method="POST">
             @csrf
             @if($task->code == 'yes')
             <div class="form-group">

@@ -277,7 +277,7 @@
 									<div class="d-flex  align-items-center">
 										<div class="w-60 h-60 bg-primary-light rounded text-center fs-24 l-h-60 me-10 task-icon">@if($nextTask->task_type == 'review') <i class="fa fa-link"></i> @else <i class="fa-brands fa-{{$nextTask->social_media ?? ''}}"></i>@endif</div>
 										<div class="text-white">
-											<a href="{{route('user.task.watch',$nextTask->id)}}">
+											<a href="{{route('user.task.watch',$nextTask->uid)}}">
 											<h6 class="fs-16 text-white  m-0"><span class="text-success fw-bold">#{{$nextTask->id}}</span>  {{$nextTask->title}}</h6>
 											<p class="my-0 text-white fw-600">$ + {{$nextTask->amount }} </p>
 											@if(Session::has('message'))

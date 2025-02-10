@@ -44,8 +44,8 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
     Route::get('/profile','UserController@profile')->name('profile');
     Route::post('/change-password','UserController@changePassword')->name('change.password');
 
-    Route::get('/watch/{id}','UserController@watchTask')->name('task.watch');
-    Route::post('/task/confirm/{id}','UserController@taskConfirm')->name('task.confirm');
+    Route::get('/watch/{uid}','UserController@watchTask')->name('task.watch');
+    Route::post('/task/confirm/{uid}','UserController@taskConfirm')->name('task.confirm');
 
     Route::get('/reload/captcha','UserController@reloadCaptcha')->name('reload.captcha');
 

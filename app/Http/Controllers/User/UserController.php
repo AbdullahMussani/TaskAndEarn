@@ -163,11 +163,12 @@ class UserController extends Controller
      }
     }
 
-    public function watchTask($id){
+    public function watchTask($uid){
         if(Auth::user()->status == 'blocked'){
             return redirect()->back()->with('error','You Account is blocked!');
         }
-        $task = Task::where('id',$id)->where('status','active')->firstOrFail();
+        $task = Task::where('uid',$uid)->where('status','active')->firstOrFail();
+       
         $viewads = TaskView::where('user_id',auth()->user()->id)->get();
         $plan = Plan::find(Auth::user()->plan);
         $countTodayTasks = TaskView::where('user_id', Auth::Id())
@@ -192,13 +193,10 @@ class UserController extends Controller
         $duration = $task->duration;
         $milisecond = $duration * 1000;
         $url = $task->link;
-      
-
-     
         return view('user.watch-task',get_defined_vars());
     }
 
-    public function taskConfirm(Request $request, $id)
+    public function taskConfirm(Request $request, $uid)
     {
         $request->validate([
             // 'g-recaptcha-response' => 'required',
@@ -215,7 +213,7 @@ class UserController extends Controller
         //     return redirect()->back()->with('error','Opps! You are not aligable for this link');
         // }
 
-        $checkCode = Task::find($id);
+        $checkCode = Task::where('uid',$uid)->first();
         if(isset($checkCode->code_number)){
         if($checkCode->code_number != $request->code_number){
             return redirect()->back()->with('error','Your Code Does Not Match.');
@@ -223,7 +221,7 @@ class UserController extends Controller
         }
     }
 
-        $ptc = Task::where('id',$id)->where('status','active')->firstOrFail();
+        $ptc = Task::where('uid',$uid)->where('status','active')->firstOrFail();
         $viewads = TaskView::where('user_id',$user->id)->get();
        
        
@@ -336,7 +334,7 @@ class UserController extends Controller
         $nextTask = $this->getCurrentTask($tasks, $userTasks);
     
         if(isset($nextTask)){
-            return redirect()->route('user.task.watch',$nextTask->id)->with('message','Your view has been counted! You have got '.$ptc->amount.'USD to your account balance');
+            return redirect()->route('user.task.watch',$nextTask->uid)->with('message','Your view has been counted! You have got '.$ptc->amount.'USD to your account balance');
         }
         return redirect()->route('user.dashboard')->with('message','Your view has been counted! You have got '.$ptc->amount.'USD to your account balance');
 
