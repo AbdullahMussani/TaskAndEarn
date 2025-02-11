@@ -14,6 +14,7 @@ use App\Models\Referral;
 use App\Models\Transaction;
 use App\Models\ReffEarning;
 use App\Models\TaskView;
+use Illuminate\Support\Facades\Crypt;
 use App\Models\Account;
 use App\Models\Promo;
 use App\Models\PromoUse;
@@ -163,11 +164,21 @@ class UserController extends Controller
      }
     }
 
-    public function watchTask($uid){
+    public function watchTask($hash){
+        $decrypted = Crypt::decryptString($hash);
+        $dcdata  = explode('|', $decrypted);
+
+        $id = $dcdata[0];
+
+        if($dcdata[1] != auth()->user()->id){
+            $notify[] = ['error',"Opps! You are not aligable for this link"];
+            return redirect()->route('user.dashboard')->with($notify);
+        }
+
         if(Auth::user()->status == 'blocked'){
             return redirect()->back()->with('error','You Account is blocked!');
         }
-        $task = Task::where('uid',$uid)->where('status','active')->firstOrFail();
+        $task = Task::where('id',$id)->where('status','active')->firstOrFail();
        
         $viewads = TaskView::where('user_id',auth()->user()->id)->get();
         $plan = Plan::find(Auth::user()->plan);
@@ -196,37 +207,38 @@ class UserController extends Controller
         return view('user.watch-task',get_defined_vars());
     }
 
-    public function taskConfirm(Request $request, $uid)
+    public function taskConfirm(Request $request, $hash)
     {
         $request->validate([
-            // 'g-recaptcha-response' => 'required',
+            'g-recaptcha-response' => 'required',
             'taskId' => 'required',
-        ]);
+        ]);        
+        $decrypted = Crypt::decryptString($hash);
+        $dcdata  = explode('|', $decrypted);
+        $id = $dcdata[0];
+        if($dcdata[1] != auth()->user()->id){
+            $notify[] = ['error',"Opps! You are not aligable for this link"];
+            return redirect()->back()->with($notify);
+        }
         $user = auth()->user();
-
         if(Auth::user()->status == 'blocked'){
             return redirect()->back()->with('error','You Account is blocked!');
         }
-        
-     
         // if($id != $user->id){
         //     return redirect()->back()->with('error','Opps! You are not aligable for this link');
         // }
 
-        $checkCode = Task::where('uid',$uid)->first();
+        $checkCode = Task::find('id');
         if(isset($checkCode->code_number)){
-        if($checkCode->code_number != $request->code_number){
-            return redirect()->back()->with('error','Your Code Does Not Match.');
-
+            if($checkCode->code_number != $request->code_number){
+                return redirect()->back()->with('error','Your Code Does Not Match.');
+            }
         }
-    }
 
-        $ptc = Task::where('uid',$uid)->where('status','active')->firstOrFail();
+        $ptc = Task::where('id',$id)->where('status','active')->firstOrFail();
         $viewads = TaskView::where('user_id',$user->id)->get();
        
-       
         if ($viewads->where('task_id',$ptc->id)->first()) {
-           
             return redirect()->route('user.dashboard')->with('error','You already complete this task');
         }
 
@@ -236,89 +248,21 @@ class UserController extends Controller
         ->count();
         $remainingTasks = $plan->watch_videos - $countTodayTasks;
         if($remainingTasks < 1){
-        return redirect()->back()->with('error','Your Today Tasks Completed!');
+            return redirect()->back()->with('error','Your Today Tasks Completed!');
         }
-
     
         $ptc->increment('showed');
         $ptc->decrement('remain');
         $ptc->update();
-       
-        $user->balance += $ptc->amount;
-        $user->total_earning += $ptc->amount;
-        $user->update();
-     
-         
+          
          $adView = new TaskView();
          $adView->user_id = $user->id;
          $adView->task_id = $ptc->id;
          $adView->amount = $ptc->amount;
-         $adView->status = 'approved';
+         $adView->status = 'proccess';
          $adView->vdt = Date('Y-m-d');
          $adView->save();
-         if(isset($user->referral_id)){
-            $lvl1 = User::find($user->referral_id);
-            if(isset($lvl1)){
-               $plan = Plan::find($lvl1->plan);
-               if(isset($plan) && $plan->id > 3){
-               $per =  $ptc->amount * ($plan->lvl1/100);
-               $addEarning = new ReffEarning();
-               $addEarning->user_id = $lvl1->id;
-               $addEarning->from = $user->id;
-               $addEarning->level = 1;
-               $addEarning->task_id = $ptc->id;
-               $addEarning->percentage = 10;
-               $addEarning->amount = $per;
-               $addEarning->save();
-               $lvl1->total_earning += $per;
-               $lvl1->balance += $per;
-               $lvl1->referral_income += $per;
-               $lvl1->update();
-               }
-               if(isset($lvl1->referral_id)){
-                $lvl2 = User::find($lvl1->referral_id);
-                if(isset($lvl2)){
-                    $plan2 = Plan::find($lvl2->plan);
-                    if(isset($plan2) && $plan2->id > 3){
-                    $per =  $ptc->amount * ($plan2->lvl2/100);
-                    $addEarning = new ReffEarning();
-                    $addEarning->user_id = $lvl2->id;
-                    $addEarning->from = $user->id;
-                    $addEarning->level = 2;
-                    $addEarning->task_id = $ptc->id;
-                    $addEarning->percentage = 3;
-                    $addEarning->amount = $per;
-                    $addEarning->save();
-                    $lvl2->total_earning += $per;
-                    $lvl2->balance += $per;
-                    $lvl2->referral_income += $per;
-                    $lvl2->update();
-                    }
-                    if(isset($lvl2->referral_id)){
-                        $lvl3 = User::find($lvl2->referral_id);
-                        if(isset($lvl3)){
-                            $plan3 = Plan::find($lvl3->plan);
-                            if(isset($plan3) && $plan3->id > 3){
-                            $per =  $ptc->amount * ($plan3->lvl3/100);
-                            $addEarning = new ReffEarning();
-                            $addEarning->user_id = $lvl3->id;
-                            $addEarning->from = $user->id;
-                            $addEarning->level = 3;
-                            $addEarning->task_id = $ptc->id;
-                            $addEarning->percentage = 2;
-                            $addEarning->amount = $per;
-                            $addEarning->save();
-                            $lvl3->total_earning += $per;
-                            $lvl3->balance += $per;
-                            $lvl3->referral_income += $per;
-                            $lvl3->update();
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+            
 
     $checkWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->first();
         $tasks = Task::where('status', 'active')
@@ -330,13 +274,12 @@ class UserController extends Controller
         ->orderBy('task_type','asc')
         ->get();
         $userTasks = TaskView::where('user_id', $user->id)->get();
-    
         $nextTask = $this->getCurrentTask($tasks, $userTasks);
     
         if(isset($nextTask)){
-            return redirect()->route('user.task.watch',$nextTask->uid)->with('message','Your view has been counted! You have got '.$ptc->amount.'USD to your account balance');
+            return redirect()->route('user.task.watch',Crypt::encryptString($nextTask->id.'|'.auth()->user()->id))->with('message','Your view has been counted! You have got '.$ptc->amount.'USD to your account after 30 mint!');
         }
-        return redirect()->route('user.dashboard')->with('message','Your view has been counted! You have got '.$ptc->amount.'USD to your account balance');
+        return redirect()->route('user.dashboard')->with('message','Your view has been counted! You have got '.$ptc->amount.'USD to your account balance after 30 mint');
 
     }
 

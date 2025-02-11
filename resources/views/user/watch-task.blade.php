@@ -183,7 +183,7 @@
     </div>
     </center>
     <div id="inputcaptchahidden" class="mt-4 d-none">
-        <form  class="form-inline" action="{{route('user.task.confirm',$task->uid)}}" method="POST">
+        <form  class="form-inline" action="{{route('user.task.confirm',Crypt::encryptString($task->id.'|'.auth()->user()->id))}}" method="POST">
             @csrf
             @if($task->code == 'yes')
             <div class="form-group">

@@ -75,7 +75,7 @@ try{
 });  
            
 
-    Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and cron run successfully');
+    Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and referral cron run successfully');
     
 }
     catch (\Exception $ex) {
