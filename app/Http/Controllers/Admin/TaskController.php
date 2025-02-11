@@ -150,7 +150,7 @@ class TaskController extends Controller
     }
 
     public function taskVerfication(){
-        $tasks = TaskView::where('status','pending')->get();
+        $tasks = TaskView::whereIn('status',['pending','proccess'])->get();
         return view('admin.task-verify',get_defined_vars());
     }
 
