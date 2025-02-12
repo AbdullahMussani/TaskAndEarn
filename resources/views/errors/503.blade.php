@@ -5,14 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <title>Task & Earn</title>
-    <link rel="icon" type="image/png" href="https://taskandearn.s3.us-east-1.amazonaws.com/{{setting()['favicon'] ?? '' }}" sizes="32x32">
+    <!-- Font Awesome -->
     <link rel="apple-touch-icon" href="https://taskandearn.s3.us-east-1.amazonaws.com/{{setting()['favicon'] ?? '' }}">
+
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css" />
+    <!-- Google Fonts Roboto -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" />
     <!-- MDB -->
     <link rel="stylesheet" href="{{asset('front/mdb.min.css')}}" />
 </head>
 <body>
+  
   <!--Main Navigation-->
   <header>
     <!-- Intro settings -->
@@ -38,17 +41,43 @@
       <div class="mask" style="background-color: rgba(0, 0, 0, 0.7);">
         <div class="d-flex justify-content-center align-items-center h-100">
           <div class="text-white px-4" data-mdb-theme="dark">
-            <h1 class="mb-3">Coming Soon!</h1>
+          <div class="countdown" id="countdown" data-countdown-end="2024/09/13 12:00:00"></div>
+            <h3 id="" class="border border-light my-4 p-4">Under Maintenance</h3>
 
-            <!-- Time Counter -->
-            <h3 id="" class="border border-light my-4 p-4">Website Under Construction</h3>
-
-            <p>We're working hard to finish the development of this site.</p>
-
+            <p>We're currently performing maintenance. Please come back later.</p>
           </div>
         </div>
       </div>
     </div>
+    <!-- Background image -->
   </header>
+  <!--Main Navigation-->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  
+	<script>
+		// Set the countdown date
+		var countdownDate = new Date("2025-02-14T12:00:00").getTime();
+		
+		// Update the countdown every second
+		var x = setInterval(function() {
+			var now = new Date().getTime();
+			var distance = countdownDate - now;
+			
+			// Calculate the days, hours, minutes, and seconds
+			var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+			var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+			var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+			var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+			
+			// Display the countdown
+			document.getElementById("countdown").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+			
+			// If the countdown is over, redirect to the homepage
+			if (distance < 0) {
+				clearInterval(x);
+				window.location.href = "/";
+			}
+		}, 1000);
+	</script>
 </body>
 </html>
