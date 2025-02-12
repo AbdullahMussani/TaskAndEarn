@@ -48,7 +48,7 @@ The approval time for withdrawals is *48 working hours*.
 				<div class="col-12 col-lg-4">
 					<div class="features features--first">
 						<h3 class="features__title">Total Earning</h3>
-						<p class="features__text">{{number_format(Auth::user()->total_earning,6)}}</p>
+						<p class="features__text">{{number_format($totalEarning,4)}}</p>
 					</div>
 				</div>
 
@@ -62,7 +62,7 @@ The approval time for withdrawals is *48 working hours*.
 				<div class="col-12 col-lg-4">
 					<div class="features features--nephrite">
 						<h3 class="features__title">Total Withdraw</h3>
-						<p class="features__text">{{number_format($totalApp,2)}}</p>
+						<p class="features__text">{{number_format($totalWithdraw,2)}}</p>
 					</div>
 				</div>
 			</div>

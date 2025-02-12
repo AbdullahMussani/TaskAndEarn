@@ -12,6 +12,8 @@ use App\Models\Withdraw;
 use App\Models\PioneerForm;
 use App\Models\TaskView;
 use App\Models\Plan;
+use App\Models\ReffEarning;
+use App\Models\Transaction;
 use App\Models\Account;
 class WithdrawalController extends Controller
 {
@@ -26,9 +28,12 @@ class WithdrawalController extends Controller
 
         $jazzcash = Account::where('user_id',Auth::Id())->where('account_type','jazzcash')->first();
         $easypaisa = Account::where('user_id',Auth::Id())->where('account_type','easypaisa')->first();
-        $withdrawAmt = Withdraw::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
-        $withdrawFee = Withdraw::where('user_id',Auth::Id())->where('status','approved')->sum('charges');
-        $totalApp = $withdrawAmt + $withdrawFee;
+        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
+
+        $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
+        $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
+        $reffBonus = Transaction::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
+        $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
         return view('user.withdrawals',get_defined_vars());
     }
 
