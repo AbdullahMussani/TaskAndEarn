@@ -69,14 +69,17 @@ class InvestmentController extends Controller
     $investment->payment_method = $request->payment_method;
     $investment->trx = getTrx();
     $investment->invest_plan = $request->plan_id;
-    $investment->currency = $request->currency;
+    $investment->currency = 'USD';
     if($request->currency == "PKR"){
        $investment->rate = 270;
+
+       $amount = $request->amount/270;
     }
     else{
         $investment->rate = 1;
+        $amount = $request->amount;
     }
-    $investment->amount = $request->amount;
+    $investment->amount = $amount;
     $investment->trans_id = $request->trans_id;
 
     if($request->hasfile('attachment')){

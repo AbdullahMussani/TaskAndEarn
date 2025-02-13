@@ -238,7 +238,7 @@ $(document).ready(function() {
         var planId = $('#plan').val();
         if ($('#plan').val() == '5') {
         $('#display-amount').removeAttr('readonly');
-}
+    }
         $.ajax({
             type: 'GET',
             url: "{{route('user.plan.amount')}}",

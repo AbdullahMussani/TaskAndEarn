@@ -241,26 +241,13 @@ class UserController extends Controller
 
     public function testing(){
        
-           Transaction::where('remarks','upgrade_plan')->chunk(500, function ($transaction) {
-            foreach($transaction as $data){          
-            $transaction = new PurchaseCard();
-            $transaction->user_id = $data->user_id;
-            $transaction->payment_method = 'balance';
-            $transaction->trx = getTrx();
-            $string = $data->details;
-            $updatedString = str_replace("Upgrade plan to", "", $string);
-      
-            $plan = Plan::where('title',$updatedString)->first();
-            $transaction->plan_id = $plan->id;
-            $transaction->currency = 'USD';
-            $transaction->rate = 270;
-            $transaction->amount = $data->amount;
-            $transaction->status = 'approved';
-            $transaction->save();
-              
+        Task::where('social_media','youtube')->where('task_type','video')->chunk(500, function ($tasks) {
+            foreach($tasks as $data){          
+               $data->amount = 0.031;
+               $data->update();
             }
         });
-        dd('done');
+        dd(' amount done');
        $tasks = Task::where('social_media','youtube')->where('task_type','video')->where('status','active')->take('100')->get();
       foreach($tasks as $data){
         $task = Task::create([
