@@ -56,7 +56,7 @@
   
 	<script>
 		// Set the countdown date
-		var countdownDate = new Date("2025-02-14T12:00:00").getTime();
+		var countdownDate = new Date("2025-02-14T23:59:59").getTime();
 		
 		// Update the countdown every second
 		var x = setInterval(function() {
