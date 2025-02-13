@@ -105,6 +105,11 @@ class User extends Authenticatable
         return $this->hasMany(Withdraw::class);
     }
 
+    public function investPlan()
+    {
+        return $this->belongsTo('App\Models\InvestPlan', 'invest_plan');
+    }
+
    
 
 

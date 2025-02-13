@@ -9,8 +9,11 @@ use App\Models\Task;
 use Illuminate\Support\Facades\Hash;
 use App\Models\TaskView;
 use App\Models\Promo;
+use Carbon\Carbon;
 use App\Models\PioneerForm;
+use App\Models\PurchaseCard;
 use App\Models\Referral;
+use App\Models\Plan;
 use App\Models\Deposit;
 use App\Models\Transaction;
 use Spatie\Permission\Models\Role;
@@ -200,14 +203,61 @@ class UserController extends Controller
 
     }
 
+    public function manageCards(){
+       $cards = PurchaseCard::where('status','pending')->get();
+       return view('admin.cards',get_defined_vars());
+    }
+
+    public function cardApprove($id){
+        $card = PurchaseCard::find($id);
+        if($card->status == 'approved'){
+            return redirect()->back()->with('error','This Card Upgrade Request Already Approved!');
+        }
+        $user = user::find($card->user_id);
+        if($user->plan = $card->plan_id ){
+            return redirect()->back()->with('error','This user already on this paln!');
+        }
+        $card->action_by = Auth::user()->username;;
+        $card->action_date = Carbon::now();
+        $card->status = 'approved';
+        $card->update();
+
+        $user->plan = $card->plan_id;
+     
+        $user->update();
+        return redirect()->back()->with('message','Card Upgraded Successfully!');
+
+    }
+
+    public function cardReject(Request $request){
+        $card = PurchaseCard::find($request->id);
+
+        $card->action_by = Auth::user()->username;;
+        $card->action_date = Carbon::now();
+        $card->status = 'cancel';
+        $card->update();
+        return redirect()->back()->with('message','Card Request Cancel!');
+    }
+
     public function testing(){
        
-        Task::chunk(500, function ($tasks) {
-           
-            foreach($tasks as $data){
-                $uid = Str::uuid();
-                $data->uid = $uid;
-                $data->update();
+           Transaction::where('remarks','upgrade_plan')->chunk(500, function ($transaction) {
+            foreach($transaction as $data){          
+            $transaction = new PurchaseCard();
+            $transaction->user_id = $data->user_id;
+            $transaction->payment_method = 'balance';
+            $transaction->trx = getTrx();
+            $string = $data->details;
+            $updatedString = str_replace("Upgrade plan to", "", $string);
+      
+            $plan = Plan::where('title',$updatedString)->first();
+            $transaction->plan_id = $plan->id;
+            $transaction->currency = 'USD';
+            $transaction->rate = 270;
+            $transaction->amount = $data->amount;
+            $transaction->status = 'approved';
+            $transaction->save();
+              
             }
         });
         dd('done');

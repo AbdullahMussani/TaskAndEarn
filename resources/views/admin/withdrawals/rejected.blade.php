@@ -29,6 +29,7 @@
             <tr>
                 <th>#</th>
                 <th>Username</th>
+                <th>Method</th>
                 <th>Amount</th>
                 <th>Charges</th>
                 <th>Currency</th>
@@ -48,6 +49,7 @@
             <tr>
                 <td>{{$data->trx}}</td>
                 <td>{{$data->User->username ?? ''}}</td>
+                <td>{{$data->withdraw_method ?? 'N/A'}}</td>
                 <td>{{number_format($data->amount,4)}}</td>
                 <td>{{number_format($data->charges,4)}}</td>
                 <td>{{$data->currency}}</td>
@@ -55,7 +57,6 @@
                 <td>{{ str_replace('_', ' ', $data->accounts->bank_name ?? 'n/a') }}</td>
                 <td>{{$data->accounts->account_title ?? 'n/a'}}</td>
                 <td>{{$data->account_number}}</td>
-              
                 <td><span class="badge bg-danger">{{$data->status}}</span></td>
                 <td><button class="btn-info btn badge detailBtn"
                         data-admin_feedback="{{$data->admin_feedback}}"><i

@@ -19,7 +19,7 @@
 					<!-- section title -->
 					<div class="col-12">
 						<div class="section__title section__title--left section__title--page">
-							<h2 class="fw-bold">Upgrade to {{$plan->title}} Card</h2>
+							<h4 class="fw-bold text-white">Upgrade to {{$plan->title}} Card</h4>
 						</div>
 					</div>
 					<!-- end section title -->
@@ -37,6 +37,15 @@
 			<strong>Message!</strong> {{ Session::get('message') }}
 			</div>
 	@endif
+  @if (count($errors) > 0)
+        <div class="alert alert-danger mt-4 ">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
         <div class="row mt-4">
             <div class="col-md-6 mt-2">
                 <div class="card">
@@ -55,36 +64,66 @@
                         <h6 class="fw-bold">Videos Watch  <i class="fa fa-play px-2"></i> <small> {{$plan->watch_videos ?? ''}}</small></h6>
                         <h6 class="fw-bold">Income  <i class="fa fa-play px-2"></i> <small> {{$plan->income ?? ''}} PKR ≈ ${{number_format($plan->income/277,4)}}</small></h6>
                         
-                        <form action="{{route('user.purchase.plan',$plan->id)}}" method="post" id="formRegister">
+                        <form action="{{route('user.purchase.plan',$plan->id)}}" method="post" id="formRegister" enctype="multipart/form-data">
                             @csrf
-                            <div class="form-group mb-2">
+                            <div class="form-group mb-3">
                                 <label class="form-label text-white" for="">Payment Method</label>
                                  <select name="payment_method" class="form__select text-danger" id="payment-method" required>
                                  <option selected="" disabled="" value="">Choose...</option>
                                  <option value="deposit">Deposit Balance</option>
                                  <option value="balance">Earning Balance</option>
+                                 <option value="bank-transfer">Bank Transfer</option>
+                                 <option value="usdt-wallet">USDT Wallet</option>
                                  </select>
                             </div>
+                            <div class="text-success" id="bank-details" style="display:none;">
+                                <p>Bank Name: Habib Metro Politen</p>
+                                <p>Account Title: Task Media Management </p>
+                                <p>Account Number: 6983129319714149394</p>
+                                <p>IBAN: PK88MPBL9831737140149394</p>
+                                </div>
                             <div id="depositBalance" style="display:none;">
-                            <p class="text-danger"> <strong >Available Balance:</strong>  {{Auth::user()->total_deposits ?? '0'}}</p>
+                            <p class="text-danger"> <strong >Available Balance:</strong>  ${{Auth::user()->total_deposits ?? '0'}}</p>
                             </div>
-                                
+                            <div   class="text-success"  id="usdt-wallet-details" style="display:none;">
+                                <p>USDT Wallet Address: TE7Am7swdEnBUr9H1TFLfAfskbYZwkwKuM</p>
+                                </div>
                             <div id="reffBalance" style="display:none;">
-                                <p class="text-danger"> <strong >Available Balance:</strong> {{Auth::user()->balance ?? '0'}}</p>
+                                <p class="text-danger"> <strong >Available Balance:</strong> ${{Auth::user()->balance ?? '0'}}</p>
+                            </div>
+                          
+                            <div class="form-group mb-3">
+                                <label class="form-label text-white" for="">Payout amount:</label>
+                                <input type="text" id="amount" name="amount" class="form__input" readonly value="">
+                            </div>
+                            <div id="attachment" style="display:none;">
+                            <div class="form-group mb-2">
+                            <label class="form-label text-white" for="">Currency <span class="text-danger">*</span></label>
+                            <select name="currency"  class="form__select text-success" id="currency" >
+                                <option value="USD">USD</option>
+                                <option value="PKR">PKR</option>
+                              
+                            </select>
                             </div>
 
-                            <div class="form-group mb-2">
-                                <label class="form-label text-white" for="">Payout amount:</label>
-                                <input type="text" id="amount" class="form__input" readonly value="{{number_format($plan->amount,4)}}">
+                            <div class="form-group mb-3">
+                                <label class="form-label text-white" for="">Transaction Id <span class="text-danger">*</span></label>
+                                <input type="text" name="trans_id" id="" class="form__input"  value="">
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label text-white" for="">Attachment <span class="text-danger">*</span></label>
+                                <input type="file" name="attachment" id="" class="form__input" >
+                            </div>
                             </div>
                             @if($plan->title == 'gold' || $plan->title == 'platinum' || $plan->title == 'diamond')
-                            <div class="form-group mb-2">
+                            <div class="form-group mb-3">
                                 <label class="form-label text-white" for="">Promo Code <span class="text-danger">( If Available )</span></label>
                                 <input type="text" id="" class="form__input"  name="promo_code" placeholder="Enter Promo Code">
                             </div>
                             @endif
 
-                            <div class="form-group mb-2">
+                            <div class="form-group mb-2 mt-4">
                                 <button id="btn-submit" class="btn btn-success">Upgrade Now</button>
                             </div>
                         </form>
@@ -99,14 +138,54 @@
 @section('js')
 <script>
       $(document).ready(function() {
-        $('#payment-method').on('change', function() {
-          var selectedMethod = $(this).val();
+        $('#amount').val({{$plan->amount}});
+        $('#payment-method,#currency').on('change', function() {
+          var amount = {{$plan->amount}};
+          var currency = $('#currency').val();
+          var selectedMethod = $('#payment-method').val();
+          var pkrAmount = amount * 270;
+       
           if (selectedMethod === 'deposit') {
             $('#depositBalance').show();
             $('#reffBalance').hide();
-          } else if (selectedMethod === 'balance') {
+            $('#bank-details').hide();
+            $('#usdt-wallet-details').hide();
+            $('#amount').val(amount);
+            $('#attachment').hide();
+          } 
+          else if (selectedMethod === 'bank-transfer' && currency == 'USD') {
+            $('#depositBalance').hide();
+            $('#reffBalance').hide();
+            $('#bank-details').show();
+            $('#usdt-wallet-details').hide();
+            $('#amount').val(amount);
+            $('#attachment').show();
+          }
+          else if (selectedMethod === 'bank-transfer' && currency == 'PKR') {
+            $('#depositBalance').hide();
+            $('#reffBalance').hide();
+            $('#bank-details').show();
+            $('#usdt-wallet-details').hide();
+            $('#amount').val(pkrAmount);
+            $('#attachment').show();
+          }
+          else if (selectedMethod === 'usdt-wallet') {
+            $('#depositBalance').hide();
+            $('#reffBalance').hide();
+            $('#bank-details').hide();
+            $('#usdt-wallet-details').show();
+            $('#amount').val(amount);
+            $('#attachment').show();
+          }
+
+          
+          else if (selectedMethod === 'balance') {
             $('#depositBalance').hide();
             $('#reffBalance').show();
+            $('#bank-details').hide();
+            $('#usdt-wallet-details').hide();
+            $('#amount').val(amount);
+            $('#attachment').hide();
           }
         });
       });

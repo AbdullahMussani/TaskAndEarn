@@ -27,9 +27,19 @@
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><i class="fa-solid fa-sack-dollar"></i></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Manage Deposits</span></span></div>
                   </a></div>
                   @endcan
+                  @can('admin_browse_investment')
+                  <div class="nav-item-wrapper"><a class="nav-link label-1" href="{{route('admin.pending.investments')}}" role="button" data-bs-toggle="" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-icon"><i class="fa-solid fa-sack-dollar"></i></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Manage Investments</span></span></div>
+                  </a></div>
+                  @endcan
                   @can('admin_browse_withdrawals')
                   <div class="nav-item-wrapper"><a class="nav-link label-1" href="{{route('admin.withdraw')}}" role="button" data-bs-toggle="" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="fas fa-comment-dollar"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Manage Withdrawals</span></span></div>
+                  </a></div>
+                  @endcan
+                  @can('admin_browse_cards')
+                  <div class="nav-item-wrapper"><a class="nav-link label-1" href="{{route('admin.manage.cards')}}" role="button" data-bs-toggle="" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="fas fa-comment-dollar"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Manage Cards</span></span></div>
                   </a></div>
                   @endcan
                   @can('admin_browse_task_verfication')

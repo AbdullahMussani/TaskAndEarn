@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Task;
 use App\Models\Withdraw;
 use App\Models\PioneerForm;
+use App\Models\PurchaseCard;
 use App\Models\Plan;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Referral;
@@ -311,7 +312,23 @@ class UserController extends Controller
     }
 
     public function purchasePlan(Request $request,$id){
-    
+         if($request->payment_method == "bank-transfer" || $request->payment_method == "usdt-wallet" )
+         {
+            $request->validate([
+                'amount' => 'required|numeric|min:1|max:100000000',
+                'currency' => ['required', 'string', 'max:255'],
+                'payment_method' => ['required', 'string', 'max:255'],
+                'trans_id' => ['required', 'string', 'max:255'],
+                'attachment' => 'image|mimes:jpeg,png,jpg|max:2048',
+            ]);
+         }
+         else{
+            $request->validate([
+                'amount' => 'required|numeric|min:1|max:100000000',
+                'payment_method' => ['required', 'string', 'max:255'],
+            ]);
+         }
+      
         $plan = Plan::find($id);
         $user = User::find(Auth::Id());
         if($user->plan == $plan->id){
@@ -338,7 +355,7 @@ class UserController extends Controller
                         }
                         $user->total_deposits -= $amount;
                     }
-                    else{
+                    else if($request->payment_method == 'balance'){
                         if($amount > $user->balance){
                             return redirect()->back()->with('error','Your Balance amount is not enough to purchase this card.');
                         }
@@ -363,12 +380,14 @@ class UserController extends Controller
                             return redirect()->back()->with('error','Your deposit amount is not enough to purchase this card.');
                         }
                         $user->total_deposits -= $amount;
+                        $user->plan = $plan->id;
                     }
-                    else{
+                    else if($request->payment_method == 'balance'){
                         if($amount > $user->balance){
                             return redirect()->back()->with('error','Your Balance amount is not enough to purchase this card.');
                         }
                         $user->balance -= $amount;
+                        $user->plan = $plan->id;
                     }
                     $promoUse = new PromoUse();
                     $promoUse->user_id = $user->id;
@@ -400,31 +419,61 @@ class UserController extends Controller
                     return redirect()->back()->with('error','Your deposit amount is not enough to purchase this card.');
                 }
                 $user->total_deposits -= $amount;
+                $user->plan = $plan->id;
             }
-            else{
+            else if($request->payment_method == 'balance'){
                 if($amount > $user->balance){
                     return redirect()->back()->with('error','Your Balance amount is not enough to purchase this card.');
                 }
                 $user->balance -= $amount;
+                $user->plan = $plan->id;
             }
         }
        
-        $user->plan = $plan->id;
-        $user->update();
+       
+        
 
-        $transaction = new Transaction();
+        $transaction = new PurchaseCard();
         $transaction->user_id = $user->id;
-        $transaction->amount = $amount;
-        $transaction->charge = 0;
-        $transaction->post_balance -= $amount;
-        $transaction->trx_type = '-';
-        $transaction->details = 'Upgrade plan to'. $plan->title;
+        $transaction->payment_method = $request->payment_method;
         $transaction->trx = getTrx();
-        $transaction->remarks = 'upgrade_plan';
-        $transaction->save();
+        $transaction->plan_id = $plan->id;
+        $transaction->currency = $request->currency;
+        if($request->currency == "PKR"){
+           $transaction->rate = 270;
+        }
+        else{
+            $transaction->rate = 1;
+        }
+        $transaction->amount = $amount;
+        $transaction->trans_id = $request->trans_id;
+        if($request->hasfile('attachment')){
+            $string = mt_rand(300000, 400000);
+            $image = $request->file('attachment');
+            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+            $img = Image::make($image);
+            $filePath = 'uploads/deposits/'. $name;
+            Storage::disk('s3')->put($filePath, file_get_contents($image));
+            $transaction->attachment = 'uploads/deposits/'.$name;
+            $transaction->save();
+        }
 
+        if($request->payment_method == 'balance' ||$request->payment_method == 'deposit' ){
+            $transaction->status = 'approved';
+            $transaction->save();
+            $user->update();
+                   
         Session::flash('message', 'Congratulation! Your account upgrade to Level'.$plan->id); 
         return redirect()->route('user.dashboard')->with('message','Congratulation! Your account upgrade to Level'.$plan->id);
+        }
+        else{
+            $transaction->save();
+            $user->update();
+                   
+        Session::flash('message', 'Your request for plan upgrade successfully created. After approvel your account upgrade!'); 
+        return redirect()->route('user.dashboard')->with('message','Your request for plan upgrade successfully created. After approvel your account upgrade!');
+        }
+
 
     }
 

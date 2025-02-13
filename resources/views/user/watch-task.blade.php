@@ -154,19 +154,21 @@
         <div class="progress-bar rounded-3 bg-danger" role="progressbar" id="myBar">0%</div>
     </div>
     <div class="active row">
-       
-        
         <div class="form-group mt-3">
         <a type="button" id="loading" class="btn btn-danger text-white btn-md disabled" > Task Duration {{$duration ?? ''}}S </a>
-
         </div>
     </div>
 <center>
     <div class="mt-4">
   @if($task->task_type == 'video' || $task->task_type == 'reel' && $task->social_media == 'youtube')
   <center>
-<div id="player">
-</div>
+  <a class="button-82-pushable watchbtn text-uppercase card_run" href="https://www.youtube.com/watch?v={{$task->link}}"  target="_blank">
+  <span class="button-82-shadow"></span>
+  <span class="button-82-edge"></span>
+  <span class="button-82-front text">
+  Click Here & Complete Your Task
+  </span>
+  </a>
 </center>
 
   @else

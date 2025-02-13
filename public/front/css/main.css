@@ -52,7 +52,7 @@ Primary use:	Aurora HTML Template
 /*==============================
 	Fonts
 ==============================*/
-@import url("https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap");
 /*==============================
 	Common styles
 ==============================*/
@@ -65,8 +65,8 @@ body {
   height: 100%;
 }
 body {
-  font-family: 'Mulish', sans-serif;
-  font-weight: 400;
+  font-family: 'Merriweather', serif;
+  font-size: 16px;
   background-color: #141a2a;
   -webkit-font-smoothing: antialiased;
 }

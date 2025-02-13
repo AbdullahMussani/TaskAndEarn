@@ -12,6 +12,7 @@ use App\Models\Withdraw;
 use App\Models\PioneerForm;
 use App\Models\TaskView;
 use App\Models\Plan;
+use App\Models\InvestPlan;
 use App\Models\ReffEarning;
 use App\Models\Transaction;
 use App\Models\Account;
@@ -42,6 +43,7 @@ class WithdrawalController extends Controller
        
         $request->validate([
             'amount' => 'required|numeric|min:1|max:10000',
+            'withdraw_method' => ['required', 'string', 'max:255'],
             'account_type' => ['required', 'string', 'max:255'],
         ]);
 
@@ -64,30 +66,56 @@ class WithdrawalController extends Controller
         $totalWithdraw = $totalAmt + $totalCharges;
         $totalAmt = $totalWithdraw + $request->amount;
         $userPlan = Plan::find($user->plan);
+        $userInvestPlan = InvestPlan::find($user->invest_plan);
         $threeX = $userPlan->amount * 3; 
 
-        if($user->plan == 0){
-            return redirect()->back()->with('error','Please First Upgrade Your Plan. Thanks!');
+        if($request->withdraw_method == 'task-earning'){
+            if($user->plan == 0){
+                return redirect()->back()->with('error','Please First Upgrade Your Plan. Thanks!');
+            }
+    
+           
+            $tasks = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->count();
+             
+            if ($tasks < $user->userPlan->watch_videos) {
+                return redirect()->back()->with('error','Please first complete your given task.');
+            }
+            if($request->amount > Auth::user()->balance ){
+                return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
+            }
+    
+            if($request->amount < 5 ){
+                return redirect()->back()->with('error','Minimum withdraw limit is $5!');
+            }
+            
+            if($totalAmt > $threeX ){
+                return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
+            }
+            $user->balance -= $request->amount;
         }
+        else{
+            if($user->invest_plan == 0){
+                return redirect()->back()->with('error','Please First Upgrade Your Investment Plan. Thanks!');
+            }
 
+            if($request->amount < 25 ){
+                return redirect()->back()->with('error','Minimum withdraw limit for investment is $25!');
+            }
+
+            if($request->withdraw_method == 'profit-balance'){
+                if($request->amount > Auth::user()->profit ){
+                    return redirect()->back()->with('error','Your Available Profit Balance is not enough for this transaction.');
+                }
+            }
+
+            if($request->withdraw_method == 'level-income'){
+                if($request->amount > Auth::user()->level_income ){
+                    return redirect()->back()->with('error','Your Available Level Income Balance is not enough for this transaction.');
+                }
+            }
+
+        }
        
-        $tasks = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->count();
-         
-        if ($tasks < $user->userPlan->watch_videos) {
-            return redirect()->back()->with('error','Please first complete your given task.');
-        }
-        if($request->amount > Auth::user()->balance ){
-            return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
-        }
-
-        if($request->amount < 5 ){
-            return redirect()->back()->with('error','Minimum withdraw limit is $5!');
-        }
-        
-        if($totalAmt > $threeX ){
-            return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
-
-        }
         
         $checkAccount = Account::find($request->account_type);
         if(!isset($checkAccount)){
@@ -98,6 +126,7 @@ class WithdrawalController extends Controller
 
         $withdrawal = new Withdraw();
         $withdrawal->user_id = Auth::Id();
+        $withdrawal->withdraw_method = $request->withdraw_method;
         $withdrawal->amount = $remaining;
         $withdrawal->charges = $charges;
         $withdrawal->currency = 'usdt';
@@ -107,9 +136,9 @@ class WithdrawalController extends Controller
         $withdrawal->trx = getTrx();
         $withdrawal->save();
 
-        $user->balance -= $request->amount;
+       
         $user->update();
-        return redirect()->route('user.balance')->with('message','Withdraw Request Submited');
+        return redirect()->route('user.withdrawals')->with('message','Withdraw Request Submited');
 
 
     }

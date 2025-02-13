@@ -20,7 +20,8 @@
 					<!-- section title -->
 					<div class="col-12">
 						<div class="section__title section__title--left section__title--page">
-							<h1>Withdrawals</h1>
+					
+              <h4 class="text-white">Withdrawals</h4>
 						</div>
 					</div>
 					<!-- end section title -->
@@ -47,22 +48,22 @@ The approval time for withdrawals is *48 working hours*.
 			<div class="row">
 				<div class="col-12 col-lg-4">
 					<div class="features features--first">
-						<h3 class="features__title">Total Earning</h3>
-						<p class="features__text">{{number_format($totalEarning,4)}}</p>
+						<h3 class="features__title">Task Balance</h3>
+						<p class="features__text">{{number_format(Auth::user()->balance,4)}}</p>
 					</div>
 				</div>
 
 				<div class="col-12 col-lg-4">
 					<div class="features features--yellow">
-						<h3 class="features__title">Available Balance</h3>
-						<p class="features__text">{{number_format(Auth::user()->balance,6)}}</p>
+						<h3 class="features__title">Profit Balance</h3>
+						<p class="features__text">{{number_format(Auth::user()->profit,2)}}</p>
 					</div>
 				</div>
 
 				<div class="col-12 col-lg-4">
 					<div class="features features--nephrite">
-						<h3 class="features__title">Total Withdraw</h3>
-						<p class="features__text">{{number_format($totalWithdraw,2)}}</p>
+						<h3 class="features__title">Level Income</h3>
+						<p class="features__text">{{number_format(Auth::user()->level_income,2)}}</p>
 					</div>
 				</div>
 			</div>
@@ -79,6 +80,7 @@ The approval time for withdrawals is *48 working hours*.
         <thead>
             <tr>
                 <th>#</th>
+                <th>Method</th>
                 <th>Amount</th>
                 <th>Charges</th>
                 <th>Currency</th>
@@ -95,6 +97,7 @@ The approval time for withdrawals is *48 working hours*.
             @foreach($withdrawals as $data)
             <tr>
                 <td>{{$data->trx}}</td>
+                <td>{{$data->withdraw_method ?? 'N/A'}}</td>
                 <td>{{number_format($data->amount,4)}}</td>
                 <td>{{number_format($data->charges,4)}}</td>
                 <td>{{$data->currency}}</td>
@@ -142,9 +145,20 @@ The approval time for withdrawals is *48 working hours*.
 					<h4 class="modal__title">Withdraw Balance</h4>
           <form action="{{route('user.withdraw.request')}}" method="post" >
             @csrf
+
+            <div class="form-group">
+            <label class="form-label text-white" for="">Withdraw Method</label>
+						<select name="withdraw_method"  class="form__select text-danger" id="withdraw-method" required>
+						<option selected="" disabled="" value="">Choose...</option>
+            <option value="task-earning">Task Earning Balance</option>
+            <option value="profit-balance">Profit Balance</option>
+            <option value="level-income">Level Income</option>
+						</select>
+            </div>
+
 				    <div class="form-group">
                 <label class="form-label text-white" for="">Available Balance</label>
-                <input type="text" class="form__input" readonly value="{{number_format(Auth::user()->balance,2)}}">
+                <input type="text" id="balance" class="form__input" readonly value="">
             </div>
 
             <div class="form-group">
@@ -205,6 +219,26 @@ The approval time for withdrawals is *48 working hours*.
 @endsection
 
 @section('js')
+<script>
+      $(document).ready(function() {
+        $('#withdraw-method').on('change', function() {
+          var taskBalance = {{Auth::user()->balance }};
+          var profitBalance = {{Auth::user()->profit }};
+          var levelIncome = {{ Auth::user()->level_income }};
+          var selectedMethod = $('#withdraw-method').val();
+          if (selectedMethod === 'task-earning') {
+            $('#balance').val(taskBalance);
+          } 
+          else if (selectedMethod === 'profit-balance') {
+            $('#balance').val(profitBalance);
+          }
+          else if (selectedMethod === 'level-income') {
+            $('#balance').val(levelIncome);
+          }
+         
+        });
+      });
+    </script>
 <script>
   $(document).ready(function() {
   $('#payment-method').on('change', function() {

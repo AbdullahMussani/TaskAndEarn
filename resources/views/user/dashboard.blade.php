@@ -65,12 +65,79 @@
 		   @endif
 		   <div class="btn-group mt-4 mb-0">
 			@can('user_browse_deposits')
-		   <a class="btn btn-success" href="{{route('user.deposits')}}"> <i class="fa-solid fa-landmark"></i> Deposits</a>
+		   <a class="btn btn-success" href="{{route('user.cards')}}"> <i class="fa-solid fa-landmark"></i> Purchase Card</a>
 		    @endcan  
+			@can('user_browse_investment')
+			<a class="btn btn-warning" href="{{route('user.investment')}}"><i class="fa-solid fa-dollar"></i> Invest Now</a>
+			@endcan
 			@can('user_browse_withdrawals')
 		   <a class="btn btn-danger" href="{{route('user.withdrawals')}}"><i class="fa-solid fa-wallet"></i> Withdrawals</a>
 		   @endcan 
+
 		   </div>
+		     
+			  <!-- section 4  -->
+			  <h6 class="text-warning mt-3">Investment Earnings</h6>
+			  <div class="row ">
+			 
+				<!-- col-1 -->
+				<div class="col-12 col-xl-6">
+					<div class="card card-custom text-white accordion__card">
+						<div class="card-body">
+							<div class="d-flex justify-content-sm-between justify-content-flex-start align-items-sm-center align-items-start flex-sm-row flex-column flex-wrap">
+								<div class="mb-4 mb-sm-0">
+									<div class="text-success">
+							        <span class=" font-size-h3">$ <span id=""></span>{{ number_format(Auth::user()->total_investment,2 ?? '0.00')}} <i class="fa-solid fa-arrow-up"></i></span>
+									</div>
+									<div class="font-size-sm">Total Investment</div>
+								</div>
+								<div class="d-flex align-items-center">
+								<div class="mb-4 mb-md-0">
+									<div class="text-inverse-white text-success">
+										<span class="fs-h3"><span id=""></span>{{Auth::user()->investPlan->name ?? ''}} </span></span>
+									</div>
+									<div class=" fs-sm">
+										Investment Plan                     
+									</div>
+								</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- col-2 -->
+				<div class="col-12 col-xl-6 mt-xl-0">
+					<div class="card card-custom text-white accordion__card">
+						<div class="card-body">
+
+							<div class="d-flex flex-column flex-md-row justify-content-between">
+
+								<div class="mb-4 mb-md-0">
+									<div class="text-inverse-white text-success">
+										<span class=" fs-h3"> <span id="">{{number_format(Auth::user()->profit,2)}}</span></span></span>
+									</div>
+									<div class=" fs-sm">
+										Profit                 
+									</div>
+								</div>
+
+								<div>
+									<div class="text-inverse-white text-success">
+										<span class=" font-size-h3">$ <span id="">{{number_format(Auth::user()->level_income,2)}}</span></span>
+									</div>
+									<div class=" font-size-sm">
+										Level Income                    
+									</div>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<h6 class="text-warning mt-3">Tasks Earnings</h6>
 			<div class="row">
 				<!-- col-1 -->
 				<div class="col-12 col-xl-6">
@@ -79,16 +146,16 @@
 							<div class="d-flex justify-content-sm-between justify-content-flex-start align-items-sm-center align-items-start flex-sm-row flex-column flex-wrap">
 								<div class="mb-4 mb-sm-0">
 									<div class="text-danger">
-							        <span class="font-weight-bolder font-size-h3">$ {{ number_format(Auth::user()->balance ?? '0.00',4)}} <i class="fa-solid fa-arrow-down"></i></span>
+							        <span class="font-size-h3">$ {{ number_format(Auth::user()->balance ?? '0.00',4)}} <i class="fa-solid fa-arrow-down"></i></span>
 									</div>
 									<div class="font-weight-bold  font-size-sm">Balance</div>
 								</div>
 								<div class="d-flex align-items-center">
 								<div class="mb-4 mb-md-0">
 									<div class="text-inverse-white text-success">
-										<span class="fw-bolder fs-h3">$ <span id="total-earning"></span> <i class="fa-solid fa-arrow-up"></i></span></span>
+										<span class="fs-h3">$ <span id="total-earning"></span> <i class="fa-solid fa-arrow-up"></i></span></span>
 									</div>
-									<div class="fw-bold fs-sm">
+									<div class=" fs-sm">
 										Total Earning                     
 									</div>
 								</div>
@@ -106,18 +173,18 @@
 
 								<div class="mb-4 mb-md-0">
 									<div class="text-inverse-white text-success">
-										<span class="fw-bolder fs-h3">$ <span id="total-deposit"></span> <i class="fa-solid fa-arrow-up"></i></span></span>
+										<span class="fs-h3">$ <span id="total-deposit"></span> <i class="fa-solid fa-arrow-up"></i></span></span>
 									</div>
-									<div class="fw-bold fs-sm">
+									<div class="fs-sm">
 									   Total Deposits                   
 									</div>
 								</div>
 
 								<div>
 									<div class="text-inverse-white text-danger">
-										<span class="font-weight-bolder font-size-h3">$ <span id="total-withdraw"></span> <i class="fa-solid fa-arrow-down"></i></span>
+										<span class="font-size-h3">$ <span id="total-withdraw"></span> <i class="fa-solid fa-arrow-down"></i></span>
 									</div>
-									<div class="font-weight-bold font-size-sm">
+									<div class="font-size-sm">
 										 Total Withdrawal                   
 									</div>
 								</div>
@@ -138,16 +205,16 @@
 							<div class="d-flex justify-content-sm-between justify-content-flex-start align-items-sm-center align-items-start flex-sm-row flex-column flex-wrap">
 								<div class="mb-4 mb-sm-0">
 									<div class="text-success">
-							        <span class="font-weight-bolder font-size-h3">$ <span id="totalTaskEarning"></span> <i class="fa-solid fa-arrow-up"></i></span>
+							        <span class="font-size-h3">$ <span id="totalTaskEarning"></span> <i class="fa-solid fa-arrow-up"></i></span>
 									</div>
-									<div class="font-weight-bold  font-size-sm">Total Task Earning</div>
+									<div class="font-size-sm">Total Task Earning</div>
 								</div>
 								<div class="d-flex align-items-center">
 								<div class="mb-4 mb-md-0">
 									<div class="text-inverse-white text-success">
-										<span class="fw-bolder fs-h3">$ <span id="todayTaskEarning"></span> <i class="fa-solid fa-arrow-up"></i></span></span>
+										<span class="fs-h3">$ <span id="todayTaskEarning"></span> <i class="fa-solid fa-arrow-up"></i></span></span>
 									</div>
-									<div class="fw-bold fs-sm">
+									<div class=" fs-sm">
 										Today Task Earning                     
 									</div>
 								</div>
@@ -165,18 +232,18 @@
 
 								<div class="mb-4 mb-md-0">
 									<div class="text-inverse-white text-success">
-										<span class="fw-bolder fs-h3"> <span id="lvl1Reff"></span></span></span>
+										<span class="fs-h3"> <span id="lvl1Reff"></span></span></span>
 									</div>
-									<div class="fw-bold fs-sm">
+									<div class="fs-sm">
 										Lvl1 Referrals                 
 									</div>
 								</div>
 
 								<div>
 									<div class="text-inverse-white">
-										<span class="font-weight-bolder font-size-h3">$ <span id="reff-earning"></span></span>
+										<span class=" font-size-h3">$ <span id="reff-earning"></span></span>
 									</div>
-									<div class="font-weight-bold font-size-sm">
+									<div class="font-size-sm">
 										Reff Earning                    
 									</div>
 								</div>
@@ -195,7 +262,7 @@
 						<!--begin::Header-->
 						<div class="card-body">
 							<div class="d-flex align-items-center">
-								<span class="svg-icon svg-icon-2x svg-icon-info mr-4 text-white">
+								<span class="svg-icon svg-icon-2x svg-icon-info mr-4 text-success">
 									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
 										<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
 											<rect x="0" y="0" width="24" height="24"></rect>
@@ -206,17 +273,17 @@
 										</g>
 									</svg>
 								</span>
-								<div class="font-size-h5 font-weight-bolder"> Statistics</div>
+								<div class="font-size-h5 "> Statistics</div>
 							</div>
 
 							<div class="row mt-8">
 								<div class="col-7">
 									<span class="card-title font-weight-bolder text-dark-75 font-size-h4 mb-0 mt-6 d-block" id="totalViews"></span>
-									<span class="font-weight-bold   font-size-sm">Total views</span>
+									<span class=" font-size-sm">Total views</span>
 								</div>
 								<div class="col-5">
-									<span class="card-title font-weight-bolder text-dark-75 font-size-h4 mb-0 mt-6 d-block" id="todayViews"></span>
-									<span class="font-weight-bold  font-size-sm">Today</span>
+									<span class="card-titletext-dark-75 font-size-h4 mb-0 mt-6 d-block" id="todayViews"></span>
+									<span class="  font-size-sm">Today</span>
 								</div>
 							</div>
 						</div>
@@ -228,12 +295,12 @@
 						<div class="card-body d-flex flex-column justify-content-between">
 							<div>
 								<div class="mb-8">
-									<h5 class="card-label font-weight-bolder">Account level <span class="text-success fw-bold">({{ Auth::user()->userPlan->title ?? ''}})</span></h5>
+									<h5 class="card-label ">Card <span class="text-success fw-bold">({{ Auth::user()->userPlan->title ?? ''}})</span></h5>
 								
 								</div>
 
 								<div class="d-flex align-items-center justify-content-between mb-3">
-									<div class="fw-bold fs-lg">{{$plan->id ?? '0'}} level</div>
+									<div class=" fs-lg">{{$plan->id ?? '0'}} level</div>
 									
 							        <div>
 										@if(Auth::user()->plan == 0)
@@ -257,6 +324,8 @@
 					</div>
 				</div>
 			</div>
+
+		
 		
 
 			<!-- leaderboard -->

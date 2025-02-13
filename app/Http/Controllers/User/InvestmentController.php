@@ -1,0 +1,104 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Task;
+use App\Models\Withdraw;
+use Carbon\Carbon;
+use App\Models\Deposit;
+use App\Models\TaskView;
+use App\Models\Plan;
+use App\Models\Investment;
+use App\Models\InvestPlan;
+use App\Models\Account;
+use Image;
+use Illuminate\Support\Facades\Storage;
+class InvestmentController extends Controller
+{
+
+    public function __construct()
+    {
+        $this->middleware(['permission:user_browse_investment']);
+    }
+  public function index(){
+       $investPlans = InvestPlan::get();
+       $investments = Investment::where('user_id',Auth::Id())->get();
+       return view('user.investment',get_defined_vars());
+  }
+
+  public function addInvestment(Request $request){
+    
+        $request->validate([
+            'amount' => 'required|numeric|min:1|max:100000000',
+            'plan_id' => ['required', 'string', 'max:255'],
+            'payment_method' => ['required', 'string', 'max:255'],
+            'trans_id' => ['required', 'string', 'max:255'],
+            'attachment' => 'image|mimes:jpeg,png,jpg|max:2048',
+        ]);
+
+    if(Auth::user()->status == 'blocked'){
+        return redirect()->back()->with('error','You Account is blocked!');
+    }
+
+    if(Auth::user()->invest_plan ==  $request->plan_id){
+        return redirect()->back()->with('error', 'You are already on this plan.');
+
+    }
+
+    if($request->plan_id < Auth::user()->invest_plan   ){
+        return redirect()->back()->with('error', 'You cannot upgrade to a plan that is not higher than your current plan.');
+
+    }
+
+    if(Investment::where('user_id', Auth::Id())->where('created_at', '>', \Carbon\Carbon::now()->subMinutes(5))->count()) {
+        return redirect()->back()->with('error', 'You can make only 1 Investment every 5 mints. please wait 5 mints to make new Investment');
+    }
+
+    $checkTrans = Investment::where('trans_id',$request->trans_id)->first();
+    if(isset($checkTrans)){
+        return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
+
+    }
+
+    $investment = new Investment();
+    $investment->user_id = Auth::Id();
+    $investment->payment_method = $request->payment_method;
+    $investment->trx = getTrx();
+    $investment->invest_plan = $request->plan_id;
+    $investment->currency = $request->currency;
+    if($request->currency == "PKR"){
+       $investment->rate = 270;
+    }
+    else{
+        $investment->rate = 1;
+    }
+    $investment->amount = $request->amount;
+    $investment->trans_id = $request->trans_id;
+
+    if($request->hasfile('attachment')){
+        $string = mt_rand(300000, 400000);
+        $image = $request->file('attachment');
+        $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+        $img = Image::make($image);
+        $filePath = 'uploads/deposits/'. $name;
+        Storage::disk('s3')->put($filePath, file_get_contents($image));
+        $investment->attachment = 'uploads/deposits/'.$name;
+        $investment->save();
+    }
+
+    return redirect()->route('user.investment')->with('message','Investment Plan Purchase Successfully.Thanks!');
+}
+
+
+  public function getPlanAmount(Request $request)
+{
+    $planId = $request->input('plan_id');
+    $plan = InvestPlan::find($planId);
+    return response()->json(['amount' => $plan->amount]);
+}
+
+}

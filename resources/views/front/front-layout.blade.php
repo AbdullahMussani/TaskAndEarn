@@ -11,6 +11,7 @@
 	<link rel="stylesheet" href="{{asset('front/css/main.css')}}">
 	<link rel="stylesheet" href="{{asset('front/css/style.css')}}">
 	<link rel="stylesheet" href="{{asset('front/css/flag-icon.css')}}">
+	<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" href="{{ asset('admin/assets/css/toastr.min.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('admin/assets/css/ext-component-toastr.css')}}">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -24,8 +25,7 @@
 	<meta name="author" content="Task And Earn">
     <title>@yield('title') - {{ setting()['title_name'] ?? ''  }}</title>
     @yield("css")
-	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4974153424799304"
-     crossorigin="anonymous"></script>
+	
 </head>
 
 <body>
@@ -72,9 +72,7 @@
                         <li>
 								<a href="{{route('user.dashboard')}}">Dashboard</a>
 							</li>
-							<li>
-								<a href="{{route('user.cards')}}">Cards</a>
-							</li>
+							
                      
 							<li>
 								<a href="{{route('user.referrals')}}">Referrals</a>
@@ -229,7 +227,6 @@
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
 	<script src="{{asset('front/js/bootstrap.bundle.min.js')}}"></script>
 	<script src="{{asset('front/js/smooth-scrollbar.js')}}"></script>
-	<script src="{{asset('front/js/blueimp-gallery.min.js')}}"></script>
 	<script src="{{asset('front/js/splide.min.js')}}"></script>
 	<script src="{{asset('front/js/slimselect.min.js')}}"></script>
 	<script src="{{asset('front/js/chart.js')}}"></script>

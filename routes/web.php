@@ -51,7 +51,7 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
 
     Route::get('/referrals','UserController@referrals')->name('referrals');
 
-    Route::get('/cards','UserController@cards')->name('cards');
+    Route::get('/purchase-card','UserController@cards')->name('cards');
     Route::get('/card/{plan}/upgrade', 'UserController@purchase')->name('plans.upgrade');
     Route::get('/upgrade-card/{plan}','UserController@upgradePlan')->name('upgrade.plan');
     Route::post('/purchase-card/{id}','UserController@purchasePlan')->name('purchase.plan');
@@ -64,6 +64,12 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
 
     Route::get('/deposits','DepositController@index')->name('deposits');
     Route::post('/deposit/add-new','DepositController@addDeposit')->name('add.deposit');
+
+    Route::get('/invest-now','InvestmentController@index')->name('investment');
+    Route::post('/investment/add-new','InvestmentController@addInvestment')->name('add.investment');
+
+    Route::get('/get-plan-amount', 'InvestmentController@getPlanAmount')->name('plan.amount');
+
 
     Route::get('/withdrawals','WithdrawalController@index')->name('withdrawals');
     Route::post('/withdraw-request','WithdrawalController@withdrawRequest')->name('withdraw.request');
@@ -82,6 +88,10 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/users','UserController@users')->name('users');
     Route::get('/edit/role/{id}','UserController@editRole')->name('edit.role');
     Route::post('/update/role/{id}','UserController@updateRole')->name('update.role');
+
+    Route::get('/manage-cards','UserController@manageCards')->name('manage.cards');
+    Route::get('/card/approve/{id}','UserController@cardApprove')->name('card.approve');
+    Route::post('/card/reject','UserController@cardReject')->name('card.reject');
 
     Route::get('/users/ajax','UserController@usersAjax')->name('users.ajax');
     Route::post('/change-password','UserController@changePassword')->name('change.password');
@@ -115,7 +125,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/task/delete/{id}','TaskController@delete')->name('task.delete');
     Route::get('/task/ativate/{id}','TaskController@activate')->name('task.activate');
     Route::get('/task/disable/{id}','TaskController@disable')->name('task.disable');
-
+   
+    // user Deposits
     Route::get('/manage-deposits','DepositController@pendingDeposits')->name('pending.deposits');
     Route::get('/approved-deposits','DepositController@approvedDeposits')->name('approved.deposits');
     Route::get('/rejected-deposits','DepositController@rejectedDeposits')->name('rejected.deposits');
@@ -124,7 +135,16 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::post('/deposit/reject','DepositController@depositReject')->name('deposit.reject');
     Route::post('/deposit/update/{id}','DepositController@depositUpdate')->name('deposit.update');
 
+    // Manage Users Investment
+    Route::get('/manage-investment','InvestmentController@pendingInvestments')->name('pending.investments');
+    Route::get('/approved-investment','InvestmentController@approvedInvestments')->name('approved.investments');
+    Route::get('/rejected-investment','InvestmentController@rejectedInvestments')->name('rejected.investments');
 
+    Route::get('/investment/approve/{id}','InvestmentController@investApprove')->name('invest.approve');
+    Route::post('/investment/reject','InvestmentController@investReject')->name('invest.reject');
+    Route::post('/investment/update/{id}','InvestmentController@investUpdate')->name('invest.update');
+
+    // Manage Users Withdrawals
     Route::get('/withdrawals','WithdrawController@index')->name('withdraw');
     Route::get('/withdrawals/approved','WithdrawController@approvedWithdraw')->name('withdraw.approved');
     Route::get('/withdrawals/rejected','WithdrawController@rejectedWithdraw')->name('withdraw.rejected');

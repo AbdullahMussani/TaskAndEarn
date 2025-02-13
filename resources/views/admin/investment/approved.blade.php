@@ -1,0 +1,173 @@
+@extends('layouts.admin')
+@section('title','Approved Investments')
+@section('content')
+<div class="content">
+<nav class="mb-3" aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+    <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
+    <li class="breadcrumb-item active">Approved Investments</li>
+    </ol>
+</nav>
+<div class="mb-9">
+<div class="row g-3 mb-4">
+<div class="col-auto">
+    <h2 class="mb-0">Approved Investments</h2>
+</div>
+</div>
+<div class="btn-group">
+    <a href="{{route('admin.pending.investments')}}" class="btn btn-primary">Pending</a>
+    <a href="{{route('admin.approved.investments')}}" class="btn btn-success">Approved</a>
+    <a href="{{route('admin.rejected.investments')}}" class="btn btn-danger">Rejected</a>
+</div>
+
+<div class="card mt-2">
+    <div class="card-body">
+        <div class="table-responsive">
+        <table class="table datatable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Username</th>
+                <th>Plan</th>
+                <th>Amount</th>
+                <th>Currency</th>
+                <th>Rate</th>
+                <th>Payment Method</th>
+                <th>Transaction Id</th>
+                <th>Status</th>
+                <th>Attachment</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($deposits as $data)
+            <tr>
+                <td>{{$data->trx}}</td>
+                <td>{{$data->user->username}}</td>
+                <td>{{$data->investPlan->name}}</td>
+                <td>{{number_format($data->amount,2)}}</td>
+                <td>{{$data->currency ?? ''}}</td>
+                <td>{{$data->rate ?? ''}}</td>
+                <td>{{$data->payment_method ?? ''}}</td>
+                <td>{{$data->trans_id ?? ''}}</td>
+               
+                @if($data->status == 'pending')
+                <td><span class="badge bg-primary">Pending</span></td>
+                @elseif($data->status == 'cancel')
+                <td><span class="badge bg-danger">Cancel</span></td>
+                @elseif($data->status == 'approved')
+                <td><span class="badge bg-success">Approved</span></td>
+                @else
+                  <td><span class="badge bg-warning">{{$data->status}}</span></td>
+                @endif
+              
+                @if(isset($data->attachment))
+                <td><a target="_blank" href="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}"><img width="80" height="80" src="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}" alt=""></a></td>
+                @else 
+                <td>N/A</td>
+                @endif
+                <td><span class="badge bg-primary">{{$data->invest_type}}</span></td>
+                <td>{{$data->created_at}}</td>
+                <td>
+                    <div class="btn-group">
+                        <a href="{{route('admin.deposit.approve',$data->id)}}" onclick="confirmation(event)"  class="btn btn-success"><i class="fa-solid fa-check-circle"></i> Approved</a>
+                        <a class="btn btn-outline-danger btn-sm rejectBtn" data-id="{{$data->id}}" data-username="{{$data->user->username}}"  data-amount="{{number_format($data->amount,2)}}"   data-action="{{route('admin.deposit.reject')}}" > <i class="fas fa-ban"></i> Reject</a>
+                    </div>
+                </td>
+            </tr>
+             @endforeach
+           
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+</div>
+
+
+
+<!-- Rejected Model -->
+<div class="modal fade" id="rejectedModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Reject Deposit Confirmation</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <form action="" method="post">
+       @csrf
+        <input type="hidden" name="id" id="depositId">
+      <p>@lang('Are you sure to') <span class="font-weight-bold">@lang('reject')</span> $<span class="font-weight-bold withdraw-amount text-success"></span> @lang('Deposit of') <span class="font-weight-bold deposit-user"></span>?</p>
+
+      <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Reason for Rejection')</label>
+            <textarea name="admin_feedback" required id="message" placeholder="Reason for Rejection" class="form-control" rows="5"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
+      <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- CSV Download Model -->
+<div class="modal fade" id="downloadCsv" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Download CSV</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <form action="{{route('admin.withdrawal.download')}}" method="POST">
+       @csrf
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="">From</label>
+                    <input type="date" class="form-control" name="from" required>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="">To</label>
+                    <input type="date" class="form-control" name="to" required>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="">Status</label>
+            <select name="status" id="" required class="form-select">
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="cancel">Rejected</option>
+                <option value="paid">Paid</option>
+            </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
+      <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+@endsection
+@section('js')
+<script>
+    "use strict";
+    $('.rejectBtn').on('click', function () {
+            var modal = $('#rejectedModal');
+            modal.find('form').attr('action', $(this).data('action'));
+            $('#depositId').val($(this).data('id'));
+            modal.find('.withdraw-amount').text($(this).data('amount'));
+            modal.find('.deposit-user').text($(this).data('username'));
+            modal.modal('show');
+        });
+    </script>
+
+@endsection

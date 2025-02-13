@@ -20,7 +20,8 @@
 					<!-- section title -->
 					<div class="col-12">
 						<div class="section__title section__title--left section__title--page">
-							<h1>Referrals </h1>
+						
+                            <h4 class="text-white">Referrals</h4>
 						</div>
 					</div>
 					<!-- end section title -->
