@@ -37,22 +37,22 @@
 			<div class="row">
 				<div class="col-12 col-lg-4">
 					<div class="features features--first">
-						<h3 class="features__title">Available Balance</h3>
+						<h3 class="features__title">Total Investment</h3>
 						<p class="features__text">{{number_format($investments->sum('amount'),2)}}</p>
 					</div>
 				</div>
 
 				<div class="col-12 col-lg-4">
 					<div class="features features--yellow">
-						<h3 class="features__title">Total Invest</h3>
-						<p class="features__text"></p>
+						<h3 class="features__title">Approved Investment</h3>
+						<p class="features__text">{{number_format($approvedInvest,2)}}</p>
 					</div>
 				</div>
 
 				<div class="col-12 col-lg-4">
 					<div class="features features--nephrite">
-						<h3 class="features__title">Current Plan</h3>
-						<p class="features__text"></p>
+						<h3 class="features__title">Invest Plan</h3>
+						<p class="features__text">{{Auth::user()->investPlan->name ?? 'n/a'}}</p>
 					</div>
 				</div>
 			</div>
