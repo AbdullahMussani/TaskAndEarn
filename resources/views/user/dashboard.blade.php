@@ -64,7 +64,7 @@
 		</div>
 		   @endif
 		   <div class="btn-group mt-4 mb-0">
-			@can('user_browse_deposits')
+			@can('user_browse_cards')
 		   <a class="btn btn-success" href="{{route('user.cards')}}"> <i class="fa-solid fa-landmark"></i> Purchase Card</a>
 		    @endcan  
 			@can('user_browse_investment')
@@ -73,7 +73,6 @@
 			@can('user_browse_withdrawals')
 		   <a class="btn btn-danger" href="{{route('user.withdrawals')}}"><i class="fa-solid fa-wallet"></i> Withdrawals</a>
 		   @endcan 
-
 		   </div>
 		     
 			  <!-- section 4  -->
