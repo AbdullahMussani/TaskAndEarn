@@ -45,8 +45,8 @@ class InvestmentController extends Controller
     if(Auth::user()->status == 'blocked'){
         return redirect()->back()->with('error','You Account is blocked!');
     }
-
-    if(Auth::user()->invest_plan ==  $request->plan_id){
+  
+    if($request->plan_id < 5 && Auth::user()->invest_plan ==  $request->plan_id){
         return redirect()->back()->with('error', 'You are already on this plan.');
 
     }
