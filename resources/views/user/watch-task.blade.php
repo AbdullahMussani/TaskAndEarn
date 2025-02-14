@@ -185,7 +185,7 @@
     </div>
     </center>
     <div id="inputcaptchahidden" class="mt-4 d-none">
-        <form  class="form-inline" action="{{route('user.task.confirm',Crypt::encryptString($task->id.'|'.auth()->user()->id))}}" method="POST">
+        <form  class="confirm-form" action="{{route('user.task.confirm',Crypt::encryptString($task->id.'|'.auth()->user()->id))}}" method="POST">
             @csrf
             @if($task->code == 'yes')
             <div class="form-group">
@@ -207,9 +207,9 @@
 
                 @endif
                 <input type="hidden" value="{{$task->id}}" name="taskId" >
-               
-            <button type="submit" class="btn btn-success mt-3">@lang('Confirm Earn')</button>
-        </form>
+          
+            <div class="confirmbtn"></div>
+          </form>
        
         </div>
 
@@ -223,7 +223,13 @@
 @endsection
 
 @section('js')
-
+<script>
+var button = $("<button>").text("Confirm Earn")
+          .attr("type", "submit")
+          .addClass("btn btn-success")
+          .attr("id", "confirm-earn-button");
+  $(".confirmbtn").append(button);
+</script>
 <script>
 let player;
 let allowPause = false;

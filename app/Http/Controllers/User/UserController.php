@@ -24,6 +24,7 @@ use Spatie\Permission\Models\Permission;
 use Validator;
 use Illuminate\Support\Facades\Hash;
 use Carbon\Carbon;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules;
 use Cohensive\OEmbed\Facades\OEmbed;
 use Cohensive\OEmbed\Embed;
@@ -166,6 +167,7 @@ class UserController extends Controller
     }
 
     public function watchTask($hash){
+    
         $decrypted = Crypt::decryptString($hash);
         $dcdata  = explode('|', $decrypted);
 
@@ -175,7 +177,7 @@ class UserController extends Controller
             $notify[] = ['error',"Opps! You are not aligable for this link"];
             return redirect()->route('user.dashboard')->with($notify);
         }
-
+       
         if(Auth::user()->status == 'blocked'){
             return redirect()->back()->with('error','You Account is blocked!');
         }
