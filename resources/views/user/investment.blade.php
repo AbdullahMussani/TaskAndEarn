@@ -240,7 +240,7 @@ $(document).ready(function() {
         $('#display-amount').removeAttr('readonly');
         }
         else{
-          $('#display-amount').attr('readonly');
+          $('#display-amount').attr('readonly', 'readonly');
         }
         $.ajax({
             type: 'GET',
