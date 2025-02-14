@@ -93,7 +93,7 @@
 								<div class="d-flex align-items-center">
 								<div class="mb-4 mb-md-0">
 									<div class="text-inverse-white text-success">
-										<span class="fs-h3"><span id=""></span>{{Auth::user()->investPlan->name ?? ''}} </span></span>
+										<span class="fs-h3"><span id=""></span>{{Auth::user()->investPlan->name ?? 'N/A'}} </span></span>
 									</div>
 									<div class=" fs-sm">
 										Investment Plan                     
