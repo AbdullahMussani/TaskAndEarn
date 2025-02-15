@@ -72,6 +72,15 @@ The approval time for withdrawals is *48 working hours*.
 	<!-- end features -->
 
     <div class="container">
+    @if (count($errors) > 0)
+        <div class="alert alert-danger ">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <button   type="button" data-bs-toggle="modal" class="btn btn-success" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button>
     <div class="card mt-2">
     <div class="card-body">

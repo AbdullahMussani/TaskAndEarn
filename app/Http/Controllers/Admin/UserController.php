@@ -240,7 +240,29 @@ class UserController extends Controller
     }
 
     public function testing(){
-       
+        $cards = PurchaseCard::whereIn('payment_method',['usdt-wallet','bank-transfer'])->get();
+        foreach($cards as $data){
+        $deposit = new Deposit();
+        $deposit->user_id = $data->user_id;
+        $deposit->payment_method = $data->payment_method;
+        $deposit->trx = getTrx();
+        $deposit->currency = $data->currency;
+        if($data->currency == "PKR"){
+           $deposit->rate = 270;
+        }
+        else{
+            $deposit->rate = 1;
+        }
+        $deposit->amount = $data->amount;
+        $deposit->trans_id = $data->trans_id;
+        $deposit->attachment = $data->attachment;
+        $deposit->save();
+
+        $data->delete();        
+        }
+
+        dd('done');
+
         Task::where('social_media','youtube')->where('task_type','video')->chunk(500, function ($tasks) {
             foreach($tasks as $data){          
                $data->amount = 0.031;

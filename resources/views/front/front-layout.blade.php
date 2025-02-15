@@ -77,6 +77,9 @@
 							<li>
 								<a href="{{route('user.referrals')}}">Referrals</a>
 							</li>
+							<li>
+								<a href="{{route('user.cards')}}">Cards</a>
+							</li>
                             <li>
 								<a href="{{route('user.profile')}}">Profile</a>
 							</li>
@@ -100,8 +103,8 @@
 						</ul>
 						<!-- end navigation -->
 
-						<!-- wallet -->
-            @if(isset(Auth::user()->id))
+				
+        @if(isset(Auth::user()->id))
         <ul class="navbar-nav navbar-nav-icons bg-dark flex-row">
             <li class="nav-item dropdown"><a class="nav-link lh-1 pe-0" id="navbarDropdownUser" href="#!" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-haspopup="true" aria-expanded="false">
                 <div class="avatar avatar-l ">

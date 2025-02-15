@@ -162,13 +162,8 @@
     <div class="mt-4">
   @if($task->task_type == 'video' || $task->task_type == 'reel' && $task->social_media == 'youtube')
   <center>
-  <a class="button-82-pushable watchbtn text-uppercase card_run" href="https://www.youtube.com/watch?v={{$task->link}}"  target="_blank">
-  <span class="button-82-shadow"></span>
-  <span class="button-82-edge"></span>
-  <span class="button-82-front text">
-  Click Here & Complete Your Task
-  </span>
-  </a>
+  <div id="player">
+  </div>
 </center>
 
   @else

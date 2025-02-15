@@ -1,6 +1,6 @@
 
 @extends('front.front-layout')
-@section('title','Deposits')
+@section('title','Card Deposits')
 @section('content')
 <section class="section section--first">
 		<!-- section head -->
@@ -11,7 +11,7 @@
 					<div class="col-12">
 						<ul class="breadcrumbs">
 							<li class="breadcrumbs__item"><a href="{{route('user.dashboard')}}">Dashboard</a></li>
-							<li class="breadcrumbs__item breadcrumbs__item--active">Deposits</li>
+							<li class="breadcrumbs__item breadcrumbs__item--active">Card Deposits</li>
 						</ul>
 					</div>
 					<!-- end breadcrumb -->
@@ -19,7 +19,7 @@
 					<!-- section title -->
 					<div class="col-12">
 						<div class="section__title section__title--left section__title--page">
-							<h1>Deposits</h1>
+							<h1>Card Deposits</h1>
 						</div>
 					</div>
 					<!-- end section title -->
@@ -70,7 +70,7 @@
             </ul>
         </div>
     @endif
-    <button   type="button" data-bs-toggle="modal" class="btn btn-success" data-bs-target="#modal-wallet"><i class="fa-solid fa-plus"></i> Add Deposit</button>
+    <button   type="button" data-bs-toggle="modal" class="btn btn-success" data-bs-target="#modal-wallet"><i class="fa-solid fa-plus"></i> Add Card Deposit</button>
     <div class="card mt-2">
     <div class="card-body">
         <div class="table-responsive">
@@ -136,7 +136,7 @@
 				<div class="modal__content">
 					<button class="modal__close" type="button" data-bs-dismiss="modal" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.41,12l6.3-6.29a1,1,0,1,0-1.42-1.42L12,10.59,5.71,4.29A1,1,0,0,0,4.29,5.71L10.59,12l-6.3,6.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l6.29,6.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z"/></svg></button>
 
-					<h4 class="modal__title">Add Deposit</h4>
+					<h4 class="modal__title">Add Card Deposit</h4>
           <form action="{{route('user.add.deposit')}}" method="post" enctype="multipart/form-data">
             @csrf
 

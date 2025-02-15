@@ -62,8 +62,8 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
 
     Route::post('/pioneer-achiver/store','UserController@pioneerAchiver')->name('pioneer.achiver');
 
-    Route::get('/deposits','DepositController@index')->name('deposits');
-    Route::post('/deposit/add-new','DepositController@addDeposit')->name('add.deposit');
+    Route::get('/card-deposits','DepositController@index')->name('deposits');
+    Route::post('/card-deposit/add-new','DepositController@addDeposit')->name('add.deposit');
 
     Route::get('/invest-now','InvestmentController@index')->name('investment');
     Route::post('/investment/add-new','InvestmentController@addInvestment')->name('add.investment');

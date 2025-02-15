@@ -40,20 +40,22 @@ class WithdrawalController extends Controller
 
 
     public function withdrawRequest(Request $request){
-       
         $request->validate([
             'amount' => 'required|numeric|min:1|max:10000',
             'withdraw_method' => ['required', 'string', 'max:255'],
             'account_type' => ['required', 'string', 'max:255'],
         ]);
 
-      
-
         $today = Carbon::now()->dayOfWeek;
         if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY) {
             return redirect()->back()->with('error','Withdrawals are not allowed on weekends.');
         } 
 
+        $countReferrals = User::where('referral_id',Auth::Id())->where('status','active')->count();
+         if($countReferrals < 5){
+            return redirect()->back()->with('error','Please first register 5 referrals in your first downline!');
+
+         }
         if(Auth::user()->status == 'blocked'){
             return redirect()->back()->with('error','You Account is blocked!');
         }
@@ -76,7 +78,6 @@ class WithdrawalController extends Controller
                 return redirect()->back()->with('error','Please First Upgrade Your Plan. Thanks!');
             }
     
-           
             $tasks = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->count();
              
             if ($tasks < $user->userPlan->watch_videos) {
@@ -108,12 +109,14 @@ class WithdrawalController extends Controller
                 if($request->amount > Auth::user()->profit ){
                     return redirect()->back()->with('error','Your Available Profit Balance is not enough for this transaction.');
                 }
+                $user->profit -= $request->amount;
             }
 
             if($request->withdraw_method == 'level-income'){
                 if($request->amount > Auth::user()->level_income ){
                     return redirect()->back()->with('error','Your Available Level Income Balance is not enough for this transaction.');
                 }
+                $user->level_income -= $request->amount;
             }
 
         }
@@ -137,8 +140,6 @@ class WithdrawalController extends Controller
         $withdrawal->account_number = $checkAccount->account_number;
         $withdrawal->trx = getTrx();
         $withdrawal->save();
-
-       
         $user->update();
         return redirect()->route('user.withdrawals')->with('message','Withdraw Request Submited');
 

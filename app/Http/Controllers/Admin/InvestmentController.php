@@ -57,7 +57,6 @@ class InvestmentController extends Controller
             $amount = round($investment->amount,2); 
         }
 
-
         $user->total_investment += $amount;
         $user->invest_plan = $investment->invest_plan;
         $user->update();
