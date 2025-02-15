@@ -93,10 +93,10 @@
 				<div class="col-12 col-md-10 offset-md-1 col-lg-6 offset-lg-0 align-self-center">
 					<div class="section__title section__title--grid-right  text-center">
 						<h2 class="animated wow fadeInUp animate-charcter" data-wow-duration="1s" data-wow-delay=".5s">Invite more users & <span>earn more income</span></h2>
-						<h6 class="text-white">Refer 5 friends to Task & Earn and get rewarded with $1!</h6>
+						<h6 class="text-white">Refer 15 friends to Task & Earn and get rewarded with $1!</h6>
 						<h6 class="text-white">Share the opportunity with your network and start earning today!</h6>
 						<ul class="text-white">
-						<li class="d-flex align-items-center "><p class="fw-bold"><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Referral reward of $1 for every 5 successful referrals.</p></li>
+						<li class="d-flex align-items-center "><p class="fw-bold"><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Referral reward of $1 for every 15 successful referrals.</p></li>
 							<li class="d-flex align-items-center "><p class="fw-bold"><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Referrals must sign up and complete tasks to qualify</p></li>
 							<li class="d-flex align-items-center "><p class="fw-bold"><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Reward will be credited to your account within 24 hours</p></li>
 						</ul>
@@ -255,9 +255,14 @@
                     <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
 					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
 					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+
                 </div>
                 <div class="carousel-inner">
-                    <div class="carousel-item active">
+				<div class="carousel-item active">
+                    <img src="{{asset('front/images/offers/reward.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                    </div>
+                    <div class="carousel-item">
                     <img src="{{asset('front/images/offers/promo1.jpg')}}" class="d-block w-100 h-100" alt="offer">
                     </div>
                     <div class="carousel-item">
