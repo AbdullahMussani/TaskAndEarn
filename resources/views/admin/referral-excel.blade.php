@@ -13,7 +13,7 @@
          
            <tr>
            <td>{{$loop->iteration}}</td>
-           <td>{{$user->name}}</td>
+           <td>{{$user->username}}</td>
            <td>{{$user->referral_count ?? ''}}</td>
            <td>{{$user->withdrawals->whereIn('status',['approved','paid'])->sum('amount') ?? ''}}</td>
            </tr>
