@@ -1,78 +1,40 @@
-@extends('front.front-layout')
+@extends('layouts.user')
 @section('title','Withdrawals')
 @section('content')
 
-<!-- leaderboard -->
-<section class="section section--first">
-		<!-- section head -->
-		<div class="section__head">
-			<div class="container">
-				<div class="row">
-					<!-- breadcrumb -->
-					<div class="col-12">
-						<ul class="breadcrumbs">
-							<li class="breadcrumbs__item"><a href="{{route('user.dashboard')}}">Dashboard</a></li>
-							<li class="breadcrumbs__item breadcrumbs__item--active">Withdrawals</li>
-						</ul>
-					</div>
-					<!-- end breadcrumb -->
-
-					<!-- section title -->
-					<div class="col-12">
-						<div class="section__title section__title--left section__title--page">
-					
-              <h4 class="text-white">Withdrawals</h4>
-						</div>
-					</div>
-					<!-- end section title -->
-				</div>
-			</div>
-
-			<!-- bg animation -->
-			<div id="canvas2" class="section__canvas"></div>
-			<!-- end bg animation -->
-		</div>
-		<!-- end section head -->
-
-
-        <!-- features -->
-	<section class="section">
-		<div class="container">
-      <p class="text-warning">پیارے صارفین،  
-تکلیف کے لیے معذرت خواہ ہیں۔ ہفتہ اور اتوار کو کمپنی بند ہوتی ہے، اس لیے ان دنوں میں *ویڈراولز  کی سہولت موجود نہیں ہوتی۔ آپ پیر سے جمعہ کے درمیان **ویڈراول* اپلائی کر سکتے ہیں۔  
-ویڈراول کی منظوری کا وقت *48 ورکنگ گھنٹے* ہے</p>
-<p class="text-warning">
-We apologize for the inconvenience. The company remains closed on *Saturday and Sunday, so **withdrawals* are not available on these days. You can apply for *withdrawals* from *Monday to Friday*.  
-The approval time for withdrawals is *48 working hours*.
-</p>
-			<div class="row">
-				<div class="col-12 col-lg-4">
-					<div class="features features--first">
-						<h3 class="features__title">Task Balance</h3>
-						<p class="features__text">{{number_format(Auth::user()->balance,4)}}</p>
-					</div>
-				</div>
-
-				<div class="col-12 col-lg-4">
-					<div class="features features--yellow">
-						<h3 class="features__title">Profit Balance</h3>
-						<p class="features__text">{{number_format(Auth::user()->profit,2)}}</p>
-					</div>
-				</div>
-
-				<div class="col-12 col-lg-4">
-					<div class="features features--nephrite">
-						<h3 class="features__title">Level Income</h3>
-						<p class="features__text">{{number_format(Auth::user()->level_income,2)}}</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- end features -->
-
-    <div class="container">
-    @if (count($errors) > 0)
+<div class="main-section">
+    <div class="tf-container">
+      <div class="section-title d-flex justify-content-between align-items-center mt-16">
+      <a href="javascript:void(0);" class="icon back-btn"><i class="icon-back"></i></a>  
+      <h3>Withdrawals</h3>
+      </div>
+      <div class="row">
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Tasks Balance</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format(Auth::user()->balance,2)}} </h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Profit Balance</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format(Auth::user()->profit,2)}}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Level Income</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format(Auth::user()->level_income,2)}}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @if (count($errors) > 0)
         <div class="alert alert-danger ">
             <ul>
                 @foreach ($errors->all() as $error)
@@ -80,9 +42,22 @@ The approval time for withdrawals is *48 working hours*.
                 @endforeach
             </ul>
         </div>
-    @endif
-    <button   type="button" data-bs-toggle="modal" class="btn btn-success" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button>
-    <div class="card mt-2">
+         @endif
+
+         
+        @if ($today == Carbon\Carbon::SATURDAY ) 
+        <h4 class="text-danger mt-16">پیارے صارفین،  
+        تکلیف کے لیے معذرت خواہ ہیں۔ ہفتہ اور اتوار کو کمپنی بند ہوتی ہے، اس لیے ان دنوں میں *ویڈراولز  کی سہولت موجود نہیں ہوتی۔ آپ پیر سے جمعہ کے درمیان **ویڈراول* اپلائی کر سکتے ہیں۔  
+        ویڈراول کی منظوری کا وقت *48 ورکنگ گھنٹے* ہے</h4>
+        <h6 class="text-danger mt-4">
+        We apologize for the inconvenience. The company remains closed on *Saturday and Sunday, so **withdrawals* are not available on these days. You can apply for *withdrawals* from *Monday to Friday*.  
+        The approval time for withdrawals is *48 working hours*. 
+       </h6>
+        @else
+        <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button>
+
+        @endif
+    <div class="card mt-16">
     <div class="card-body">
         <div class="table-responsive">
         <table class="table text-white datatable">
@@ -132,59 +107,59 @@ The approval time for withdrawals is *48 working hours*.
                 <td>{{$data->created_at}}</td>
             </tr>
             @endforeach
-           
             </tbody>
         </table>
         </div>
     </div>
 </div>
-    </div>
-        </section>
-	<!-- end leaderboard -->
 
+
+      </div>
+  </div>
 
     <!-- model -->
      <!-- wallet modal -->
 	<div class="modal modal--auto fade" id="modal-wallet" tabindex="-1" aria-labelledby="modal-wallet" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered">
-			<div class="modal-content">
-				<div class="modal__content">
-					<button class="modal__close" type="button" data-bs-dismiss="modal" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.41,12l6.3-6.29a1,1,0,1,0-1.42-1.42L12,10.59,5.71,4.29A1,1,0,0,0,4.29,5.71L10.59,12l-6.3,6.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l6.29,6.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z"/></svg></button>
-
-					<h4 class="modal__title">Withdraw Balance</h4>
+  <div class="modal-dialog" role="document">
+            <div class="modal-content p-16">
+                <div class="modal-header justify-content-center">
+                    <h4 class="modal-title fw-6">Withdraw Balance</h4>
+                </div>
+            <div class="modal-body">
           <form action="{{route('user.withdraw.request')}}" method="post" >
             @csrf
 
-            <div class="form-group">
-            <label class="form-label text-white" for="">Withdraw Method</label>
-						<select name="withdraw_method"  class="form__select text-danger" id="withdraw-method" required>
+            <fieldset class="mt-20 input-fill">
+            <label class="form-label" for="">Withdraw Method</label>
+						<select name="withdraw_method"  class="form-select" id="withdraw-method" required>
 						<option selected="" disabled="" value="">Choose...</option>
             <option value="task-earning">Task Earning Balance</option>
             <option value="profit-balance">Profit Balance</option>
             <option value="level-income">Level Income</option>
 						</select>
             </div>
+            </fieldset>
 
-				    <div class="form-group">
-                <label class="form-label text-white" for="">Available Balance</label>
-                <input type="text" id="balance" class="form__input" readonly value="">
-            </div>
+            <fieldset class="mt-20 input-fill">
+                <label class="form-label" for="">Available Balance</label>
+                <input type="text" id="balance" class="form-control" readonly value="">
+              </fieldset>
 
-            <div class="form-group">
+              <fieldset class="mt-20 input-fill">
               <label class="form-label text-white" for="">Amount</label>
-              <input type="text" class="form__input" placeholder="Enter Amount" value="" name="amount" required>
+              <input type="text" class="form-control" placeholder="Enter Amount" value="" name="amount" required>
               <small class="text-danger">NOTE! 0.5% fee deducted on every transaction.</small>
-            </div>
+              </fieldset>
 
-					 <div class="form-group">
-            <label class="form-label text-white" for="">Payment Method</label>
-						<select name="account_type"  class="form__select text-danger" id="payment-method" required>
+              <fieldset class="mt-20 input-fill">
+            <label class="form-label " for="">Payment Method</label>
+						<select name="account_type"  class="form-select text-danger" id="payment-method" required>
 						<option selected="" disabled="" value="">Choose...</option>
             @foreach($paymentMethods as $data)
 							<option value="{{$data->id}}">{{ucfirst($data->account_type)}}</option>
             @endforeach
 						</select>
-            </div>
+            </fieldset>
             <div class="table-responsive">
             <table class="table table-dark mt-3" id="payment-method-details">
               <thead class="thead-dark">
@@ -198,32 +173,38 @@ The approval time for withdrawals is *48 working hours*.
               </tbody>
             </table>
             </div>
-              <div class="form-group mt-3" >
-                <button type="submit" class="btn btn-primary ">Submit </button>
-                <a class="btn btn-danger" href="{{route('user.profile')}}">Add New Payment Method </a>
-              </div>
-              </form>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- end wallet modal -->
+              
+            
+                   <div class="d-flex gap-16 mt-20">
+                    <div class="btn-group">
+                    <button type="button" class="tf-btn danger" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="tf-btn primary">Save</button>
+                    </div>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
 
 
-	<!-- detail Model -->
-<div class="modal fade " id="detailModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Remarks</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
+
+	<!-- remarks Model -->
+
+  <div class="modal fade " id="detailModal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content p-16">
+            <div class="modal-header justify-content-center">
+              <h4 class="modal-title fw-6">Remarks</h4>
+             </div>
+        <div class="modal-body">
         <p class="text-body-tertiary lh-lg mb-0"><div class="feedback"></div> </p>
       </div>
-      <div class="modal-footer"><button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+      <div class="d-flex gap-16 mt-20">
+        <button type="button" class="tf-btn secondary" data-bs-dismiss="modal">Close</button>
     </div>
-  </div>
+</div>
+</div>
 </div>
 @endsection
 

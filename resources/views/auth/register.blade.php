@@ -1,74 +1,81 @@
 @extends('auth.auth-layout')
-@section('title','Register')
+@section('title','Signup')
+@section('header','Signup')
 @section('content')
-
-<!-- page wrap -->
-<div class="section section--content">
-		<div class="section__content">
-            <form class="form form--content" id="formRegister" method="POST" action="{{ route('register') }}">
-            @csrf
-		
-				<div class="form__logo-wrap">
-					<a href="/" class="form__logo">
-						<img src="https://taskandearn.s3.us-east-1.amazonaws.com/{{setting()['logo'] ?? '' }}" alt="logo">
-					</a>
-					<span class="form__tagline"></span>
-				</div>
-
-				<div class="form__group">
-					<input type="text" class="form__input" name="referral_id" @if(isset($request->ref)) readonly value="{{ $request->ref }}" @endif  placeholder="Enter Referral ID">
+<div class="app-content style-3 pb-32 signUp-area">
+        <div class="tf-container">
+		<form class="mt-24" id="formRegister" method="POST" action="{{ route('register') }}">
+		@csrf
+                <p class="body-6 text-black-5">Give creadential to create your account</p>
+                <fieldset class="input-icon mt-20">
+                    <span class="icon icon-user"></span>
+					<input type="text" class="form-control" name="referral_id" @if(isset($request->ref)) readonly value="{{ $request->ref }}" @endif  placeholder="Enter Referral ID">
                     <x-input-error :messages="$errors->get('referral_id')" class="mt-2" />
-				</div>
-
-				<!-- <div class="form__group">
-					<input type="text" class="form__input" id="name" name="name" :value="old('name')"   placeholder="Name">
+                </fieldset>
+				<!-- <fieldset class="input-icon mt-16">
+                    <span class="icon icon-user"></span>
+					<input type="text" class="form-control" id="name" name="name" :value="old('name')"   placeholder="Name">
                     <x-input-error :messages="$errors->get('name')" class="mt-2" />
-				</div>
-
-				<div class="form__group">
-					<input type="email" class="form__input" id="email" name="email" :value="old('email')"   placeholder="Email">
+					
+                </fieldset>
+                <fieldset class="input-icon mt-16">
+                    <span class="icon icon-mail"></span>
+					<input type="email" class="form-control" id="email" name="email" :value="old('email')"   placeholder="Email">
                     <x-input-error :messages="$errors->get('email')" class="mt-2" />
-				</div>
+                 
+                </fieldset>
+                <fieldset class="mt-16 input-icon">
+                    <div class="box-view-hide">
+                        <span class="icon icon-lock"></span>
+						<input type="password" class="form-control password-field" id="password"  name="password"  placeholder="Password">
+						<x-input-error :messages="$errors->get('password')" class="mt-2" />
+                        <div class="show-pass">
+                            <span class="icon-pass icon-view"></span>
+                            <span class="icon-pass icon-hide"></span>
+                        </div>
+                    </div>
+                </fieldset>
+				<fieldset class="mt-16 input-icon">
+                    <div class="box-view-hide">
+                        <span class="icon icon-lock"></span>
+						<input type="password" class="form-control password-field" id="confirm-password"  name="password_confirmation"  placeholder="Confirm Password">
+						<x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
 
-				<div class="form__group">
-					<input type="password" class="form__input" id="password"  name="password"  placeholder="Password">
-                    <x-input-error :messages="$errors->get('password')" class="mt-2" />
-				</div>
-                <div class="form__group">
-					<input type="password" class="form__input" id="confirm-password"  name="password_confirmation"  placeholder="Confirm Password">
-                    <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-				</div>
-
-				<div class="form__group form__group--checkbox">
-					<input id="remember" name="remember" type="checkbox">
-					<label for="remember">I agree to the <a href="privacy.html">Privacy Policy</a></label>
-				</div> -->
+                        <div class="show-pass">
+                            <span class="icon-pass icon-view"></span>
+                            <span class="icon-pass icon-hide"></span>
+                        </div>
+                    </div>
+                </fieldset> -->
+                <fieldset class="cb-signup mt-20">
+                    <input type="checkbox" name="remember" class="tf-checkbox" id="cb-ip"> 
+                    <label for="cb-ip">I agree to the company <span class="text-primary">Term of Service</span> and <span class="text-primary">Privacy Policy</span> </label>
+                </fieldset>
+				<fieldset class="cb-signup mt-20">
 				@if(config('services.recaptcha.key'))
                 <div class="g-recaptcha"
                 data-sitekey="{{config('services.recaptcha.key')}}">
                 </div>
                 @endif
                 @if ($errors->has('g-recaptcha-response'))
-                    <span class="help-block text-danger">
+                    <span class="mt-2 text-danger">
                     <strong>{{ $errors->first('g-recaptcha-response') }}</strong>
                 </span>
                 @endif
-				<!-- <button class="form__btn" name="submit_button" id="btn-submit" value="" type="submit">Sign up</button> -->
-
-                <button  name="submit_button" value="google" type="submit" class="modal__wallet">
-						<img src="{{asset('front/img/google.svg')}}" alt="google">
-						<span>Register With Google</span>
+				</fieldset>
+		
+				<div class="auth-line body-6">or continue with</div>
+                <div class="d-flex gap-16 justify-content-center">
+                <button type="submit"  name="submit_button" class="tf-btn outline-btn-primary btn-social-icon" value="google">
+                    <img class="img-icon" src="{{asset('user/images/logo/google.png')}}" alt="img">
                 </button>
-				<span class="form__text form__text--center">Already have an account? <a href="{{route('login')}}">Sign in!</a></span>
-			</form>
-			<!-- end form -->
-		</div>
-
-		<!-- bg animation -->
-		<div id="canvas2" class="section__canvas"></div>
-		<!-- end bg animation -->
-	</div>
-	<!-- end page wrap -->
+				</div>
+            </form>
+           
+            
+            <p class="mt-24 text-center body-2 fw-5 text-black-5">Don’t have account?<a href="{{route('login')}}" class="text-primary fw-7 body-2">sign In</a></p>
+        </div>
+    </div>
 
 
 @endsection

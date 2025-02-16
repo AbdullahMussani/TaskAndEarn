@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Task;
+use App\Models\Profit;
 use App\Models\Withdraw;
 use App\Models\PioneerForm;
+use App\Models\LevelBonus;
 use App\Models\PurchaseCard;
 use App\Models\Plan;
 use Illuminate\Support\Facades\Storage;
@@ -64,6 +66,7 @@ class UserController extends Controller
         ->count();
         $remainingTasks = $plan->watch_videos - $countTodayTasks;     
         $level = auth()->user()->plan;
+        $percentage = ( $countTodayTasks / $plan->watch_videos) * 100;
         $progress = [
             0 => 0,
             1 => 20,
@@ -96,10 +99,14 @@ class UserController extends Controller
         $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
         $todayEarning = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->where('status','approved')->sum('amount');
         $lvl1Reff = User::where('referral_id',$user->id)->count();
+        $totalProfit = Profit::where('user_id',$user->id)->sum('amount');
+        $totalLevelIncome = LevelBonus::where('user_id',$user->id)->sum('amount');
 
        
 
         return response()->json([
+            'totalLevelIncome' => $totalLevelIncome,
+            'totalProfit' => $totalProfit,
             'userBalance' => $user->balance,
             'totalEarning' => $totalEarning,
             'totalDeposit' => $totalDeposit,
@@ -109,7 +116,7 @@ class UserController extends Controller
             'reffEarning' => $user->referral_income,
             'totalTaskEarning' => $totalTaskEarning,
             'totalViews' => auth()->user()->clicks->count(),
-            'todayViews' => auth()->user()->clicks->where('vdt',Date('Y-m-d'))->count() ,
+            'todayViews' => $todayEarning,
        
         ]);
     }
@@ -206,6 +213,10 @@ class UserController extends Controller
         $res = $n1+$n2;
         $duration = $task->duration;
         $milisecond = $duration * 1000;
+
+        $seconds = $task->duration;
+        $time = Carbon::createFromFormat('s', $seconds)->format('i:s');
+       
         $url = $task->link;
         return view('user.watch-task',get_defined_vars());
     }
@@ -213,7 +224,7 @@ class UserController extends Controller
     public function taskConfirm(Request $request, $hash)
     {
         $request->validate([
-            'g-recaptcha-response' => 'required',
+             'g-recaptcha-response' => 'required',
             'taskId' => 'required',
         ]);        
         $decrypted = Crypt::decryptString($hash);

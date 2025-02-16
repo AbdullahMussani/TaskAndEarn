@@ -1,67 +1,40 @@
-
-@extends('front.front-layout')
+@extends('layouts.user')
 @section('title','Card Deposits')
 @section('content')
-<section class="section section--first">
-		<!-- section head -->
-		<div class="section__head">
-			<div class="container">
-				<div class="row">
-					<!-- breadcrumb -->
-					<div class="col-12">
-						<ul class="breadcrumbs">
-							<li class="breadcrumbs__item"><a href="{{route('user.dashboard')}}">Dashboard</a></li>
-							<li class="breadcrumbs__item breadcrumbs__item--active">Card Deposits</li>
-						</ul>
-					</div>
-					<!-- end breadcrumb -->
 
-					<!-- section title -->
-					<div class="col-12">
-						<div class="section__title section__title--left section__title--page">
-							<h1>Card Deposits</h1>
-						</div>
-					</div>
-					<!-- end section title -->
-				</div>
-			</div>
-
-			<!-- bg animation -->
-			<div id="canvas2" class="section__canvas"></div>
-			<!-- end bg animation -->
-		</div>
-		<!-- end section head -->
-
-	<section class="section">
-		<div class="container">
-			<div class="row">
-				<div class="col-12 col-lg-4">
-					<div class="features features--first">
-						<h3 class="features__title">Total Deposits</h3>
-						<p class="features__text">{{number_format($deposits->sum('amount'),2)}}</p>
-					</div>
-				</div>
-
-				<div class="col-12 col-lg-4">
-					<div class="features features--yellow">
-						<h3 class="features__title">Pending Deposits</h3>
-						<p class="features__text">{{number_format($pendingDeposits,2)}}</p>
-					</div>
-				</div>
-
-				<div class="col-12 col-lg-4">
-					<div class="features features--nephrite">
-						<h3 class="features__title">Approved Deposits</h3>
-						<p class="features__text">{{number_format($approveddeposits,2)}}</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- end features -->
-
-    <div class="container">
-    @if (count($errors) > 0)
+<div class="main-section">
+    <div class="tf-container">
+      <div class="section-title d-flex justify-content-between align-items-center mt-16">
+      <a href="javascript:void(0);" class="icon back-btn"><i class="icon-back"></i></a>  
+      <h3>Card Deposits</h3>
+      </div>
+      <div class="row">
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Total Deposits</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($deposits->sum('amount'),2)}} </h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Pending Deposits</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($pendingDeposits,2)}}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Approved Deposits</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">{{number_format($approveddeposits,2)}}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @if (count($errors) > 0)
         <div class="alert alert-danger ">
             <ul>
                 @foreach ($errors->all() as $error)
@@ -69,9 +42,9 @@
                 @endforeach
             </ul>
         </div>
-    @endif
-    <button   type="button" data-bs-toggle="modal" class="btn btn-success" data-bs-target="#modal-wallet"><i class="fa-solid fa-plus"></i> Add Card Deposit</button>
-    <div class="card mt-2">
+         @endif
+    <button   type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-plus"></i> Add Card Deposit</button>
+    <div class="card mt-16">
     <div class="card-body">
         <div class="table-responsive">
         <table class="table text-white datatable">
@@ -123,95 +96,105 @@
         </div>
     </div>
 </div>
+
+
+
     </div>
-        </section>
-	<!-- end leaderboard -->
+</div>
+
+
+
 
 
     <!-- model -->
-     <!-- wallet modal -->
-	<div class="modal modal--auto fade" id="modal-wallet" tabindex="-1" aria-labelledby="modal-wallet" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered">
-			<div class="modal-content">
-				<div class="modal__content">
-					<button class="modal__close" type="button" data-bs-dismiss="modal" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.41,12l6.3-6.29a1,1,0,1,0-1.42-1.42L12,10.59,5.71,4.29A1,1,0,0,0,4.29,5.71L10.59,12l-6.3,6.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L12,13.41l6.29,6.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z"/></svg></button>
-
-					<h4 class="modal__title">Add Card Deposit</h4>
+	<div class="modal fade" id="modal-wallet" >
+        <div class="modal-dialog" role="document">
+            <div class="modal-content p-16">
+                <div class="modal-header justify-content-center">
+                    <h4 class="modal-title fw-6">Add Card Deposits</h4>
+                </div>
+          <div class="modal-body">
           <form action="{{route('user.add.deposit')}}" method="post" enctype="multipart/form-data">
             @csrf
 
-            <div class="form-group mb-2">
-            <label class="form-label text-white" for="">Currency <span class="text-danger">*</span></label>
-            <select name="currency"  class="form__select text-success" id="currency" required>
+            <fieldset class="mt-20 input-icon">
+            <label class="" for="">Currency <span class="text-danger">*</span></label>
+            <select name="currency"  class="form-select text-success" id="currency" required>
                 <option value="PKR">PKR</option>
                 <option value="USD">USD</option>
             </select>
-            </div>
+             </fieldset>
 
-            <div class="form-group mb-2">
-              <label class="form-label text-white" for="">Amount <span class="text-danger">*</span></label>
-              <input type="text" class="form__input" id="amount" placeholder="Enter Amount" value="" name="amount" required>
-            </div>
+             <fieldset class="mt-20 input-icon">
+              <label class="" for="">Amount <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="amount" placeholder="Enter Amount" value="" name="amount" required>
+              </fieldset>
             <p class="text-danger" id="result"></p>
             <p class="text-danger">Mini Deposit Limit is 5$.</p>
 
-			      <div class="form-group mb-2">
-            <label class="form-label text-white" for="">Payment Method <span class="text-danger">*</span></label>
-            <select name="payment_method"  class="form__select text-success" id="payment-method" required>
+            <fieldset class="mt-20 input-icon">
+            <label class="form-label" for="">Payment Method <span class="text-danger">*</span></label>
+            <select name="payment_method"  class="form-select text-success" id="payment-method" required>
                 <option selected="" disabled="" value="">Choose...</option>
                 <option value="bank-transfer">Bank Transfer</option>
                 <option value="usdt-wallet">USDT Wallet</option>
             </select>
-            </div>
+            </fieldset>
      
-            <div class="text-success" id="bank-details" style="display:none;">
+            <div class="text-success mt-16" id="bank-details" style="display:none;">
             <p>Bank Name: Habib Metro Politen</p>
             <p>Account Title: Task Media Management </p>
             <p>Account Number: 6983129319714149394</p>
             <p>IBAN: PK88MPBL9831737140149394</p>
             </div>
             
-            <div   class="text-success"  id="usdt-wallet-details" style="display:none;">
+            <div   class="text-success mt-16"  id="usdt-wallet-details" style="display:none;">
             <p>USDT Wallet Address: TE7Am7swdEnBUr9H1TFLfAfskbYZwkwKuM</p>
             </div>
 
-            <div class="form-group mb-2">
-              <label class="form-label text-white" for="">Transaction ID <span class="text-danger">*</span></label>
-              <input type="text" class="form__input" placeholder="Enter Transaction ID" value="" name="trans_id" required>
-            </div>
+            <fieldset class="mt-20 input-icon">
+              <label class="form-label" for="">Transaction ID <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" placeholder="Enter Transaction ID" value="" name="trans_id" required>
+              </fieldset>
 
-            <div class="form-group mb-2">
-              <label class="form-label text-white" for="">Proof <span class="text-danger">*</span></label>
-              <input type="file" class="form__input"  name="attachment" required>
-            </div>
+              <fieldset class="mt-20 input-upload up-lg">
+              <label class="form-label" for="">Proof <span class="text-danger">*</span></label>
+                    <span class="icon icon-upload2"></span>
+                    <input type="file" class="upload-file" name="attachment" required>
+                </fieldset>
+              
            
-              <div class="form-group mt-3" >
-                <button type="submit" class="btn btn-primary ">Submit </button>
-
-              </div>
-              </form>
-				</div>
-			</div>
-		</div>
-	</div>
+            
+              <div class="d-flex gap-16 mt-20">
+                    <button type="button" class="tf-btn secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="tf-btn primary">Save</button>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    </div>
 	<!-- end wallet modal -->
 
 
 
-	<!-- detail Model -->
-<div class="modal fade " id="detailModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Remarks</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
+  	<!-- detail Model -->
+<div class="modal fade " id="detailModal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content p-16">
+            <div class="modal-header justify-content-center">
+              <h4 class="modal-title fw-6">Remarks</h4>
+             </div>
+        <div class="modal-body">
         <p class="text-body-tertiary lh-lg mb-0"><div class="feedback"></div> </p>
       </div>
-      <div class="modal-footer"><button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+      <div class="d-flex gap-16 mt-20">
+        <button type="button" class="tf-btn secondary" data-bs-dismiss="modal">Close</button>
     </div>
-  </div>
 </div>
+</div>
+</div>
+	
 @endsection
 
 @section('js')

@@ -24,6 +24,7 @@ class WithdrawalController extends Controller
         $this->middleware(['permission:user_browse_withdrawals']);
     }
     public function index(){
+        $today = Carbon::now()->dayOfWeek;
         $withdrawals = Withdraw::where('user_id',Auth::Id())->get();
         $paymentMethods = Account::where('user_id',Auth::Id())->get();
 

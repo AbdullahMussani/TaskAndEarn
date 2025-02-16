@@ -49,8 +49,8 @@ class AddReffEarning extends Command
 try{
     User::chunk(500, function ($users) {
     foreach($users as $user){
-    $countRef = User::where('referral_id',$user->id)->whereDate('created_at', '>=', '2025-02-15')->count();
-    $reff =  floor($countRef  / 15);
+    $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '>=', '2025-02-15')->count();
+    $reff =  floor($countRef  / 10);
     $earning = $reff - $user->referral_income;
 
     if($user->status == 'active'){
@@ -65,7 +65,7 @@ try{
             $transaction->charge = 0;
             $transaction->post_balance += 1;
             $transaction->trx_type = '+';
-            $transaction->details = '1$ reward on 15 referrals';
+            $transaction->details = '1$ reward on 10 referrals';
             $transaction->trx = getTrx();
             $transaction->remarks = 'referral_reward';
             $transaction->save();

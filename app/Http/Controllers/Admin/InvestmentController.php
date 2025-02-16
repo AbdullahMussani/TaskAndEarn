@@ -22,7 +22,7 @@ class InvestmentController extends Controller
 {
     public function __construct()
     {
-        $this->middleware(['permission:admin_browse_deposits']);
+        $this->middleware(['permission:admin_browse_investment']);
     }
     public function pendingInvestments(){
         $investments = Investment::where('status','pending')->get();

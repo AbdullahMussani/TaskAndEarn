@@ -60,35 +60,15 @@
 						<!-- navigation -->
 						<ul class="header__nav" id="header__nav">
 						@if(isset(Auth::user()->id) && Auth::user()->hasRole('Admin'))
-					
                             <li>
 								<a href="{{route('admin.dashboard')}}">Dashboard</a>
 							</li>
-						@endif
-                        @if(isset(Auth::user()->id) && Auth::user()->hasRole('User'))
-                        <li>
-								<a href="/">Home</a>
-							</li>
-                        <li>
+						@elseif(isset(Auth::user()->id) && Auth::user()->hasRole('User'))
+						<li>
 								<a href="{{route('user.dashboard')}}">Dashboard</a>
 							</li>
-							
-                     
-							<li>
-								<a href="{{route('user.referrals')}}">Referrals</a>
-							</li>
-							<li>
-								<a href="{{route('user.cards')}}">Cards</a>
-							</li>
-                            <li>
-								<a href="{{route('user.profile')}}">Profile</a>
-							</li>
-							@if(app('request')->session()->get('back_to_admin'))
-							<li>
-							<a href="{{route('user.login.admin')}}" class="btn btn-sm btn-danger">Back To Admin</a>
-							</li>
-							@endif
-                             @else
+						@endif
+                       
 						     <li>
 								<a href="/">Home</a>
 							</li>
@@ -99,44 +79,10 @@
 							<li>
 								<a href="#faq">Faq</a>
 							</li>
-                            @endif
+                          
 						</ul>
 						<!-- end navigation -->
 
-				
-        @if(isset(Auth::user()->id))
-        <ul class="navbar-nav navbar-nav-icons bg-dark flex-row">
-            <li class="nav-item dropdown"><a class="nav-link lh-1 pe-0" id="navbarDropdownUser" href="#!" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-haspopup="true" aria-expanded="false">
-                <div class="avatar avatar-l ">
-                  <img class="rounded-circle " width="40" height="40" src="https://taskandearn.s3.us-east-1.amazonaws.com/{{Auth::user()->avatar}}" alt="logo" />
-                </div>
-              </a>
-              <div class="dropdown-menu dropdown-menu-end navbar-dropdown-caret py-0 dropdown-profile shadow border" aria-labelledby="navbarDropdownUser">
-                <div class="card position-relative border-0">
-                  <div class="card-body p-0">
-                    <div class="text-center pt-4 pb-3">
-                      <div class="avatar avatar-xl text-white ">
-                        <img class="rounded-circle " width="30" src="https://taskandearn.s3.us-east-1.amazonaws.com/{{Auth::user()->avatar}}" alt="avatar" />
-                      </div>
-                      <h6 class="mt-2  text-white">{{Auth::user()->name}}</h6>
-                      <h6 class="mt-2  text-white">{{Auth::user()->username}}</h6>
-                    </div>
-                  
-                  </div>
-                 
-                  <div class="card-footer p-0 text-white border-top border-translucent">
-                  
-                  <form method="POST" action="{{ route('logout') }}">
-                  @csrf   
-                    <div class="px-3"> <a class="btn btn-phoenix-secondary text-white d-flex flex-center w-100" onclick="event.preventDefault(); this.closest('form').submit();" href="{{ route('logout') }}"> <span class="me-2" data-feather="log-out"> </span>Sign out</a></div>
-                </form>
-                   
-                  </div>
-                </div>
-              </div>
-            </li>
-          </ul>
-				@else
 				<a href="{{route('register')}}" class="header__cta mx-2">
 				<i class="fa-regular fa-user"></i>
 				<span class="mx-2">Sign Up</span>
@@ -146,7 +92,7 @@
 					
 				<span class="mx-2"> Sign In</span>
 			</a>
-			@endif
+			
 			<!-- end wallet -->
 					</div>
 				</div>
@@ -225,6 +171,52 @@
     
 	<!-- end footer -->
 
+
+<!-- promos -->
+<div id="myModal" style="z-index:10000" class="modal fade">
+   <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-body">
+            <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+
+                </div>
+                <div class="carousel-inner">
+				<div class="carousel-item active">
+                    <img src="{{asset('front/images/offers/reward.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                    </div>
+                    <div class="carousel-item">
+                    <img src="{{asset('front/images/offers/promo1.jpg')}}" class="d-block w-100 h-100" alt="offer">
+                    </div>
+                    <div class="carousel-item">
+                    <img src="{{asset('front/images/offers/promo2.jpg')}}" class="d-block w-100" alt="offer">
+                    </div>
+					<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/promo3.jpg')}}" class="d-block w-100" alt="offer">
+                    </div>
+					<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/promo4.jpg')}}" class="d-block w-100" alt="offer">
+                    </div> 
+                </div>
+                <button class="carousel-control-prev " type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden ">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+                </div>
+			</div>
+		</div>
+	</div>
+
+<!-- end model -->
 
 	<!-- JS -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>

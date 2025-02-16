@@ -1,185 +1,53 @@
-@extends('front.front-layout')
-@section('title','Dashboard')
-@section('css')
-<style>
-
-/* CSS */
-.button-82-pushable {
-  position: relative;
-  border: none;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-  outline-offset: 4px;
-  transition: filter 250ms;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: manipulation;
-}
-
-.button-82-shadow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  background: hsl(0deg 0% 0% / 0.25);
-  will-change: transform;
-  transform: translateY(2px);
-  transition:
-    transform
-    600ms
-    cubic-bezier(.3, .7, .4, 1);
-}
-
-.button-82-edge {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  background: linear-gradient(
-    to left,
-    hsl(340deg 100% 16%) 0%,
-    hsl(340deg 100% 32%) 8%,
-    hsl(340deg 100% 32%) 92%,
-    hsl(340deg 100% 16%) 100%
-  );
-}
-
-.button-82-front {
-  display: block;
-  position: relative;
-  padding: 12px 27px;
-  border-radius: 12px;
-  font-size: 1.1rem;
-  color: white;
-  background: hsl(345deg 100% 47%);
-  will-change: transform;
-  transform: translateY(-4px);
-  transition:
-    transform
-    600ms
-    cubic-bezier(.3, .7, .4, 1);
-}
-
-@media (min-width: 768px) {
-  .button-82-front {
-    font-size: 1.25rem;
-    padding: 12px 42px;
-  }
-}
-
-.button-82-pushable:hover {
-  filter: brightness(110%);
-  -webkit-filter: brightness(110%);
-}
-
-.button-82-pushable:hover .button-82-front {
-  transform: translateY(-6px);
-  transition:
-    transform
-    250ms
-    cubic-bezier(.3, .7, .4, 1.5);
-}
-
-.button-82-pushable:active .button-82-front {
-  transform: translateY(-2px);
-  transition: transform 34ms;
-}
-
-.button-82-pushable:hover .button-82-shadow {
-  transform: translateY(4px);
-  transition:
-    transform
-    250ms
-    cubic-bezier(.3, .7, .4, 1.5);
-}
-
-.button-82-pushable:active .button-82-shadow {
-  transform: translateY(1px);
-  transition: transform 34ms;
-}
-
-.button-82-pushable:focus:not(:focus-visible) {
-  outline: none;
-}
-</style>
-@endsection
+@extends('layouts.user')
+@section('title','Watch Task')
 @section('content')
-<section class="section section--first">
-		<!-- section head -->
-		<div class="section__head">
-			<div class="container">
-				<div class="row">
-					<!-- breadcrumb -->
-					<div class="col-12">
-						<ul class="breadcrumbs">
-							<li class="breadcrumbs__item"><a href="{{route('user.dashboard')}}">Dashboard</a></li>
-							<li class="breadcrumbs__item breadcrumbs__item--active">Watch</li>
-						</ul>
-					</div>
-					<!-- end breadcrumb -->
-
-					<!-- section title -->
-					<div class="col-12">
-						<div class="section__title section__title--left section__title--page">
-							<h1><small class="text-success fw-bold">#{{$task->id}}</small> {{$task->title}}</h1>
-						</div>
-					</div>
-					<!-- end section title -->
-				</div>
-			</div>
-
-			<!-- bg animation -->
-			<div id="canvas2" class="section__canvas"></div>
-			<!-- end bg animation -->
-		</div>
-		<!-- end section head -->
-<div class="container">
-@if (count($errors) > 0)
+<div class="main-section">
+    <div class="tf-container">
+      <div class="section-title d-flex justify-content-between align-items-center mt-16">
+      <a href="javascript:void(0);" class="icon back-btn"><i class="icon-back"></i></a>  
+      <h3>Watch Task</h3>
+      </div>
+      @if (count($errors) > 0)
     <div class="alert alert-danger mt-2">
         <ul>
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>
             @endforeach
         </ul>
-    </div>
-@endif
-<div class="card mt-4">
-    <div class="card-body">
-    <div id="" class="progress bg-success"  style="height:30px">
-        <div class="progress-bar rounded-3 bg-danger" role="progressbar" id="myBar">0%</div>
-    </div>
-    <div class="active row">
-        <div class="form-group mt-3">
-        <a type="button" id="loading" class="btn btn-danger text-white btn-md disabled" > Task Duration {{$duration ?? ''}}S </a>
+    </div>  
+     @endif
+      <div class="card mt-16">
+        <div class="card-body">
+            <h1><small class="text-success fw-bold">#{{$task->id}}</small> {{$task->title}}</h1>
+             <div class="watch-box" id="watchBox">
+            <div class="timer-container">
+              <div class="timer-circle" id="">
+                  <svg width="100%" height="100%" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="40" stroke-width="5" stroke="#007bff" fill="none" />
+                      <circle cx="50" cy="50" r="40" stroke-width="5" stroke="#007bff" fill="none" style="stroke-dasharray: 251.327; stroke-dashoffset: 251.327;" />
+                  </svg>
+              </div>
+              <div class="timer-text">
+                  <span id="timer">{{$time}}</span>
+              </div>
+          </div>
+          <center>
+          <div class="mt-4">
+          @if($task->task_type == 'video' || $task->task_type == 'reel' && $task->social_media == 'youtube')
+          <center class="mt-16">
+          <div id="player">
+          </div>
+        </center>
+
+          @else
+          <a class="btn btn-success watchbtn text-uppercase card_run" href="{{$task->link}}"  target="_blank">
+          Click Here & Complete Your Task
+          </a>
+        @endif
+          </div>
+        </center>
         </div>
-    </div>
-<center>
-    <div class="mt-4">
-  @if($task->task_type == 'video' || $task->task_type == 'reel' && $task->social_media == 'youtube')
-  <center>
-  <div id="player">
-  </div>
-</center>
-
-  @else
-  <a class="button-82-pushable watchbtn text-uppercase card_run" href="{{$task->link}}"  target="_blank">
-  <span class="button-82-shadow"></span>
-  <span class="button-82-edge"></span>
-  <span class="button-82-front text">
-  Click Here & Complete Your Task
-  </span>
-  </a>
-@endif
-
-
-    </div>
-    </center>
-    <div id="inputcaptchahidden" class="mt-4 d-none">
+        <div id="inputcaptchahidden" class="mt-32 d-none">
         <form  class="confirm-form" action="{{route('user.task.confirm',Crypt::encryptString($task->id.'|'.auth()->user()->id))}}" method="POST">
             @csrf
             @if($task->code == 'yes')
@@ -202,28 +70,83 @@
 
                 @endif
                 <input type="hidden" value="{{$task->id}}" name="taskId" >
-          
-            <div class="confirmbtn"></div>
+                   <div class="watch-complted">
+
+                   </div>
+            <div class="confirmbtn mt-16"></div>
           </form>
-       
         </div>
 
+        </div>
+      </div>
+
+`
     </div>
 </div>
-
-</div>
-
-</section>
 
 @endsection
 
 @section('js')
 <script>
-var button = $("<button>").text("Confirm Earn")
-          .attr("type", "submit")
-          .addClass("btn btn-success")
-          .attr("id", "confirm-earn-button");
-  $(".confirmbtn").append(button);
+    function startTimer() {
+    var time = $('#timer').text(); 
+    var minutes = parseInt(time.split(':')[0]);
+    var seconds = parseInt(time.split(':')[1]);
+
+    var countdown = setInterval(function() {
+        seconds--;
+        if (seconds < 0) {
+            minutes--;
+            seconds = 59;
+        }
+        if (minutes < 0) {
+            minutes = 0;
+            seconds = 0;
+            
+            clearInterval(countdown);
+            var watchBox =  document.getElementById("watchBox");
+            watchBox.classList.add("d-none");
+
+              var captchaInputHidden =  document.getElementById("inputcaptchahidden");
+              captchaInputHidden.classList.remove("d-none");
+
+              $('.watch-complted').html(`
+               <div class="mt-16 alert alert-success alert-dismissible fade show mb-10" role="alert">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M16.2806 9.21937C16.3504 9.28903 16.4057 9.37175 16.4434 9.46279C16.4812 9.55384 16.5006 9.65144 16.5006 9.75C16.5006 9.84856 16.4812 9.94616 16.4434 10.0372C16.4057 10.1283 16.3504 10.211 16.2806 10.2806L11.0306 15.5306C10.961 15.6004 10.8783 15.6557 10.7872 15.6934C10.6962 15.7312 10.5986 15.7506 10.5 15.7506C10.4014 15.7506 10.3038 15.7312 10.2128 15.6934C10.1218 15.6557 10.039 15.6004 9.96938 15.5306L7.71938 13.2806C7.57865 13.1399 7.49959 12.949 7.49959 12.75C7.49959 12.551 7.57865 12.3601 7.71938 12.2194C7.86011 12.0786 8.05098 11.9996 8.25 11.9996C8.44903 11.9996 8.6399 12.0786 8.78063 12.2194L10.5 13.9397L15.2194 9.21937C15.289 9.14964 15.3718 9.09432 15.4628 9.05658C15.5538 9.01884 15.6514 8.99941 15.75 8.99941C15.8486 8.99941 15.9462 9.01884 16.0372 9.05658C16.1283 9.09432 16.211 9.14964 16.2806 9.21937ZM21.75 12C21.75 13.9284 21.1782 15.8134 20.1068 17.4168C19.0355 19.0202 17.5127 20.2699 15.7312 21.0078C13.9496 21.7458 11.9892 21.9389 10.0979 21.5627C8.20656 21.1865 6.46928 20.2579 5.10571 18.8943C3.74215 17.5307 2.81355 15.7934 2.43735 13.9021C2.06114 12.0108 2.25422 10.0504 2.99218 8.26884C3.73013 6.48726 4.97982 4.96451 6.58319 3.89317C8.18657 2.82183 10.0716 2.25 12 2.25C14.585 2.25273 17.0634 3.28084 18.8913 5.10872C20.7192 6.93661 21.7473 9.41498 21.75 12ZM20.25 12C20.25 10.3683 19.7661 8.77325 18.8596 7.41655C17.9531 6.05984 16.6646 5.00242 15.1571 4.37799C13.6497 3.75357 11.9909 3.59019 10.3905 3.90852C8.79017 4.22685 7.32016 5.01259 6.16637 6.16637C5.01259 7.32015 4.22685 8.79016 3.90853 10.3905C3.5902 11.9908 3.75358 13.6496 4.378 15.1571C5.00242 16.6646 6.05984 17.9531 7.41655 18.8596C8.77326 19.7661 10.3683 20.25 12 20.25C14.1873 20.2475 16.2843 19.3775 17.8309 17.8309C19.3775 16.2843 20.2475 14.1873 20.25 12Z" fill="white"/>
+                </svg>
+                <span>Success!  Your watch time is complete!</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                    <i class="icon-close"></i>
+                </button>
+            </div>
+            
+            <button type="submit" class="mt-16 btn btn-primary confirm-btn">
+                Confirm and add earnings
+            </button>
+        `);
+
+        }
+        $('#timer').text(minutes.toString().padStart(2, '0') + ':' + seconds.toString().padStart(2, '0'));
+        updateCircle(minutes, seconds);
+    }, 1000);
+  }
+  
+  
+</script>
+<script>
+    // Update the circle's stroke-dashoffset property
+    function updateCircle(minutes, seconds) {
+        var circle = $('.timer-circle svg circle:nth-child(2)');
+        var dasharray = 251.327;
+        var dashoffset = dasharray - (minutes * 60 + seconds) / (2 * 60) * dasharray;
+        circle.css('stroke-dashoffset', dashoffset);
+    }
+</script>
+<script>
+  $('.watchbtn').click(function(){
+       startTimer();
+});
 </script>
 <script>
 let player;
@@ -241,7 +164,7 @@ function onYouTubeIframeAPIReady() {
 
 function onPlayerStateChange(event) {
     if (event.data == YT.PlayerState.PLAYING) {
-        checkTimer();
+      startTimer();
         setTimeout(function() {
             allowPause = true;
         }, $milisecond);
@@ -264,31 +187,8 @@ $(document).ready(function () {
     onYouTubeIframeAPIReady();
 });
 
-$('.watchbtn').click(function(){
-    checkTimer();
-});
-function checkTimer(){
-  var elem = document.getElementById("myBar");
-      var width = 0;
-
-      var id = setInterval(frame, {{$duration * 10}});
-
-      function frame() {
-          if (width >= 100) {
-              var confirmButton = document.getElementById("loading");
-              confirmButton.remove();
-              var captchaInputHidden =  document.getElementById("inputcaptchahidden");
-              captchaInputHidden.classList.remove("d-none");
-              clearInterval(id);
-
-          }else {
-              width++;
-              elem.style.width = width + '%';
-              elem.innerHTML = width + '%';
-          }
-      }
-}
 </script>
+
 
 
 @endsection

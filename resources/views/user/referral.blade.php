@@ -1,98 +1,68 @@
-@extends('front.front-layout')
+@extends('layouts.user')
 @section('title','Referrals')
 @section('content')
-
-<!-- leaderboard -->
-<section class="section section--first">
-		<!-- section head -->
-		<div class="section__head">
-			<div class="container">
-				<div class="row">
-					<!-- breadcrumb -->
-					<div class="col-12">
-						<ul class="breadcrumbs">
-							<li class="breadcrumbs__item"><a href="{{route('user.dashboard')}}">Dashboard</a></li>
-							<li class="breadcrumbs__item breadcrumbs__item--active">Referrals</li>
-						</ul>
-					</div>
-					<!-- end breadcrumb -->
-
-					<!-- section title -->
-					<div class="col-12">
-						<div class="section__title section__title--left section__title--page">
-						
-                            <h4 class="text-white">Referrals</h4>
-						</div>
-					</div>
-					<!-- end section title -->
-				</div>
-			</div>
-
-			<!-- bg animation -->
-			<div id="canvas2" class="section__canvas"></div>
-			<!-- end bg animation -->
-		</div>
-		<!-- end section head -->
-
-        <div class="container mt-4">
-            <div class="row">
-                <div class="col-12 col-lg-4">
-					<div class="features features--first">
-						<h3 class="features__title">Level 1 referrals</h3>
-						<p class="features__text">{{$lvl1 ?? '0'}}</p>
-					</div>
-				</div>
-                <div class="col-12 col-lg-4">
-					<div class="features features--yellow">
-						<h3 class="features__title">Level 2 referrals</h3>
-						<p class="features__text">{{$lvl2 ?? '0'}}</p>
-					</div>
-				</div>
-                <div class="col-12 col-lg-4">
-					<div class="features features--nephrite">
-						<h3 class="features__title">Level 3 referrals</h3>
-						<p class="features__text">{{$lvl3 ?? '0'}}</p>
-					</div>
-				</div>
-            </div>
-
-            <div class="card mt-4 accordion__card">
-                <div class="card-body">
-                <div class="mb-4 text-white">
-                    <h5 class="card-label font-weight-bolder">Referral link</h5>
-                    <div class="text-white  mb-8">
-                    <h6 class="fw-bold">Refer 5 friends to Task & Earn and get rewarded with $1!</h6>
-						<h6 class="fw-bold">Share the opportunity with your network and start earning today!</h6>
-						<ul class="">
-							<li class="d-flex align-items-center "><p class="fw-bold"><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Referral reward of $1 for every 5 successful referrals.</p></li>
-							<li class="d-flex align-items-center "><p class="fw-bold"><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Referrals must sign up and complete tasks to qualify</p></li>
-							<li class="d-flex align-items-center "><p class="fw-bold"><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Reward will be credited to your account within 24 hours</p></li>
-						</ul>
+<div class="main-section">
+    <div class="tf-container">
+        <div class="row">
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Level1 Referrals</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">{{$lvl1 ?? '0'}} </h6>
                     </div>
-                        <div class="input-group mb-3 mt-3">
-                            <span class="input-group-text">   <i class="icon-lg fa fa-user"></i></span>
-                        <input type="text" class="form-control" readonly id="copy-to-clipboard-input" value="{{ route('register', ['ref' => auth()->user()->username]) }}" placeholder="" aria-describedby="basic-addon2">
-                        <div class="input-group-append">
-                            <button class="btn btn-sm btn-success copy-btn" type="button">Copy</button>
-                        </div>
-                    </div>
-                  </div>
                 </div>
             </div>
-
-
-            <div class="card mt-4 "  >
-                <div class="card-body">
-                    <h4>My Referrals</h4>
-                    <div class="table-responsive">
-                    <table class="table datatable text-white ">
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Level2 Referrals</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">{{$lvl2 ?? '0'}} </h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Level3 Referrals</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">{{$lvl3 ?? '0'}}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End row -->
+        <div class="card mt-20 bg-success">
+            <div class="card-header pb-12 line-bt2"> 
+                <h5 class="fw-7 card-title text-white">Referral link</h5>
+            </div>
+            <div class="card-body">
+                <p class="fw-5 mt-12 text-white">Refer 10 friends to Task & Earn and get rewarded with $1!
+                Share the opportunity with your network and start earning today!</p>
+                <ul class=" text-white">
+                    <li class="d-flex align-items-center "><p class="fw-bold"><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Referral reward of $1 for every 10 successful referrals.</p></li>
+                    <li class="d-flex align-items-center "><p class="fw-bold"><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Referrals must sign up and complete tasks to qualify</p></li>
+                    <li class="d-flex align-items-center "><p class="fw-bold"><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Reward will be credited to your account within 24 hours</p></li>
+                </ul>
+                <div class="input-group mb-3 mt-3">
+                        <span class="input-group-text">   <i class="icon-lg fa fa-user"></i></span>
+                        <input type="text" class="form-control" readonly id="copy-to-clipboard-input" value="{{ route('register', ['ref' => auth()->user()->username]) }}" placeholder="" aria-describedby="basic-addon2">
+                        <div class="input-group-append">
+                            <button class="btn btn-lg btn-success copy-btn" type="button">Copy</button>
+                        </div>
+                    </div>
+            </div>
+        </div>
+        <!-- end card -->
+         <div class="card mt-16">
+            <div class="card-body">
+            <div class="table-responsive">
+                    <table class="table datatable order-column hover cell-border">
                         <thead>
                             <tr>
                                 <th>#</th>
                                 <th>Username</th>
                                 <th>Level</th>
-                                <th>Today Earning</th>
-                                <th>Total Earning</th>
+                                <th>Today task Earning</th>
+                                <th>Total Task Earning</th>
                                 <th>Date</th>    
                             </tr>
                         </thead>
@@ -112,14 +82,11 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
-
             </div>
-        </div>
+         </div>
+    </div>
+</div>
 
-  
-       
-</section>
 @endsection
 @section('js')
 <script>

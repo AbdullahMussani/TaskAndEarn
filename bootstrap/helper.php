@@ -58,6 +58,18 @@ use Cohensive\OEmbed\Facades\OEmbed;
     
  }
 
+ function greetings(){
+    $time = Carbon::now();
+    if ($time->hour < 12) {
+        $greeting = 'Good Morning!';
+    } elseif ($time->hour < 17) {
+        $greeting = 'Good Afternoon!';
+    } else {
+        $greeting = 'Good Evening!';
+    }
+    return $greeting;
+ }
+
  function getTrx($length = 12)
 {
     $characters = 'ABCDEFGHJKMNOPQRSTUVWXYZ123456789';

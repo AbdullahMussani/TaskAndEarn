@@ -1,43 +1,20 @@
-@extends('front.front-layout')
+@extends('layouts.user')
 @section('title','Upgrade Card')
 @section('content')
 
-<!-- leaderboard -->
-<section class="section section--first">
-		<!-- section head -->
-		<div class="section__head">
-			<div class="container">
-				<div class="row">
-					<!-- breadcrumb -->
-					<div class="col-12">
-						<ul class="breadcrumbs">
-							<li class="breadcrumbs__item"><a href="{{route('user.dashboard')}}">Dashboard</a></li>
-							<li class="breadcrumbs__item breadcrumbs__item--active">Upgrade Card</li>
-						</ul>
-					</div>
-					<!-- end breadcrumb -->
-					<!-- section title -->
-					<div class="col-12">
-						<div class="section__title section__title--left section__title--page">
-							<h2 class="fw-bold">Upgrade to {{$plan->title}} Card</h2>
-						</div>
-					</div>
-					<!-- end section title -->
-				</div>
-			</div>
-			<!-- bg animation -->
-			<div id="canvas2" class="section__canvas"></div>
-			<!-- end bg animation -->
-		</div>
-		<!-- end section head -->
-
-     <div class="container">
-    @if(Session::has('message'))
+<div class="main-section">
+    <div class="tf-container">
+ 
+      <div class="section-title d-flex justify-content-between align-items-center mt-16">
+      <a href="javascript:void(0);" class="icon back-btn"><i class="icon-back"></i></a>  
+      <h3>Upgrade to {{$plan->title}} Card</h3>
+      </div>
+      @if(Session::has('message'))
 		<div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
 			<strong>Message!</strong> {{ Session::get('message') }}
 			</div>
 	@endif
-        <div class="row mt-4">
+    <div class="row mt-4">
             <div class="col-md-6 mt-2">
                 <div class="card">
                 <div class="thumbnail">
@@ -57,34 +34,34 @@
                         
                         <form action="{{route('user.purchase.plan',$plan->id)}}" method="post" id="formRegister">
                             @csrf
-                            <div class="form-group mb-2">
-                                <label class="form-label text-white" for="">Payment Method</label>
-                                 <select name="payment_method" class="form__select text-danger" id="payment-method" required>
+                            <fieldset class="mt-20 input-fill">
+                                <label class="form-label" for="">Payment Method</label>
+                                 <select name="payment_method" class="form-select " id="payment-method" required>
                                  <option selected="" disabled="" value="">Choose...</option>
                                  <option value="deposit">Deposit Balance</option>
                                  <option value="balance">Earning Balance</option>
                                  </select>
-                            </div>
-                            <div id="depositBalance" style="display:none;">
+                            </fieldset>
+                            <div id="depositBalance" class="mt-4" style="display:none;">
                             <p class="text-danger"> <strong >Available Balance:</strong>  {{Auth::user()->total_deposits ?? '0'}}</p>
                             </div>
                                 
-                            <div id="reffBalance" style="display:none;">
+                            <div id="reffBalance" class="mt-4" style="display:none;">
                                 <p class="text-danger"> <strong >Available Balance:</strong> {{Auth::user()->balance ?? '0'}}</p>
                             </div>
 
-                            <div class="form-group mb-2">
-                                <label class="form-label text-white" for="">Payout amount:</label>
-                                <input type="text" id="amount" class="form__input" readonly value="{{number_format($plan->amount,4)}}">
-                            </div>
+                            <fieldset class="mt-20 input-fill">
+                                <label class="form-label " for="">Payout amount:</label>
+                                <input type="text" id="amount" class="form-control" readonly value="{{number_format($plan->amount,2)}}">
+                            </fieldset>
                             @if($plan->title == 'gold' || $plan->title == 'platinum' || $plan->title == 'diamond')
-                            <div class="form-group mb-2">
-                                <label class="form-label text-white" for="">Promo Code <span class="text-danger">( If Available )</span></label>
+                            <fieldset class="mt-20 input-fill">
+                                <label class="form-label" for="">Promo Code <span class="text-danger">( If Available )</span></label>
                                 <input type="text" id="" class="form__input"  name="promo_code" placeholder="Enter Promo Code">
-                            </div>
+                            </fieldset>
                             @endif
 
-                            <div class="form-group mb-2">
+                            <div class="form-group mb-2 mt-16">
                                 <button id="btn-submit" class="btn btn-success">Upgrade Now</button>
                             </div>
                         </form>
@@ -92,9 +69,9 @@
                 </div>
             </div>
         </div>
-     </div>
+    </div>
+</div>
 
-</section>
 @endsection
 @section('js')
 <script>
