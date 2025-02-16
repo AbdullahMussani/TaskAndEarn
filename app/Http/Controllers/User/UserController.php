@@ -215,7 +215,8 @@ class UserController extends Controller
         $milisecond = $duration * 1000;
 
         $seconds = $task->duration;
-        $time = Carbon::createFromFormat('s', $seconds)->format('i:s');
+       $time = Carbon::createFromTimestamp($seconds)->format('i:s');
+     
        
         $url = $task->link;
         return view('user.watch-task',get_defined_vars());
