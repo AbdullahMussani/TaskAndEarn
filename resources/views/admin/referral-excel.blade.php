@@ -3,21 +3,19 @@
         <tr>
         <th>#</th>
         <th>Username</th>
-        <th>Card Purchase</th>
+        <th>Referrals</th>
+        <th>Withdrawals</th>
         </tr>
     </thead>
     <tbody>
       
-    @foreach ($users as $user) 
-         @php
-           $downlineUpgradeCardPurchases = $user->userReferrals->flatMap(function ($userReferrals) {
-               return $userReferrals->transactions->where('remarks', 'upgrade_plan');
-           });
-           @endphp
+    @foreach ($topReferrers as $user) 
+         
            <tr>
            <td>{{$loop->iteration}}</td>
            <td>{{$user->name}}</td>
-           <td>{{$downlineUpgradeCardPurchases->count()}}</td>
+           <td>{{$user->referral_count ?? ''}}</td>
+           <td>{{$user->withdrawals->whereIn('status',['approved','paid'])->sum('amount') ?? ''}}</td>
            </tr>
       @endforeach
        
