@@ -453,6 +453,7 @@
 		}
 	}, 1000);
 </script>
+
 <script>
 $(document).ready(function() {
   $('#withdrawForm').modal({

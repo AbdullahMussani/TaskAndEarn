@@ -316,6 +316,7 @@ class UserController extends Controller
         $lvl1 = Referral::where('parent_id',Auth::Id())->where('level','level1')->count();
         $lvl2 = Referral::where('parent_id',Auth::Id())->where('level','level2')->count();
         $lvl3 = Referral::where('parent_id',Auth::Id())->where('level','level3')->count();
+        $reffEarning = Transaction::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
         return view('user.referral',get_defined_vars());
     }
 

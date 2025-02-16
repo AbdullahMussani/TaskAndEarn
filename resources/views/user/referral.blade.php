@@ -4,7 +4,7 @@
 <div class="main-section">
     <div class="tf-container">
         <div class="row">
-            <div class="col-md-4 mt-3">
+            <div class="col-md-3 mt-3">
                 <div class="card bg-dark">
                     <div class="card-body">
                         <h6 class="card-title text-white">Level1 Referrals</h6>
@@ -12,7 +12,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 mt-3">
+            <div class="col-md-3 mt-3">
                 <div class="card bg-dark">
                     <div class="card-body">
                         <h6 class="card-title text-white">Level2 Referrals</h6>
@@ -20,11 +20,19 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 mt-3">
+            <div class="col-md-3 mt-3">
                 <div class="card bg-dark">
                     <div class="card-body">
                         <h6 class="card-title text-white">Level3 Referrals</h6>
                         <h6 class="card-subtitle mb-2 text-muted" id="total-users">{{$lvl3 ?? '0'}}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Referral Earning</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">{{number_format($reffEarning ?? '0',2)}}</h6>
                     </div>
                 </div>
             </div>
