@@ -49,7 +49,7 @@
                 </div>
                 <div class="content">
                     <h5 class="text-white">{{Auth::user()->username}}</h5>
-                    <p class="body-2 text-white">Hi {{Auth::user()->name}}, {{greetings()}}!</p>
+                    <p class="body-2 text-white">Hi {{Auth::user()->name}}!</p>
                 </div>
             </div>
             <div class="right">
