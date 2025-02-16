@@ -261,11 +261,10 @@
     <script type="text/javascript" src="{{asset('user/js/swiper-bundle.min.js')}}"></script>
     <script type="text/javascript" src="{{asset('user/js/main.js')}}"></script>
     <script type="text/javascript" src="{{asset('user/js/carousel.js')}}"></script>
-    <script type="text/javascript" src="{{asset('user/js/init.js')}}"></script>
     <script type="text/javascript" src="{{asset('user/js/multiple-modal.js')}}"></script>
 	  <script src="{{asset('admin/assets/js/toastr.min.js')}}"></script>
     <script src="{{asset('admin/assets/js/ext-component-toastr.js')}}"></script> 
-    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="{{asset('user/js/iframe_api.js')}}"></script>
 	  <script src='https://www.google.com/recaptcha/api.js'></script>
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
 	  <script>

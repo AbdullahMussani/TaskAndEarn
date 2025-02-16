@@ -230,7 +230,6 @@
 	<script src="{{asset('front/js/main.js')}}"></script>
     <script src="{{asset('admin/assets/js/toastr.min.js')}}"></script>
     <script src="{{asset('admin/assets/js/ext-component-toastr.js')}}"></script>
-	<script src="https://www.youtube.com/iframe_api"></script>
 	<script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
 	<script src='https://www.google.com/recaptcha/api.js'></script>
 	

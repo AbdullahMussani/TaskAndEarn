@@ -225,7 +225,7 @@ class UserController extends Controller
     public function taskConfirm(Request $request, $hash)
     {
         $request->validate([
-             'g-recaptcha-response' => 'required',
+            
             'taskId' => 'required',
         ]);        
         $decrypted = Crypt::decryptString($hash);
