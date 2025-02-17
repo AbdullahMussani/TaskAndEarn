@@ -131,7 +131,7 @@
             <div class="mt-16- mb-32">
                 <div class="btn-group mb-16 w-100">
                 @can('user_browse_deposits')
-                <a class="btn btn-primary" href="{{route('user.deposits')}}"> <i class="fa-solid fa-landmark"></i> Card Deposits</a>
+                <a class="btn btn-primary" href="{{route('user.deposits')}}"> <i class="fa-solid fa-landmark"></i> Card Purchase</a>
                   @endcan  
                 @can('user_browse_investment')
                 <a class="btn btn-warning" href="{{route('user.investment')}}"><i class="fa-solid fa-dollar"></i> Investments</a>
@@ -192,7 +192,7 @@
                             </svg>
 
 
-                                <span>Card Deposits</span>
+                                <span>Card Purchase</span>
                             </a>
                         </li>
 
@@ -258,9 +258,7 @@
 
     <script type="text/javascript" src="{{asset('user/js/bootstrap.min.js')}}"></script>
     <script type="text/javascript" src="{{asset('user/js/jquery.min.js')}}"></script>
-    <script type="text/javascript" src="{{asset('user/js/swiper-bundle.min.js')}}"></script>
     <script type="text/javascript" src="{{asset('user/js/main.js')}}"></script>
-    <script type="text/javascript" src="{{asset('user/js/carousel.js')}}"></script>
     <script type="text/javascript" src="{{asset('user/js/multiple-modal.js')}}"></script>
 	  <script src="{{asset('admin/assets/js/toastr.min.js')}}"></script>
     <script src="{{asset('admin/assets/js/ext-component-toastr.js')}}"></script> 

@@ -7,8 +7,6 @@
     <link rel="stylesheet" href="{{asset('user/fonts/fonts.css')}}">
     <link rel="stylesheet" href="{{asset('user/fonts/font-icons.css')}}">
     <link rel="stylesheet" href="{{asset('user/css/bootstrap.min.css')}}">
-    <link rel="stylesheet"type="text/css" href="{{asset('user/css/nouislider.min.css')}}"/>
-    <link rel="stylesheet" href="{{asset('user/css/swiper-bundle.min.css')}}">
     <link rel="stylesheet"type="text/css" href="{{asset('user/css/styles.css')}}"/>
 	<link rel="stylesheet" type="text/css" href="{{ asset('admin/assets/css/toastr.min.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('admin/assets/css/ext-component-toastr.css')}}">

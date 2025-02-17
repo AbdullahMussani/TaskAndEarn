@@ -1,5 +1,5 @@
 @extends('layouts.user')
-@section('title','Card Deposits')
+@section('title','Card Purchase')
 @section('content')
 
 <div class="main-section">
