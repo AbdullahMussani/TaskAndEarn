@@ -11,7 +11,6 @@
 	<link rel="stylesheet" type="text/css" href="{{ asset('admin/assets/css/toastr.min.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('admin/assets/css/ext-component-toastr.css')}}">
     <link rel="shortcut icon" href="https://taskandearn.s3.us-east-1.amazonaws.com/{{setting()['favicon'] ?? '' }}" />
-    <link rel="apple-touch-icon-precomposed" href="https://taskandearn.s3.us-east-1.amazonaws.com/{{setting()['favicon'] ?? '' }}" />
 	<meta name="description" content="Your Gateway to Earning Money Online!">
 	<title>@yield('title') - {{ setting()['title_name'] ?? ''  }}</title>
 	<meta name="author" content="Task & Earn">
