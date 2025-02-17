@@ -25,7 +25,7 @@ class FrontController extends Controller
 
 
     Public function getData(Request $request){   
-        $withdrawals  = Withdraw::where('status', 'approved')->with('user')->get();
+        $withdrawals  = Withdraw::where('status', 'approved')->with('user')->orderBy('amount','desc')->take('10')->get();
         return response()->json([
             'status' => true,
             'message' => 'users data!',
