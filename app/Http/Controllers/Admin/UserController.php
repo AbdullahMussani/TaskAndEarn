@@ -242,43 +242,8 @@ class UserController extends Controller
     }
 
     public function testing(){
-      
-        User::where('id','>=','30000')->chunk(500, function ($users) {
-            foreach($users as $user){
-                $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '>=', '2025-02-15')->count();
-                $rewardCount = intval($countRef / 10);
-               
-                for ($i = 0; $i < $rewardCount; $i++) {
-                    $rewards = new Reward();
-                    $rewards->user_id = $user->id;
-                    $rewards->trx = getTrx();
-                    $rewards->amount = 1;
-                    $rewards->detail = '1$ reward on 10 referrals';
-                    $rewards->remarks = 'referral_reward';
-                    $rewards->save();
-
-                    $user->total_earning += 1;
-                    $user->referral_income += 1;
-                    $user->balance += 1;
-                    $user->update();
-
-                }
-
-            }
-        });
-dd('reff done');
-        $referralCount = 20;
-        if ($referralCount % 10 == 0) {
-            dd('fff');
-        }
-        dd('dd');
-    
-        $from = '2025-02-01 00:00:00';
-        $to   = '2025-02-15 23:59:59';
-        $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');
-        return  $get_withdraw_report;
-        dd('done');
-        $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->where('id','<',650)->get();
+     
+        $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->where('id','asc')->take(300)->get();
         foreach($tasks as $data){
             $task = new Task();
             $task->title =  $data->title;
@@ -286,8 +251,8 @@ dd('reff done');
             $task->task_type =  $data->task_type;
             $task->code =  $data->code;
             $task->amount =  0.031;
-            if($data->duration > 200){
-                $task->duration = 180;
+            if($data->duration > 120){
+                $task->duration = 120;
             }
             else{
                 $task->duration = $data->duration;
@@ -301,7 +266,13 @@ dd('reff done');
             $data->update();
 
         }
+        dd('task update done');
+        $from = '2025-02-01 00:00:00';
+        $to   = '2025-02-15 23:59:59';
+        $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');
+        return  $get_withdraw_report;
         dd('done');
+       
     //     User::chunk(500, function ($tokens) {
     //     foreach($users as $user){
     //         $taskAmt = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');
