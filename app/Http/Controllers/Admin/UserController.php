@@ -253,6 +253,14 @@ class UserController extends Controller
                 $totalEarning = $totalTaskEarning + $reffEarning;
                 $afterWithdraw = $totalEarning - $totalWithdraw;
                 $remBalance = $afterWithdraw - $cardPurchase;
+                $balance = 0;
+                
+                $user->balance = ($balance < 0) ? 0 : $balance;
+                $user->total_earning =($balance < 0) ? 0 : $balance;
+                $user->referral_income = ($balance < 0) ? 0 : $balance;
+                $user->update();
+
+
                 $user->balance = $remBalance;
                 $user->total_earning = $remBalance;
                 $user->referral_income = $reffEarning;
