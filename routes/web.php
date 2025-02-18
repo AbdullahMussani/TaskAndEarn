@@ -102,11 +102,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/user-login/{id}', 'UserController@loginToUserAccount')->name('login.user');
     Route::post('/users/update/parent','UserController@changeParent')->name('change.parent');
 
-    Route::get('/roles','PermissionController@index')->name('role');
-    Route::post('/roles/store','PermissionController@store')->name('roles.store');
-    Route::post('/roles/update','PermissionController@update')->name('roles.edit');
-
-    Route::get('/roles', 'PermissionController@index')->name('role');
+    Route::get('/roles','PermissionController@index')->name('role'); 
     Route::get('/roles/edit/{id}','PermissionController@edit')->name('roles.edit');
     Route::post('/roles/store', 'PermissionController@store')->name('roles.store');
     Route::post('/roles/update/{id}','PermissionController@update')->name('roles.update');
