@@ -44,6 +44,21 @@ class UserController extends Controller
     }
     public function dashboard(){
         $user = auth()->user();
+        
+        if($user->check_balance == 0 && $user->id == 8280){
+        $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
+        $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
+        $reffBonus = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
+        $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
+        $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
+        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
+        $totalExpense = $totalWithdraw + $cardPurchase ;
+        $remBalance = $totalEarning - $totalExpense;
+        $user->balance = $remBalance;
+        $user->check_balance = 1;
+        $user->update();
+        }
+     
         $checkWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->first();
         $view = TaskView::where('user_id',auth()->user()->id)->where('vdt',Date('Y-m-d'))->pluck('task_id')->toArray();
         $promoUsed = PromoUse::where('user_id',Auth::Id())->first();
@@ -105,9 +120,6 @@ class UserController extends Controller
         $totalLevelIncome = LevelBonus::where('user_id',$user->id)->sum('amount');
         $reffReward = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
         $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
-
-
-       
 
         return response()->json([
             'totalLevelIncome' => $totalLevelIncome,
