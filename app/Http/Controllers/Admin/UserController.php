@@ -242,40 +242,20 @@ class UserController extends Controller
     }
 
     public function testing(){
-        User::where('id','>','40000')->chunk(500, function ($users) {
+        User::where('id','<','15000')->chunk(500, function ($users) {
             foreach($users as $user){
-         
-                $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '<', '2025-02-15')->count();
-                $rewardCount = intval($countRef / 5);
-                $totalTaskEarning = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');
-                $totalWithdraw = Withdraw::where('user_id',$user->id)->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
-                $reffEarning = ReffEarning::where('user_id',$user->id)->sum('amount');
-                $cardPurchase = PurchaseCard::where('user_id',$user->id)->where('payment_method','balance')->sum('amount');
-                $totalEarning = $totalTaskEarning + $reffEarning;
-                $afterWithdraw = $totalEarning - $totalWithdraw;
-                $remBalance = $afterWithdraw - $cardPurchase;
-                $balance = 0;
-                $user->balance = ($balance < 0) ? 0 : $balance;
-                $user->total_earning =($balance < 0) ? 0 : $balance;
-                $user->referral_income = ($balance < 0) ? 0 : $balance;
-                $user->update();
-
-
-                $user->balance = $remBalance;
-                $user->total_earning = $remBalance;
-                $user->referral_income = $reffEarning;
-                $user->update();
-
+                $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '>=', '2025-02-15')->count();
+                $rewardCount = intval($countRef / 10);
+               
                 for ($i = 0; $i < $rewardCount; $i++) {
                     $rewards = new Reward();
                     $rewards->user_id = $user->id;
                     $rewards->trx = getTrx();
                     $rewards->amount = 1;
-                    $rewards->detail = '1$ reward on 5 referrals';
+                    $rewards->detail = '1$ reward on 10 referrals';
                     $rewards->remarks = 'referral_reward';
                     $rewards->save();
-
-
+                    
                     $user->total_earning += 1;
                     $user->referral_income += 1;
                     $user->balance += 1;
