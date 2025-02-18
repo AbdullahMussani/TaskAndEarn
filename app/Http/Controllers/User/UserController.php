@@ -98,6 +98,7 @@ class UserController extends Controller
         $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
         $totalDeposit = Deposit::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
         $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
+        $pendingWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess'])->sum(\DB::raw('amount + charges'));
         $todayEarning = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->where('status','approved')->sum('amount');
         $lvl1Reff = User::where('referral_id',$user->id)->count();
         $totalProfit = Profit::where('user_id',$user->id)->sum('amount');
@@ -118,6 +119,8 @@ class UserController extends Controller
             'totalWithdraw' => $totalWithdraw,
             'todayEarning' => $todayEarning,
             'lvl1Reff' => $lvl1Reff,
+            'pendingWithdraw' => $pendingWithdraw,
+            
             'reffEarning' => $reffEarning,
             'totalTaskEarning' => $totalTaskEarning,
             'totalViews' => auth()->user()->clicks->count(),
