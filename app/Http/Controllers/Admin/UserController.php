@@ -11,6 +11,7 @@ use App\Models\TaskView;
 use App\Models\Promo;
 use Carbon\Carbon;
 use App\Models\PioneerForm;
+use App\Models\Reward;
 use App\Models\PurchaseCard;
 use App\Models\Referral;
 use App\Models\Plan;
@@ -240,7 +241,40 @@ class UserController extends Controller
     }
 
     public function testing(){
- 
+        User::chunk(400, function ($users) {
+            foreach($users as $user){
+                $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '<', '2025-02-15')->count();
+                $rewardCount = intval($countRef / 5);
+               
+                $totalReff = Transaction::where('user_id',$user->id)->where('remarks','referral_reward')->count();
+                for ($i = 0; $i < $rewardCount; $i++) {
+                    $rewards = new Reward();
+                    $rewards->user_id = $user->id;
+                    $rewards->trx = getTrx();
+                    $rewards->amount = 1;
+                    $rewards->detail = '1$ reward on 5 referrals';
+                    $rewards->remarks = 'referral_reward';
+                    $rewards->save();
+
+                    $user->total_earning -= $totalReff;
+                    $user->referral_income -= $totalReff;
+                    $user->balance -= $totalReff;
+                    $user->update();
+
+                    $user->total_earning += 1;
+                    $user->referral_income += 1;
+                    $user->balance += 1;
+                    $user->update();
+
+                }
+
+            }
+        });
+dd('reff done');
+        $referralCount = 20;
+        if ($referralCount % 10 == 0) {
+            dd('fff');
+        }
         dd('dd');
     
         $from = '2025-02-01 00:00:00';
