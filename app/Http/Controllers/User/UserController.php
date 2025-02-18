@@ -94,7 +94,7 @@ class UserController extends Controller
         $user = User::find(Auth::Id());
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
-        $reffBonus = Transaction::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
+        $reffBonus = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
         $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
         $totalDeposit = Deposit::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
         $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
@@ -103,6 +103,7 @@ class UserController extends Controller
         $totalProfit = Profit::where('user_id',$user->id)->sum('amount');
         $totalLevelIncome = LevelBonus::where('user_id',$user->id)->sum('amount');
         $reffReward = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
+        $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
 
 
        
@@ -113,6 +114,7 @@ class UserController extends Controller
             'userBalance' => $user->balance,
             'totalEarning' => $totalEarning,
             'totalDeposit' => $totalDeposit,
+            'cardPurchase' => $cardPurchase,
             'totalWithdraw' => $totalWithdraw,
             'todayEarning' => $todayEarning,
             'lvl1Reff' => $lvl1Reff,

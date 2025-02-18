@@ -5,6 +5,23 @@
      
             <div class="tf-container">
             <div class="row">
+            
+                <div class="col-md-6 mt-3">
+                    <div class="card bg-dark">
+                        <div class="card-body">
+                            <h6 class="card-title text-white">Total Earnings</h6>
+                            <h6 class="card-subtitle mb-2 text-muted" id="">$ <span id="total-earning"></span> </h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <div class="card bg-dark">
+                        <div class="card-body">
+                            <h6 class="card-title text-white">Total Withdraw</h6>
+                            <h6 class="card-subtitle mb-2 text-muted" id="">$ <span id="total-withdraw"></span> </h6>
+                        </div>
+                    </div>
+                </div>
                 <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
                         <div class="card-body">
@@ -48,8 +65,8 @@
                 <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
                         <div class="card-body">
-                            <h6 class="card-title text-white">Total Withdrawals</h6>
-                            <h6 class="card-subtitle mb-2 text-muted" >$<span id="total-withdraw"></span></h6>
+                            <h6 class="card-title text-white">Card Purchase</h6>
+                            <h6 class="card-subtitle mb-2 text-muted" >$<span id="cardPurchase"></span></h6>
                         </div>
                     </div>
                 </div>
@@ -369,6 +386,8 @@
 				
                 $('#balance').text(parseFloat(data.userBalance).toFixed(4));
                 $('#total-earning').text(parseFloat(data.totalEarning).toFixed(4));
+                $('#cardPurchase').text(parseFloat(data.cardPurchase).toFixed(2));
+                
                 $('#total-deposit').text(parseFloat(data.totalDeposit).toFixed(2));
                 $('#total-withdraw').text(parseFloat(data.totalWithdraw).toFixed(2));
                 $('#totalTaskEarning').text(parseFloat(data.totalTaskEarning).toFixed(4));
