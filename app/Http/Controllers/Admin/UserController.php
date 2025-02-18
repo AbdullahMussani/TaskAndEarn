@@ -242,7 +242,7 @@ class UserController extends Controller
     }
 
     public function testing(){
-        User::where('id','<','15000')->chunk(500, function ($users) {
+        User::where('id','>=','15000')->where('id','<','30000')->chunk(500, function ($users) {
             foreach($users as $user){
                 $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '>=', '2025-02-15')->count();
                 $rewardCount = intval($countRef / 10);
@@ -255,7 +255,7 @@ class UserController extends Controller
                     $rewards->detail = '1$ reward on 10 referrals';
                     $rewards->remarks = 'referral_reward';
                     $rewards->save();
-                    
+
                     $user->total_earning += 1;
                     $user->referral_income += 1;
                     $user->balance += 1;

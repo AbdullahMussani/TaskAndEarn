@@ -75,7 +75,7 @@
                 </a>
             </div>
     </div>
-    <div class="app-content style-5">
+    <div class="app-content style-5 mt-32">
 	@yield('content')
     </div>
 
