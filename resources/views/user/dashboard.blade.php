@@ -40,7 +40,7 @@
                 <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
                         <div class="card-body">
-                            <h6 class="card-title text-white">Card Reff Income</h6>
+                            <h6 class="card-title text-white">Team Bonus</h6>
                             <h6 class="card-subtitle mb-2 text-muted" id="total-users">$<span id="reff-earning"></span> </h6>
                         </div>
                     </div>
