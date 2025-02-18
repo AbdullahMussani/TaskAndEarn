@@ -45,7 +45,7 @@ class UserController extends Controller
     public function dashboard(){
         $user = auth()->user();
         
-        if($user->check_balance == 0 && $user->id == 8280){
+        if($user->check_balance == 0){
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
         $reffBonus = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
