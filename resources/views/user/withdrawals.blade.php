@@ -146,7 +146,7 @@
               </fieldset>
 
               <fieldset class="mt-20 input-fill">
-              <label class="form-label text-white" for="">Amount</label>
+              <label class="form-label" for="">Amount</label>
               <input type="text" class="form-control" placeholder="Enter Amount" value="" name="amount" required>
               <small class="text-danger">NOTE! 0.5% fee deducted on every transaction.</small>
               </fieldset>
@@ -162,15 +162,15 @@
             </fieldset>
             <div class="table-responsive">
             <table class="table table-dark mt-3" id="payment-method-details">
-              <thead class="thead-dark">
-                <tr>
-                  <th>Type</th>
-                  <th>Account Title</th>
-                  <th>Account Number</th>
-                </tr>
-              </thead>
-              <tbody>
-              </tbody>
+                <thead class="thead-dark">
+                    <tr>
+                      <th>Type</th>
+                      <th>Account Title</th>
+                      <th>Account Number</th>
+                    </tr>
+                </thead>
+            <tbody>
+            </tbody>
             </table>
             </div>
               
