@@ -46,7 +46,7 @@ class AutoTaskApprove extends Command
     public function handle()
     {
         try{  
-    TaskView::where('status','proccess')->chunk(500, function ($tasks) {
+    TaskView::where('status','proccess')->orderBy('id','ASC')->take(1000)->chunk(500, function ($tasks) {
             foreach($tasks as $task){
             $task->status = 'approved';
             $task->update();
