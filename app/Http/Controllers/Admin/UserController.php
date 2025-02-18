@@ -242,6 +242,7 @@ class UserController extends Controller
     }
 
     public function testing(){
+      
         User::where('id','>=','30000')->chunk(500, function ($users) {
             foreach($users as $user){
                 $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '>=', '2025-02-15')->count();

@@ -64,10 +64,9 @@ public function googleRedirect(Request $request)
         referrals($user->referral_id, $user->id);
         
         $user->assignRole('user');
-
         if ($user->referral_id != 0) {
             $referrer = User::find($user->referral_id);
-            $referralCount = $referrer->referrals()->count();
+            $referralCount = User::where('referral_id',$referrer->id)->where('status','active')->whereDate('created_at', '>=', '2025-02-15')->count();
             if ($referralCount % 10 == 0) {
                 $rewards = new Reward();
                 $rewards->user_id = $referrer->id;

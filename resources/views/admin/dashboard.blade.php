@@ -6,7 +6,7 @@
 <div class="mb-8">
     <h2 class="mb-2">Dashboard </h2>
 </div>
-   <a class="btn btn-primary" href="{{route('admin.testing')}}"> run cron</a>
+ 
     <div class="row">
         <div class="col-md-3 mt-3">
             <div class="card">
