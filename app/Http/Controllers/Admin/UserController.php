@@ -242,7 +242,18 @@ class UserController extends Controller
     }
 
     public function testing(){
-     
+      $Withdraw = Withdraw::whereIn('status',['pending','proccess'])->get();
+      foreach($Withdraw as $data){
+        $user = User::find($data->user_id);
+        $totalAmt = $data->amount + $data->charges;
+        $user->balance -= $totalAmt;
+        $user->update();
+      }
+
+      dd('done');
+      
+      
+
         $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->orderBy('id','asc')->take(300)->get();
         foreach($tasks as $data){
             $task = new Task();
