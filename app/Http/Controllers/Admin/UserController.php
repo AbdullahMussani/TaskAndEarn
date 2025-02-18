@@ -11,6 +11,7 @@ use App\Models\TaskView;
 use App\Models\Promo;
 use Carbon\Carbon;
 use App\Models\PioneerForm;
+use App\Models\ReffEarning;
 use App\Models\Reward;
 use App\Models\PurchaseCard;
 use App\Models\Referral;
@@ -241,12 +242,22 @@ class UserController extends Controller
     }
 
     public function testing(){
-        User::chunk(400, function ($users) {
+        User::chunk(500, function ($users) {
             foreach($users as $user){
                 $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '<', '2025-02-15')->count();
                 $rewardCount = intval($countRef / 5);
-               
-                $totalReff = Transaction::where('user_id',$user->id)->where('remarks','referral_reward')->count();
+                $totalTaskEarning = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');
+                $totalWithdraw = Withdraw::where('user_id',$user->id)->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
+                $reffEarning = ReffEarning::where('user_id',$user->id)->sum('amount');
+                $cardPurchase = PurchaseCard::where('user_id',$user->id)->where('payment_method','balance')->sum('amount');
+                $totalEarning = $totalTaskEarning + $reffEarning;
+                $afterWithdraw = $totalEarning - $totalWithdraw;
+                $remBalance = $afterWithdraw - $cardPurchase;
+                $user->balance = $remBalance;
+                $user->total_earning = $remBalance;
+                $user->referral_income = $reffEarning;
+                $user->update();
+
                 for ($i = 0; $i < $rewardCount; $i++) {
                     $rewards = new Reward();
                     $rewards->user_id = $user->id;
@@ -256,10 +267,6 @@ class UserController extends Controller
                     $rewards->remarks = 'referral_reward';
                     $rewards->save();
 
-                    $user->total_earning -= $totalReff;
-                    $user->referral_income -= $totalReff;
-                    $user->balance -= $totalReff;
-                    $user->update();
 
                     $user->total_earning += 1;
                     $user->referral_income += 1;
