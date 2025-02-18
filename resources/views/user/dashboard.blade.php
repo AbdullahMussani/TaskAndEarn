@@ -5,7 +5,7 @@
           
             <div class="tf-container">
             <div class="row">
-                <div class="col-md-3 mt-3">
+                <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
                         <div class="card-body">
                             <h6 class="card-title text-white">Task Balance</h6>
@@ -13,7 +13,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 mt-3">
+                <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
                         <div class="card-body">
                             <h6 class="card-title text-white">Profit Balance</h6>
@@ -21,7 +21,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 mt-3">
+                <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
                         <div class="card-body">
                             <h6 class="card-title text-white">Level Income</h6>
@@ -29,7 +29,23 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-3 mt-3">
+                <div class="col-md-4 mt-3">
+                    <div class="card bg-dark">
+                        <div class="card-body">
+                            <h6 class="card-title text-white">Referral Reward</h6>
+                            <h6 class="card-subtitle mb-2 text-muted" id="total-users">$<span id="reffReward"></span></h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mt-3">
+                    <div class="card bg-dark">
+                        <div class="card-body">
+                            <h6 class="card-title text-white">Card Reff Income</h6>
+                            <h6 class="card-subtitle mb-2 text-muted" id="total-users">$<span id="reff-earning"></span> </h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
                         <div class="card-body">
                             <h6 class="card-title text-white">Total Withdrawals</h6>
@@ -359,6 +375,7 @@
                 $('#todayTaskEarning').text(parseFloat(data.todayEarning).toFixed(4));
                 $('#totalProfit').text(parseFloat(data.totalProfit).toFixed(2));
                 $('#totalLevelIncome').text(parseFloat(data.totalLevelIncome).toFixed(2));
+                $('#reffReward').text(parseFloat(data.reffReward).toFixed(2));
                 $('#lvl1Reff').text(data.lvl1Reff);
                 $('#reff-earning').text(parseFloat(data.reffEarning).toFixed(3));
 				$('#totalViews').text(data.totalViews);
