@@ -37,7 +37,7 @@
           <center class="mt-16">
           <!-- <div id="player">
           </div> -->
-          <a class="btn btn-success watchbtn text-uppercase card_run" href="{{$task->link}}"  target="_blank">
+          <a class="btn btn-success watchbtn text-uppercase card_run" href="https://www.youtube.com/watch?v={{$task->link}}"  target="_blank">
           Click Here & Complete Your Task
           </a>
         </center>
