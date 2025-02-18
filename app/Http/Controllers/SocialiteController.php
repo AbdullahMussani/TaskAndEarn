@@ -75,6 +75,7 @@ public function googleRedirect(Request $request)
                 $rewards->detail = '1$ reward on 10 referrals';
                 $rewards->remarks = 'referral_reward';
                 $rewards->save();
+                
                 $referrer->total_earning += 1;
                 $referrer->referral_income += 1;
                 $referrer->balance += 1;
