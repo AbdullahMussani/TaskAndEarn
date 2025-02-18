@@ -242,18 +242,8 @@ class UserController extends Controller
     }
 
     public function testing(){
-  
-        DB::table('purchase_cards')
 
-        ->whereIn('id', DB::table('purchase_cards')
-            ->selectRaw('MIN(id) as id')
-            ->groupBy('user_id', 'plan_id')
-            ->havingRaw('COUNT(*) > 1')
-            ->pluck('id'))
-        ->delete();
-    
-    dd('done');
-        User::where('id','>','40000')->chunk(500, function ($users) {
+        User::where('id','<=','10000')->chunk(500, function ($users) {
             foreach($users as $user){
                 $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '<', '2025-02-15')->count();
                 $rewardCount = intval($countRef / 5);
