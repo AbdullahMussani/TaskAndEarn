@@ -242,7 +242,7 @@ class UserController extends Controller
     }
 
     public function testing(){
-        User::chunk(500, function ($users) {
+        User::where('id','<=','10000')->chunk(500, function ($users) {
             foreach($users as $user){
                 $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '<', '2025-02-15')->count();
                 $rewardCount = intval($countRef / 5);
@@ -254,7 +254,6 @@ class UserController extends Controller
                 $afterWithdraw = $totalEarning - $totalWithdraw;
                 $remBalance = $afterWithdraw - $cardPurchase;
                 $balance = 0;
-                
                 $user->balance = ($balance < 0) ? 0 : $balance;
                 $user->total_earning =($balance < 0) ? 0 : $balance;
                 $user->referral_income = ($balance < 0) ? 0 : $balance;

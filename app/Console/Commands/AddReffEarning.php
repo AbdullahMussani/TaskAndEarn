@@ -9,9 +9,6 @@ use App\Models\Task;
 use App\Models\TaskView;
 use App\Models\ReffEarning;
 use App\Models\Transaction;
-use App\Models\PurchaseCard;
-use App\Models\Withdraw;
-use App\Models\Reward;
 use App\Models\Plan;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -51,48 +48,31 @@ class AddReffEarning extends Command
     {
 try{
     User::chunk(500, function ($users) {
-        foreach($users as $user){
-            $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '<', '2025-02-15')->count();
-            $rewardCount = intval($countRef / 5);
-            $totalTaskEarning = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');
-            $totalWithdraw = Withdraw::where('user_id',$user->id)->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
-            $reffEarning = ReffEarning::where('user_id',$user->id)->sum('amount');
-            $cardPurchase = PurchaseCard::where('user_id',$user->id)->where('payment_method','balance')->sum('amount');
-            $totalEarning = $totalTaskEarning + $reffEarning;
-            $afterWithdraw = $totalEarning - $totalWithdraw;
-            $remBalance = $afterWithdraw - $cardPurchase;
-            $balance = 0;
-            
-            $user->balance = ($balance < 0) ? 0 : $balance;
-            $user->total_earning =($balance < 0) ? 0 : $balance;
-            $user->referral_income = ($balance < 0) ? 0 : $balance;
+    foreach($users as $user){
+    $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '>=', '2025-02-15')->count();
+    $reff =  floor($countRef  / 10);
+    $earning = $reff - $user->referral_income;
+
+    if($user->status == 'active'){
+        for ($i = 1; $i <= $earning; $i++) {
+            $user->total_earning += 1;
+            $user->referral_income += 1;
+            $user->balance += 1;
             $user->update();
-
-
-            $user->balance = $remBalance;
-            $user->total_earning = $remBalance;
-            $user->referral_income = $reffEarning;
-            $user->update();
-
-            for ($i = 0; $i < $rewardCount; $i++) {
-                $rewards = new Reward();
-                $rewards->user_id = $user->id;
-                $rewards->trx = getTrx();
-                $rewards->amount = 1;
-                $rewards->detail = '1$ reward on 5 referrals';
-                $rewards->remarks = 'referral_reward';
-                $rewards->save();
-
-
-                $user->total_earning += 1;
-                $user->referral_income += 1;
-                $user->balance += 1;
-                $user->update();
-
-            }
-
+            $transaction = new Transaction();
+            $transaction->user_id = $user->id;
+            $transaction->amount = 1;
+            $transaction->charge = 0;
+            $transaction->post_balance += 1;
+            $transaction->trx_type = '+';
+            $transaction->details = '1$ reward on 10 referrals';
+            $transaction->trx = getTrx();
+            $transaction->remarks = 'referral_reward';
+            $transaction->save();
         }
-    });
+    }
+}
+});  
     Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and referral cron run successfully');
     
 }
