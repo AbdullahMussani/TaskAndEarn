@@ -242,10 +242,9 @@ class UserController extends Controller
     }
 
     public function testing(){
-        User::where('id','>','30000')->where('id','<=','40000')->chunk(500, function ($users) {
+        User::where('id','>','40000')->chunk(500, function ($users) {
             foreach($users as $user){
-                $reward = Reward::where('user_id',$user->id)->get();
-                $reward->each->delete();
+         
                 $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '<', '2025-02-15')->count();
                 $rewardCount = intval($countRef / 5);
                 $totalTaskEarning = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');
