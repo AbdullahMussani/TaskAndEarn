@@ -116,7 +116,7 @@ class UserController extends Controller
         $pendingWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess'])->sum(\DB::raw('amount + charges'));
         $todayEarning = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->where('status','approved')->sum('amount');
         $lvl1Reff = User::where('referral_id',$user->id)->count();
-        $totalProfit = Profit::where('user_id',$user->id)->sum('amount');
+        $totalProfit = Profit::where('user_id',$user->id)->sum('profit');
         $totalLevelIncome = LevelBonus::where('user_id',$user->id)->sum('amount');
         $reffReward = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
         $cardPurchase = PurchaseCard::where('payment_method','balance')->where('user_id',Auth::Id())->sum('amount');
