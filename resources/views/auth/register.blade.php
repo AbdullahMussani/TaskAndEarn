@@ -4,13 +4,13 @@
 @section('content')
 <div class="app-content style-3 pb-32 signUp-area">
         <div class="tf-container">
-		<form class="mt-24" id="formRegister" method="POST" action="{{ route('register') }}">
+		<form class="mt-24" id="" method="POST" action="{{ route('register') }}">
 		@csrf
                 <p class="body-6 text-black-5">Give creadential to create your account</p>
               
-                <fieldset class="input-icon mt-20">
+                <fieldset class=" mt-20">
                    
-                    <span class="icon icon-user"></span>
+                   <label for="">Referral ID</label>
 					<input type="text" class="form-control" name="referral_id" @if(isset($request->ref)) readonly value="{{ $request->ref }}" @endif  placeholder="Enter Referral ID">
                     <x-input-error :messages="$errors->get('referral_id')" class="mt-2" />
                 </fieldset>
