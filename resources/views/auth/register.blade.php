@@ -49,10 +49,7 @@
                         </div>
                     </div>
                 </fieldset> -->
-                <fieldset class="cb-signup mt-20">
-                    <input type="checkbox" name="remember" class="tf-checkbox" id="cb-ip"> 
-                    <label for="cb-ip">I agree to the company <span class="text-primary">Term of Service</span> and <span class="text-primary">Privacy Policy</span> </label>
-                </fieldset>
+            
 				<fieldset class="cb-signup mt-20">
 				@if(config('services.recaptcha.key'))
                 <div class="g-recaptcha"
