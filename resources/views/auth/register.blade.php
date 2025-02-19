@@ -8,9 +8,9 @@
 		@csrf
                 <p class="body-6 text-black-5">Give creadential to create your account</p>
               
-                <fieldset class=" mt-20">
+                <fieldset class="input-icon mt-20">
                    
-                   <label for="">Referral ID</label>
+                    <span class="icon icon-user"></span>
 					<input type="text" class="form-control" name="referral_id" @if(isset($request->ref)) readonly value="{{ $request->ref }}" @endif  placeholder="Enter Referral ID">
                     <x-input-error :messages="$errors->get('referral_id')" class="mt-2" />
                 </fieldset>

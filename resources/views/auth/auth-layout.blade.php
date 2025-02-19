@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, viewport-fit=cover">
- 
+    <link rel="stylesheet" href="{{asset('user/fonts/fonts.css')}}">
+    <link rel="stylesheet" href="{{asset('user/fonts/font-icons.css')}}">
     <link rel="stylesheet" href="{{asset('user/css/bootstrap.min.css')}}">
     <link rel="stylesheet"type="text/css" href="{{asset('user/css/styles.css')}}"/>
 	<link rel="stylesheet" type="text/css" href="{{ asset('admin/assets/css/toastr.min.css')}}">
@@ -16,7 +17,8 @@
 </head>
 
 <body>
-  
+    <!-- preloade -->
+    
     <div class="header fixed-top line-bt">
         <div class="left">
             <a href="javascript:void(0);" class="icon back-btn"><i class="icon-back"></i></a>
