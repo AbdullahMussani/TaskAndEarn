@@ -52,7 +52,7 @@
                 </ul>
                 <div class="input-group mb-3 mt-3">
                         <span class="input-group-text">   <i class="icon-lg fa fa-user"></i></span>
-                        <input type="text" class="form-control" readonly id="copy-to-clipboard-input" value="{{ route('register', ['ref' => auth()->user()->username]) }}" placeholder="" aria-describedby="basic-addon2">
+                        <input type="text" class="form-control" readonly id="copy-to-clipboard-input" value="{{ route('register', ['ref' => auth()->user()->username]) }}" placeholder="" >
                         <div class="input-group-append">
                             <button class="btn btn-lg btn-success copy-btn" type="button">Copy</button>
                         </div>

@@ -7,7 +7,9 @@
 		<form class="mt-24" id="formRegister" method="POST" action="{{ route('register') }}">
 		@csrf
                 <p class="body-6 text-black-5">Give creadential to create your account</p>
+              
                 <fieldset class="input-icon mt-20">
+                   
                     <span class="icon icon-user"></span>
 					<input type="text" class="form-control" name="referral_id" @if(isset($request->ref)) readonly value="{{ $request->ref }}" @endif  placeholder="Enter Referral ID">
                     <x-input-error :messages="$errors->get('referral_id')" class="mt-2" />
@@ -80,37 +82,6 @@
 
 @endsection
 @section('js')
-<script>
-    $(document).on('click','#btn-submit', function(){
-	$name = $('#name').val();
-	$email = $('#email').val();
-	$password = $('#password').val();
-	$confirmpassword = $('#confirm-password').val();
-	if($name == "" || $email == "" || $password == "")
-	{
-		toastr.warning('Please fill out the required fields.');
-		return false;
-	}
-	else if($password != $confirmpassword ){
-		toastr.warning('Password cannot match!');
-		return false;
-	}
-	else if( !validateEmail($email)) { 
-		toastr.warning('Email Format is invalid!');
-		return false;
-	}
-	else if(g-recaptcha.getResponse() == ""){
-		toastr.warning('Recaptcha is invalid!');
-		return false;
-	}
 
-	function validateEmail($email) {
-	var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
-	return emailReg.test( $email );
-} 
-
-	$('#formRegister').submit();
-})   
-</script>
 @endsection
 
