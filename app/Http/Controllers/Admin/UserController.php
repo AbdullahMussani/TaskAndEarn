@@ -242,38 +242,19 @@ class UserController extends Controller
     }
 
     public function testing(){
-      $Withdraw = Withdraw::whereIn('status',['pending','proccess'])->get();
-      foreach($Withdraw as $data){
-        $user = User::find($data->user_id);
-        $totalAmt = $data->amount + $data->charges;
-        $user->balance -= $totalAmt;
-        $user->update();
-      }
-
-      dd('done');
-      
-      
-
-        $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->orderBy('id','asc')->take(300)->get();
+        $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->get();
         foreach($tasks as $data){
-            $task = new Task();
-            $task->title =  $data->title;
-            $task->social_media =  $data->social_media;
-            $task->task_type =  $data->task_type;
-            $task->code =  $data->code;
-            $task->amount =  0.031;
-            if($data->duration > 120){
-                $task->duration = 120;
-            }
-            else{
-                $task->duration = $data->duration;
-            }
-           
-            $task->link =  $data->link;
-            $task->status =  'active';
-            $task->save();
-
-            $data->status = 'disable';
+            // $task = new Task();
+            // $task->title =  $data->title;
+            // $task->social_media =  $data->social_media;
+            // $task->task_type =  $data->task_type;
+            // $task->code =  $data->code;
+            // $task->amount =  0.031;
+            // $task->duration = 40;
+            // $task->link =  $data->link;
+            // $task->status =  'active';
+            // $task->save();
+            $data->duration = 40;
             $data->update();
 
         }

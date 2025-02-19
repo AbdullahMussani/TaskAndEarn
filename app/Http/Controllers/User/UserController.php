@@ -454,9 +454,6 @@ class UserController extends Controller
             }
         }
        
-       
-        
-
         $transaction = new PurchaseCard();
         $transaction->user_id = $user->id;
         $transaction->payment_method = $request->payment_method;
