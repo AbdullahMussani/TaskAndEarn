@@ -33,7 +33,7 @@
                 <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
                         <div class="card-body">
-                            <h6 class="card-title text-white">Task Balance</h6>
+                            <h6 class="card-title text-white">Current Balance</h6>
                             <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{ number_format(Auth::user()->balance,2 ?? '0.00')}} </h6>
                         </div>
                     </div>
