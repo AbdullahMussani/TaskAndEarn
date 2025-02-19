@@ -195,7 +195,6 @@ class UserController extends Controller
     }
 
     public function watchTask($hash){
-    
         $decrypted = Crypt::decryptString($hash);
         $dcdata  = explode('|', $decrypted);
 
@@ -205,7 +204,15 @@ class UserController extends Controller
             $notify[] = ['error',"Opps! You are not aligable for this link"];
             return redirect()->route('user.dashboard')->with($notify);
         }
-       
+
+        $twoHoursAgo = now()->subHours(2);
+        $recentWatches = TaskView::where('user_id', Auth::Id())
+                              ->where('created_at', '>=', $twoHoursAgo)
+                              ->count();
+        if ($recentWatches >= 8) {
+            return redirect()->route('user.dashboard')->with('error','You have reached the limit. Please wait 2 hours before watching more tasks.');
+        }
+
         if(Auth::user()->status == 'blocked'){
             return redirect()->back()->with('error','You Account is blocked!');
         }
@@ -220,10 +227,7 @@ class UserController extends Controller
         if($remainingTasks < 1){
         return redirect()->back()->with('error','Opps! Your limit is over.');
         }
-        // if($viewads->count() == $limit->ad_limit){
-         
-        //     return redirect()->back()->with('error','Opps! Your limit is over. You cannot see more ads today');
-        // }
+      
         if ($viewads->where('task_id',$task->id)->first()) {
             Session::flash('message', 'You already complete this task'); 
             return redirect()->back()->with('error','You already complete this task');
@@ -236,9 +240,7 @@ class UserController extends Controller
         $milisecond = $duration * 1000;
 
         $seconds = $task->duration;
-       $time = Carbon::createFromTimestamp($seconds)->format('i:s');
-     
-       
+        $time = Carbon::createFromTimestamp($seconds)->format('i:s');
         $url = $task->link;
         return view('user.watch-task',get_defined_vars());
     }
@@ -246,7 +248,7 @@ class UserController extends Controller
     public function taskConfirm(Request $request, $hash)
     {
         $request->validate([
-            'g-recaptcha-response' => 'required',
+            // 'g-recaptcha-response' => 'required',
             'taskId' => 'required',
         ]);        
         $decrypted = Crypt::decryptString($hash);
