@@ -45,7 +45,7 @@ class UserController extends Controller
     public function dashboard(){
         $user = auth()->user();
         
-        if($user->check_balance == 0 || $user->check_balance == 1){
+        if($user->check_balance == 0 || $user->check_balance == 1 || $user->check_balance == 2){
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
         $reffBonus = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
@@ -55,7 +55,7 @@ class UserController extends Controller
         $totalExpense = $totalWithdraw + $cardPurchase ;
         $remBalance = $totalEarning - $totalExpense;
         $user->balance = $remBalance;
-        $user->check_balance = 2;
+        $user->check_balance = 3;
         $user->update();
         }
      
@@ -205,12 +205,12 @@ class UserController extends Controller
             return redirect()->route('user.dashboard')->with($notify);
         }
 
-        $twoHoursAgo = now()->subHours(2);
+        $twoHoursAgo = now()->subHours(1);
         $recentWatches = TaskView::where('user_id', Auth::Id())
                               ->where('created_at', '>=', $twoHoursAgo)
                               ->count();
         if ($recentWatches >= 8) {
-            return redirect()->route('user.dashboard')->with('error','You have reached the limit. Please wait 2 hours before watching more tasks.');
+            return redirect()->route('user.dashboard')->with('error','You have reached the limit. Please wait 1 hours before watching more tasks.');
         }
 
         if(Auth::user()->status == 'blocked'){
