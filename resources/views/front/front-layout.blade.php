@@ -110,7 +110,7 @@
 					<div class="footer__logo">
 						<img src="img/logo.svg" alt="">
 					</div> 
-					<p class="footer__tagline">Task & Earn - Your Gateway to Earning Money Online!</p>
+					<p class="footer__tagline">Task & Earn - Your Gateway to Infinite Earnings Online!</p>
 
 				</div>
 
