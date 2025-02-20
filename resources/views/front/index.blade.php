@@ -21,7 +21,7 @@
 					<div class="hero__content text-center">
 						
 						<h2 class="hero__title ">Complete Daily Task & Earn</h2>
-						<p class="hero__text">Task & Earn - Your Gateway to Earning Money Online!</p>
+						<p class="hero__text">Task & Earn - Your Gateway to Infinite Earnings Online!</p>
 						<div class="hero__btns text-center justify-content-center">
 
 
