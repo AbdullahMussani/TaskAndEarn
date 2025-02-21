@@ -512,4 +512,27 @@ class UserController extends Controller
     return redirect()->route('user.dashboard')->with('message','Your Detail Submited Successfully!');
 
     }
+
+    // user earnings logs
+    public function profit(){
+        $profits = Profit::where('user_id',Auth::Id())->get();
+        $withdrawProfit = Withdraw::where('user_id',Auth::Id())->where('withdraw_method','profit-balance')->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
+        return view('user.logs.profit',get_defined_vars());
+    }
+
+    public function levelIncome(){
+        $levelIncome = LevelBonus::where('user_id',Auth::Id())->get();
+        $withdrawProfit = Withdraw::where('user_id',Auth::Id())->where('withdraw_method','level-income')->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
+        return view('user.logs.level-income',get_defined_vars());
+    }
+
+    public function teamBonus(){
+        $teamBonus = ReffEarning::where('user_id',Auth::Id())->get();
+        return view('user.logs.team-bonus',get_defined_vars());
+    }
+
+    public function cardPurchase(){
+        $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->get();
+        return view('user.logs.card-purchase',get_defined_vars());
+    }
 }

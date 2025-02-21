@@ -8,4 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class ReffEarning extends Model
 {
     use HasFactory;
+    public function User()
+    {
+        return $this->belongsTo('App\Models\User', 'user_id');
+    }
+
+    public function From()
+    {
+        return $this->belongsTo('App\Models\User', 'from');
+    }
 }

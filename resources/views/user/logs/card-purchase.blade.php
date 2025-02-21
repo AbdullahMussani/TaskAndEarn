@@ -1,0 +1,60 @@
+@extends('layouts.user')
+@section('title','Card Purchase')
+@section('content')
+<div class="main-section">
+    <div class="tf-container">
+      <div class="section-title d-flex justify-content-between align-items-center mt-4">
+      <a href="javascript:void(0);" class="icon back-btn"><i class="icon-back"></i></a>  
+      <h3>Card Purchase</h3>
+      </div>
+    
+        @if (count($errors) > 0)
+        <div class="alert alert-danger ">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+         @endif
+    
+    <div class="card mt-16">
+    <div class="card-body">
+        <div class="table-responsive">
+        <table class="table text-white datatable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Username</th>
+                <th>Currency</th>
+                <th>Payment Method</th>
+                <th>Plan</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($cardPurchase as $data)
+            <tr>
+                <td>{{$data->trx}}</td>
+                <td>{{$data->User->username}}</td>
+                <td>{{$data->currency}}</td>
+                <td>{{$data->payment_method}}</td>
+                <td>{{$data->plan->title ?? ''}}</td>
+                <td>${{number_format($data->amount,2 ?? '')}}</td>
+            </tr>
+            @endforeach
+           
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+@endsection
+
+@section('js')
+
+@endsection
