@@ -54,7 +54,7 @@
                 <th>From</th>
                 <th>Currency</th>
                 <th>Invest Amount</th>
-                <th>Profit</th>
+                <th>Bonus</th>
                 <th>Percentage</th>
                 <th>Date</th>
                
