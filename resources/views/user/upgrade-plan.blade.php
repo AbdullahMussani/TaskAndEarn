@@ -54,12 +54,7 @@
                                 <label class="form-label " for="">Payout amount:</label>
                                 <input type="text" id="amount" class="form-control" readonly value="{{number_format($plan->amount,2)}}">
                             </fieldset>
-                            @if($plan->title == 'gold' || $plan->title == 'platinum' || $plan->title == 'diamond')
-                            <fieldset class="mt-20 input-fill">
-                                <label class="form-label" for="">Promo Code <span class="text-danger">( If Available )</span></label>
-                                <input type="text" id="" class="form__input"  name="promo_code" placeholder="Enter Promo Code">
-                            </fieldset>
-                            @endif
+                           
 
                             <div class="form-group mb-2 mt-16">
                                 <button id="btn-submit" class="btn btn-success">Upgrade Now</button>

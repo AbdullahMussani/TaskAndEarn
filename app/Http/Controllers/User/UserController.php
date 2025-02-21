@@ -362,84 +362,7 @@ class UserController extends Controller
         if($user->plan == $plan->id){
             return redirect()->back()->with('error','You Already purchase this card.');
         }
-       
-       
-        if(isset($request->promo_code)){
-            $checkPromo = Promo::where('code',$request->promo_code)->where('status','active')->first();
-            if(isset($checkPromo)){
-                $checkPromoUsed = PromoUse::where('user_id',$user->id)->first();
-                if(isset($checkPromoUsed)){
-                    return redirect()->back()->with('error','You Already Use This Promo Code!.');
-
-                }
-                if($checkPromo->user_id == $user->id){
-                    $discount = $plan->amount * ($checkPromo->discount/100); 
-                    $amount = $plan->amount - $discount;
-                    
-                  
-                    if($request->payment_method == 'deposit'){
-                        if($amount > $user->total_deposits){
-                            return redirect()->back()->with('error','Your deposit amount is not enough to purchase this card.');
-                        }
-                        $user->total_deposits -= $amount;
-                    }
-                    else if($request->payment_method == 'balance'){
-                        if($amount > $user->balance){
-                            return redirect()->back()->with('error','Your Balance amount is not enough to purchase this card.');
-                        }
-                        $user->balance -= $amount;
-                    }
-                    $promoUse = new PromoUse();
-                    $promoUse->user_id = $user->id;
-                    $promoUse->from_id = $checkPromo->user_id;
-                    $promoUse->plan_id = $plan->id;
-                    $promoUse->promo_id = $checkPromo->id;
-                    $promoUse->discount = 25;
-                    $promoUse->save();
-
-
-                }
-                elseif ($user->referral_id == $checkPromo->user_id) {
-                    $discount = $plan->amount * (10/100); 
-                    $amount = $plan->amount - $discount;
-               
-                    if($request->payment_method == 'deposit'){
-                        if($amount > $user->total_deposits){
-                            return redirect()->back()->with('error','Your deposit amount is not enough to purchase this card.');
-                        }
-                        $user->total_deposits -= $amount;
-                        $user->plan = $plan->id;
-                    }
-                    else if($request->payment_method == 'balance'){
-                        if($amount > $user->balance){
-                            return redirect()->back()->with('error','Your Balance amount is not enough to purchase this card.');
-                        }
-                        $user->balance -= $amount;
-                        $user->plan = $plan->id;
-                    }
-                    $promoUse = new PromoUse();
-                    $promoUse->user_id = $user->id;
-                    $promoUse->from_id = $checkPromo->user_id;
-                    $promoUse->plan_id = $plan->id;
-                    $promoUse->promo_id = $checkPromo->id;
-                    $promoUse->discount = 10;
-                    $promoUse->save();
-                
-                }
-            
-            }
-            else{
-                return redirect()->back()->with('error','This Promo Code Cannot Exist!.');
-
-            }
-        }
-
-
-       
-        if(isset($checkPromo)){
-           
-        }
-        else{
+          
           
             $amount = $plan->amount;
             if($request->payment_method == 'deposit'){
@@ -456,7 +379,9 @@ class UserController extends Controller
                 $user->balance -= $amount;
                 $user->plan = $plan->id;
             }
-        }
+            else{
+                return redirect()->back();
+            }
        
         $transaction = new PurchaseCard();
         $transaction->user_id = $user->id;
