@@ -12,7 +12,7 @@
                 <div class="card bg-dark">
                     <div class="card-body">
                         <h6 class="card-title text-white">Total Level Income</h6>
-                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($levelIncome->sum('profit'),2)}} </h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($levelIncome->sum('amount'),2)}} </h6>
                     </div>
                 </div>
             </div>
@@ -64,12 +64,12 @@
             @foreach($levelIncome as $data)
             <tr>
                 <td>{{$loop->iteration}}</td>
-                <td>${{$data->User->username}}</td>
-                <td>${{$data->From->username}}</td>
+                <td>{{$data->User->username}}</td>
+                <td>{{$data->From->username}}</td>
                 <td>USD</td>
-                <td>{{number_format($data->invest->amount,2 ?? '')}}</td>
-                <td>{{number_format($data->amount,3 ?? '')}}</td>
-                <td>${{$data->percentage}}%</td>
+                <td>${{number_format($data->invest->amount,2 ?? '')}}</td>
+                <td>${{number_format($data->amount,3 ?? '')}}</td>
+                <td>{{$data->percentage}}%</td>
                 <td>{{$data->created_at}}</td>
             </tr>
             @endforeach

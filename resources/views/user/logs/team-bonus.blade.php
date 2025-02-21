@@ -38,11 +38,11 @@
             @foreach($teamBonus as $data)
             <tr>
                 <td>{{$loop->iteration}}</td>
-                <td>${{$data->User->username}}</td>
-                <td>${{$data->From->username}}</td>
+                <td>{{$data->User->username}}</td>
+                <td>{{$data->From->username}}</td>
                 <td>USD</td>
-                <td>{{number_format($data->amount,3 ?? '')}}</td>
-                <td>${{$data->percentage}}%</td>
+                <td>${{number_format($data->amount,3 ?? '')}}</td>
+                <td>{{$data->percentage}}%</td>
                 <td>{{$data->created_at}}</td>
             </tr>
             @endforeach
