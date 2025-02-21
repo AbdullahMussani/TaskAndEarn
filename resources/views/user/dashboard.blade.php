@@ -40,7 +40,7 @@
                 </div>
                 <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
-                        <a href="{{route('user.profit')}}">
+                        <a href="{{route('user.profits')}}">
                         <div class="card-body">
                             <h6 class="card-title text-white">Profit Balance</h6>
                             <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{Auth::user()->profit ?? 'N/A'}} </h6>
