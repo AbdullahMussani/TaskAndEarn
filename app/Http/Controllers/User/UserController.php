@@ -514,7 +514,7 @@ class UserController extends Controller
     }
 
     // user earnings logs
-    public function profit(){
+    public function userProfit(){
         $profits = Profit::where('user_id',Auth::Id())->get();
         $withdrawProfit = Withdraw::where('user_id',Auth::Id())->where('withdraw_method','profit-balance')->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
         return view('user.logs.profit',get_defined_vars());
