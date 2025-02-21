@@ -36,8 +36,16 @@ Route::get('/get-payment-method-details/{id}','User\UserController@getUserAccoun
 
 
 Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')->group(function() {
+  
+
     Route::get('/','UserController@dashboard')->name('dashboard');
     Route::get('user/data','UserController@userData')->name('ajax.data');
+    
+    Route::get('/profits','UserController@userProfit')->name('daily.profit');
+    Route::get('/level-income','UserController@levelIncome')->name('levelincome');
+    Route::get('/team-bonus','UserController@teamBonus')->name('team.bonus');
+    Route::get('/card-purchase','UserController@cardPurchase')->name('card.purchase');
+
 
     Route::get('back-to-admin-account', 'UserController@userLoginAdmin')->name('login.admin');
 
@@ -74,10 +82,7 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
     Route::get('/withdrawals','WithdrawalController@index')->name('withdrawals');
     Route::post('/withdraw-request','WithdrawalController@withdrawRequest')->name('withdraw.request');
 
-    Route::get('/profits','UserController@userProfit')->name('daily.profit');
-    Route::get('/level-income','UserController@levelIncome')->name('levelincome');
-    Route::get('/team-bonus','UserController@teamBonus')->name('team.bonus');
-    Route::get('/card-purchase','UserController@cardPurchase')->name('card.purchase');
+   
 
 });
 
