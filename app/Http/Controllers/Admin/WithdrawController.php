@@ -84,7 +84,16 @@ class WithdrawController extends Controller
         $withdraw->update();
 
         $user = User::find($withdraw->user_id);
-        $user->balance += $withdraw->amount + $withdraw->charges;
+        if($withdraw->withdraw_method == 'task-earning'){
+            $user->balance += $withdraw->amount + $withdraw->charges;
+        }
+        elseif($withdraw->withdraw_method == 'profit-balance'){
+            $user->profit += $withdraw->amount + $withdraw->charges;
+        }
+        elseif($withdraw->withdraw_method == 'level-income'){
+            $user->level_income += $withdraw->amount + $withdraw->charges;
+        }
+       
         $user->update();
         return redirect()->back()->with('message','Withdrawal has been Rejected.');
     }

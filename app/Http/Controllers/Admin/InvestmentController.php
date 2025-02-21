@@ -131,11 +131,13 @@ class InvestmentController extends Controller
         if($investment->status == 'cancel'){
             return redirect()->back()->with('error','This Investment Already Rejected');
         }
+        $user = User::find($investment->user_id);
         $investment->status = 'cancel';
         $investment->admin_feedback = $request->admin_feedback;
         $investment->action_by = Auth::user()->username;;
         $investment->action_date = Carbon::now();
         $investment->update();
+        investPlan($user->id);
         return redirect()->back()->with('message','This Investment Rejected Successfully!');
     }
 

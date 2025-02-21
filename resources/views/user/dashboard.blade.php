@@ -293,38 +293,6 @@
         </div>
 
 
-
-
-
-
-<!--promo model-->
-@if(isset(Auth::user()->promo))
-@if(Auth::user()->promo->status == 'active' )
-@if(!isset($promoUsed))
-<div id="promotion-popup" class="popup-container">
-  <!-- Popup content -->
-  <div class="popup-content">
-  <div class="coupon-container active">
-      
-      <img class="bg" src="{{asset('front/images/bg.svg')}}" alt="" />
-
-      <img class="gift" src="{{asset('front/images/gift.svg')}}" alt="" />
-
-      <h2>Congratulations! Dear {{Auth::user()->username ?? ''}}</h2>
-      <p>You can get on card upgrade</p>
-      <div class="discount">{{Auth::user()->promo->discount ?? ''}}% off</div>
-      <p>Here is your code</p>
-      <div class="code">{{Auth::user()->promo->code ?? ''}}</div>
-      <a href="{{route('user.cards')}}" class="btn">Redeem</a>
-    </div>
-    <button id="close-popup">Close</button>
-  </div>
-</div>
-
-@endif
-@endif
-@endif
-
 @if(!isset($pioneerForm) && isset($checkWithdraw))
 <div class="modal fade" id="withdrawForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
