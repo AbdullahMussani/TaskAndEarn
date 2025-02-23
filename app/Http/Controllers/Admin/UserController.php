@@ -242,20 +242,19 @@ class UserController extends Controller
     }
 
     public function testing(){
-        $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->get();
+        $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')-orderBy('id','asc')->take(100)->get();
         foreach($tasks as $data){
-            // $task = new Task();
-            // $task->title =  $data->title;
-            // $task->social_media =  $data->social_media;
-            // $task->task_type =  $data->task_type;
-            // $task->code =  $data->code;
-            // $task->amount =  0.031;
-            // $task->duration = 40;
-            // $task->link =  $data->link;
-            // $task->status =  'active';
-            // $task->save();
-            $data->duration = 40;
-            $data->update();
+            $task = new Task();
+            $task->title =  $data->title;
+            $task->social_media =  $data->social_media;
+            $task->task_type =  $data->task_type;
+            $task->code =  $data->code;
+            $task->amount =  0.031;
+            $task->duration = 40;
+            $task->link =  $data->link;
+            $task->status =  'active';
+            $task->save();
+        
 
         }
         dd('task update done');
