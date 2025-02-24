@@ -334,16 +334,7 @@ class UserController extends Controller
 
      
 
-    public function referrals(){
-        $referrals = Referral::where('parent_id',Auth::Id())->get();
-        $lvl1 = Referral::where('parent_id',Auth::Id())->where('level','level1')->count();
-        $lvl2 = Referral::where('parent_id',Auth::Id())->where('level','level2')->count();
-        $lvl3 = Referral::where('parent_id',Auth::Id())->where('level','level3')->count();
-        $reffEarning = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
-        $fiveReffReward = User::where('referral_id',Auth::Id())->whereDate('created_at', '<', '2025-02-15')->count();
-        $tenReffReward = User::where('referral_id',Auth::Id())->whereDate('created_at', '>=', '2025-02-15')->count();
-        return view('user.referral',get_defined_vars());
-    }
+   
 
     public function upgradePlan($plan){
         $plan = Plan::where('title',$plan)->first();
@@ -600,5 +591,41 @@ class UserController extends Controller
     public function cardPurchase(){
         $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->get();
         return view('user.logs.card-purchase',get_defined_vars());
+    }
+
+    public function referrals(){
+        $referrals = Referral::where('parent_id',Auth::Id())->get();
+
+        $lvl1 = Referral::where('parent_id',Auth::Id())->where('level','level1')->count();
+        $lvl2 = Referral::where('parent_id',Auth::Id())->where('level','level2')->count();
+        $lvl3 = Referral::where('parent_id',Auth::Id())->where('level','level3')->count();
+        $reffEarning = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
+        $fiveReffReward = User::where('referral_id',Auth::Id())->whereDate('created_at', '<', '2025-02-15')->count();
+        $tenReffReward = User::where('referral_id',Auth::Id())->whereDate('created_at', '>=', '2025-02-15')->count();
+        return view('user.referral',get_defined_vars());
+    }
+
+    public function referralsAjax(){
+        $referrals = Referral::where('parent_id',Auth::Id());
+        return datatables()->of($referrals)
+        ->addIndexColumn()
+      
+        ->addColumn('username', function($row) {
+            $username = '';
+            return  $row->child->username;
+        })
+
+        ->addColumn('todayEarning', function($row) {
+            $todayEarning = '';
+            return  number_format($row->child->clicks->where('vdt',Date('Y-m-d'))->sum('amount') ?? '0.00',4);
+        })
+        ->addColumn('totalEarning', function($row) {
+            $totalEarning = '';
+            return number_format($row->child->clicks->sum('amount') ?? '0.00',4);
+        })
+       
+       
+        ->rawColumns(['username','todayEarning','totalEarning',])
+        ->toArray();
     }
 }

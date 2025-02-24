@@ -190,16 +190,16 @@ function getAjaxDataTable() {
         ajax: "{{ route('admin.users.ajax') }}",
         data: {},
         columns: [
-            {data: 'id', name: 'id'},
-            {data: "name", name: 'name'},
-            {data: 'username', name: 'username'},
+            {data: 'id', name: 'id',"orderable": true, "searchable": true},
+            {data: "name", name: 'name', "orderable": true, "searchable": true},
+            {data: 'username', name: 'username', "orderable": true, "searchable": true},
            
-            {data: "parentId", name: 'parentId', defaultContent: 'n/a'},
-            {data: "email", name: 'email'},
+            {data: "parentId", name: 'parentId', defaultContent: 'n/a', "orderable": true, "searchable": true},
+            {data: "email", name: 'email', "orderable": true, "searchable": true},
             {data: "plan", name: 'plan'},
-            {data: "reff_lvl1", name: 'reff_lvl1', "orderable": true},
+            {data: "reff_lvl1", name: 'reff_lvl1',  "orderable": true, "searchable": true},
             {data: "balance", name: 'balance'},
-            {data: "role", name: 'role'},
+            {data: "role", name: 'role', "orderable": true, "searchable": true},
            
             {data: "status", name: 'status',
                 'render': function (data, type, row) {

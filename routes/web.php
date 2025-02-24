@@ -82,7 +82,8 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
     Route::get('/withdrawals','WithdrawalController@index')->name('withdrawals');
     Route::post('/withdraw-request','WithdrawalController@withdrawRequest')->name('withdraw.request');
 
-   
+    Route::get('/referrals/ajax','UserController@referralsAjax')->name('referrals.ajax');
+
 
 });
 

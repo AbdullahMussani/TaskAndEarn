@@ -80,34 +80,18 @@
         <!-- end card -->
          <div class="card mt-16">
             <div class="card-body">
-            <div class="table-responsive">
-                    <table class="table datatable order-column hover cell-border">
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover referrals" id="">
                         <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Username</th>
-                                <th>Level</th>
-                                <th>Today task Earning</th>
-                                <th>Total Task Earning</th>
-                                <th>Date</th>    
-                            </tr>
+                            <th>#</th>
+                            <th>Username</th>
+                            <th>Level</th>
+                            <th>Today task Earning</th>
+                            <th>Total Task Earning</th>
+                            <th>Date</th> 
                         </thead>
-                        <tbody>
-                            @foreach($referrals as $data)
-                            <tr>
-                                <td>{{$loop->iteration}}</td>
-                                <td>{{$data->child->username ?? ''}}</td>
-                                <td>{{$data->level ?? ''}}</td>
-                                <td>{{ $data->child->clicks->where('vdt',Date('Y-m-d'))->sum('amount') ?? '0.00' }}</td>
-                                <td>{{ $data->child->clicks->sum('amount') ?? '0.00' }}</td>
-                                <td>{{$data->created_at}}</td>
-                               
-                            </tr>
-                            @endforeach
-                        
-                            </tbody>
-                        </table>
-                    </div>
+                    </table>   
+                </div>
             </div>
          </div>
     </div>
@@ -115,6 +99,45 @@
 
 @endsection
 @section('js')
+
+<script>
+$(document).ready(function () {
+getAjaxDataTable();
+function getAjaxDataTable() {
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    $('.referrals').DataTable({
+        processing: true,
+        serverSide: true,
+        autoWidth: false,
+        pageLength: 10,
+        scrollX: false,
+        "order": [[ 0, "desc" ]],
+        ajax: "{{ route('user.referrals.ajax') }}",
+        data: {},
+        columns: [
+            {data: 'id', name: 'id', "orderable": true,  "searchable": true,},
+            {data: "username", name: 'username',"orderable": true,  "searchable": true,},
+            {data: "level", name: 'level', defaultContent: 'n/a',  "searchable": true,},
+            {data: "todayEarning", name: 'todayEarning',  "searchable": true,},
+            {data: "totalEarning", name: 'totalEarning'},
+            {data: "created_at", "title": "Created At", "orderable": true, "searchable": true,
+            'render': function (data, type, row) {
+                var created_date = new Date(row.created_at);
+                            return created_date.toISOString().slice(0, 10);
+                    }
+            },
+            
+        ]
+    });
+}
+
+});
+
+</script>
 <script>
    $( '.copy-btn' ).click( function()
  {
