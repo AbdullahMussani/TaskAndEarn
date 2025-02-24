@@ -206,12 +206,8 @@
 
 @section('js')
 <script>
-
-
 $(document).ready(function() {
-    var exchangeRate = 270; // 1 USD = 270 PKR
-    
-    // Get plan amount when plan is changed
+    var exchangeRate = 270;
     $('#plan,#currency').change(function() {
         var planId = $('#plan').val();
         if ($('#plan').val() == '5') {

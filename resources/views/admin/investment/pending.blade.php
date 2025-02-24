@@ -19,6 +19,7 @@
     <a href="{{route('admin.approved.investments')}}" class="btn btn-success">Approved</a>
     <a href="{{route('admin.rejected.investments')}}" class="btn btn-danger">Rejected</a>
 </div>
+<button data-bs-toggle="modal" data-bs-target="#investModel" type="button" class="btn btn-warning"><i class="fa fa-plus"></i> Add Investment</button>
 
 <div class="card mt-2">
     <div class="card-body">
@@ -197,6 +198,97 @@
   </div>
 </div>
 
+
+
+<!-- add Investment -->
+ <!-- Rejected Model -->
+<div class="modal fade" id="investModel" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Add Investment</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <form action="{{route('admin.add.investment')}}" method="post" enctype="multipart/form-data">
+            @csrf
+            <fieldset class="mt-2  input-fill">
+              <label class="" for="">Username <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="" value="" name="username" required>
+              </fieldset>
+
+            <fieldset class="mt-2 input-fill">
+                <label>Investment Plan <span class="text-danger">*</span></label>
+                <select name="plan_id"  class="form-select text-success" id="plan" required>
+                <option selected="" disabled="" value="">Choose Plan...</option>
+                @foreach($investPlans as $data)
+                <option value="{{$data->id}}">{{$data->name}}</option>
+                @endforeach
+            </select>
+            </fieldset>
+
+
+            <fieldset class="mt-2 input-fill">
+            <label>Currency <span class="text-danger">*</span></label>
+            <select name="currency"  class="form-select text-success" id="currency" required>
+                <option value="PKR">PKR</option>
+                <option value="USD">USD</option>
+            </select>
+            </fieldset>
+
+            <fieldset class="mt-2  input-fill">
+              <label class="" for="">Amount <span class="text-danger currAmt"></span></label>
+              <input type="text" readonly class="form-control" id="display-amount"value="" name="amount" required>
+              </fieldset>
+            <p class="text-danger" id="result"></p>
+          
+
+		        <fieldset class="mt-2 input-fill">
+            <label class="" for="">Payment Method <span class="text-danger">*</span></label>
+            <select name="payment_method"  class="form-select text-success" id="payment-method" required>
+                <option selected="" disabled="" value="">Choose...</option>
+                <option value="bank-transfer">Bank Transfer</option>
+                <option value="usdt-wallet">USDT Wallet</option>
+            </select>
+            </fieldset>
+     
+            <div class="text-success mt-2" id="bank-details" style="display:none;">
+            <p>Bank Name: Faisal Bank</p>
+            <p>Account Title: Task Media Management </p>
+            <p>Account Number: 3316301000003830</p>
+            <p>IBAN: PK73FAYS3316301000003830</p>
+            </div>
+            
+            <div   class="text-success mt-2"  id="usdt-wallet-details" style="display:none;">
+            <p>USDT Wallet Address: TE7Am7swdEnBUr9H1TFLfAfskbYZwkwKuM</p>
+            </div>
+
+            <fieldset class="mt-2 input-fill">
+              <label  for="">Transaction ID <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" placeholder="Enter Transaction ID" value="" name="trans_id" required>
+            </fieldset>
+
+             
+              <fieldset class="mt-4 input-upload up-lg">
+              <label  for="">Proof <span class="text-danger">*</span></label>
+                <span class="icon icon-upload2"></span>
+                <input type="file" name="attachment" class="upload-file">
+            </fieldset>
+
+            <fieldset class="mt-3 input-fill">
+              <label  for="">Investment Type <span class="text-danger">*</span></label>
+             <select name="type" id="" class="form-select"  required>
+              <option value="real">Real</option>
+              <option value="gift">Gift</option>
+             </select>
+            </fieldset>
+      </div>
+      <div class="modal-footer">
+      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
+      <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+</div>
 @endsection
 @section('js')
 <script>
@@ -223,6 +315,51 @@
             modal.find('.deposit-transid').val($(this).data('transid'));
             modal.modal('show');
         });
+    </script>
+
+<script>
+$(document).ready(function() {
+    var exchangeRate = 270;
+    $('#plan,#currency').change(function() {
+        var planId = $('#plan').val();
+        if ($('#plan').val() == '5') {
+        $('#display-amount').removeAttr('readonly');
+        }
+        else{
+          $('#display-amount').attr('readonly', 'readonly');
+        }
+        $.ajax({
+            type: 'GET',
+            url: "{{route('admin.plan.amount')}}",
+            data: { plan_id: planId },
+            success: function(data) {
+                var selectedCurrency = $('#currency').val();
+                if (selectedCurrency == 'USD') {
+                    var usdAmount = data.amount / exchangeRate;
+                    $('#display-amount').val(usdAmount.toFixed(2));
+                    $('.currAmt').text('( USD )');
+                } else {
+                    $('#display-amount').val(data.amount);
+                    $('.currAmt').text('( PKR )');
+                }
+            }
+        });
+    });
+});
+</script>
+<script>
+      $(document).ready(function() {
+        $('#payment-method').on('change', function() {
+          var selectedMethod = $(this).val();
+          if (selectedMethod === 'bank-transfer') {
+            $('#bank-details').show();
+            $('#usdt-wallet-details').hide();
+          } else if (selectedMethod === 'usdt-wallet') {
+            $('#bank-details').hide();
+            $('#usdt-wallet-details').show();
+          }
+        });
+      });
     </script>
 
 @endsection

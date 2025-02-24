@@ -149,6 +149,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/investment/approve/{id}','InvestmentController@investApprove')->name('invest.approve');
     Route::post('/investment/reject','InvestmentController@investReject')->name('invest.reject');
     Route::post('/investment/update/{id}','InvestmentController@investUpdate')->name('invest.update');
+    Route::get('/get-plan-amount', 'InvestmentController@getPlanAmount')->name('plan.amount');
+    Route::post('/investment/add-new','InvestmentController@addInvestment')->name('add.investment');
 
     // Manage Users Withdrawals
     Route::get('/withdrawals','WithdrawController@index')->name('withdraw');

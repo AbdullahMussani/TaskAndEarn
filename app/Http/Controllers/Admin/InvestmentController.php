@@ -25,6 +25,7 @@ class InvestmentController extends Controller
         $this->middleware(['permission:admin_browse_investment']);
     }
     public function pendingInvestments(){
+        $investPlans = InvestPlan::get();
         $investments = Investment::where('status','pending')->get();
         return view('admin.investment.pending', get_defined_vars());
     }
@@ -153,4 +154,79 @@ class InvestmentController extends Controller
         return redirect()->back()->with('message','This Deposit Updated Successfully!');
 
     }
+
+public function getPlanAmount(Request $request)
+{
+    $planId = $request->input('plan_id');
+    $plan = InvestPlan::find($planId);
+    return response()->json(['amount' => $plan->amount]);
+}
+
+public function addInvestment(Request $request){
+    
+    $request->validate([
+        'username' => ['required', 'string', 'max:255'],
+        'amount' => 'required|numeric|min:1|max:100000000',
+        'plan_id' => ['required', 'string', 'max:255'],
+        'payment_method' => ['required', 'string', 'max:255'],
+        'trans_id' => ['required', 'string', 'max:255'],
+        'attachment' => 'image|mimes:jpeg,png,jpg|max:2048',
+    ]);
+
+    $user = User::where('username',$request->username)->first();
+    if(!isset($user)){
+        return redirect()->back()->with('error','This username cannot find!');
+
+    }
+
+    if($user->status == 'blocked'){
+        return redirect()->back()->with('error','You Account is blocked!');
+    }
+ 
+    $checkTrans = Investment::where('trans_id',$request->trans_id)->first();
+    if(isset($checkTrans)){
+        return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
+
+    }
+
+$investment = new Investment();
+$investment->user_id = $user->id;
+$investment->payment_method = $request->payment_method;
+$investment->trx = getTrx();
+$investment->invest_plan = $request->plan_id;
+$investment->invest_type = $request->type;
+$investment->status = 'approved';
+$investment->currency = 'USD';
+if($request->currency == "PKR"){
+   $investment->rate = 270;
+
+   $amount = round($request->amount/270);
+}
+else{
+    $investment->rate = 1;
+    $amount = $request->amount;
+}
+$investment->amount = $amount;
+$investment->trans_id = $request->trans_id;
+
+if($request->hasfile('attachment')){
+    $string = mt_rand(300000, 400000);
+    $image = $request->file('attachment');
+    $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+    $img = Image::make($image);
+    $filePath = 'uploads/deposits/'. $name;
+    Storage::disk('s3')->put($filePath, file_get_contents($image));
+    $investment->attachment = 'uploads/deposits/'.$name;
+   
+}
+$investment->action_by = Auth::user()->username;;
+$investment->action_date = Carbon::now();
+$investment->save();
+$user->total_investment += $amount;
+$user->invest_plan = $investment->invest_plan;
+$user->update();
+investPlan($user->id);
+return redirect()->back()->with('message','Investment Plan Purchase Successfully.Thanks!');
+}
+
 }

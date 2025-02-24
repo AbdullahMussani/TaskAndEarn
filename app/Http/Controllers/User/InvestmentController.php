@@ -99,7 +99,7 @@ class InvestmentController extends Controller
 }
 
 
-  public function getPlanAmount(Request $request)
+public function getPlanAmount(Request $request)
 {
     $planId = $request->input('plan_id');
     $plan = InvestPlan::find($planId);

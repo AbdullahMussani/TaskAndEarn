@@ -120,7 +120,7 @@ function getAjaxDataTable() {
         data: {},
         columns: [
             {data: 'id', name: 'id', "orderable": true,  "searchable": true,},
-            {data: "username", name: 'username',"orderable": true,  "searchable": true,},
+            {data: "username", name: 'username', "orderable": true,  "searchable": true,},
             {data: "level", name: 'level', defaultContent: 'n/a',  "searchable": true,},
             {data: "todayEarning", name: 'todayEarning',  "searchable": true,},
             {data: "totalEarning", name: 'totalEarning'},
