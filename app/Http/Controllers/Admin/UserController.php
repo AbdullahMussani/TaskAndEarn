@@ -242,22 +242,22 @@ class UserController extends Controller
     }
 
     public function testing(){
-        $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->orderBy('id','asc')->take(100)->get();
-        foreach($tasks as $data){
-            $task = new Task();
-            $task->title =  $data->title;
-            $task->social_media =  $data->social_media;
-            $task->task_type =  $data->task_type;
-            $task->code =  $data->code;
-            $task->amount =  0.031;
-            $task->duration = 40;
-            $task->link =  $data->link;
-            $task->status =  'active';
-            $task->save();
+        // $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->orderBy('id','asc')->take(100)->get();
+        // foreach($tasks as $data){
+        //     $task = new Task();
+        //     $task->title =  $data->title;
+        //     $task->social_media =  $data->social_media;
+        //     $task->task_type =  $data->task_type;
+        //     $task->code =  $data->code;
+        //     $task->amount =  0.031;
+        //     $task->duration = 40;
+        //     $task->link =  $data->link;
+        //     $task->status =  'active';
+        //     $task->save();
         
 
-        }
-        dd('task update done');
+        // }
+  
         $from = '2025-02-01 00:00:00';
         $to   = '2025-02-15 23:59:59';
         $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');

@@ -3,19 +3,21 @@
         <tr>
         <th>#</th>
         <th>Username</th>
-        <th>Referrals</th>
+        <th>1'st Level Referrals</th>
+        <th>Total Earning</th>
         <th>Withdrawals</th>
         </tr>
     </thead>
     <tbody>
       
-    @foreach ($topReferrers as $user) 
+    @foreach ($topUsers as $user) 
          
            <tr>
            <td>{{$loop->iteration}}</td>
            <td>{{$user->username}}</td>
-           <td>{{$user->referral_count ?? ''}}</td>
-           <td>{{$user->withdrawals->whereIn('status',['approved','paid'])->sum('amount') ?? ''}}</td>
+           <td>{{$user->total_referrals ?? '0'}}</td>
+           <td>{{number_format($user->total_earnings + $user->refferral_amt + $user->refferral_earn,3)}}</td>
+           <td>{{$user->total_withdrawals}}</td>
            </tr>
       @endforeach
        
