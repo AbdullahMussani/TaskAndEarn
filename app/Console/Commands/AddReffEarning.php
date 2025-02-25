@@ -8,7 +8,9 @@ use Illuminate\Support\Facades\Log;
 use App\Models\Task;
 use App\Models\TaskView;
 use App\Models\ReffEarning;
-use App\Models\Transaction;
+use App\Models\Reward;
+use App\Models\Withdraw;
+use App\Models\PurchaseCard;
 use App\Models\Plan;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -48,31 +50,18 @@ class AddReffEarning extends Command
     {
 try{
     User::chunk(500, function ($users) {
-    foreach($users as $user){
-    $countRef = User::where('referral_id',$user->id)->where('status','active')->whereDate('created_at', '>=', '2025-02-15')->count();
-    $reff =  floor($countRef  / 10);
-    $earning = $reff - $user->referral_income;
-
-    if($user->status == 'active'){
-        for ($i = 1; $i <= $earning; $i++) {
-            $user->total_earning += 1;
-            $user->referral_income += 1;
-            $user->balance += 1;
+        foreach($users as $user)
+            $reffEarning = ReffEarning::where('user_id',$user->id)->sum('amount');
+            $totalTaskEarning = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');
+            $reffBonus = Reward::where('user_id',$user->id)->where('remarks','referral_reward')->sum('amount');
+            $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
+            $cardPurchase = PurchaseCard::where('payment_method','balance')->where('user_id',Auth::Id())->sum('amount');
+            $totalWithdraw = Withdraw::where('user_id',$user->id)->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
+            $totalExpense = $totalWithdraw + $cardPurchase;
+            $user->total_earning = $totalEarning;
+            $user->total_withdraw = $totalExpense;
             $user->update();
-            $transaction = new Transaction();
-            $transaction->user_id = $user->id;
-            $transaction->amount = 1;
-            $transaction->charge = 0;
-            $transaction->post_balance += 1;
-            $transaction->trx_type = '+';
-            $transaction->details = '1$ reward on 10 referrals';
-            $transaction->trx = getTrx();
-            $transaction->remarks = 'referral_reward';
-            $transaction->save();
-        }
-    }
-}
-});  
+        });  
     Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and referral cron run successfully');
     
 }
