@@ -39,7 +39,7 @@
                                  <select name="payment_method" class="form-select " id="payment-method" required>
                                  <option selected="" disabled="" value="">Choose...</option>
                                  <option value="deposit">Deposit Balance</option>
-                                 <option value="balance">Earning Balance</option>
+                              
                                  </select>
                             </fieldset>
                             <div id="depositBalance" class="mt-4" style="display:none;">

@@ -363,6 +363,8 @@ class UserController extends Controller
                 $user->plan = $plan->id;
             }
             else if($request->payment_method == 'balance'){
+                return redirect()->back();
+
                 if($amount > $user->balance){
                     return redirect()->back()->with('error','Your Balance amount is not enough to purchase this card.');
                 }
