@@ -85,7 +85,6 @@ public function googleRedirect(Request $request)
     }
 
     Auth::login($user);
-    checkReward(Auth::Id());
     if(Auth::user()->hasRole('User')){
         return redirect()->route('user.dashboard');
     }

@@ -12,6 +12,7 @@ use App\Models\Withdraw;
 use App\Models\PioneerForm;
 use App\Models\TaskView;
 use App\Models\Plan;
+use App\Models\Reward;
 use App\Models\InvestPlan;
 use App\Models\ReffEarning;
 use App\Models\Transaction;
@@ -34,7 +35,7 @@ class WithdrawalController extends Controller
 
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
-        $reffBonus = Transaction::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
+        $reffBonus = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
         $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
         return view('user.withdrawals',get_defined_vars());
     }
