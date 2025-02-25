@@ -26,18 +26,24 @@ class ReferralExport implements  FromView
 
     public function view(): View
     {
-        $topUsers = \App\Models\User::select('users.*', 
-        DB::raw('(SELECT SUM(amount) FROM task_views WHERE task_views.user_id = users.id AND task_views.status = "approved") as total_earnings'),
-        DB::raw('(SELECT SUM(amount) FROM rewards WHERE rewards.user_id = users.id AND rewards.remarks = "referral_reward") as refferral_amt'),
-        DB::raw('(SELECT SUM(amount) FROM reff_earnings WHERE reff_earnings.user_id = users.id) as refferral_earn'),
+    $topUsers = \App\Models\User::select('users.*', 
         DB::raw('COALESCE((SELECT SUM(amount + charges) FROM withdraws WHERE withdraws.user_id = users.id AND withdraws.status IN ("paid", "approved")), 0) as total_withdrawals'),
-        DB::raw('(SELECT COUNT(*) FROM users AS u WHERE u.referral_id = users.id) as total_referrals')
-
     )
-    ->orderByDesc(DB::raw('total_earnings + refferral_amt + refferral_earn'))
     ->orderByDesc('total_withdrawals')
     ->limit(20)
     ->get();
+    //     $topUsers = \App\Models\User::select('users.*', 
+    //     DB::raw('(SELECT SUM(amount) FROM task_views WHERE task_views.user_id = users.id AND task_views.status = "approved") as total_earnings'),
+    //     DB::raw('(SELECT SUM(amount) FROM rewards WHERE rewards.user_id = users.id AND rewards.remarks = "referral_reward") as refferral_amt'),
+    //     DB::raw('(SELECT SUM(amount) FROM reff_earnings WHERE reff_earnings.user_id = users.id) as refferral_earn'),
+    //     DB::raw('COALESCE((SELECT SUM(amount + charges) FROM withdraws WHERE withdraws.user_id = users.id AND withdraws.status IN ("paid", "approved")), 0) as total_withdrawals'),
+    //     DB::raw('(SELECT COUNT(*) FROM users AS u WHERE u.referral_id = users.id) as total_referrals')
+
+    // )
+    // ->orderByDesc(DB::raw('total_earnings + refferral_amt + refferral_earn'))
+    // ->orderByDesc('total_withdrawals')
+    // ->limit(20)
+    // ->get();
 
         // $topReferrers = User::whereHas('userReferrals', function ($query) {
         //     $query->where('level', 'level1');
