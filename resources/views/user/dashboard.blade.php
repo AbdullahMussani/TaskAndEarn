@@ -218,8 +218,22 @@
                 </div>
             <!-- section 3 -->
 
-
-
+                @if($totalEarning >= $threeX)
+                <p class="text-danger fw-bold mt-32">YOUR 3X EARNING LIMIT IS COMPLETE. PLEASE UPGRADE TO THE NEXT CARD TO CONTINUE WATCH MORE VIDEOS. THANKS!</p>
+                @if($plan->id == 0)
+                <a class="btn btn-success" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
+                @elseif($plan->id == 1)
+                <a class="btn btn-success" href="{{route('user.plans.upgrade','silver')}}">Upgrade To Silver Card</a>
+                @elseif($plan->id == 2)
+                <a class="btn btn-success" href="{{route('user.plans.upgrade','gold')}}">Upgrade To Gold Card</a>
+                @elseif($plan->id >= 3)
+                <center class="mt-32">
+                <a  href="{{route('user.investment')}}">
+                <img style="width:120px !important" src="{{asset('uploads/plans/life-time-acivement-card.png')}}" alt="">
+                </a>
+               </center>
+                @endif
+                @else
                 <div class="mt-32">
                     <div class="section-title d-flex justify-content-between align-items-center">
                         <h3>Today Tasks</h3>
@@ -260,7 +274,7 @@
                     @endif
                     @endif
                 </div>
-
+                @endif
 
                 <div class="mt-32">
                     <div class="section-title d-flex justify-content-between align-items-center">
@@ -301,64 +315,6 @@
         </div>
 
 
-@if(!isset($pioneerForm) && isset($checkWithdraw))
-<div class="modal fade" id="withdrawForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content p-16">
-                <div class="modal-header justify-content-center">
-                    <h4 class="modal-title fw-6">Pioneer Achiver</h4>
-                </div>
-                <div class="modal-body">
-        <!-- Form content -->
-		 <p>"Congratulations! 🎉 You are now part of our Pioneer Achiever Members.  
-
-          The company is organizing an event in Lahore and is giving you the opportunity to participate. Join the event and receive your award!"</p>
-        <form id="myForm" action="{{route('user.pioneer.achiver')}}" method="post">
-		@csrf
-          <div class="form-group mb-2">
-            <label for="" class="form-label">Full Name:</label>
-            <input type="text" class="form-control" id="" name="name" required> 
-          </div>
-		  <div class="form-group mb-2">
-            <label for="" class="form-label">Contact Number:</label>
-            <input type="text" class="form-control" id="" name="contact_number" required> 
-          </div>
-		  <div class="form-group mb-2">
-            <label for="" class="form-label">Identity Card/CNIC#:</label>
-            <input type="text" class="form-control" id="" name="identity_number" required> 
-          </div>
-		  <div class="form-group mb-2">
-            <label for="" class="form-label">Country</label>
-			@php
-			$countries = DB::table('countries')->get();
-
-			@endphp
-		
-            <select name="country" class="form-select" required id="">
-				@foreach($countries as $data)
-				<option value="{{$data->name ?? ''}}">{{$data->name ?? ''}}</option>
-				@endforeach
-			</select>
-          </div>
-		  <div class="form-group mb-2">
-            <label for="" class="form-label">City:</label>
-			<input type="text" class="form-control" id="" name="state" required> 
-
-          </div>
-          <div class="form-group">
-            <label for="message-text" class="col-form-label">Address:</label>
-            <textarea class="form-control" name="address" id="message-text" required></textarea>
-          </div>
-      
-        <div class="d-flex gap-16 mt-20">
-                    <button type="button" class="tf-btn danger" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="tf-btn primary">Save</button>
-                </div>
-                </form>
-            </div>
-        </div>
-    </div>
-@endif
 @endsection
 @section('js')
 <script>

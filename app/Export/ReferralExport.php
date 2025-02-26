@@ -26,12 +26,10 @@ class ReferralExport implements  FromView
 
     public function view(): View
     {
-    $topUsers = \App\Models\User::select('users.*', 
-        DB::raw('COALESCE((SELECT SUM(amount + charges) FROM withdraws WHERE withdraws.user_id = users.id AND withdraws.status IN ("paid", "approved")), 0) as total_withdrawals'),
-    )
-    ->orderByDesc('total_withdrawals')
-    ->limit(20)
-    ->get();
+
+    $withdraw =  Withdraw::where('status','proccess')->pluck('user_id')->unique();
+    $users = User::whereIn('id',$withdraw)->get();
+
     //     $topUsers = \App\Models\User::select('users.*', 
     //     DB::raw('(SELECT SUM(amount) FROM task_views WHERE task_views.user_id = users.id AND task_views.status = "approved") as total_earnings'),
     //     DB::raw('(SELECT SUM(amount) FROM rewards WHERE rewards.user_id = users.id AND rewards.remarks = "referral_reward") as refferral_amt'),
@@ -62,7 +60,6 @@ class ReferralExport implements  FromView
     //            $query->where('remarks', 'upgrade_plan');
     //        });
     //    })
-       
     //    ->get();
        
         return view('admin.referral-excel', get_defined_vars());

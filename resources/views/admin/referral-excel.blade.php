@@ -3,17 +3,21 @@
         <tr>
         <th>#</th>
         <th>Username</th>
-        <th>Withdrawals</th>
+        <th>Email</th>
+        <th>Approved Withdrawals</th>
         </tr>
     </thead>
     <tbody>
-      
-    @foreach ($topUsers as $user) 
+          @foreach ($users as $data) 
+          @php
+          $approvedWithdraw = App\Models\Withdraw::where('user_id',$data->id)->whereIn('status',['paid','approved'])->sum(\DB::raw('amount + charges'));
+          @endphp
          
            <tr>
            <td>{{$loop->iteration}}</td>
-           <td>{{$user->username}}</td>
-           <td>{{$user->total_withdrawals}}</td>
+           <td>{{$data->username}}</td>
+           <td>{{$data->email}}</td>
+           <td>{{$approvedWithdraw ?? '0'}}</td>
            </tr>
       @endforeach
        

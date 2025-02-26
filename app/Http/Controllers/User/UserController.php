@@ -44,12 +44,11 @@ class UserController extends Controller
     }
     public function dashboard(){
         $user = auth()->user();
-        
-        if($user->check_balance == 0 || $user->check_balance == 1 || $user->check_balance == 2){
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
         $reffBonus = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
         $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
+        if($user->check_balance == 0 || $user->check_balance == 1 || $user->check_balance == 2){
         $cardPurchase = PurchaseCard::where('payment_method','balance')->where('user_id',Auth::Id())->sum('amount');
         $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
         $totalExpense = $totalWithdraw + $cardPurchase ;
@@ -61,11 +60,9 @@ class UserController extends Controller
      
         $checkWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->first();
         $view = TaskView::where('user_id',auth()->user()->id)->where('vdt',Date('Y-m-d'))->pluck('task_id')->toArray();
-        $promoUsed = PromoUse::where('user_id',Auth::Id())->first();
         $viewTask = Task::whereIn('id',$view)->get();
         $plan = Plan::find(Auth::user()->plan);
-        $pioneerForm = PioneerForm::where('user_id',Auth::id())->first();
-            
+        $threeX = $plan->amount * 3;
         $tasks = Task::where('status', 'active')
         ->where(function ($query) use ($checkWithdraw) {
             if (!isset($checkWithdraw)) {
