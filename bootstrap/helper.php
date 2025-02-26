@@ -15,28 +15,25 @@ use Cohensive\OEmbed\Facades\OEmbed;
  function investPlan($id){
     $user = User::find($id);
     $investment = Investment::where('user_id',$id)->where('status','approved')->sum('amount');
-     if($investment == 10000 && $investment < 25000 ){
+    if($investment == 10000 && $investment < 25000 ){
         $user->invest_plan = 1;
-     }
-
-     elseif($investment == 25000 && $investment < 50000 ){
+    }
+    elseif($investment == 25000 && $investment < 50000 ){
         $user->invest_plan = 2;
-     }
-
-     elseif($investment == 50000 && $investment < 75000 ){
+    }
+    elseif($investment == 50000 && $investment < 75000 ){
         $user->invest_plan = 3;
-     }
-
-     elseif($investment == 75000 && $investment < 100000 ){
+    }
+    elseif($investment == 75000 && $investment < 100000 ){
         $user->invest_plan = 4;
-     }
-     elseif($investment > 100000 ){
+    }
+    elseif($investment > 100000 ){
         $user->invest_plan = 5;
-     }
+    }
      else{
         $user->invest_plan = 0;
-     }
-     $user->update();
+    }
+        $user->update();
  }
 
 
