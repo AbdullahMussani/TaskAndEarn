@@ -218,7 +218,7 @@
                 </div>
             <!-- section 3 -->
 
-                @if($totalEarning >= $threeX)
+                @if($totalEarning >= $threeX && $plan->id > 0)
                 <p class="text-danger fw-bold mt-32">YOUR 3X EARNING LIMIT IS COMPLETE. PLEASE UPGRADE TO THE NEXT CARD TO CONTINUE WATCH MORE VIDEOS. THANKS!</p>
                 @if($plan->id == 0)
                 <a class="btn btn-success" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
