@@ -62,7 +62,9 @@ class UserController extends Controller
         $view = TaskView::where('user_id',auth()->user()->id)->where('vdt',Date('Y-m-d'))->pluck('task_id')->toArray();
         $viewTask = Task::whereIn('id',$view)->get();
         $plan = Plan::find(Auth::user()->plan);
-        $threeX = $plan->amount * 3;
+      
+        $cardBuy = PurchaseCard::where('user_id',$user->id)->sum('amount');
+        $threeX = $cardBuy * 3;
         $tasks = Task::where('status', 'active')
         ->where(function ($query) use ($checkWithdraw) {
             if (!isset($checkWithdraw)) {
