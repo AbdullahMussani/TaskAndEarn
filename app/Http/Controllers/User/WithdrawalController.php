@@ -133,7 +133,7 @@ class WithdrawalController extends Controller
         if(!isset($checkAccount)){
             return redirect()->back()->with('error','Your account is invalid!');
         }
-        $charges  = $request->amount * (0.5/100);
+        $charges  = $request->amount * (5/100);
         $remaining = $request->amount - $charges;
 
         $withdrawal = new Withdraw();
