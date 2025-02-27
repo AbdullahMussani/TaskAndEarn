@@ -138,8 +138,7 @@ class InvestmentController extends Controller
         $investment->action_by = Auth::user()->username;;
         $investment->action_date = Carbon::now();
         $investment->update();
-        $user->total_investment -= $investment->amount;
-        $user->update();
+
         investPlan($user->id);
         return redirect()->back()->with('message','This Investment Rejected Successfully!');
     }
@@ -151,7 +150,7 @@ class InvestmentController extends Controller
         $investment->action_by = Auth::user()->username;;
         $investment->action_date = Carbon::now();
         $investment->update();
-        return redirect()->back()->with('message','This Deposit Updated Successfully!');
+        return redirect()->back()->with('message','This Investment Updated Successfully!');
 
     }
 
