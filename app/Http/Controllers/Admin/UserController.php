@@ -242,6 +242,12 @@ class UserController extends Controller
     }
 
     public function testing(){
+
+        $investments = Investment::where('status','approved')->get();
+        foreach($investments as $data){
+            investPlan($data->user_id);
+        }
+        dd('invest done');
        
         // $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->orderBy('id','asc')->take(200)->get();
         // foreach($tasks as $data){
