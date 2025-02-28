@@ -291,4 +291,20 @@ if($investment->invest_type == 'real'){
 return redirect()->back()->with('message','Investment Plan Purchase Successfully.Thanks!');
 }
 
+public function addGiftStatus($id){
+    $investment = Investment::find($id);
+    $investment->invest_type = 'gift';
+    $investment->update();
+    return redirect()->back()->with('message','Investment Change from real to gift!');
+
+}
+
+public function addRealStatus($id){
+    $investment = Investment::find($id);
+    $investment->invest_type = 'real';
+    $investment->update();
+    return redirect()->back()->with('message','Investment Change from gift to real!');
+
+}
+
 }

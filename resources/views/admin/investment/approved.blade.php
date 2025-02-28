@@ -38,6 +38,7 @@
                 <th>Attachment</th>
                 <th>Type</th>
                 <th>Date</th>
+                <th>Action</th>
               
             </tr>
         </thead>
@@ -70,7 +71,17 @@
                 @endif
                 <td><span class="badge bg-primary">{{$data->invest_type}}</span></td>
                 <td>{{$data->created_at}}</td>
-                
+                <td>
+                <div class="btn-group me-1">
+                    <button class="btn dropdown-toggle mb-1 btn-primary" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</button>
+                    <div class="dropdown-menu">
+                        @if($data->invest_type == 'real' )
+                        <a class="dropdown-item" onclick="confirmation(event)" href="{{route('admin.invest.gift',$data->id)}}">Make Gift Investment</a>
+                        @else
+                        <a class="dropdown-item" onclick="confirmation(event)" href="{{route('admin.invest.real',$data->id)}}">Make Real Investment</a>
+                        @endif
+                    </div>
+                </td>
             </tr>
              @endforeach
            
