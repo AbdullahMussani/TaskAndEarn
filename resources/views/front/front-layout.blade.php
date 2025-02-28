@@ -180,13 +180,33 @@
             <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
                 <div class="carousel-indicators">
                     <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" class="active" aria-current="true" aria-label="Slide 2"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" class="active" aria-current="true" aria-label="Slide 3"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" class="active" aria-current="true" aria-label="Slide 4"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" class="active" aria-current="true" aria-label="Slide 5"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5" class="active" aria-current="true" aria-label="Slide 6"></button>
 
 
                 </div>
                 <div class="carousel-inner">
 				<div class="carousel-item active">
                     <img src="{{asset('front/images/offers/reward.jpeg')}}" class="d-block w-100 h-100" alt="reward">
-                    </div>
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward1.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward2.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward3.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward4.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward5.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
              
                 </div>
                 <button class="carousel-control-prev " type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
