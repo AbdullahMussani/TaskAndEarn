@@ -169,8 +169,7 @@
              
               <fieldset class="mt-20 input-upload up-lg">
               <label  for="">Proof <span class="text-danger">*</span></label>
-                <span class="icon icon-upload2"></span>
-                <input type="file" name="attachment" class="upload-file">
+                <input type="file" name="attachment" class="form-control" required>
             </fieldset>
 			    	</div>
           <div class="d-flex gap-16 mt-20">

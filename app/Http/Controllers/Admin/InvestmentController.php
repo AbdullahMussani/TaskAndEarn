@@ -225,6 +225,7 @@ $user->total_investment += $amount;
 $user->invest_plan = $investment->invest_plan;
 $user->update();
 investPlan($user->id);
+
 if($investment->invest_type == 'real'){
     if(isset($user->referral_id)){
         $lvl1 = User::find($user->referral_id);
