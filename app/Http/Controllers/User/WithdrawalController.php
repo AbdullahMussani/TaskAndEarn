@@ -47,6 +47,7 @@ class WithdrawalController extends Controller
             'withdraw_method' => ['required', 'string', 'max:255'],
             'account_type' => ['required', 'string', 'max:255'],
         ]);
+        $user = User::find(Auth::Id());
         if(app('request')->session()->get('back_to_admin')){
         }
         else{
@@ -64,7 +65,7 @@ class WithdrawalController extends Controller
             return redirect()->back()->with('error','You Account is blocked!');
         }
 
-        $user = User::find(Auth::Id());
+       
         if($user->auth_provider == null &&  $user->email_verified != 'verified'){
             return redirect()->back()->with('error','Your Email Address is unverified. Please first Verify Your email address!');
         }
@@ -91,15 +92,16 @@ class WithdrawalController extends Controller
             if ($tasks < $user->userPlan->watch_videos) {
                 return redirect()->back()->with('error','Please first complete your given task.');
             }
-            if($request->amount > Auth::user()->balance ){
-                return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
-            }
+           
 
             $countWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','pending','paid','proccess'])->count();
             if($countWithdraw > 3 ){
                 return redirect()->back()->with('error','Please Upgrade Your Account To Next Card!');
             }
         }
+            if($request->amount > Auth::user()->balance ){
+                return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
+            }
     
             if($request->amount < 5 ){
                 return redirect()->back()->with('error','Minimum withdraw limit is $5!');
