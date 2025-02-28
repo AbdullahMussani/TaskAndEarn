@@ -54,8 +54,11 @@
         The approval time for withdrawals is *48 working hours*. 
        </h6>
         @else
+        @if($paymentMethods->isNotEmpty())
         <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button>
-
+        @else
+        <a class="btn btn-sm btn-primary mt-16" href="{{route('user.profile')}}">Click Here! Please First Add Your Payment Method.</a>
+        @endif
         @endif
     <div class="card mt-16">
     <div class="card-body">
