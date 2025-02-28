@@ -14,6 +14,7 @@ use App\Models\PioneerForm;
 use App\Models\ReffEarning;
 use App\Models\Reward;
 use App\Models\PurchaseCard;
+use App\Models\Investment;
 use App\Models\Referral;
 use App\Models\Plan;
 use App\Models\Deposit;
