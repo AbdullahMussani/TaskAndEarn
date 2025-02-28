@@ -47,7 +47,9 @@ class WithdrawalController extends Controller
             'withdraw_method' => ['required', 'string', 'max:255'],
             'account_type' => ['required', 'string', 'max:255'],
         ]);
-
+        if(app('request')->session()->get('back_to_admin')){
+        }
+        else{
         $today = Carbon::now()->dayOfWeek;
         if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY) {
             return redirect()->back()->with('error','Withdrawals are not allowed on weekends.');
@@ -66,7 +68,7 @@ class WithdrawalController extends Controller
         if($user->auth_provider == null &&  $user->email_verified != 'verified'){
             return redirect()->back()->with('error','Your Email Address is unverified. Please first Verify Your email address!');
         }
-       
+    }
         $totalAmt = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','pending'])->sum('amount');
         $totalCharges = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','pending'])->sum('charges');
         $totalWithdraw = $totalAmt + $totalCharges;
@@ -76,6 +78,10 @@ class WithdrawalController extends Controller
         $threeX = $userPlan->amount * 3; 
 
         if($request->withdraw_method == 'task-earning'){
+        if(app('request')->session()->get('back_to_admin')){
+        
+        }
+        else{
             if($user->plan == 0){
                 return redirect()->back()->with('error','Please First Upgrade Your Plan. Thanks!');
             }
@@ -93,6 +99,7 @@ class WithdrawalController extends Controller
             if($countWithdraw > 3 ){
                 return redirect()->back()->with('error','Please Upgrade Your Account To Next Card!');
             }
+        }
     
             if($request->amount < 5 ){
                 return redirect()->back()->with('error','Minimum withdraw limit is $5!');

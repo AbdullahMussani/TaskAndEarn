@@ -34,7 +34,6 @@ Route::get('/dashboard', function () {
 
 Route::get('/get-payment-method-details/{id}','User\UserController@getUserAccount');
 
-
 Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')->group(function() {
   
 
@@ -169,6 +168,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::post('/withdraw/reject','WithdrawController@reject')->name('reject.withdraw');
     Route::post('/withdraw/paid','WithdrawController@paidWithdraw')->name('paid.withdraw');
 
+    Route::post('/withdraw-request','WithdrawController@withdrawRequest')->name('withdraw.request');
+  
     Route::get('/tasks/verification','TaskController@taskVerfication')->name('task.verification');
     Route::get('/tasks/verification/approve/{id}','TaskController@taskVerficationApprove')->name('task.verification.approve');
     Route::get('/tasks/verification/reject/{id}','TaskController@taskVerficationReject')->name('task.verification.reject');

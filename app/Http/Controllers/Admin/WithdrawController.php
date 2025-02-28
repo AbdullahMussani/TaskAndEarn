@@ -8,6 +8,7 @@ use App\Models\User;
 use Auth;
 use Carbon\Carbon;
 use App\Models\Withdraw;
+use App\Models\Account;
 use App\Models\Task;
 use App\Export\WithdrawExport;
 use Validator;
@@ -125,6 +126,33 @@ class WithdrawController extends Controller
         return redirect()->back()->with('message','Withdrawal has been Paid.');
 
 
+    }
+
+    public function getUserAccounts(Request $request){
+        $username = $request->input('username');
+        $user = User::where('username', 'like', '%' . $username . '%')->first();
+
+        if (!isset($user)) {
+            return response()->json(['error' => 'Username not found']);
+        }
+
+        $accounts = Account::where('user_id',$user->id)->get();
+        if ($accounts->isEmpty()) {
+            return response()->json(['error' => 'Please First Add User Payment Method']);
+        }
+      
+
+        return response()->json($accounts);
+    }
+
+    public function getUserAccount($id){
+        $paymentMethod = Account::find($id);
+        return response()->json([
+        'account_type' => $paymentMethod->account_type ?? '',
+          'bank_name' => $paymentMethod->bank_name ?? '',
+          'account_title' => $paymentMethod->account_title,
+          'account_number' => $paymentMethod->account_number,
+        ]);
     }
 
 }
