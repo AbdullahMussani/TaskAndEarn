@@ -38,7 +38,7 @@
                 <th>Attachment</th>
                 <th>Type</th>
                 <th>Date</th>
-                <th>Action</th>
+              
             </tr>
         </thead>
         <tbody>
@@ -70,12 +70,7 @@
                 @endif
                 <td><span class="badge bg-primary">{{$data->invest_type}}</span></td>
                 <td>{{$data->created_at}}</td>
-                <td>
-                    <div class="btn-group">
-                        <a href="{{route('admin.deposit.approve',$data->id)}}" onclick="confirmation(event)"  class="btn btn-success"><i class="fa-solid fa-check-circle"></i> Approved</a>
-                        <a class="btn btn-outline-danger btn-sm rejectBtn" data-id="{{$data->id}}" data-username="{{$data->user->username}}"  data-amount="{{number_format($data->amount,2)}}"   data-action="{{route('admin.deposit.reject')}}" > <i class="fas fa-ban"></i> Reject</a>
-                    </div>
-                </td>
+                
             </tr>
              @endforeach
            
