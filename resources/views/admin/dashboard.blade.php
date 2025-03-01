@@ -28,6 +28,15 @@
         <div class="col-md-3 mt-3">
             <div class="card">
                 <div class="card-body">
+                    <h5 class="card-title">Total Investments</h5>
+                    <h6 class="card-subtitle mb-2 text-muted" id="totalInvest"></h6>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mt-3">
+            <div class="card">
+                <div class="card-body">
                     <h5 class="card-title">Total Withdraw</h5>
                     <h6 class="card-subtitle mb-2 text-muted" id="total-withdraw"></h6>
                 </div>
@@ -93,6 +102,7 @@
                 $('#total-withdraw').text(parseFloat(data.totalWithdraw).toFixed(3));
                 $('#total-tasks').text(parseFloat(data.totalTasks).toFixed(2));
                 $('#total-users').text(data.totalUsers);
+                $('#totalInvest').text(parseFloat(data.totalInvest).toFixed(2));
                 $('#task-earning').text(parseFloat(data.totalTaskEarning).toFixed(4));
                 $('#task-amount').text(parseFloat(data.totalAmt).toFixed(4));
                 $('#card-purchase').text(parseFloat(data.cardPurchase).toFixed(2));

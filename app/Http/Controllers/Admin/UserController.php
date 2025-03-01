@@ -53,6 +53,7 @@ class UserController extends Controller
         $cardUsers = User::where('plan','!=',0)->count();
         $totalTasks = Task::where('status','active')->count();
         $totalDeposits = Deposit::where('status','approved')->sum('amount');
+        $totalInvesments = Investment::where('status','approved')->sum('amount');
         $taskAmt = Task::where('status','active')->sum('amount');
         $cardPurchase = PurchaseCard::count();
         $totaltaskEarning = TaskView::where('status','approved')->sum('amount');
@@ -64,6 +65,7 @@ class UserController extends Controller
             'totalWithdraw' => $totalWithdraw,
             'totalTasks' => $totalTasks,
             'totalAmt' => $taskAmt,
+            'totalInvest' => $totalInvesments,
             'totalUsers' => $totalUsers,
             'cardUsers' => $cardUsers,
             'cardPurchase' => $cardPurchase,
