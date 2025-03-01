@@ -209,9 +209,12 @@
 </div>
 </div>
 </div>
+
+
 @endsection
 
 @section('js')
+
 <script>
       $(document).ready(function() {
         $('#withdraw-method').on('change', function() {

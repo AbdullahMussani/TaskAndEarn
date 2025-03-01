@@ -57,7 +57,7 @@ class DepositController extends Controller
             return redirect()->back()->with('error', 'You can make only 1 deposit every 5 mints. please wait 5 mints to make new deposit');
         }
 
-        $checkTrans = Deposit::where('trans_id',$request->trans_id)->first();
+        $checkTrans = Deposit::where('trans_id',$request->trans_id)->where('status','!=','cancel')->first();
         if(isset($checkTrans)){
             return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
 

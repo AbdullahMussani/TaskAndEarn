@@ -85,7 +85,9 @@
                         data-admin_feedback="{{$data->admin_feedback}}"><i
                 class="fas fa-info"></i></button></td>
                 @if(isset($data->attachment))
-                <td><a target="_blank" href="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}"><img width="80" height="80" src="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}" alt=""></a></td>
+                <td>
+                   <button class="btn btn-sm btn-primary view-image" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
+                </td>
                 @else 
                 <td>N/A</td>
                 @endif
@@ -201,9 +203,37 @@
 </div>
 </div>
 </div>
+
+
+
+
+<!-- image Model -->
+<div class="modal fade " id="imageModal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content p-16">
+            <div class="modal-header justify-content-center">
+              <h4 class="modal-title fw-6">Attachmant Preview</h4>
+            </div>
+                <div class="modal-body text-center">
+                   <img id="modalImage" src="" class="img-fluid" alt="Preview">
+                </div>
+      <div class="d-flex gap-16 mt-20">
+        <button type="button" class="tf-btn secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</div>
+</div>
+</div>
 @endsection
 
 @section('js')
+<script>
+    $(document).ready(function(){
+        $(".view-image").click(function(){
+            var imageUrl = $(this).data("image");
+            $("#modalImage").attr("src", imageUrl);
+        });
+    });
+</script>
 <script>
 $(document).ready(function() {
     var exchangeRate = 270;

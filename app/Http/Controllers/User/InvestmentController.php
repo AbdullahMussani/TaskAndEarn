@@ -33,7 +33,6 @@ class InvestmentController extends Controller
   }
 
   public function addInvestment(Request $request){
-    
         $request->validate([
             'amount' => 'required|numeric|min:1|max:100000000',
             'plan_id' => ['required', 'string', 'max:255'],
@@ -60,7 +59,7 @@ class InvestmentController extends Controller
         return redirect()->back()->with('error', 'You can make only 1 Investment every 5 mints. please wait 5 mints to make new Investment');
     }
 
-    $checkTrans = Investment::where('trans_id',$request->trans_id)->first();
+    $checkTrans = Investment::where('trans_id',$request->trans_id)->where('status','!=','cancel')->first();
     if(isset($checkTrans)){
         return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
 

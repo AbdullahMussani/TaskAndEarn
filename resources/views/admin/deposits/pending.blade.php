@@ -61,7 +61,10 @@
                 @endif
               
                 @if(isset($data->attachment))
-                <td><a target="_blank" href="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}"><img width="80" height="80" src="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}" alt=""></a></td>
+                
+                <td>
+                   <button class="btn btn-sm btn-primary view-image" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
+                </td>
                 @else 
                 <td>N/A</td>
                 @endif
@@ -195,8 +198,31 @@
   </div>
 </div>
 
+
+<!-- image Model -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalLabel">Attachmant Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage" src="" class="img-fluid" alt="Preview">
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 @section('js')
+<script>
+    $(document).ready(function(){
+        $(".view-image").click(function(){
+            var imageUrl = $(this).data("image");
+            $("#modalImage").attr("src", imageUrl);
+        });
+    });
+</script>
 <script>
     "use strict";
     $(document).on("click",".rejectBtn",function(e){
