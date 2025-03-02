@@ -81,7 +81,7 @@ class WalletController extends Controller
         $withdrawal->user_id = Auth::Id();
         $withdrawal->withdraw_method = $request->withdraw_method;
         $withdrawal->amount = $request->amount;
-        $withdrawal->charges = $request->amount;
+        $withdrawal->charges = 0;
         $withdrawal->currency = 'usdt';
         $withdrawal->detail = 'wallet';
         $withdrawal->trx = getTrx();
@@ -120,7 +120,7 @@ class WalletController extends Controller
         if($fromUser->wallet_balance < $request->amount ){
             return redirect()->back()->with('error','Wallet Balance is not enough!');
         }
-        
+
         $debitBalance = new DebitWallet();
         // if type is p2p transfer
         if($request->debit_type == 'p2p-transfer'){
