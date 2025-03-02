@@ -24,6 +24,7 @@ class WithdrawalController extends Controller
     {
         $this->middleware(['permission:user_browse_withdrawals']);
     }
+    
     public function index(){
         $today = Carbon::now()->dayOfWeek;
         $withdrawals = Withdraw::where('user_id',Auth::Id())->get();
@@ -70,9 +71,7 @@ class WithdrawalController extends Controller
             return redirect()->back()->with('error','Your Email Address is unverified. Please first Verify Your email address!');
         }
     }
-        $totalAmt = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','pending'])->sum('amount');
-        $totalCharges = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','pending'])->sum('charges');
-        $totalWithdraw = $totalAmt + $totalCharges;
+        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
         $totalAmt = $totalWithdraw + $request->amount;
         $userPlan = Plan::find($user->plan);
         $userInvestPlan = InvestPlan::find($user->invest_plan);

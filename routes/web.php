@@ -71,19 +71,23 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
 
     Route::get('/card-deposits','DepositController@index')->name('deposits');
     Route::post('/card-deposit/add-new','DepositController@addDeposit')->name('add.deposit');
-
+  
+    // Investment Routes
     Route::get('/invest-now','InvestmentController@index')->name('investment');
     Route::post('/investment/add-new','InvestmentController@addInvestment')->name('add.investment');
-
     Route::get('/get-plan-amount', 'InvestmentController@getPlanAmount')->name('plan.amount');
 
-
+    // Withdraw Routes
     Route::get('/withdrawals','WithdrawalController@index')->name('withdrawals');
     Route::post('/withdraw-request','WithdrawalController@withdrawRequest')->name('withdraw.request');
+    
+    // Wallet Routes
+    Route::get('/wallet','WalletController@index')->name('wallet');
+    Route::post('/wallet-transfer','WalletController@walletTransfer')->name('wallet.transfer');
+    Route::post('/wallet-debit','WalletController@walletDebit')->name('wallet.debit');
+
 
     Route::get('/referrals/ajax','UserController@referralsAjax')->name('referrals.ajax');
-
-
 });
 
 Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->group(function() {
@@ -168,7 +172,6 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::post('/withdraw/reject','WithdrawController@reject')->name('reject.withdraw');
     Route::post('/withdraw/paid','WithdrawController@paidWithdraw')->name('paid.withdraw');
 
-    Route::post('/withdraw-request','WithdrawController@withdrawRequest')->name('withdraw.request');
   
     Route::get('/tasks/verification','TaskController@taskVerfication')->name('task.verification');
     Route::get('/tasks/verification/approve/{id}','TaskController@taskVerficationApprove')->name('task.verification.approve');

@@ -43,9 +43,10 @@
             </ul>
         </div>
          @endif
-
-         
-        @if ($today == Carbon\Carbon::SATURDAY ) 
+         @if(app('request')->session()->get('back_to_admin'))
+        <button type="button" data-bs-toggle="modal" class="btn btn-warning mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> Wallet Transfer</button>
+        @endif
+        @if ($today == Carbon\Carbon::SUNDAY || $today == Carbon\Carbon::SATURDAY ) 
         <h4 class="text-danger mt-16">پیارے صارفین،  
         تکلیف کے لیے معذرت خواہ ہیں۔ ہفتہ اور اتوار کو کمپنی بند ہوتی ہے، اس لیے ان دنوں میں *ویڈراولز  کی سہولت موجود نہیں ہوتی۔ آپ پیر سے جمعہ کے درمیان **ویڈراول* اپلائی کر سکتے ہیں۔  
         ویڈراول کی منظوری کا وقت *48 ورکنگ گھنٹے* ہے</h4>
@@ -55,7 +56,7 @@
        </h6>
         @else
         @if($paymentMethods->isNotEmpty())
-        <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button>
+        <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modalWithdraw"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button>
         @else
         <a class="btn btn-sm btn-primary mt-16" href="{{route('user.profile')}}">Click Here! Please First Add Your Payment Method.</a>
         @endif
@@ -76,6 +77,7 @@
                 <th>Status</th>
                 <th>Remarks</th>
                 <th>Attachment</th>
+                <th>Type</th>
                 <th>Date</th>
                
             </tr>
@@ -88,8 +90,8 @@
                 <td>{{number_format($data->amount,4)}}</td>
                 <td>{{number_format($data->charges,4)}}</td>
                 <td>{{$data->currency}}</td>
-                <td>{{$data->account_type ?? ''}}</td>
-                <td>{{$data->account_number ?? ''}}</td>
+                <td>{{$data->account_type ?? 'N/A'}}</td>
+                <td>{{$data->account_number ?? 'N/A'}}</td>
                 @if($data->status == 'pending')
                 <td><span class="badge bg-primary">Pending</span></td>
                 @elseif($data->status == 'cancel')
@@ -107,6 +109,11 @@
                 @else 
                 <td>N/A</td>
                 @endif
+                @if($data->detail == 'wallet')
+                <td>Wallet Transfer</td>
+                @else
+                <td>Withdrawal</td>
+                @endif
                 <td>{{$data->created_at}}</td>
             </tr>
             @endforeach
@@ -115,37 +122,33 @@
         </div>
     </div>
 </div>
-
-
       </div>
   </div>
 
-    <!-- model -->
-     <!-- wallet modal -->
-	<div class="modal modal--auto fade" id="modal-wallet" tabindex="-1" aria-labelledby="modal-wallet" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-            <div class="modal-content p-16">
-                <div class="modal-header justify-content-center">
-                    <h4 class="modal-title fw-6">Withdraw Balance</h4>
-                </div>
-            <div class="modal-body">
-          <form action="{{route('user.withdraw.request')}}" method="post" >
-            @csrf
-
-            <fieldset class="mt-20 input-fill">
-            <label class="form-label" for="">Withdraw Method</label>
-						<select name="withdraw_method"  class="form-select" id="withdraw-method" required>
-						<option selected="" disabled="" value="">Choose...</option>
-            <option value="task-earning">Task Earning Balance</option>
-            <option value="profit-balance">Profit Balance</option>
-            <option value="level-income">Level Income</option>
-						</select>
+     <!-- Withdraw modal -->
+	<div class="modal modal--auto fade" id="modalWithdraw" tabindex="-1" aria-labelledby="modal-wallet" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+          <div class="modal-content p-16">
+            <div class="modal-header justify-content-center">
+                <h4 class="modal-title fw-6">Withdraw Balance</h4>
             </div>
-            </fieldset>
+        <div class="modal-body">
+          <form action="{{route('user.withdraw.request')}}" method="post" >
+              @csrf
+              <fieldset class="mt-20 input-fill">
+              <label class="form-label" for="">Balance Type</label>
+              <select name="withdraw_method"  class="form-select " id="withdraw-method" required>
+              <option selected="" disabled="" value="">Choose...</option>
+              <option value="task-earning">Task Earning Balance</option>
+              <option value="profit-balance">Profit Balance</option>
+              <option value="level-income">Level Income</option>
+              </select>
+              </div>
+              </fieldset>
 
-            <fieldset class="mt-20 input-fill">
+              <fieldset class="mt-20 input-fill">
                 <label class="form-label" for="">Available Balance</label>
-                <input type="text" id="balance" class="form-control" readonly value="">
+                <input type="text" id="balance" class="form-control " readonly value="">
               </fieldset>
 
               <fieldset class="mt-20 input-fill">
@@ -155,39 +158,82 @@
               </fieldset>
 
               <fieldset class="mt-20 input-fill">
-            <label class="form-label " for="">Payment Method</label>
-						<select name="account_type"  class="form-select text-danger" id="payment-method" required>
-						<option selected="" disabled="" value="">Choose...</option>
-            @foreach($paymentMethods as $data)
-							<option value="{{$data->id}}">{{ucfirst($data->account_type)}}</option>
-            @endforeach
-						</select>
-            </fieldset>
-            <div class="table-responsive">
-            <table class="table table-dark mt-3" id="payment-method-details">
-                <thead class="thead-dark">
+              <label class="form-label " for="">Payment Method</label>
+              <select name="account_type"  class="form-select text-danger" id="payment-method" required>
+              <option selected="" disabled="" value="">Choose...</option>
+              @foreach($paymentMethods as $data)
+                <option value="{{$data->id}}">{{ucfirst($data->account_type)}}</option>
+              @endforeach
+              </select>
+              </fieldset>
+              <div class="table-responsive">
+                <table class="table table-dark mt-3" id="payment-method-details">
+                  <thead class="thead-dark">
                     <tr>
                       <th>Type</th>
                       <th>Account Title</th>
                       <th>Account Number</th>
                     </tr>
-                </thead>
-            <tbody>
-            </tbody>
-            </table>
-            </div>
-              
-            
-                   <div class="d-flex gap-16 mt-20">
-                    <div class="btn-group">
-                    <button type="button" class="tf-btn danger" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="tf-btn primary">Save</button>
-                    </div>
+                  </thead>
+                  <tbody>
+                  </tbody>
+                </table>
+              </div>
+              <div class="d-flex gap-16 mt-20">
+                <div class="btn-group">
+                  <button type="button" class="tf-btn danger" data-bs-dismiss="modal">Close</button>
+                  <button type="submit" class="tf-btn primary">Save</button>
                 </div>
-                </form>
+              </div>
+          </form>
+      </div>
+  </div>
+</div>
+
+
+    <!-- Wallet modal -->
+    <div class="modal modal--auto fade" id="modal-wallet" tabindex="-1" aria-labelledby="modal-wallet" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+          <div class="modal-content p-16">
+            <div class="modal-header justify-content-center">
+                <h4 class="modal-title fw-6">Wallet Transfer</h4>
             </div>
-        </div>
-    </div>
+        <div class="modal-body">
+          <form action="{{route('user.wallet.transfer')}}" method="post" >
+              @csrf
+              <fieldset class="mt-20 input-fill">
+              <label class="form-label" for="">Balance Type</label>
+              <select name="withdraw_method"  class="form-select " id="wallet-method" required>
+              <option selected="" disabled="" value="">Choose...</option>
+              <option value="task-earning">Task Earning Balance</option>
+              <option value="profit-balance">Profit Balance</option>
+              <option value="level-income">Level Income</option>
+              </select>
+              </div>
+              </fieldset>
+
+              <fieldset class="mt-20 input-fill">
+                <label class="form-label" for="">Available Balance</label>
+                <input type="text" id="" class="form-control balance" readonly value="">
+              </fieldset>
+
+              <fieldset class="mt-20 input-fill">
+              <label class="form-label" for="">Amount</label>
+              <input type="text" class="form-control" placeholder="Enter Amount" value="" name="amount" required>
+              <small class="text-danger">NOTE! 0% fee deducted on every transaction.</small>
+              </fieldset>
+
+              
+              <div class="d-flex gap-16 mt-20">
+                <div class="btn-group">
+                  <button type="button" class="tf-btn danger" data-bs-dismiss="modal">Close</button>
+                  <button type="submit" class="tf-btn primary">Save</button>
+                </div>
+              </div>
+          </form>
+      </div>
+  </div>
+</div>
 
 
 
@@ -217,11 +263,33 @@
 
 <script>
       $(document).ready(function() {
+        $('#wallet-method').on('change', function() {
+          var taskBalance = {{Auth::user()->balance }};
+          var profitBalance = {{Auth::user()->profit }};
+          var levelIncome = {{ Auth::user()->level_income }};
+          var selectedMethod = $('#wallet-method').val();
+          if (selectedMethod === 'task-earning') {
+            $('.balance').val(taskBalance);
+          } 
+          else if (selectedMethod === 'profit-balance') {
+            $('.balance').val(profitBalance);
+          }
+          else if (selectedMethod === 'level-income') {
+            $('.balance').val(levelIncome);
+          }
+         
+        });
+      });
+    </script>
+    <script>
+      $(document).ready(function() {
+      
         $('#withdraw-method').on('change', function() {
           var taskBalance = {{Auth::user()->balance }};
           var profitBalance = {{Auth::user()->profit }};
           var levelIncome = {{ Auth::user()->level_income }};
           var selectedMethod = $('#withdraw-method').val();
+         
           if (selectedMethod === 'task-earning') {
             $('#balance').val(taskBalance);
           } 

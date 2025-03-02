@@ -54,7 +54,6 @@ class TaskController extends Controller
                         <a class="dropdown-item" onclick="confirmation(event)" href="'.route('admin.task.delete',$row->id).'">Delete</a>
                        </div>
                     </div>';
-        
             return $btn;
         })
        

@@ -1,0 +1,194 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Task;
+use Carbon\Carbon;
+use App\Models\Withdraw;
+use App\Models\TaskView;
+use App\Models\CreditWallet;
+use App\Models\DebitWallet;
+use App\Models\Plan;
+use App\Models\Reward;
+use App\Models\Investment;
+use App\Models\InvestPlan;
+use App\Models\ReffEarning;
+use App\Models\Transaction;
+use App\Models\Account;
+class WalletController extends Controller
+{
+
+    public function __construct()
+    {
+        $this->middleware(['permission:user_browse_wallet']);
+    }
+
+    public function index(){
+        $creditWallet = CreditWallet::where('user_id',Auth::Id())->get();
+        $debitWallet = DebitWallet::where('from_id',Auth::Id())->get();
+
+        return view('user.wallet.index',get_defined_vars());   
+    }
+
+    public function walletTransfer(Request $request){
+        $request->validate([
+            'amount' => 'required|numeric|min:1|max:10000',
+            'withdraw_method' => ['required', 'string', 'max:255'],
+        ]);
+        $user = User::find(Auth::Id());
+        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
+        $totalAmt = $totalWithdraw + $request->amount;
+        $userPlan = Plan::find($user->plan);
+        $userInvestPlan = InvestPlan::find($user->invest_plan);
+       
+        if($request->amount < 5 ){
+            return redirect()->back()->with('error','Minimum Transfer Limit is $5!');
+        }
+        // For Task Balance
+        if($request->withdraw_method == 'task-earning'){
+            if($request->amount > Auth::user()->balance ){
+                return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
+            }
+            $threeX = $userPlan->amount * 3; 
+            if($totalAmt > $threeX ){
+                return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
+            }
+            $user->balance -= $request->amount;
+        }
+        // For Investment Transfer
+        else{
+            // check user investment profit
+            if($request->withdraw_method == 'profit-balance'){
+                if($request->amount > Auth::user()->profit ){
+                    return redirect()->back()->with('error','Your Available Profit Balance is not enough for this transaction.');
+                }
+                $user->profit -= $request->amount;
+            }
+            // check user investment Level Bonus
+            if($request->withdraw_method == 'level-income'){
+                if($request->amount > Auth::user()->level_income ){
+                    return redirect()->back()->with('error','Your Available Level Income Balance is not enough for this transaction.');
+                }
+                $user->level_income -= $request->amount;
+            }
+        }
+
+        $withdrawal = new Withdraw();
+        $withdrawal->user_id = Auth::Id();
+        $withdrawal->withdraw_method = $request->withdraw_method;
+        $withdrawal->amount = $request->amount;
+        $withdrawal->charges = $request->amount;
+        $withdrawal->currency = 'usdt';
+        $withdrawal->detail = 'wallet';
+        $withdrawal->trx = getTrx();
+        $withdrawal->status = 'paid';
+        $withdrawal->save();
+       
+        $creditWallet = new CreditWallet();
+        $creditWallet->user_id = Auth::Id();
+        $creditWallet->withdraw_id = $withdrawal->id;
+        $creditWallet->amount = $withdrawal->amount;
+        $creditWallet->fee = 0;
+        $creditWallet->source = $request->withdraw_method;
+        $creditWallet->status = 'approved';
+        $creditWallet->save();
+
+        $user->wallet_balance += $withdrawal->amount;
+        $user->update();
+        return redirect()->route('user.withdrawals')->with('message','Your amount transfer to wallet successfully!');
+    }
+
+    // Wallet Debit Balance
+    public function walletDebit(Request $request){
+        $request->validate([
+            'amount' => 'required|numeric|min:1|max:10000',
+            'debit_type' => ['required', 'string', 'max:255'],
+        ]);
+
+        if(DebitWallet::where('user_id', Auth::Id())->where('created_at', '>', \Carbon\Carbon::now()->subMinutes(5))->count()) {
+            return redirect()->back()->with('error', 'You can make only 1 debit every 5 mints. please wait 5 mints to make new debit');
+        }
+
+        if($request->amount < 5 ){
+            return redirect()->back()->with('error','Minimum Debit Limit is $5!');
+        }
+        $fromUser = User::find(Auth::Id());
+        if($fromUser->wallet_balance < $request->amount ){
+            return redirect()->back()->with('error','Wallet Balance is not enough!');
+        }
+        
+        $debitBalance = new DebitWallet();
+        // if type is p2p transfer
+        if($request->debit_type == 'p2p-transfer'){
+            $request->validate([
+                'username' => ['required', 'string', 'max:255'],
+            ]);
+
+            $toUser = User::where('username',$request->username)->first();
+            if(!isset($toUser)){
+                return redirect()->back()->with('error','This Username cannot find!');
+            }
+
+            if($toUser->referral_id != $fromUser->id){
+                return redirect()->back()->with('error','P2P debit available for first downline!');
+            }
+            $debitBalance->user_id = $toUser->id;
+            
+        }
+        // if type is reinvest
+        else{
+            $debitBalance->user_id = $fromUser->id;
+        }
+
+
+        $debitBalance->from_id = Auth::Id();
+        $debitBalance->amount = $request->amount;
+        $debitBalance->fee = 0;
+        $debitBalance->source = 'wallet-balance';
+        $debitBalance->remarks = $request->debit_type;
+        $debitBalance->status = 'approved';
+        $debitBalance->save();
+
+        if($request->debit_type == 'p2p-transfer'){
+            $creditWallet = new CreditWallet();
+            $creditWallet->user_id = $toUser->id;
+            $creditWallet->from_id = Auth::Id();
+            $creditWallet->amount = $request->amount;
+            $creditWallet->fee = 0;
+            $creditWallet->source = 'wallet-balance';
+            $creditWallet->status = 'approved';
+            $creditWallet->save();
+            $toUser->wallet_balance += $request->amount;
+            $toUser->update();
+        }
+        else{
+            $investment = new Investment();
+            $investment->user_id = Auth::Id();
+            $investment->payment_method = 'wallet-balance';
+            $investment->trx = getTrx();
+            $investment->currency = 'USD';
+            $investment->amount = $request->amount;
+            $investment->trans_id = 'reinvest';
+            $investment->status = 'approved';
+            $investment->save();
+    
+            $fromUser->total_investment += $request->amount;;
+            $fromUser->update();
+            investPlan($fromUser->id);
+            $investment->invest_plan = $fromUser->invest_plan;
+            $investment->update();
+            $debitBalance->invest_id =$investment->id;
+            $debitBalance->save();
+        }
+        $fromUser->wallet_balance -= $request->amount;
+        $fromUser->update();
+
+        return redirect()->route('user.wallet')->with('message','Your amount debit successfully!');
+
+    }
+    
+}

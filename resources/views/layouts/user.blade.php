@@ -55,9 +55,9 @@
             <div class="right">
             @if(app('request')->session()->get('back_to_admin'))
 						
-							<a href="{{route('user.login.admin')}}" class="btn btn-sm btn-danger">Back To Admin</a>
-						
-							@endif
+                <a href="{{route('user.login.admin')}}" class="btn btn-sm btn-danger">Back To Admin</a>
+            
+                @endif
                 <a href="#sidebar" data-bs-toggle="modal">
                     <svg width="24" height="24" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g opacity="1">
@@ -138,6 +138,9 @@
                 @endcan
                 @can('user_browse_withdrawals')
                 <a class="btn btn-danger" href="{{route('user.withdrawals')}}"><i class="fa-solid fa-wallet"></i> Withdrawals</a>
+                @endcan 
+                @can('user_browse_wallet')
+                <a class="btn btn-info" href="{{route('user.wallet')}}"><i class="fa-solid fa-wallet"></i> Wallet</a>
                 @endcan 
                 </div>
             </div>
