@@ -247,6 +247,11 @@
 		'https://connect.facebook.net/en_US/fbevents.js');
 		fbq('init', '481519961682276');
 		fbq('track', 'PageView');
+		fbq('track', 'Purchase', {
+			value: 5,
+			currency: 'USD'
+			});
+
 		</script>
 		<noscript><img height="1" width="1" style="display:none"
 		src="https://www.facebook.com/tr?id=481519961682276&ev=PageView&noscript=1"
