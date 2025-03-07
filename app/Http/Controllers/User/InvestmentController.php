@@ -38,7 +38,7 @@ class InvestmentController extends Controller
             'plan_id' => ['required', 'string', 'max:255'],
             'payment_method' => ['required', 'string', 'max:255'],
             'trans_id' => ['required', 'string', 'max:255'],
-            'attachment' => 'image|mimes:jpeg,png,jpg|max:2048',
+            'attachment' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
     if(Auth::user()->status == 'blocked'){
@@ -88,8 +88,9 @@ class InvestmentController extends Controller
         $image = $request->file('attachment');
         $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
         $img = Image::make($image);
+        $img->encode('jpg', 75); 
         $filePath = 'uploads/deposits/'. $name;
-        Storage::disk('s3')->put($filePath, file_get_contents($image));
+        Storage::disk('spaces')->put($filePath, $img,'public');
         $investment->attachment = 'uploads/deposits/'.$name;
         $investment->save();
     }

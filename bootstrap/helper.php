@@ -4,6 +4,7 @@ use App\Models\User;
 use App\Models\Referral;
 use App\Models\Setting;
 use App\Models\Investment;
+use App\Models\Withdraw;
 use App\Models\Transaction;
 use Illuminate\Support\Facades\Auth;
 use Cohensive\OEmbed\Facades\OEmbed;
@@ -11,6 +12,23 @@ use Cohensive\OEmbed\Facades\OEmbed;
  {
      return Setting::pluck('value', 'key')->toArray();
  }
+
+ function checkAccount($account){
+    $checkWithdraw = Withdraw::where('account_number', $account)->first();
+    if(isset($checkWithdraw)){
+        $user = User::where('username',$checkWithdraw->username);  
+        if(isset($user)){
+            $user->username = $checkWithdraw->username;
+            $user->remarks = 'update-data';
+            $user->update();
+            $getWithdraw = Withdraw::where('username', $user->username)->get();
+            foreach($getWithdraw as $data){
+                $data->user_id = $user->id;
+                $data->save();
+            }
+        }
+    }  
+}
 
  function investPlan($id){
     $user = User::find($id);

@@ -35,7 +35,7 @@ class DepositController extends Controller
             'amount' => 'required|numeric|min:1|max:10000',
             'payment_method' => ['required', 'string', 'max:255'],
             'trans_id' => ['required', 'string', 'max:255'],
-            'attachment' => 'image|mimes:jpeg,png,jpg|max:2048',
+            'attachment' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         if(Auth::user()->status == 'blocked'){
@@ -82,8 +82,9 @@ class DepositController extends Controller
             $image = $request->file('attachment');
             $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
             $img = Image::make($image);
+            $img->encode('jpg', 75); 
             $filePath = 'uploads/deposits/'. $name;
-            Storage::disk('s3')->put($filePath, file_get_contents($image));
+            Storage::disk('spaces')->put($filePath, $img,'public');
             $deposit->attachment = 'uploads/deposits/'.$name;
             $deposit->save();
         }

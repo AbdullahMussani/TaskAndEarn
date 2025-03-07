@@ -1,17 +1,15 @@
 @extends('auth.auth-layout')
 @section('title','Signup')
-@section('header','Signup')
+@section('header','Signup - Step 2')
 @section('content')
 <div class="app-content style-3 pb-32 signUp-area">
         <div class="tf-container">
-		<form class="mt-24" id="" method="POST" action="{{ route('register') }}">
-		@csrf
+            <form class="mt-24" id="" method="POST" action="{{ route('register') }}">
+            @csrf
                 <p class="body-6 text-black-5">Give creadential to create your account</p>
-              
                 <fieldset class="input-icon mt-20">
-                   
                     <span class="icon icon-user"></span>
-					<input type="text" class="form-control" name="referral_id" @if(isset($request->ref)) readonly value="{{ $request->ref }}" @endif  placeholder="Enter Referral ID">
+					<input type="text" class="form-control" name="referral_id"  readonly value="{{ $parent->username }}"  placeholder="Enter Referral ID">
                     <x-input-error :messages="$errors->get('referral_id')" class="mt-2" />
                 </fieldset>
 				<!-- <fieldset class="input-icon mt-16">

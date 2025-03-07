@@ -7,6 +7,7 @@ use App\Http\Requests\Auth\LoginRequest;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
@@ -15,25 +16,51 @@ class AuthenticatedSessionController extends Controller
     /**
      * Display the login view.
      */
+
+    public function showFirstStepLoginForm(){
+        return view('auth.signup-step-one');
+    }
+
+
     public function create(): View
     {
-       
         return view('auth.login');
 
     }
+
+    public function checkAccount(Request $request){
+        $number = ltrim($request->account, '0');
+        $number = str_replace(' ', '', $number);
+        checkAccount($number);
+    
+        if(isset($request->referral_id)) {
+            $chckReferral = User::where('username',$request->referral_id)->first();
+            if(!isset($chckReferral)){
+                return redirect()->back()->with('error','Referral Id is Invalid!');
+            }
+
+            $parentID = $chckReferral->id;  
+        }
+        session(['parentid' => $parentID]);
+        return redirect()->route('signup.steptwo');
+
+    }    
 
     /**
      * Handle an incoming authentication request.
      */
     public function store(LoginRequest $request): RedirectResponse
     {
+    
         $request->validate([
         //    'g-recaptcha-response' => 'required', 
         ]);
+
+           
         $request->authenticate();
 
         $request->session()->regenerate();
-     
+       
        if(Auth::user()->hasRole('User')){
         if(Auth::user()->status == 'blocked'){
             Auth::guard('web')->logout();

@@ -43,7 +43,7 @@
             </ul>
         </div>
          @endif
-    <!-- <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-plus"></i> Add Investment</button> -->
+    <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-plus"></i> Add Investment</button>
     <div class="card mt-16">
     <div class="card-body">
         <div class="table-responsive">
@@ -86,7 +86,7 @@
                 class="fas fa-info"></i></button></td>
                 @if(isset($data->attachment))
                 <td>
-                   <button class="btn btn-sm btn-primary view-image" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
+                   <button class="btn btn-sm btn-primary view-image" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/{{$data->attachment ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
                 </td>
                 @else 
                 <td>N/A</td>

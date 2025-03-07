@@ -36,13 +36,13 @@
                                     <div class="col-md-6">
                                         <div class="mb-1">
                                             <label>Favicon</label>
-                                            <input type="file" class=" dropify dropify-event" id="fileChooser" name="favicon" data-default-file="{{asset(setting()['favicon'] ?? '') }}">
+                                            <input type="file" class=" dropify dropify-event" id="fileChooser" name="favicon" data-default-file="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? ''}}">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="mb-1">
                                             <label>Logo</label>
-                                            <input type="file" class=" dropify dropify-event" id="fileChooser" name="logo" data-default-file="{{asset(setting()['logo'] ?? '') }}">
+                                            <input type="file" class=" dropify dropify-event" id="fileChooser" name="logo" data-default-file="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['logo'] ?? ''}}">
                                         </div>
                                     </div>
                                 </div>
@@ -61,7 +61,7 @@
                                 <div class="col-md-12">
                                     <div class="mb-1">
                                         <label>Footer Logo</label>
-                                        <input type="file" class=" dropify dropify-event" id="fileChooser" name="footer_logo" data-default-file="https://taskandearn.s3.us-east-1.amazonaws.com/{{$setting['footer_logo'] ?? ''}}">
+                                        <input type="file" class=" dropify dropify-event" id="fileChooser" name="footer_logo" data-default-file="https://taskandearn.sfo3.digitaloceanspaces.com/{{$setting['footer_logo'] ?? ''}}">
                                     </div>
                                 </div>
                              

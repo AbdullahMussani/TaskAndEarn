@@ -20,7 +20,7 @@ use Cookie;
 class SocialiteController extends Controller
 {
     public function loginGoogle(){
-    
+        session(['login' => 'google']);
         return Socialite::driver('google')->redirect(); 
 }
 public function googleRedirect(Request $request)
@@ -31,6 +31,8 @@ public function googleRedirect(Request $request)
     $get_user = Socialite::driver('google')->stateLess()->user();
 
     $user  =  User::where(['email' => $get_user->getEmail()])->first();
+
+    // this conditon is check the user email verify by google auth
     if(Session::has('type')){
         $userVerify = User::find(Auth::Id());
         if(Auth::user()->email != $get_user->getEmail()){
@@ -39,6 +41,13 @@ public function googleRedirect(Request $request)
         $userVerify->email_verified = 'verified';
         $userVerify->update();
         return redirect()->route('user.dashboard')->with('message', 'Your Email Verified Successfully. Thanks!');
+    }
+
+    // check user data
+    if(Session::has('login')){
+        if (!$user){
+            return redirect()->route('register')->with('Your Account Cannot Exist. Please First Register!');
+        }
     }
 
     if (!$user)
