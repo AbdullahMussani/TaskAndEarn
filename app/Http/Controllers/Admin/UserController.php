@@ -11,6 +11,7 @@ use App\Models\TaskView;
 use App\Models\Promo;
 use Carbon\Carbon;
 use App\Models\PioneerForm;
+use App\Models\UserDetail;
 use App\Models\ReffEarning;
 use App\Models\Reward;
 use App\Models\PurchaseCard;
@@ -245,7 +246,25 @@ class UserController extends Controller
     }
 
     public function testing(){
+    
 
+
+dd('done');
+        $user = User::create([
+            'name' => 'Mohsin raza',
+            'email' => 'vusquad134@gmail.com',
+            'referral_id' =>  844,
+            'username' => 'mohsin-raz7498',
+            'password' => Hash::make(1234567890),
+            'role' => 'user',
+        ]);
+
+        event(new Registered($user));
+        referrals($user->referral_id, $user->id);
+        $user->assignRole('User');
+        
+        
+        dd('done');
         $investments = Investment::where('status','approved')->get();
         foreach($investments as $data){
             investPlan($data->user_id);

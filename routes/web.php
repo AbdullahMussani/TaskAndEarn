@@ -82,7 +82,7 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
     Route::post('/withdraw-request','WithdrawalController@withdrawRequest')->name('withdraw.request');
     
     // Wallet Routes
-    Route::get('/wallet','WalletController@index')->name('wallet');
+    Route::get('/p2p-wallet','WalletController@index')->name('wallet');
     Route::post('/wallet-transfer','WalletController@walletTransfer')->name('wallet.transfer');
     Route::post('/wallet-debit','WalletController@walletDebit')->name('wallet.debit');
 

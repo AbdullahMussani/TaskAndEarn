@@ -509,6 +509,23 @@ class UserController extends Controller
     }
 
     public function avatarUpdate(Request $request){
+        try {
+            // Attempt to list files in the root of the space
+            $files = Storage::disk('spaces')->allFiles();
+    
+            if (count($files) >= 0) {
+                return response()->json([
+                    'message' => 'Successfully connected to DigitalOcean Spaces!',
+                    'files' => $files,
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Failed to connect to DigitalOcean Spaces.',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+        
         $request->validate([
             'avatar' => 'image|mimes:jpeg,png,jpg|max:2048',
         ]);
@@ -519,7 +536,7 @@ class UserController extends Controller
               $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
               $img = Image::make($image);
               $filePath = 'uploads/users/'. $name;
-              Storage::disk('s3')->put($filePath, file_get_contents($image));
+              Storage::disk('spaces')->put($filePath, file_get_contents($image));
               $user->avatar = 'uploads/users/'.$name;
               $user->update();
           }else {

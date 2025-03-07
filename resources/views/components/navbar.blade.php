@@ -4,7 +4,7 @@
             <button class="btn navbar-toggler navbar-toggler-humburger-icon hover-bg-transparent" type="button" data-bs-toggle="collapse" data-bs-target="#navbarVerticalCollapse" aria-controls="navbarVerticalCollapse" aria-expanded="false" aria-label="Toggle Navigation"><span class="navbar-toggle-icon"><span class="toggle-line"></span></span></button>
             <a class="navbar-brand me-1 me-sm-3" href="{{route('admin.dashboard')}}">
               <div class="d-flex align-items-center">
-                <div class="d-flex align-items-center"><img src="https://taskandearn.s3.us-east-1.amazonaws.com/{{setting()['logo'] ?? '' }}" alt="logo" width="50" />
+                <div class="d-flex align-items-center"><img src="{{asset(setting()['logo'] ?? '') }}" alt="logo" width="50" />
                   <h5 class="logo-text ms-2 d-none d-sm-block"></h5>
                 </div>
               </div>

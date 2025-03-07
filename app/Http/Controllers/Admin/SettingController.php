@@ -44,8 +44,7 @@ class SettingController extends Controller
                     $image = $request->file($key);
                     $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
                     $img = Image::make($image);
-                    $filePath = 'uploads/cms/'. $name;
-                    Storage::disk('s3')->put($filePath, file_get_contents($image));
+                    $image_name = $img->save('uploads/cms'.'/'.$name, 20);
                     Setting::where('key', '=', $key)->update([
                       'value' => "uploads/cms/".$name
                   ]);

@@ -43,7 +43,7 @@
             </ul>
         </div>
          @endif
-    <button   type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-plus"></i> Add Card Deposit</button>
+    <!-- <button   type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-plus"></i> Add Card Deposit</button> -->
     <div class="card mt-16">
     <div class="card-body">
         <div class="table-responsive">

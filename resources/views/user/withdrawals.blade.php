@@ -44,7 +44,7 @@
         </div>
          @endif
          @if(app('request')->session()->get('back_to_admin'))
-        <button type="button" data-bs-toggle="modal" class="btn btn-warning mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> Wallet Transfer</button>
+        <button type="button" data-bs-toggle="modal" class="btn btn-warning mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> P2P Wallet</button>
         @endif
         @if ($today == Carbon\Carbon::SUNDAY || $today == Carbon\Carbon::SATURDAY ) 
         <h4 class="text-danger mt-16">پیارے صارفین،  
@@ -56,7 +56,7 @@
        </h6>
         @else
         @if($paymentMethods->isNotEmpty())
-        <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modalWithdraw"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button>
+        <!-- <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modalWithdraw"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button> -->
         @else
         <a class="btn btn-sm btn-primary mt-16" href="{{route('user.profile')}}">Click Here! Please First Add Your Payment Method.</a>
         @endif

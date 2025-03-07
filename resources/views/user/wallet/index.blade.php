@@ -1,11 +1,11 @@
 @extends('layouts.user')
-@section('title','Wallet')
+@section('title','P2P Wallet')
 @section('content')
 <div class="main-section">
     <div class="tf-container">
       <div class="section-title d-flex justify-content-between align-items-center mt-4">
       <a href="javascript:void(0);" class="icon back-btn"><i class="icon-back"></i></a>  
-      <h3>Wallet</h3>
+      <h3>P2P Wallet</h3>
       </div>
     
         @if (count($errors) > 0)
