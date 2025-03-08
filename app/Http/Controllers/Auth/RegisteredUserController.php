@@ -49,7 +49,7 @@ class RegisteredUserController extends Controller
         if($request->submit_button == 'google')
         {
             $request->validate([
-                // 'g-recaptcha-response' => 'required',
+                'g-recaptcha-response' => 'required',
             ]);
             if(isset($parentID))
             {

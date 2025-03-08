@@ -16,7 +16,7 @@ use Cohensive\OEmbed\Facades\OEmbed;
  function checkAccount($account){
     $checkWithdraw = Withdraw::where('account_number', $account)->first();
     if(isset($checkWithdraw)){
-        $user = User::where('username',$checkWithdraw->username);  
+        $user = User::where('username',$checkWithdraw->username)->first();  
         if(isset($user)){
             $user->username = $checkWithdraw->username;
             $user->remarks = 'update-data';

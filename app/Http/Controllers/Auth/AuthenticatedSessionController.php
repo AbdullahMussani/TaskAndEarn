@@ -53,7 +53,7 @@ class AuthenticatedSessionController extends Controller
     {
     
         $request->validate([
-        //    'g-recaptcha-response' => 'required', 
+           'g-recaptcha-response' => 'required', 
         ]);
 
            
