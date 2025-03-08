@@ -45,7 +45,7 @@
             @foreach($deposits as $data)
             <tr>
                 <td>{{$data->trx}}</td>
-                <td>{{$data->user->username}}</td>
+                <td>{{$data->user->username ?? ''}}</td>
                 
                 <td>{{number_format($data->amount,2)}}</td>
                 <td>{{$data->currency ?? ''}}</td>
