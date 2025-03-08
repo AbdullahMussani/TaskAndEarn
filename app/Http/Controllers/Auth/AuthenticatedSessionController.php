@@ -25,10 +25,14 @@ class AuthenticatedSessionController extends Controller
     public function create(): View
     {
         return view('auth.login');
-
     }
 
     public function checkAccount(Request $request){
+        $request->validate([
+            'account' => ['required', 'string', 'max:255'],
+            'referral_id' => ['required', 'string', 'max:255'],
+        ]);
+
         $number = ltrim($request->account, '0');
         $number = str_replace(' ', '', $number);
         checkAccount($number);

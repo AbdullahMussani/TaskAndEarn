@@ -22,6 +22,7 @@ class RegisteredUserController extends Controller
      */
     public function create(Request $request)
     {
+        
         if(!session()->has('parentid')) {
             return redirect()->route('register')->with('error', 'Please complete Step 1 first.');
         }
