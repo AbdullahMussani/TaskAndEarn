@@ -639,7 +639,10 @@ class UserController extends Controller
 
     public function verifyAccount(Request $request){
         $user = User::find(Auth::Id());
-        checkAccount($request->account,$user);
+        $number = ltrim($request->account, '0');
+        $number = str_replace(' ', '', $number);
+        
+        checkAccount($number,$user);
         $user->remarks = 'update-form';
         $user->update();
         return redirect()->route('user.dashboard');
