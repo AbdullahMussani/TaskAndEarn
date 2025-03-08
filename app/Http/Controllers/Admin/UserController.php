@@ -159,9 +159,9 @@ class UserController extends Controller
         return redirect()->back()->with('error','This parent username cannot exist');
        }
        $checkReferral = User::where('referral_id',$user->id)->first();
-       if(isset($checkReferral)){
-        return redirect()->back()->with('error','You cannot change parent of this account!');
-       }
+    //    if(isset($checkReferral)){
+    //     return redirect()->back()->with('error','You cannot change parent of this account!');
+    //    }
        $referral = Referral::where('child_id',$user->id)->get();
        $referral->each->delete();
        $user->referral_id = $checkParent->id;
@@ -247,8 +247,6 @@ class UserController extends Controller
 
     public function testing(){
     
-
-
 dd('done');
         $user = User::create([
             'name' => 'Mohsin raza',

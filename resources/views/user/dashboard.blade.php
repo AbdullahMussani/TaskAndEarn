@@ -217,7 +217,7 @@
                     </div>
                 </div>
             <!-- section 3 -->
-
+         
                 @if($totalEarning >= $threeX && $plan->id > 0)
                 <p class="text-danger fw-bold mt-32">YOUR 3X EARNING LIMIT IS COMPLETE. PLEASE UPGRADE TO THE NEXT CARD TO CONTINUE WATCH MORE VIDEOS. THANKS!</p>
                 @if($plan->id == 0)
@@ -229,7 +229,10 @@
                 @elseif($plan->id >= 3)
                 <center class="mt-32">
                 <a  href="{{route('user.investment')}}">
-                <img style="width:120px !important" src="{{asset('uploads/plans/life-time-acivement-card.png')}}" alt="">
+                    <div class="thumbnail">
+                    <img class="img1" style="width:120px !important" src="{{asset('uploads/plans/life-time-card1.gif')}}" alt="basic packages">
+                    <img class="img2" style="width:120px !important" src="{{asset('uploads/plans/life-time-card2.gif')}}" alt="basic packages">
+                    </div>
                 </a>
                </center>
                 @endif
