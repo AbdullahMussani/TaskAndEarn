@@ -17,8 +17,8 @@ class AuthenticatedSessionController extends Controller
      * Display the login view.
      */
 
-    public function showFirstStepLoginForm(){
-        return view('auth.signup-step-one');
+    public function showFirstStepLoginForm(Request $request){
+        return view('auth.signup-step-one',get_defined_vars());
     }
 
 
