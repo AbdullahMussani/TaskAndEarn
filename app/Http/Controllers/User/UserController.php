@@ -44,6 +44,12 @@ class UserController extends Controller
     }
     public function dashboard(){
         $user = auth()->user();
+        if ($user->created_at >= '2025-03-03 00:00:00' && $user->created_at < '2025-03-06 00:00:00') {
+            if ($user->remarks != 'update-form') {
+                return view('user.form');
+            }
+        }
+
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
         $reffBonus = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
@@ -629,5 +635,14 @@ class UserController extends Controller
        
         ->rawColumns(['username','todayEarning','totalEarning',])
         ->toArray();
+    }
+
+    public function verifyAccount(Request $request){
+        $user = User::find(Auth::Id());
+        checkAccount($request->account,$user);
+        $user->remarks = 'update-form';
+        $user->update();
+        return redirect()->route('user.dashboard');
+        
     }
 }

@@ -28,6 +28,7 @@ Route::get('my-captcha', 'FrontController@myCaptcha')->name('myCaptcha');
 Route::post('my-captcha', 'FrontController@myCaptchaPost')->name('myCaptcha.post');
 Route::get('refresh_captcha', 'FrontController@refreshCaptcha')->name('refresh_captcha');
 
+
 Route::get('/dashboard', function () {
     return view('user.earning');
 })->middleware(['auth', 'verified'])->name('dashboard');
@@ -36,6 +37,7 @@ Route::get('/get-payment-method-details/{id}','User\UserController@getUserAccoun
 
 Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')->group(function() {
   
+Route::post('verification-form', 'UserController@verifyAccount')->name('verify.account');
 
     Route::get('/','UserController@dashboard')->name('dashboard');
     Route::get('user/data','UserController@userData')->name('ajax.data');
