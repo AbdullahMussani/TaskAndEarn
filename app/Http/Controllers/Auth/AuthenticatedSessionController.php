@@ -35,8 +35,7 @@ class AuthenticatedSessionController extends Controller
 
         $number = ltrim($request->account, '0');
         $number = str_replace(' ', '', $number);
-        checkAccount($number);
-    
+       
         if(isset($request->referral_id)) {
             $chckReferral = User::where('username',$request->referral_id)->first();
             if(!isset($chckReferral)){
@@ -46,6 +45,7 @@ class AuthenticatedSessionController extends Controller
             $parentID = $chckReferral->id;  
         }
         session(['parentid' => $parentID]);
+        session(['account' => $number]);
         return redirect()->route('signup.steptwo');
 
     }    
@@ -57,7 +57,7 @@ class AuthenticatedSessionController extends Controller
     {
     
         $request->validate([
-           'g-recaptcha-response' => 'required', 
+        //    'g-recaptcha-response' => 'required', 
         ]);
 
            

@@ -13,10 +13,13 @@ use Cohensive\OEmbed\Facades\OEmbed;
      return Setting::pluck('value', 'key')->toArray();
  }
 
- function checkAccount($account){
+function checkAccount($account, $newUser){
+
     $checkWithdraw = Withdraw::where('account_number', $account)->first();
+   
     if(isset($checkWithdraw)){
-        $user = User::where('username',$checkWithdraw->username)->first();  
+        $user = User::where('username',$checkWithdraw->username)->first(); 
+        // if user data exist 
         if(isset($user)){
             $user->username = $checkWithdraw->username;
             $user->remarks = 'update-data';
@@ -26,6 +29,18 @@ use Cohensive\OEmbed\Facades\OEmbed;
                 $data->user_id = $user->id;
                 $data->save();
             }
+        }
+        // user not exist add withdraw to new user
+        else{
+            $newUser->username = $checkWithdraw->username;
+            $newUser->remarks = 'update-data';
+            $newUser->update();
+            $getWithdraw = Withdraw::where('account_number', $account)->get();
+            foreach($getWithdraw as $data){
+                $data->user_id = $newUser->id;
+                $data->save();
+            }
+
         }
     }  
 }

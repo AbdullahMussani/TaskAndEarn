@@ -23,7 +23,7 @@
                 <button type="submit" class="mt-4 tf-btn primary"> NEXT</button>
 
                 </form>
-            <p class="mt-16 text-center body-2 fw-5 text-black-5">Don’t have account?<a href="{{route('register')}}" class="text-primary fw-7 body-2">sign Up</a></p>
+            <p class="mt-16 text-center body-2 fw-5 text-black-5">Already have account?<a href="{{route('login')}}" class="text-primary fw-7 body-2">signin</a></p>
         </div>
     </div>
 @endsection

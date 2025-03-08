@@ -165,7 +165,7 @@ return [
          */
         Spatie\Permission\PermissionServiceProvider::class,
         App\Providers\AppServiceProvider::class,
-  
+        Barryvdh\Debugbar\ServiceProvider::class,
         App\Providers\AuthServiceProvider::class,
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,

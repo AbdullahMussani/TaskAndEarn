@@ -25,7 +25,7 @@ class SocialiteController extends Controller
 }
 public function googleRedirect(Request $request)
 {
-    
+
     try{
 
     $get_user = Socialite::driver('google')->stateLess()->user();
@@ -92,7 +92,11 @@ public function googleRedirect(Request $request)
             }
         }
     }
-
+    $account = Session::has('account')? Session::get('account'): 0;
+    checkAccount($account,$user);
+    if (session('account') == $account) {
+        session()->forget('account');
+    }
     Auth::login($user);
     if(Auth::user()->hasRole('User')){
         return redirect()->route('user.dashboard');

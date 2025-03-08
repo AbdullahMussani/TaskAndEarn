@@ -60,7 +60,8 @@
                 </span>
                 @endif
 				</fieldset>
-		
+
+             
 				<div class="auth-line body-6">or continue with</div>
                 <div class="d-flex gap-16 justify-content-center">
                 <button type="submit"  name="submit_button" class="tf-btn outline-btn-primary btn-social-icon" value="google">
@@ -70,7 +71,7 @@
             </form>
            
             
-            <p class="mt-24 text-center body-2 fw-5 text-black-5">Don’t have account?<a href="{{route('login')}}" class="text-primary fw-7 body-2">sign In</a></p>
+            <p class="mt-24 text-center body-2 fw-5 text-black-5">Already have account?<a href="{{route('login')}}" class="text-primary fw-7 body-2">sign In</a></p>
         </div>
     </div>
 
