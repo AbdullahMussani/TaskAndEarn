@@ -25,7 +25,8 @@
 	<meta name="author" content="Task And Earn">
     <title>@yield('title') - {{ setting()['title_name'] ?? ''  }}</title>
     @yield("css")
-	
+	<script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="a15a6c38-12fa-4ce6-817c-0913057dfafd";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+
 </head>
 
 <body>

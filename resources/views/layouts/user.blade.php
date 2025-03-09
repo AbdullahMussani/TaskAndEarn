@@ -20,6 +20,7 @@
 	<meta name="description" content="Your Gateway to Earning Money Online!">
 	<title>@yield('title') - {{ setting()['title_name'] ?? ''  }}</title>
 	<meta name="author" content="Task & Earn">
+    <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="a15a6c38-12fa-4ce6-817c-0913057dfafd";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
 </head>
 
 <body>
@@ -295,19 +296,6 @@ src="https://www.facebook.com/tr?id=481519961682276&ev=PageView&noscript=1"
 		});
     </script>
     @yield('js')
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/67cc596680348b1909826286/1ilr3qekh';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
 
 </body>
 </html>
