@@ -26,17 +26,17 @@ class InvestmentController extends Controller
     }
     public function pendingInvestments(){
         $investPlans = InvestPlan::get();
-        $investments = Investment::where('status','pending')->get();
+        $investments = Investment::where('status','pending')->orderBy('id','DESC')->get();
         return view('admin.investment.pending', get_defined_vars());
     }
 
     public function approvedInvestments(){
-        $deposits = Investment::where('status','approved')->get();
+        $deposits = Investment::where('status','approved')->orderBy('id','DESC')->get();
         return view('admin.investment.approved', get_defined_vars());
     }
 
     public function rejectedInvestments(){
-        $deposits = Investment::where('status','cancel')->get();
+        $deposits = Investment::where('status','cancel')->orderBy('id','DESC')->get();
         return view('admin.investment.rejected', get_defined_vars());
     }
 

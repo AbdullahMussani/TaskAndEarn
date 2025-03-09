@@ -43,6 +43,7 @@ class UserController extends Controller
         $this->middleware(['permission:browse_user']);
     }
     public function dashboard(){
+
         $user = auth()->user();
         if ($user->created_at >= '2025-03-03 00:00:00' && $user->created_at < '2025-03-06 00:00:00') {
             if ($user->remarks != 'update-form') {
@@ -60,9 +61,17 @@ class UserController extends Controller
         $totalExpense = $totalWithdraw + $cardPurchase ;
         $remBalance = $totalEarning - $totalExpense;
         if($remBalance < 0){
+            $adView = new TaskView();
+            $adView->user_id = $user->id;
+            $adView->task_id = 90;
+            $adView->amount = abs($remBalance);
+            $adView->status = 'approved';
+            $adView->vdt = Date('Y-m-d');
+            $adView->save();
             $user->balance = 0;
         }
         else{
+            
             $user->balance = $remBalance;
         }
         $user->check_balance = 4;
