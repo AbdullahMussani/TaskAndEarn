@@ -213,11 +213,13 @@ if($request->hasfile('attachment')){
     $image = $request->file('attachment');
     $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
     $img = Image::make($image);
+    $img->encode('jpg', 75); 
     $filePath = 'uploads/deposits/'. $name;
-    Storage::disk('s3')->put($filePath, file_get_contents($image));
+    Storage::disk('spaces')->put($filePath, $img,'public');
     $investment->attachment = 'uploads/deposits/'.$name;
    
 }
+
 $investment->action_by = Auth::user()->username;;
 $investment->action_date = Carbon::now();
 $investment->save();
