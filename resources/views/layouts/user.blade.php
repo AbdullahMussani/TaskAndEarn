@@ -295,5 +295,19 @@ src="https://www.facebook.com/tr?id=481519961682276&ev=PageView&noscript=1"
 		});
     </script>
     @yield('js')
+
+<script type="text/javascript">
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    (function() {
+        var script = document.createElement("script"),
+            firstScript = document.getElementsByTagName("script")[0];
+        script.async = true;
+        script.src = 'https://embed.tawk.to/67cc596680348b1909826286/1ilr3qekh'; 
+        script.charset = 'UTF-8';
+        script.setAttribute('crossorigin', '*');
+        firstScript.parentNode.insertBefore(script, firstScript);
+    })();
+</script>
+
 </body>
 </html>
