@@ -2,10 +2,32 @@
 @section('title','Dashboard')
 @section('content')
 <div class="main-section">
-     
             <div class="tf-container">
             <div class="row">
-            
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Parent ID</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id=""><span id="">{{Auth::user()->Parent->username ?? 'N/A'}}</span></h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Total Referrals</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id=""><span id="">{{ $referrals ?? '0'}}</span></h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Eid Reward</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id=""><span id="">{{ $referrals ?? '0'}}</span></h6>
+                    </div>
+                </div>
+            </div>
                 <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
                         <div class="card-body">
@@ -87,7 +109,7 @@
                     </div>
                 </div>
             </div>
-
+           
         @if(Auth::user()->email_verified == null && Auth::user()->auth_provider != 'google' )
 		<div class="alert alert-primary alert-dismissible fade show mt-16" role="alert">
 		<p class="text-warning">Note!</p>
