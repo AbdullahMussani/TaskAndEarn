@@ -13,6 +13,11 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
+   
+    'tawk' => [
+        'script' => 'https://embed.tawk.to/67cc596680348b1909826286/1ilr3qekh',
+    ],
+
 
     'mailgun' => [
         'domain' => env('MAILGUN_DOMAIN'),

@@ -198,12 +198,11 @@ $investment->trx = getTrx();
 $investment->invest_plan = $request->plan_id;
 $investment->invest_type = $request->type;
 $investment->created_at = $request->created_at;
-$investment->updated_at = $request->updated_at;
+$investment->updated_at = $request->created_at;
 $investment->status = 'approved';
 $investment->currency = 'USD';
 if($request->currency == "PKR"){
    $investment->rate = 270;
-
    $amount = round($request->amount/270);
 }
 else{
