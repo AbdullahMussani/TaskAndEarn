@@ -216,13 +216,15 @@
 @endsection
 @section('js')
 <script>
-    $(document).ready(function(){
-        $(".view-image").click(function(e){
-            e.preventDefault();
-            var imageUrl = $(this).data("image");
-            $("#modalImage").attr("src", imageUrl);
-        });
+$(document).ready(function(){
+    $(document).on("click", ".view-image", function(e){
+        e.preventDefault();
+        var imageUrl = $(this).data("image");
+        $("#modalImage").attr("src", imageUrl);
+        $("#imageModal").modal("show");
     });
+});
+
 </script>
 <script>
     "use strict";
