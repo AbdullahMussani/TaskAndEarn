@@ -147,6 +147,9 @@ class InvestmentController extends Controller
         $investment = Investment::find($id);
         $investment->amount = $request->amount;
         $investment->trans_id = $request->trans_id;
+        $investment->payment_method = $request->payment_method;
+        $investment->created_at = $request->created_at;
+        $investment->updated_at = $request->updated_at;
         $investment->action_by = Auth::user()->username;;
         $investment->action_date = Carbon::now();
         $investment->update();
@@ -194,6 +197,8 @@ $investment->payment_method = $request->payment_method;
 $investment->trx = getTrx();
 $investment->invest_plan = $request->plan_id;
 $investment->invest_type = $request->type;
+$investment->created_at = $request->created_at;
+$investment->updated_at = $request->updated_at;
 $investment->status = 'approved';
 $investment->currency = 'USD';
 if($request->currency == "PKR"){

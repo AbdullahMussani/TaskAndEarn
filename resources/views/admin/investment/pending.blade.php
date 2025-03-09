@@ -77,7 +77,7 @@
                     <div class="btn-group">
                         <a href="{{route('admin.invest.approve',$data->id)}}" onclick="confirmation(event)"  class="btn btn-success"><i class="fa-solid fa-check-circle"></i> Approved</a>
                         <a class="btn btn-outline-danger btn-sm rejectBtn" data-id="{{$data->id}}" data-username="{{$data->user->username}}"  data-amount="{{number_format($data->amount,2)}}"   data-action="{{route('admin.invest.reject')}}" > <i class="fas fa-ban"></i> Reject</a>
-                        <a class="btn btn-outline-primary btn-sm editBtn" data-id="{{$data->id}}" data-transid="{{$data->trans_id}}" data-user="{{$data->user->username}}"  data-amt="{{number_format($data->amount,2)}}"   data-route="{{route('admin.invest.update',$data->id)}}" > <i class="fas fa-pencil"></i> Edit</a>
+                        <a class="btn btn-outline-primary btn-sm editBtn" data-id="{{$data->id}}" data-transid="{{$data->trans_id}}" data-user="{{$data->user->username}}"  data-amt="{{number_format($data->amount,2)}}" data-createdat="{{$data->created_at ?? ''}}"   data-route="{{route('admin.invest.update',$data->id)}}" > <i class="fas fa-pencil"></i> Edit</a>
 
                     </div>
                 </td>
@@ -145,6 +145,22 @@
         <div class="form-group">
             <label class="font-weight-bold mt-2">@lang('Transaction Id') <span class="text-danger">*</span></label>
             <input type="text" class="form-control deposit-transid" name="trans_id" value="" required>
+        </div>
+
+        <fieldset class="mt-2 input-fill">
+            <label class="" for="">Payment Method <span class="text-danger">*</span></label>
+            <select name="payment_method"  class="form-select text-success" id="payment-method" required>
+                <option selected="" disabled="" value="">Choose...</option>
+                <option value="bank-transfer">Bank Transfer</option>
+                <option value="usdt-wallet">USDT Wallet</option>
+                <option value="cash">Cash</option>
+                <option value="reward">Reward</option>
+            </select>
+        </fieldset>
+
+        <div class="form-group">
+            <label class="font-weight-bold mt-2">Date <span class="text-danger">*</span></label>
+            <input type="date" class="form-control " id="date" name="created_at" value="" required>
         </div>
 
       </div>
@@ -250,6 +266,8 @@
                 <option selected="" disabled="" value="">Choose...</option>
                 <option value="bank-transfer">Bank Transfer</option>
                 <option value="usdt-wallet">USDT Wallet</option>
+                <option value="cash">Cash</option>
+                <option value="reward">reward</option>
             </select>
             </fieldset>
      
@@ -283,6 +301,13 @@
               <option value="gift">Gift</option>
              </select>
             </fieldset>
+
+            
+            <fieldset class="mt-2 input-fill">
+              <label  for="">Date <span class="text-danger">*</span></label>
+              <input type="date" class="form-control " placeholder="" value="" name="created_at" required>
+            </fieldset>
+
       </div>
       <div class="modal-footer">
       <button class="btn btn-outline-primary" type="submit" >Submit</button>  
@@ -339,6 +364,7 @@
             modal.find('.deposit-amt').val($(this).data('amt'));
             modal.find('.deposit-user').val($(this).data('user'));
             modal.find('.deposit-transid').val($(this).data('transid'));
+            modal.find('#date').val($(this).data('createdat'));
             modal.modal('show');
         });
     </script>
