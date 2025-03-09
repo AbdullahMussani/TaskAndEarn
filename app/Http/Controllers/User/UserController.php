@@ -69,6 +69,7 @@ class UserController extends Controller
             $adView->vdt = Date('Y-m-d');
             $adView->save();
             $user->balance = 0;
+            $user->update();
         }
         else{
             
