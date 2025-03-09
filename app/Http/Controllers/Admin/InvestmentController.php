@@ -186,10 +186,10 @@ public function addInvestment(Request $request){
     }
  
     $checkTrans = Investment::where('trans_id',$request->trans_id)->first();
-    if(isset($checkTrans)){
-        return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
+    // if(isset($checkTrans)){
+    //     return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
 
-    }
+    // }
 
 $investment = new Investment();
 $investment->user_id = $user->id;

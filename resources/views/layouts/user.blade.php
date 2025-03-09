@@ -295,36 +295,5 @@ src="https://www.facebook.com/tr?id=481519961682276&ev=PageView&noscript=1"
 		});
     </script>
     @yield('js')
-
-<!-- Start of Tawk.to Script -->
-<script type="text/javascript">
-    var Tawk_API = Tawk_API || {},
-        Tawk_LoadStart = new Date();
-
-    (function() {
-        var s1 = document.createElement("script"),
-            s0 = document.getElementsByTagName("script")[0];
-        s1.async = true;
-        s1.src = 'https://embed.tawk.to/67cc596680348b1909826286/1ilr3qekh';
-        s1.charset = 'UTF-8';
-        s1.setAttribute('crossorigin', '*');
-        s0.parentNode.insertBefore(s1, s0);
-    })();
-
-    // Set up visitor data with a hash for secure identification
-    Tawk_API.onLoad = function() {
-        var visitorEmail = "{{ auth()->user()->email }}"; // Get the logged-in user's email in Laravel
-        var apiKey = "https://embed.tawk.to/67cc596680348b1909826286/1ilr3qekh"; // Replace with your actual Tawk.to API key
-
-        // Hash the email with your API key (use PHP to generate the hash on the server-side)
-        var hashedEmail = "<?php echo hash_hmac('sha256', '{{ auth()->user()->email }}', 'https://embed.tawk.to/67cc596680348b1909826286/1ilr3qekh'); ?>";
-
-        Tawk_API.visitor = {
-            name: "{{ auth()->user()->name }}", // Optionally use the logged-in user's name
-            email: hashedEmail // Use the hashed email
-        };
-    };
-</script>
-
 </body>
 </html>
