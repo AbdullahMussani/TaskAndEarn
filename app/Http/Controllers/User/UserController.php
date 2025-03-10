@@ -50,6 +50,18 @@ class UserController extends Controller
                 return view('user.form');
             }
         }
+        // eid offer
+        $eidiReward = Reward::where('user_id',$user->id)->where('remarks','eidi_reward')->first();
+        if(!isset($eidiReward)){
+        $rewards = new Reward();
+        $rewards->user_id = $user->id;
+        $rewards->trx = getTrx();
+        $rewards->amount = 50;
+        $rewards->detail = '50$ reward on eid';
+        $rewards->remarks = 'eidi_reward';
+        $rewards->save();
+        }
+
         $referrals = Referral::where('parent_id', Auth::Id())->count();
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
@@ -69,7 +81,7 @@ class UserController extends Controller
             $adView->vdt = Date('Y-m-d');
             $adView->save();
             $user->balance = 0;
-            $user->update();
+         
         }
         else{
             
