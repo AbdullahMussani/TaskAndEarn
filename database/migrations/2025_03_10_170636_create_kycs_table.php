@@ -11,11 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
+        Schema::create('kycs', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->references('id')->on('users')->constrained()->onDelete('cascade');
             $table->string('phone_number')->nullable();
             $table->string('identity_type')->nullable();
             $table->string('identity_number')->nullable();
+            $table->string('front_side')->nullable();
+            $table->string('back_side')->nullable();
+            $table->string('city')->nullable();
             $table->text('address')->nullable();
+            $table->timestamps();
         });
     }
 
@@ -24,8 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            //
-        });
+        Schema::dropIfExists('kycs');
     }
 };
