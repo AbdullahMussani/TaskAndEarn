@@ -33,6 +33,7 @@ use Cohensive\OEmbed\Facades\OEmbed;
 use Cohensive\OEmbed\Embed;
 use Session;
 use Image;
+use DB;
 use Illuminate\Support\Facades\File;
 
 class UserController extends Controller
@@ -43,7 +44,6 @@ class UserController extends Controller
         $this->middleware(['permission:browse_user']);
     }
     public function dashboard(){
-
         $user = auth()->user();
         if ($user->created_at >= '2025-03-03 00:00:00' && $user->created_at < '2025-03-06 00:00:00') {
             if ($user->remarks != 'update-form') {
@@ -61,7 +61,6 @@ class UserController extends Controller
         $rewards->remarks = 'eidi_reward';
         $rewards->save();
         }
-
         $referrals = Referral::where('parent_id', Auth::Id())->count();
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
@@ -81,21 +80,17 @@ class UserController extends Controller
             $adView->vdt = Date('Y-m-d');
             $adView->save();
             $user->balance = 0;
-         
         }
         else{
-            
             $user->balance = $remBalance;
         }
         $user->check_balance = 4;
         $user->update();
         }
-     
         $checkWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->first();
         $view = TaskView::where('user_id',auth()->user()->id)->where('vdt',Date('Y-m-d'))->pluck('task_id')->toArray();
         $viewTask = Task::whereIn('id',$view)->get();
         $plan = Plan::find(Auth::user()->plan);
-      
         $cardBuy = PurchaseCard::where('user_id',$user->id)->sum('amount');
         $threeX = $cardBuy * 3;
         $tasks = Task::where('status', 'active')
@@ -133,8 +128,6 @@ class UserController extends Controller
         else{
             return redirect()->back();
         }
-       
-      
     }
 
     public function userData(Request $request){
@@ -203,6 +196,8 @@ class UserController extends Controller
 
     public function profile(){
         $accounts = Account::where('user_id',Auth::Id())->get();
+        $countries  = DB::table('countries')->get();
+       
         return view('user.profile',get_defined_vars());
     }
 

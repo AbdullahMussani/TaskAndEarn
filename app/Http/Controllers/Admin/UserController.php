@@ -246,10 +246,11 @@ class UserController extends Controller
     }
 
     public function testing(){
-     $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->orderBy('id','asc')->get();
+     $tasks = Task::where('status','active')->where('social_media','youtube')->where('task_type','video')->get();
         foreach($tasks as $data){
             $data->amount =  0.031;
             $data->duration = 50;
+            $data->update();
         }
 dd('task done');
         $user = User::create([

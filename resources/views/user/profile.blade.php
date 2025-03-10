@@ -102,22 +102,68 @@
                     <div class="tab-pane fade show active" id="tab-setting" role="tabpanel" aria-labelledby="home-tab">
                         <form action="" class="mt-4">
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-md-6 mt-16">
                                     <div class="form-group">
                                     <label class="form-label"  for="">Name</label>
                                     <input type="text" class="form-control" name="name" value="{{Auth::user()->name ?? ''}}">
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-6 mt-16">
                                     <div class="form-group">
                                     <label class="form-label"  for="">Username</label>
                                     <input type="text" class="form-control" readonly name="username" value="{{Auth::user()->username ?? ''}}">
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-6 mt-16">
                                     <div class="form-group">
                                     <label class="form-label " for="">Email</label>
                                     <input type="email" class="form-control" readonly name="email" value="{{Auth::user()->email ?? ''}}">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mt-16">
+                                    <div class="form-group">
+                                    <label class="form-label " for="">Phone Number</label>
+                                    <input type="number" class="form-control" name="phone_number" value="{{Auth::user()->phone_number ?? ''}}" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mt-16">
+                                    <div class="form-group">
+                                    <label class="form-label" for="">Identity Type</label>
+                                    <select name="identity_type" class="form-select" required id="">
+                                        <option value="identity_card">Identity Card</option>
+                                        <option value="passport">Passport</option>
+                                        <option value="driving_license">Driving License</option>
+                                    </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-16">
+                                    <div class="form-group">
+                                    <label class="form-label " for="">Identity Number</label>
+                                    <input type="number" class="form-control"  name="identity_type" value="{{Auth::user()->identity_type ?? ''}}" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-16">
+                                    <div class="form-group">
+                                    <label class="form-label " for="">Identity Picture (Front Side)</label>
+                                    <input type="file" class="form-control"  name="identity_front_side" value="" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-16">
+                                    <div class="form-group">
+                                    <label class="form-label " for="">Identity Picture (Back Side)</label>
+                                    <input type="file" class="form-control"  name="identity_back_side" value="" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-16">
+                                    <div class="form-group">
+                                    <label class="form-label" for="">Country</label>
+                                    <select name="identity_type" class="form-select" id="" required>
+                                        @foreach($countries as $data)
+                                        <option value="{{$data->name}}">{{$data->name}}</option>
+                                        @endforeach
+                                    </select>
                                     </div>
                                 </div>
                             </div>
