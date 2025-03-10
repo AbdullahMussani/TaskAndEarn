@@ -243,7 +243,7 @@
                                 <x-input-error :messages="$errors->get('bank_name')" class="mt-2 text-danger" />
                             </div>  
                             <div class="form-group">
-                                <label class="form-label "  for="">Account Name <span class="text-danger">*</span></label>
+                                <label class="form-label"  for="">Account Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control accTitle" name="account_title" value=""  placeholder="Enter Account Name">
                                 <x-input-error :messages="$errors->get('account_title')" class="mt-2 text-danger" />
                                 <small class="text-danger">Note! To ensure a seamless transaction process, please enter your account name (e.g. Ali Raza) instead of the payment method (e.g. Easypaisa, JazzCash). This will enable us to accurately process your payment and update your account accordingly.

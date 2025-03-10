@@ -17,7 +17,7 @@
                     <label for="">Withdraw Account Number <span class="text-danger">(Ex.3031122333)</span></label>
 					<input  type="number" name="account"  :value="old('account')" class="form-control" required placeholder="Enter Your Withdraw Account Number">
                     <small class="text-danger">NOTE! Those who have taken a withdrawal should enter the account in which they received the withdrawal (such as JazzCash, Easypaisa, bank account, or USDT address) when logging into their ID.</small>
-                    <x-input-error :messages="$errors->get('email')" class="mt-2 text-danger" />
+                    <x-input-error :messages="$errors->get('account')" class="mt-2 text-danger" />
                 </fieldset>
 
                 <button type="submit" class="mt-4 tf-btn primary"> NEXT</button>
