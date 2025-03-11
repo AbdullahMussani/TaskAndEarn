@@ -48,7 +48,7 @@
                 <td>{{$data->trx}}</td>
                 <td>{{$data->user->username ?? 'N/A'}}</td>
                 <td>{{$data->investPlan->name}}</td>
-                <td>{{number_format($data->amount,2)}}</td>
+                <td>{{number_format($data->amount,3)}}</td>
                 <td>{{$data->currency ?? ''}}</td>
                 <td>{{$data->rate ?? ''}}</td>
                 <td>{{$data->payment_method ?? ''}}</td>

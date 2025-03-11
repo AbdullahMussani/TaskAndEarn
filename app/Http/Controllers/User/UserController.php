@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Task;
 use App\Models\Profit;
+use App\Models\Kyc;
 use App\Models\Withdraw;
 use App\Models\Reward;
 use App\Models\PioneerForm;
@@ -197,7 +198,7 @@ class UserController extends Controller
     public function profile(){
         $accounts = Account::where('user_id',Auth::Id())->get();
         $countries  = DB::table('countries')->get();
-       
+        $userkyc = Kyc::where('user_id',Auth::Id())->first();
         return view('user.profile',get_defined_vars());
     }
 

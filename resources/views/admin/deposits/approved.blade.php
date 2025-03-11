@@ -47,7 +47,7 @@
                 <td>{{$data->user->username ?? ''}}</td>
                 <td>{{$data->currency ?? ''}}</td>
                 <td>{{$data->rate ?? ''}}</td>
-                <td>{{number_format($data->amount,2)}}</td>
+                <td>{{number_format($data->amount,3)}}</td>
                 <td>{{$data->payment_method ?? ''}}</td>
                 <td>{{$data->trans_id ?? ''}}</td>
                

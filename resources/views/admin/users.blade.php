@@ -6,18 +6,18 @@
 @if(Session::has('message'))
 		<div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
 			<strong>Message!</strong> {{ Session::get('message') }}
-			
-			</div>
-		@endif
-    @if (count($errors) > 0)
-        <div class="alert alert-danger ">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+		</div>
+@endif
+  @if(count($errors) > 0)
+      <div class="alert alert-danger ">
+          <ul>
+              @foreach ($errors->all() as $error)
+                  <li>{{ $error }}</li>
+              @endforeach
+          </ul>
+      </div>
+  @endif
+  <button data-bs-toggle="modal" data-bs-target="#addBalance" type="button" class="btn btn-warning"><i class="fa fa-plus"></i> Add Balance</button>
 <div class="card">
     <div class="card-body">
     <div class="table-responsive">
@@ -44,6 +44,34 @@
 </div>
 </div>
 
+
+<!-- add Balance Model -->
+<div class="modal fade" id="addBalance" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">add Balance</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <form action="{{route('admin.balance.update')}}" method="post">
+       @csrf
+  
+        <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Username')</label>
+            <input type="text" name="username" id="username" class="form-control" placeholder=""  required>
+        </div>
+      <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Balance Amount') <span class="text-danger">*</span></label>
+            <input type="text" name="balance" class="form-control" placeholder="Enter Balance Amount"  required>
+        </div>
+      </div>
+      <div class="modal-footer">
+      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
+      <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+</div>
 
 
 
@@ -187,6 +215,7 @@ function getAjaxDataTable() {
         pageLength: 10,
         scrollX: false,
         "order": [[ 0, "desc" ]],
+        
         ajax: "{{ route('admin.users.ajax') }}",
         data: {},
         columns: [
@@ -197,7 +226,7 @@ function getAjaxDataTable() {
             {data: "parentId", name: 'parentId', defaultContent: 'n/a', "orderable": true, "searchable": true},
             {data: "email", name: 'email', "orderable": true, "searchable": true},
             {data: "plan", name: 'plan'},
-            {data: "reff_lvl1", name: 'reff_lvl1',  "orderable": true, "searchable": true},
+            {data: "referrals", name: 'referrals', defaultContent: 'n/a',  "orderable": true, "searchable": true},
             {data: "balance", name: 'balance'},
             {data: "role", name: 'role', "orderable": true, "searchable": true},
            

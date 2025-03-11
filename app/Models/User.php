@@ -90,6 +90,11 @@ class User extends Authenticatable
         return $this->hasOne('App\Models\Promo', 'user_id');
     }
 
+    public function kyc()
+    {
+        return $this->hasOne('App\Models\Kyc', 'user_id');
+    }
+
     public function addPromo()
     {
         return $this->hasOne('App\Models\PromoUse', 'user_id');

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Task;
 use Carbon\Carbon;
 use App\Models\Withdraw;
+use App\Models\Kyc;
 use App\Models\PioneerForm;
 use App\Models\TaskView;
 use App\Models\Plan;
@@ -38,6 +39,7 @@ class WithdrawalController extends Controller
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
         $reffBonus = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
         $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
+        $kyc = Kyc::where('user_id',Auth::Id())->first();
         return view('user.withdrawals',get_defined_vars());
     }
 
@@ -146,10 +148,11 @@ class WithdrawalController extends Controller
 
         $withdrawal = new Withdraw();
         $withdrawal->user_id = Auth::Id();
+        $withdrawal->username = Auth::user()->username;
         $withdrawal->withdraw_method = $request->withdraw_method;
         $withdrawal->amount = $remaining;
         $withdrawal->charges = $charges;
-        $withdrawal->currency = 'usdt';
+        $withdrawal->currency = 'USD';
         $withdrawal->account_id = $checkAccount->id;
         $withdrawal->account_type = $checkAccount->account_type;
         $withdrawal->account_number = $checkAccount->account_number;

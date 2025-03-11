@@ -103,6 +103,12 @@ class UserController extends Controller
             }
             return  $role;
         })
+        ->addColumn('referrals', function($row) {
+            $referrals = '';
+            $referrals =  $row->referrals->count();
+            return $referrals;
+        })
+        
         ->addColumn('promo', function($row) {
             $promo = '';
             if(isset($row->promo)){
@@ -136,7 +142,7 @@ class UserController extends Controller
 
         })
        
-        ->rawColumns(['parentId','role','promo','plan','action'])
+        ->rawColumns(['parentId','role','promo','referrals','plan','action'])
         ->toArray();
     }
 
@@ -150,6 +156,30 @@ class UserController extends Controller
          'password' => Hash::make($request->password)
          ])->save();
          return redirect()->back()->with('message', 'Password Change Successfully');
+    }
+
+    public function balanceUpdate(Request $request){
+        $request->validate([
+            'username' => 'required',
+            'balance' => 'required',
+        ]);
+
+        $user = User::where('username',$request->username)->first();
+        if(!isset($user)){
+            return redirect()->back()->with('error', 'User Record Not Found!');
+        }
+
+        $user->balance += $request->balance;
+        $user->update();
+        $adView = new TaskView();
+        $adView->user_id = $user->id;
+        $adView->task_id = 92;
+        $adView->amount = $request->balance;
+        $adView->status = 'approved';
+        $adView->vdt = Date('Y-m-d');
+        $adView->save();
+        return redirect()->back()->with('message', 'Balance Update Successfully');
+
     }
 
     public function changeParent(Request $request){

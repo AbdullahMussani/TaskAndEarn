@@ -88,6 +88,9 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::post('/wallet-transfer','WalletController@walletTransfer')->name('wallet.transfer');
     Route::post('/wallet-debit','WalletController@walletDebit')->name('wallet.debit');
 
+    // Kyc
+    Route::post('/kyc/store','KycController@store')->name('kyc.store');
+    Route::post('/kyc/update/{id}','KycController@update')->name('kyc.update');
 
     Route::get('/referrals/ajax','UserController@referralsAjax')->name('referrals.ajax');
 });
@@ -112,6 +115,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::post('/change-password','UserController@changePassword')->name('change.password');
     Route::post('/user/block','UserController@userBlock')->name('user.block');
     Route::get('/user/activate/{id}','UserController@userActivate')->name('user.activate');
+    Route::post('/user/balance/update','UserController@balanceUpdate')->name('balance.update');
 
 
     Route::get('/user-login/{id}', 'UserController@loginToUserAccount')->name('login.user');
@@ -179,6 +183,13 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/tasks/verification/approve/{id}','TaskController@taskVerficationApprove')->name('task.verification.approve');
     Route::get('/tasks/verification/reject/{id}','TaskController@taskVerficationReject')->name('task.verification.reject');
 
+    // Manage Kyc
+    Route::get('/kyc','KycController@index')->name('kyc');
+    Route::get('/kyc/approved','KycController@kycApproved')->name('kyc.approved');
+    Route::get('/kyc/cancel','KycController@kycCancel')->name('kyc.cancel');
+
+    Route::get('/kyc/approve/{id}','KycController@approveKyc')->name('approve.kyc');
+    Route::post('/kyc/cancel','KycController@cancelKyc')->name('cancel.kyc');
 
     Route::get('/pioneer-achievers','UserController@pioneerAchievers')->name('pioneer.achiever');
 

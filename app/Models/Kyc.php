@@ -8,4 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class Kyc extends Model
 {
     use HasFactory;
+
+    public function User()
+    {
+        return $this->belongsTo('App\Models\User', 'user_id');
+    }
 }

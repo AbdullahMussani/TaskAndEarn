@@ -1,0 +1,174 @@
+@extends('layouts.admin')
+@section('title','Pending Kyc')
+@section('content')
+<div class="content">
+<nav class="mb-3" aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+    <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Investments</a></li>
+    <li class="breadcrumb-item active">Pending Kyc</li>
+    </ol>
+</nav>
+<div class="mb-9">
+<div class="row g-3 mb-4">
+<div class="col-auto">
+    <h2 class="mb-0">Pending Kyc</h2>
+</div>
+</div>
+<div class="btn-group">
+    <a href="{{route('admin.pending.investments')}}" class="btn btn-primary">Pending</a>
+    <a href="{{route('admin.kyc.approved')}}" class="btn btn-success">Approved</a>
+    <a href="{{route('admin.kyc.cancel')}}" class="btn btn-danger">Rejected</a>
+</div>
+
+<div class="card mt-2">
+    <div class="card-body">
+        <div class="table-responsive">
+        <table class="table datatable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Username</th>
+                <th>Identity Type</th>
+                <th>Identity Number</th>
+                <th>From Side</th>
+                <th>Back Side</th>
+                <th>Country</th>
+                <th>City</th>
+                <th>Status</th>
+                <th>Created At</th>
+               
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($usersKyc as $data)
+            <tr>
+                <td>{{$loop->iteration}}</td>
+                <td>{{$data->User->username ?? ''}}</td>
+                <td>{{$data->identity_type}}</td>
+                <td>{{$data->identity_number ?? ''}}</td>
+                @if(isset($data->front_side))
+                <td>
+                   <button class="btn btn-sm btn-primary view-image1" data-bs-toggle="modal" data-bs-target="#imageModal1" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/{{$data->front_side ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
+                </td>
+                @else 
+                <td>N/A</td>
+                @endif
+                @if(isset($data->back_side))
+                <td>
+                   <button class="btn btn-sm btn-primary view-image2" data-bs-toggle="modal" data-bs-target="#imageModal2" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/{{$data->back_side ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
+                </td>
+                @else 
+                <td>N/A</td>
+                @endif
+                <td>{{$data->country ?? ''}}</td>
+                <td>{{$data->city ?? ''}}</td>
+                @if($data->status == 'pending')
+                <td><span class="badge bg-primary">Pending</span></td>
+                @elseif($data->status == 'cancel')
+                <td><span class="badge bg-danger">Cancel</span></td>
+                @elseif($data->status == 'approved')
+                <td><span class="badge bg-success">Approved</span></td>
+                @else
+                  <td><span class="badge bg-warning">{{$data->status}}</span></td>
+                @endif
+                <td>{{$data->created_at}}</td>
+               
+            </tr>
+             @endforeach
+           
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+</div>
+
+
+
+<!-- model  -->
+ <!-- Rejected Model -->
+<div class="modal fade" id="rejectedModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Reject Kyc Confirmation</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <form action="" method="post">
+       @csrf
+        <input type="hidden" name="id" id="kycid">
+      <p>@lang('Are you sure to') <span class="font-weight-bold">@lang('reject')</span><span class="font-weight-bold withdraw-amount text-success"></span> @lang('Kyc of') <span class="font-weight-bold kyc-user"></span>?</p>
+
+      <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Reason for Rejection')</label>
+            <textarea name="admin_feedback" required id="message" placeholder="Reason for Rejection" class="form-control" rows="5"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
+      <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- front image Model -->
+<div class="modal fade" id="imageModal1" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalLabel">Front Side Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage1" src="" class="img-fluid" alt="Preview">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- back image Model -->
+<div class="modal fade" id="imageModal2" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalLabel">Back Side Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage2" src="" class="img-fluid" alt="Preview">
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+@section('js')
+<script>
+    "use strict";
+    $(document).on("click",".rejectBtn",function(e){
+            var modal = $('#rejectedModal');
+            modal.find('form').attr('action', $(this).data('action'));
+            $('#kycid').val($(this).data('id'));
+            modal.find('.kyc-user').text($(this).data('username'));
+            modal.modal('show');
+        });
+    </script>
+<script>
+$(document).ready(function(){
+    $(document).on("click", ".view-image1", function(e){
+        e.preventDefault();
+        var imageUrl = $(this).data("image");
+        $("#modalImage1").attr("src", imageUrl);
+        $("#imageModal1").modal("show");
+    });
+});
+</script>
+<script>
+$(document).ready(function(){
+    $(document).on("click", ".view-image2", function(e){
+        e.preventDefault();
+        var imageUrl = $(this).data("image");
+        $("#modalImage2").attr("src", imageUrl);
+        $("#imageModal2").modal("show");
+    });
+});
+</script>
+@endsection

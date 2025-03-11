@@ -20,7 +20,9 @@ return new class extends Migration
             $table->string('front_side')->nullable();
             $table->string('back_side')->nullable();
             $table->string('city')->nullable();
-            $table->text('address')->nullable();
+            $table->string('country')->nullable();
+            $table->enum('status', ['pending','approved', 'cancel','verified'])->default('pending');
+            $table->string('remarks')->nullable();
             $table->timestamps();
         });
     }

@@ -96,8 +96,9 @@
                     <li class="nav-item"><a class="nav-link active custom-btn" id="tabsetting" data-bs-toggle="tab" href="#tab-setting" role="tab" aria-controls="tab-home" aria-selected="true">General Setting</a></li>
                     <li class="nav-item"><a class="nav-link custom-btn" id="tabwallet" data-bs-toggle="tab" href="#tab-wallet" role="tab" aria-controls="tab-profile" aria-selected="false">Account</a></li>
                     <li class="nav-item"><a class="nav-link  custom-btn" id="contact-tab" data-bs-toggle="tab" href="#tab-password" role="tab" aria-controls="tab-contact" aria-selected="false">Change Password</a></li>
-                    <!-- <li class="nav-item"><a class="nav-link  custom-btn" id="contact-tab" data-bs-toggle="tab" href="#tab-kyc" role="tab" aria-controls="tab-contact" aria-selected="false">KYC</a></li> -->
-
+                    @can('user_browse_kyc')
+                    <li class="nav-item"><a class="nav-link  custom-btn" id="contact-tab" data-bs-toggle="tab" href="#tab-kyc" role="tab" aria-controls="tab-contact" aria-selected="false">KYC</a></li>
+                    @endcan
                     </ul>
                     <div class="tab-content mt-3" id="myTabContent">
                     <!-- general setting tab  -->
@@ -317,66 +318,7 @@
                             </form>
                     </div>
                     <div class="tab-pane fade show " id="tab-kyc" role="tabpanel" aria-labelledby="home-tab">
-                     <h4>KYC Detail</h4>  
-                     <form action="" class="mt-4">
-                            <div class="row">
-                               
-                                <div class="col-md-6 mt-16">
-                                    <div class="form-group">
-                                    <label class="form-label " for="">Phone Number</label>
-                                    <input type="number" class="form-control" name="phone_number" value="{{Auth::user()->phone_number ?? ''}}" required>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 mt-16">
-                                    <div class="form-group">
-                                    <label class="form-label" for="">Identity Type</label>
-                                    <select name="identity_type" class="form-select" required id="">
-                                        <option value="identity_card">Identity Card</option>
-                                        <option value="passport">Passport</option>
-                                        <option value="driving_license">Driving License</option>
-                                    </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 mt-16">
-                                    <div class="form-group">
-                                    <label class="form-label " for="">Identity Number</label>
-                                    <input type="number" class="form-control"  name="identity_type" value="{{Auth::user()->identity_type ?? ''}}" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 mt-16">
-                                    <div class="form-group">
-                                    <label class="form-label " for="">Identity Picture (Front Side)</label>
-                                    <input type="file" class="form-control"  name="identity_front_side" value="" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 mt-16">
-                                    <div class="form-group">
-                                    <label class="form-label " for="">Identity Picture (Back Side)</label>
-                                    <input type="file" class="form-control"  name="identity_back_side" value="" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 mt-16">
-                                    <div class="form-group">
-                                    <label class="form-label" for="">Country</label>
-                                    <select name="identity_type" class="form-select" id="" required>
-                                        @foreach($countries as $data)
-                                        <option value="{{$data->name}}">{{$data->name}}</option>
-                                        @endforeach
-                                    </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 mt-16">
-                                    <div class="form-group">
-                                    <label class="form-label " for="">City</label>
-                                    <input type="text" class="form-control"  name="city" value="" required>
-                                    </div>
-                                </div>
-                            </div>
-                                <div class="mb-2 mt-3">
-                                <button class="btn btn-primary" type="submit">Update</button>
-                                </div>
-                        </form>
+                         @include('user.model.kyc')
                     </div>
                     <!-- end -->
                 </div>

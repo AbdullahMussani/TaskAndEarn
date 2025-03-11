@@ -37,6 +37,11 @@
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="fas fa-comment-dollar"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Manage Withdrawals</span></span></div>
                   </a></div>
                   @endcan
+                  @can('admin_browse_kyc')
+                  <div class="nav-item-wrapper"><a class="nav-link label-1" href="{{route('admin.kyc')}}" role="button" data-bs-toggle="" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="fas fa-comment-dollar"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Manage Kyc</span></span></div>
+                  </a></div>
+                  @endcan
                   @can('admin_browse_cards')
                   <div class="nav-item-wrapper"><a class="nav-link label-1" href="{{route('admin.manage.cards')}}" role="button" data-bs-toggle="" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="fas fa-comment-dollar"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Manage Cards</span></span></div>
