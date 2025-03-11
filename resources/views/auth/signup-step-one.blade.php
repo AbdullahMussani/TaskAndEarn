@@ -6,7 +6,6 @@
         <div class="tf-container">
 			<form class="mt-24" method="POST" action="{{ route('signup.checkAccount') }}">
 				@csrf
-                
                 <fieldset class="input-icon mt-20">
                     <span class="icon icon-user"></span>
 					<input type="text" class="form-control" name="referral_id" @if(isset($request->ref)) readonly value="{{ $request->ref }}" @endif  placeholder="Enter Referral ID" required>

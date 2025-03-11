@@ -96,7 +96,7 @@
                     <li class="nav-item"><a class="nav-link active custom-btn" id="tabsetting" data-bs-toggle="tab" href="#tab-setting" role="tab" aria-controls="tab-home" aria-selected="true">General Setting</a></li>
                     <li class="nav-item"><a class="nav-link custom-btn" id="tabwallet" data-bs-toggle="tab" href="#tab-wallet" role="tab" aria-controls="tab-profile" aria-selected="false">Account</a></li>
                     <li class="nav-item"><a class="nav-link  custom-btn" id="contact-tab" data-bs-toggle="tab" href="#tab-password" role="tab" aria-controls="tab-contact" aria-selected="false">Change Password</a></li>
-                    <li class="nav-item"><a class="nav-link  custom-btn" id="contact-tab" data-bs-toggle="tab" href="#tab-kyc" role="tab" aria-controls="tab-contact" aria-selected="false">KYC</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link  custom-btn" id="contact-tab" data-bs-toggle="tab" href="#tab-kyc" role="tab" aria-controls="tab-contact" aria-selected="false">KYC</a></li> -->
 
                     </ul>
                     <div class="tab-content mt-3" id="myTabContent">
