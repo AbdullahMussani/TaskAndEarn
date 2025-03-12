@@ -23,8 +23,8 @@ class KycController extends Controller
             'identity_number' => ['required', 'string', 'max:255'],
             'country' => ['required', 'string', 'max:255'],
             'city' => ['required', 'string', 'max:255'],
-            'identity_front_side' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
-            'identity_back_side' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            'identity_front_side' => 'image|mimes:jpeg,png,jpg,gif|max:10000',
+            'identity_back_side' => 'image|mimes:jpeg,png,jpg,gif|max:10000',
         ]);
        
         $user = User::find(Auth::Id());
