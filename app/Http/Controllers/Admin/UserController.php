@@ -278,22 +278,15 @@ class UserController extends Controller
 
     public function testing(){
 
-        $deposits = Deposit::get();
-        foreach($deposits as $deposit){
-        $user = User::find($deposit->user_id);
+        $cards = PurchaseCard::get();
+        foreach($cards as $card){
+        $user = User::find($card->user_id);
         if (!$user) {
-            $deposit->delete();
+            $card->delete();
         }
     }
 
-        $investments = Investment::get();
-        foreach($investments as $invest){
-        $user = User::find($invest->user_id);
-        if (!$user) {
-            $invest->delete();
-        }
-    }
-   dd('deposit done');
+   dd('card done');
      $tasks = Task::where('social_media','youtube')->where('task_type','video')->get();
         foreach($tasks as $data){
             $data->amount = '0.031';
