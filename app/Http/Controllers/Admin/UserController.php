@@ -277,7 +277,35 @@ class UserController extends Controller
     }
 
     public function testing(){
-     
+    
+        $investments = Investment::where('status','approved')->get();
+        foreach($investments as $investment){
+        $user  = User::find($investment->user_id);
+        if(isset($user)){
+        $createdAt = Carbon::parse($investment->created_at);
+        $today = Carbon::today();
+        $days = $createdAt->diffInDays($today);
+        $days = $days - 1;
+    
+        for ($i = 0; $i <= $days; $i++) {
+            $calDailyProfit =round($investment->amount * (0.83/100),2);
+            $currentDate = $createdAt->copy()->addDays($i);
+            $profit = new Profit();
+            $profit->user_id = $user->id;
+            $profit->invest_id = $investment->id;
+            $profit->amount = $investment->amount;
+            $profit->percentage = 0.83;
+            $profit->profit = $calDailyProfit;
+            $profit->created_at = $currentDate->format('Y-m-d');
+            $profit->updated_at = $currentDate->format('Y-m-d');
+            $profit->save();
+
+            $user->profit += $calDailyProfit;
+            $user->update();
+        }
+    }
+}
+dd('done');
    
      $tasks = Task::where('social_media','youtube')->where('task_type','video')->get();
         foreach($tasks as $data){
