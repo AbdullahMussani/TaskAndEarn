@@ -28,6 +28,7 @@
             <tr>
                 <th>#</th>
                 <th>Username</th>
+                <th>Full Name</th>
                 <th>Identity Type</th>
                 <th>Identity Number</th>
                 <th>From Side</th>
@@ -44,6 +45,7 @@
             <tr>
                 <td>{{$loop->iteration}}</td>
                 <td>{{$data->User->username ?? ''}}</td>
+                <td>{{$data->full_name ?? 'n/a'}}</td>
                 <td>{{$data->identity_type}}</td>
                 <td>{{$data->identity_number ?? ''}}</td>
                 @if(isset($data->front_side))

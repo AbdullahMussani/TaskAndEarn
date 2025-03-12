@@ -17,6 +17,7 @@ class KycController extends Controller
     }
     public function store(Request $request){
         $request->validate([
+            'full_name' => ['required', 'string', 'max:255'],
             'phone_number' => ['required', 'string', 'max:255'],
             'identity_type' => ['required', 'string', 'max:255'],
             'identity_number' => ['required', 'string', 'max:255'],
@@ -31,8 +32,19 @@ class KycController extends Controller
         if(isset($checkKyc)){
             return redirect()->back()->with('error','This Kyc Detail Already Submited!');
         }
+
+        $checkPhone = Kyc::where('phone_number',$request->phone_number)->first();
+        if(isset($checkPhone)){
+            return redirect()->back()->with('error','This Phone Number Already Exist!');
+        }
+
+        $checkIdentity = Kyc::where('identity_number',$request->identity_number)->first();
+        if(isset($checkIdentity)){
+            return redirect()->back()->with('error','This Identity Number Already Exist!');
+        }
         $kyc = new Kyc();
         $kyc->user_id = $user->id;
+        $kyc->full_name = $request->full_name;
         $kyc->identity_number = $request->identity_number;
         $kyc->phone_number = $request->phone_number;
         $kyc->identity_type = $request->identity_type;
@@ -72,6 +84,7 @@ class KycController extends Controller
 
     public function update(Request $request, $id){
         $request->validate([
+            'full_name' => ['required', 'string', 'max:255'],
             'phone_number' => ['required', 'string', 'max:255'],
             'identity_type' => ['required', 'string', 'max:255'],
             'identity_number' => ['required', 'string', 'max:255'],
@@ -84,6 +97,7 @@ class KycController extends Controller
         $user = User::find(Auth::Id());
         $kyc = Kyc::find($id);
         $kyc->user_id = $user->id;
+        $kyc->full_name = $request->full_name;
         $kyc->identity_number = $request->identity_number;
         $kyc->phone_number = $request->phone_number;
         $kyc->identity_type = $request->identity_type;

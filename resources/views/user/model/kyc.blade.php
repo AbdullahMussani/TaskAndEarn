@@ -10,6 +10,13 @@
 <form action="{{route('user.kyc.update',$userkyc->id)}}" method="post"  enctype="multipart/form-data" class="mt-4">
         @csrf
         <div class="row">
+        <div class="col-md-6 mt-16">
+                <div class="form-group">
+                <label class="form-label " for="">Full Name <span class="text-danger">(As per Identity)</span></label>
+                <input type="text" class="form-control" name="full_name" value="{{$userkyc->full_name ?? ''}}" required>
+                </div>
+            </div>
+
             <div class="col-md-6 mt-16">
                 <div class="form-group">
                 <label class="form-label " for="">Whatsapp Number <span class="text-danger">*</span></label>
@@ -72,6 +79,12 @@
 <form action="{{route('user.kyc.store')}}" method="post"  enctype="multipart/form-data" class="mt-4">
         @csrf
         <div class="row">
+        <div class="col-md-6 mt-16">
+                <div class="form-group">
+                <label class="form-label " for="">Full Name <span class="text-danger">(As per Identity)</span></label>
+                <input type="text" class="form-control" name="full_name" value="" required>
+                </div>
+            </div>
             <div class="col-md-6 mt-16">
                 <div class="form-group">
                 <label class="form-label " for="">Whatsapp Number <span class="text-danger">*</span></label>
