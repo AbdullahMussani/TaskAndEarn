@@ -277,14 +277,14 @@ class UserController extends Controller
     }
 
     public function testing(){
-    $uniqueUserIds = PurchaseCard::distinct('user_id')->pluck('user_id');
-      $users =  User::whereIn('id',$uniqueUserIds)->get();
+      $uniqueUserIds = PurchaseCard::distinct('user_id')->pluck('user_id');
+      $users = User::whereIn('id',$uniqueUserIds)->get();
        foreach($users as $user){
         $card = PurchaseCard::where('user_id',$user->id)->orderBy('plan_id','desc')->first();
          $user->plan = $card->plan_id;
          $user->update();
        }
-       dd('done');
+       dd('done card');
         $cards = PurchaseCard::get();
         foreach($cards as $card){
         $user = User::find($card->user_id);
