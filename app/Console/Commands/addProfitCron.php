@@ -52,7 +52,7 @@ try{
     Investment::where('status','approved')->chunk(500, function ($investments) {
     foreach($investments as $data){
         $user = User::find($data->user_id);
-        $calDailyProfit =round ($data->amount * (0.83/100),2);
+        $calDailyProfit =round($data->amount * (0.83/100),2);
         $profit = new Profit();
         if($user->status == 'active'){
             $profit->user_id = $user->id;
