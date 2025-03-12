@@ -15,7 +15,7 @@
 </div>
 </div>
 <div class="btn-group">
-    <a href="{{route('admin.pending.investments')}}" class="btn btn-primary">Pending</a>
+    <a href="{{route('admin.kyc')}}" class="btn btn-primary">Pending</a>
     <a href="{{route('admin.kyc.approved')}}" class="btn btn-success">Approved</a>
     <a href="{{route('admin.kyc.cancel')}}" class="btn btn-danger">Rejected</a>
 </div>

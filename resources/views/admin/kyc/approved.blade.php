@@ -1,21 +1,21 @@
 @extends('layouts.admin')
-@section('title','Cancel Kyc')
+@section('title','Approved Kyc')
 @section('content')
 <div class="content">
 <nav class="mb-3" aria-label="breadcrumb">
     <ol class="breadcrumb mb-0">
     <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
-    <li class="breadcrumb-item active">Cancel Kyc</li>
+    <li class="breadcrumb-item active">Approved Kyc</li>
     </ol>
 </nav>
 <div class="mb-9">
 <div class="row g-3 mb-4">
 <div class="col-auto">
-    <h2 class="mb-0">Cancel Kyc</h2>
+    <h2 class="mb-0">Approved Kyc</h2>
 </div>
 </div>
 <div class="btn-group">
-    <a href="{{route('admin.pending.investments')}}" class="btn btn-primary">Pending</a>
+    <a href="{{route('admin.kyc')}}" class="btn btn-primary">Pending</a>
     <a href="{{route('admin.kyc.approved')}}" class="btn btn-success">Approved</a>
     <a href="{{route('admin.kyc.cancel')}}" class="btn btn-danger">Rejected</a>
 </div>
