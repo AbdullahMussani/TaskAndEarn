@@ -119,7 +119,7 @@ function getAjaxDataTable() {
         ajax: "{{ route('user.referrals.ajax') }}",
         data: {},
         columns: [
-            {data: 'id', name: 'id', "orderable": true,  "searchable": true,},
+            { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
             {data: "username", name: 'username', "orderable": true,  "searchable": true,},
             {data: "level", name: 'level', defaultContent: 'n/a',  "searchable": true,},
             {data: "todayEarning", name: 'todayEarning',  "searchable": true,},

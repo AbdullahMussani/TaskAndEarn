@@ -640,7 +640,7 @@ class UserController extends Controller
         $referrals = Referral::where('parent_id',Auth::Id());
         return datatables()->of($referrals)
         ->addIndexColumn()
-      
+        
         ->addColumn('username', function($row) {
             $username = '';
             return  $row->child->username;
