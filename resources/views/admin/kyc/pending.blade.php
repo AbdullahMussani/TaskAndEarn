@@ -4,7 +4,7 @@
 <div class="content">
 <nav class="mb-3" aria-label="breadcrumb">
     <ol class="breadcrumb mb-0">
-    <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Investments</a></li>
+    <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
     <li class="breadcrumb-item active">Pending Kyc</li>
     </ol>
 </nav>
