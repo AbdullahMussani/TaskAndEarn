@@ -52,7 +52,7 @@ try{
         $user = User::find($data->user_id);
         $calDailyProfit =round($data->amount * (0.83/100),2);
         $profit = new Profit();
-        if($user->status == 'active'){
+        if(isset($user) && $user->status == 'active'){
             $profit->user_id = $user->id;
             $profit->invest_id = $data->id;
             $profit->amount = $data->amount;
@@ -62,9 +62,7 @@ try{
 
             $user->profit += $calDailyProfit;
             $user->update();
-        }
-
-    
+        }    
 }
 });  
     Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and profit cron run successfully');
