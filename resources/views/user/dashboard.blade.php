@@ -24,7 +24,7 @@
                 <div class="card bg-dark">
                     <div class="card-body">
                         <h6 class="card-title text-white">Eid Reward</h6>
-                        <h6 class="card-subtitle mb-2 text-muted" id=""><span id="">{{$eidiReward->amount ?? '0'}}</span></h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="">$<span id="">{{$eidiReward->amount ?? '0'}}</span></h6>
                     </div>
                 </div>
             </div>
