@@ -106,7 +106,12 @@ class UserController extends Controller
     // Check if all tasks are completed
     if ($userTasks->count() == $tasks->count()) {
         // All tasks are completed, fetch only video tasks
-        $tasks = $tasks->where('social_media','youtube')->where('task_type', 'video');
+      
+        $tasks = Task::where('status', 'active')
+                 ->where('social_media','youtube')
+                 ->where('task_type', 'video')
+                 ->orderBy('task_type', 'asc')
+                 ->get();
     }
 
 
@@ -178,22 +183,16 @@ class UserController extends Controller
 
     
     private function getCurrentTask($tasks, $userTasks)
-{
-    // Check if tasks are available
-    if (!isset($tasks)) {
-        return null; // If no tasks are available, return null
-    }
-
-    // Loop through the tasks
-    foreach ($tasks as $task) {
-        // Check if the user has not completed this task
-        if (!$userTasks->contains('task_id', $task->id)) {
-            return $task; // Return the first incomplete task
+    {
+        foreach ($tasks as $task) {
+            // Check if the user has not completed this task
+            if (!$userTasks->contains('task_id', $task->id)) {
+                return $task; // Return the first incomplete task
+            }
         }
+    
+        return $tasks->first(); 
     }
-
-    return null; // Return null if all tasks are completed
-}
 
     private function getNextTask($currentTask, $userTasks)
     {
