@@ -272,10 +272,10 @@ class UserController extends Controller
         return redirect()->back()->with('error','Opps! Your limit is over.');
         }
       
-        if ($viewads->where('task_id',$task->id)->first()) {
-            Session::flash('message', 'You already complete this task'); 
-            return redirect()->back()->with('error','You already complete this task');
-        }
+        // if ($viewads->where('task_id',$task->id)->first()) {
+        //     Session::flash('message', 'You already complete this task'); 
+        //     return redirect()->back()->with('error','You already complete this task');
+        // }
 
         $n1 = rand(0,9);
         $n2 = rand(0,9);
@@ -292,7 +292,7 @@ class UserController extends Controller
     public function taskConfirm(Request $request, $hash)
     {
         $request->validate([
-            // 'g-recaptcha-response' => 'required',
+            'g-recaptcha-response' => 'required',
             'taskId' => 'required',
         ]);        
         $decrypted = Crypt::decryptString($hash);
@@ -320,9 +320,9 @@ class UserController extends Controller
         $ptc = Task::where('id',$id)->where('status','active')->firstOrFail();
         $viewads = TaskView::where('user_id',$user->id)->get();
        
-        if ($viewads->where('task_id',$ptc->id)->first()) {
-            return redirect()->route('user.dashboard')->with('error','You already complete this task');
-        }
+        // if ($viewads->where('task_id',$ptc->id)->first()) {
+        //     return redirect()->route('user.dashboard')->with('error','You already complete this task');
+        // }
 
         $plan = Plan::find(Auth::user()->plan);
         $countTodayTasks = TaskView::where('user_id', Auth::Id())
