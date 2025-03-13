@@ -20,6 +20,11 @@
 	<meta name="description" content="Your Gateway to Earning Money Online!">
 	<title>@yield('title') - {{ setting()['title_name'] ?? ''  }}</title>
 	<meta name="author" content="Task & Earn">
+    <style>
+        .crisp-client .cc-1brb6[data-full-view=true] .cc-1yy0g .cc-1m2mf .cc-157aw {
+            margin-bottom: 30px !important;
+         }
+    </style>
 </head>
 
 <body>

@@ -278,23 +278,16 @@ class UserController extends Controller
     }
 
     public function testing(){
-      $uniqueUserIds = PurchaseCard::distinct('user_id')->pluck('user_id');
-      $users = User::whereIn('id',$uniqueUserIds)->get();
-       foreach($users as $user){
-        $card = PurchaseCard::where('user_id',$user->id)->orderBy('plan_id','desc')->first();
-         $user->plan = $card->plan_id;
-         $user->update();
-       }
-       dd('done card');
-        $cards = PurchaseCard::get();
-        foreach($cards as $card){
-        $user = User::find($card->user_id);
+    
+        $accounts = Account::get();
+        foreach($accounts as $account){
+        $user = User::find($account->user_id);
         if (!$user) {
-            $card->delete();
+            $account->delete();
         }
     }
 
-   dd('card done');
+   dd('account done');
      $tasks = Task::where('social_media','youtube')->where('task_type','video')->get();
         foreach($tasks as $data){
             $data->amount = '0.031';
