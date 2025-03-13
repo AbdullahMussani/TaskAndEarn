@@ -17,7 +17,11 @@
           </ul>
       </div>
   @endif
+  <div class="btn-group">
   <button data-bs-toggle="modal" data-bs-target="#addBalance" type="button" class="btn btn-warning"><i class="fa fa-plus"></i> Add Balance</button>
+  <button data-bs-toggle="modal" data-bs-target="#upgradePlan" type="button" class="btn btn-success"><i class="fa fa-plus"></i> Upgrade Plan</button>
+
+  </div>
 <div class="card">
     <div class="card-body">
     <div class="table-responsive">
@@ -42,6 +46,46 @@
        
     </div>
 </div>
+</div>
+<!-- Upgrade plan -->
+ <!-- add Balance Model -->
+<div class="modal fade" id="upgradePlan" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Upgrade Plan</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <form action="{{route('admin.update.plan')}}" method="post">
+       @csrf
+  
+        <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Username')</label>
+            <input type="text" name="username" id="username" class="form-control" placeholder=""  required>
+        </div>
+      <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Plan') <span class="text-danger">*</span></label>
+            <select name="plan" class="form-select" id="">
+              @foreach($plans as $data)
+              <option value="{{$data->id}}">{{$data->title}}</option>
+              @endforeach
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Balance Type') <span class="text-danger">*</span></label>
+            <select name="payment_method" class="form-select" id="">
+              <option value="balance">Earning Balance</option>
+              <option value="deposit">Deposit Balance</option>
+            </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
+      <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
 </div>
 
 

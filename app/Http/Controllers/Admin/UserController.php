@@ -79,6 +79,7 @@ class UserController extends Controller
     }
 
     public function users(){
+        $plans = Plan::get();
         return view('admin.users',get_defined_vars());
     }
 
@@ -469,6 +470,48 @@ public function downloadBackup(){
 
     // Return the backup file as a download
     return response()->download($backupPath)->deleteFileAfterSend(true);
+
+}
+
+public function updatePlan(Request $request){
+    $request->validate([
+        'username' => ['required', 'string', 'max:255'],
+        'plan' => ['required', 'string', 'max:255'],
+        'payment_method' => ['required', 'string', 'max:255'],
+    ]);
+     $plan = Plan::find($request->plan);
+    $user = User::where('username',$request->username)->first();
+    if(!isset($user)){
+        return redirect()->back()->with('error','This Username not found!');
+    }
+
+    if($request->payment_method == 'balance'){
+        if($plan->amount > $user->balance){
+            return redirect()->back()->with('error','Earning Balance is not enough!');
+        }
+        $user->balance -= $plan->amount;
+        
+    }
+
+    if($request->payment_method == 'deposit'){
+        if($plan->amount > $user->total_deposits){
+            return redirect()->back()->with('error','Deposit Balance is not enough!');
+        }
+        $user->total_deposits -= $plan->amount;
+    }
+
+    $transaction = new PurchaseCard();
+    $transaction->user_id = $user->id;
+    $transaction->payment_method = $request->payment_method;
+    $transaction->trx = getTrx();
+    $transaction->plan_id = $plan->id;
+    $transaction->currency = 'USD';
+    $transaction->amount = $plan->amount;
+    $transaction->status = 'approved';
+    $transaction->save();
+    $user->plan = $plan->id;
+    $user->update();
+    return redirect()->back()->with("message",'Plan Upgraded Successfully!');
 
 }
 
