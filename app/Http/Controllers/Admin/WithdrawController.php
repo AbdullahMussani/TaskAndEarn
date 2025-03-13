@@ -25,22 +25,22 @@ class WithdrawController extends Controller
 
     }
     public function index(){
-        $pendingWithdraw = Withdraw::where('status','pending')->orderBy('id','asc')->get();
+        $pendingWithdraw = Withdraw::where('status','pending')->orderBy('id','desc')->get();
         return view('admin.withdrawals.pending',get_defined_vars());
     }
 
     public function approvedWithdraw(){
-        $withdrawals = Withdraw::where('status','approved')->orderBy('id','asc')->get();
+        $withdrawals = Withdraw::where('status','approved')->orderBy('id','desc')->get();
         return view('admin.withdrawals.approved',get_defined_vars());
     }
 
     public function rejectedWithdraw(){
-        $withdrawals = Withdraw::where('status','cancel')->orderBy('id','asc')->get();
+        $withdrawals = Withdraw::where('status','cancel')->orderBy('id','desc')->get();
         return view('admin.withdrawals.rejected',get_defined_vars());
     }
 
     public function verifiedWithdraw(){
-        $withdrawals = Withdraw::where('status','proccess')->orderBy('id','asc')->get();
+        $withdrawals = Withdraw::where('status','proccess')->orderBy('id','desc')->get();
         return view('admin.withdrawals.verified',get_defined_vars());
     }
 
