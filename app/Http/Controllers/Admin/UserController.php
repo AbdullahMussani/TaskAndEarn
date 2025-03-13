@@ -19,6 +19,7 @@ use App\Models\PurchaseCard;
 use App\Models\Investment;
 use App\Models\Referral;
 use App\Models\Plan;
+use App\Models\Account;
 use App\Models\Deposit;
 use App\Models\Transaction;
 use Spatie\Permission\Models\Role;
@@ -442,7 +443,7 @@ public function downloadBackup(){
     // MySQL credentials
     $dbHost = 'db-mysql-sfo3-04483-do-user-19576139-0.j.db.ondigitalocean.com';
     $dbPort = 25060;
-    $dbName = 'db_new';
+    $dbName = 'db_taskandearn';
     $dbUsername = 'doadmin';
     $dbPassword = 'AVNS_F5X66gPSGQa4_1qs44_';
 
