@@ -4,6 +4,15 @@
 @section('content')
 <div class="app-content style-3 pb-32 signIn-area">
         <div class="tf-container">
+        @if (count($errors) > 0)
+        <div class="alert alert-danger ">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+         @endif
 			<form class="mt-24" method="POST" action="{{ route('signup.checkAccount') }}">
 				@csrf
                 <fieldset class="input-icon mt-20">

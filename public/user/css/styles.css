@@ -8291,4 +8291,22 @@
   border-radius: 10px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
+
+
+.nav-underline .nav-link {
+  color: #31374a;
+  font-weight: 700;
+  font-size: .8rem;
+}
+.nav-underline .nav-link.active, .nav-underline .show>.nav-link {
+  font-weight: 700;
+  color:#3874ff;
+  border-bottom-color: #3874ff;
+}
+.nav-underline .nav-link {
+  color: #31374a;
+  font-weight: 700;
+  font-size: .8rem;
+}
   /*# sourceMappingURL=styles.css.map */
+  

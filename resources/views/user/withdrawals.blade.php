@@ -43,9 +43,9 @@
             </ul>
         </div>
          @endif
-         @if(app('request')->session()->get('back_to_admin'))
+         @can('user_browse_wallet')
         <button type="button" data-bs-toggle="modal" class="btn btn-warning mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> P2P Wallet</button>
-        @endif
+        @endcan
         @if ($today == Carbon\Carbon::SUNDAY || $today == Carbon\Carbon::SATURDAY ) 
         <h4 class="text-danger mt-16">پیارے صارفین،  
         تکلیف کے لیے معذرت خواہ ہیں۔ ہفتہ اور اتوار کو کمپنی بند ہوتی ہے، اس لیے ان دنوں میں *ویڈراولز  کی سہولت موجود نہیں ہوتی۔ آپ پیر سے جمعہ کے درمیان **ویڈراول* اپلائی کر سکتے ہیں۔  

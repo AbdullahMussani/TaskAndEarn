@@ -1,5 +1,6 @@
 @extends('layouts.user')
 @section('title','P2P Wallet')
+
 @section('content')
 <div class="main-section">
     <div class="tf-container">
@@ -7,6 +8,32 @@
       <a href="javascript:void(0);" class="icon back-btn"><i class="icon-back"></i></a>  
       <h3>P2P Wallet</h3>
       </div>
+      <div class="row">
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Total Credits</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($totalCredit ?? '0',2)}} </h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Total Debits</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($totalDebit,2)}}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Available Balance</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format(Auth::user()->wallet_balance ?? '0',2)}}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
     
         @if (count($errors) > 0)
         <div class="alert alert-danger ">
@@ -22,7 +49,7 @@
     <div class="card-body">
     <ul class="nav nav-underline fs-9" id="myTab" role="tablist">
        
-        <li class="nav-item"><a class="nav-link active  " id="home-tab" data-bs-toggle="tab" href="#credit-tab" role="tab" aria-controls="tab-home" aria-selected="true">Credit</a></li>
+        <li class="nav-item"><a class="nav-link active" id="home-tab" data-bs-toggle="tab" href="#credit-tab" role="tab" aria-controls="tab-home" aria-selected="true" >Credit</a></li>
         <li class="nav-item"><a class="nav-link" id="profile-tab" data-bs-toggle="tab" href="#debit-tab" role="tab" aria-controls="tab-profile" aria-selected="false">Debit</a></li>
         
     </ul>

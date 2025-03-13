@@ -30,7 +30,8 @@ class WalletController extends Controller
     public function index(){
         $creditWallet = CreditWallet::where('user_id',Auth::Id())->get();
         $debitWallet = DebitWallet::where('from_id',Auth::Id())->get();
-
+        $totalCredit = CreditWallet::where('user_id',Auth::Id())->sum('amount');
+        $totalDebit = DebitWallet::where('from_id',Auth::Id())->sum('amount');
         return view('user.wallet.index',get_defined_vars());   
     }
 
@@ -82,7 +83,7 @@ class WalletController extends Controller
         $withdrawal->withdraw_method = $request->withdraw_method;
         $withdrawal->amount = $request->amount;
         $withdrawal->charges = 0;
-        $withdrawal->currency = 'usdt';
+        $withdrawal->currency = 'USD';
         $withdrawal->detail = 'wallet';
         $withdrawal->trx = getTrx();
         $withdrawal->status = 'paid';
@@ -113,9 +114,7 @@ class WalletController extends Controller
             return redirect()->back()->with('error', 'You can make only 1 debit every 5 mints. please wait 5 mints to make new debit');
         }
 
-        if($request->amount < 5 ){
-            return redirect()->back()->with('error','Minimum Debit Limit is $5!');
-        }
+       
         $fromUser = User::find(Auth::Id());
         if($fromUser->wallet_balance < $request->amount ){
             return redirect()->back()->with('error','Wallet Balance is not enough!');
@@ -127,20 +126,40 @@ class WalletController extends Controller
             $request->validate([
                 'username' => ['required', 'string', 'max:255'],
             ]);
+            
+            if($request->amount < 5 ){
+                return redirect()->back()->with('error','Minimum Debit Limit is $5!');
+            }
 
             $toUser = User::where('username',$request->username)->first();
             if(!isset($toUser)){
                 return redirect()->back()->with('error','This Username cannot find!');
             }
 
-            if($toUser->referral_id != $fromUser->id){
-                return redirect()->back()->with('error','P2P debit available for first downline!');
-            }
-            $debitBalance->user_id = $toUser->id;
+            $level1 = User::where('referral_id', $fromUser->id)->pluck('id')->toArray();
+            if(isset($level1)){
+                $level2 = User::whereIn('referral_id', $level1)->pluck('id')->toArray();
+             if(isset($level2)){
+                 $level3 = User::whereIn('referral_id', $level2)->pluck('id')->toArray();
+    
+                 }
+             }
+
+                $parentid = User::where('id', $fromUser->referral_id)->pluck('id')->toArray();
+                $array = array_merge_recursive($level1 , $level2,$level3,$parentid);
+                $find = User::whereIn('id',$array)->where('username', $request->username)->first();
+                if($find == NULL){
+                return redirect()->back()->with('error','This Username Cannot Found in Your Tree!');
+                }
+
+              $debitBalance->user_id = $toUser->id;
             
         }
         // if type is reinvest
         else{
+            if($request->amount < 10000 ){
+                return redirect()->back()->with('error','Minimum Re Invest Limit is $10000!');
+            }
             $debitBalance->user_id = $fromUser->id;
         }
 
