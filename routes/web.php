@@ -100,6 +100,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/dashboard/data','UserController@dashboardData')->name('dashboard.data');
 
     Route::get('/testing','UserController@testing')->name('testing');
+    Route::get('/download/backup','UserController@downloadBackup')->name('download.backup');
 
 
     Route::post('/add-promo','UserController@addPromo')->name('add.promo');

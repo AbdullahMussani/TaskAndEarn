@@ -96,15 +96,23 @@ class UserController extends Controller
         $threeX = $cardBuy * 3;
         $tasks = Task::where('status', 'active')
         ->where(function ($query) use ($checkWithdraw) {
-            if (!isset($checkWithdraw)) {
-                $query->where('task_type','!=', 'review');
-            }
-        })
-        ->orderBy('task_type','asc')
-        ->get();
-        $userTasks = TaskView::where('user_id', $user->id)->get();
+        if (!isset($checkWithdraw)) {
+            $query->where('task_type', '!=', 'review');
+        }
+    })
+    ->orderBy('task_type', 'asc')->get();
+    $userTasks = TaskView::where('user_id', $user->id)->get();
+ 
+    // Check if all tasks are completed
+    if ($userTasks->count() == $tasks->count()) {
+        // All tasks are completed, fetch only video tasks
+        $tasks = $tasks->where('social_media','youtube')->where('task_type', 'video');
+    }
 
+
+        // Get the current task for the user
         $nextTask = $this->getCurrentTask($tasks, $userTasks);
+      
         $countTodayTasks = TaskView::where('user_id', $user->id)
         ->whereDate('created_at', Carbon::today())
         ->count();
@@ -168,17 +176,24 @@ class UserController extends Controller
         ]);
     }
 
-
+    
     private function getCurrentTask($tasks, $userTasks)
-    {
-        foreach ($tasks as $task) {
-            if (!$userTasks->contains('task_id', $task->id)) {
-                return $task;
-            }
-        }
-
-        return null;
+{
+    // Check if tasks are available
+    if (!isset($tasks)) {
+        return null; // If no tasks are available, return null
     }
+
+    // Loop through the tasks
+    foreach ($tasks as $task) {
+        // Check if the user has not completed this task
+        if (!$userTasks->contains('task_id', $task->id)) {
+            return $task; // Return the first incomplete task
+        }
+    }
+
+    return null; // Return null if all tasks are completed
+}
 
     private function getNextTask($currentTask, $userTasks)
     {

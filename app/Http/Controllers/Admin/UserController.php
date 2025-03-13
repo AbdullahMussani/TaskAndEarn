@@ -28,6 +28,7 @@ use Excel;
 use Illuminate\Validation\Rules;
 use Str;
 use App\Models\Withdraw;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
 use DB;
 class UserController extends Controller
@@ -439,6 +440,42 @@ dd('task done');
     }
 
    
+public function downloadBackup(){
+    $filename = 'backup_' . Carbon::now()->format('Y-m-d_H-i-s') . '.sql';
+        
+    // Path where the backup will be stored temporarily
+    $backupPath = storage_path('app/backups/' . $filename);
 
+    // MySQL credentials
+    $dbHost = 'db-mysql-sfo3-04483-do-user-19576139-0.j.db.ondigitalocean.com';
+    $dbPort = 25060;
+    $dbName = 'db_new';
+    $dbUsername = 'doadmin';
+    $dbPassword = 'AVNS_F5X66gPSGQa4_1qs44_';
+
+    // Generate the backup command
+    $command = "mysqldump --host={$dbHost} --port={$dbPort} --user={$dbUsername} --password={$dbPassword} {$dbName} > {$backupPath}";
+
+    // Execute the command to back up the database
+    $output = null;
+    $resultCode = null;
+
+    exec($command, $output, $resultCode);
+
+    Log::error('Backup command executed with result code: ' . $resultCode);
+        Log::error('Backup command output: ' . implode("\n", $output));
+
+        // Check the result of the exec() command
+        if ($resultCode !== 0) {
+            // Capture and log the error message
+            $errorMessage = implode("\n", $output);
+            dd($errorMessage);
+            return back()->with('error', 'Database backup failed: ' . $errorMessage);
+        }
+
+    // Return the backup file as a download
+    return response()->download($backupPath)->deleteFileAfterSend(true);
+
+}
 
 }

@@ -6,7 +6,7 @@
 <div class="mb-8">
     <h2 class="mb-2">Dashboard </h2>
 </div>
- 
+ <a class="btn btn-primary btn-sm" href="{{route('admin.download.backup')}}">Download Backup</a>
     <div class="row">
         <div class="col-md-3 mt-3">
             <div class="card">
