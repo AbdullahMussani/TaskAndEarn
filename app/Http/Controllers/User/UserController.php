@@ -191,7 +191,9 @@ class UserController extends Controller
             }
         }
     
-        return $tasks->first(); 
+        return $tasks->where('social_media','youtube')
+        ->where('task_type', 'video')
+        ->first(); 
     }
 
     private function getNextTask($currentTask, $userTasks)
