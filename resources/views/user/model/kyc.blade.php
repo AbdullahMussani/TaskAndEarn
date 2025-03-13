@@ -44,13 +44,13 @@
             <div class="col-md-6 mt-16">
                 <div class="form-group">
                 <label class="form-label " for="">Identity Picture (Front Side) <span class="text-danger">*</span></label>
-                <input type="file" class="form-control"  name="identity_front_side" value="" required>
+                <input type="file" class="form-control"  name="identity_front_side" value="" accept="image/*" required>
                 </div>
             </div>
             <div class="col-md-6 mt-16">
                 <div class="form-group">
                 <label class="form-label " for="">Identity Picture (Back Side) <span class="text-danger">*</span></label>
-                <input type="file" class="form-control"  name="identity_back_side" value="" required>
+                <input type="file" class="form-control"  name="identity_back_side" value="" accept="image/*" required>
                 </div>
             </div>
             <div class="col-md-6 mt-16">

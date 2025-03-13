@@ -136,9 +136,9 @@
             <label for="">Status</label>
             <select name="status" id="" required class="form-select">
                 <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
                 <option value="cancel">Rejected</option>
                 <option value="proccess">Verified</option>
-                <option value="approved">Approved</option>
                 <option value="paid">Paid</option>
             </select>
         </div>
@@ -150,6 +150,7 @@
     </div>
   </div>
 </div>
+
 
 @endsection
 @section('js')
