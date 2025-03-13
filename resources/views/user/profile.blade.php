@@ -27,6 +27,10 @@
                 <h5>{{Auth::user()->name}}</h5>
                 <p class="mt-4 body-4 text-black-4">{{Auth::user()->username}}</p>
                 <p class="mt-4 body-4 text-black-4">{{Auth::user()->email}}</p>
+                @if(isset($userkyc))
+                <span class="badge bg-success mt-16">Kyc Status: {{$userkyc->status ?? ''}}</span>
+                @endif
+
             </div>
         </div>
         <ul class="mt-32">

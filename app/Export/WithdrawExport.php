@@ -27,8 +27,7 @@ class WithdrawExport implements  FromView
 
     public function view(): View
     {  
-            $withdraw_data = Withdraw::where('status',$this->status)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
-       
+        $withdraw_data = Withdraw::where('status',$this->status)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
         return view('admin.withdraw-excel', get_defined_vars());
 
      }

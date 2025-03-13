@@ -23,7 +23,7 @@
                 <td>{{number_format($data->amount,4)}}</td>
                 <td>{{number_format($data->charges,4)}}</td>
                 <td>{{$data->currency}}</td>
-                <td>{{$data->account_type}}</td>
+                <td>{{$data->account_type ?? ''}}</td>
                 <td>{{ str_replace('_', ' ', $data->accounts->bank_name ?? 'n/a') }}</td>
                 <td>{{$data->accounts->account_title ?? 'n/a'}}</td>
                 <td>{{$data->account_number}}</td>
