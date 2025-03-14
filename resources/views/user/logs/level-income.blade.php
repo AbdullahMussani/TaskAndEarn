@@ -28,7 +28,7 @@
                 <div class="card bg-dark">
                     <div class="card-body">
                         <h6 class="card-title text-white">Withdraw Level Income</h6>
-                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($withdrawProfit- ?? '0',2)}}</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($withdrawProfit ?? '0',2)}}</h6>
                     </div>
                 </div>
             </div>
@@ -67,7 +67,7 @@
                 <td>{{$data->User->username ?? 'N/A'}}</td>
                 <td>{{$data->From->username  ?? 'N/A'}}</td>
                 <td>USD</td>
-                <td>${{number_format($data->invest->amount,2 ?? '')}}</td>
+                <td>${{$data->invest->amount ?? '0' }}</td>
                 <td>${{number_format($data->amount,3 ?? '')}}</td>
                 <td>{{$data->percentage ?? ''}}%</td>
                 <td>{{$data->created_at ?? ''}}</td>
