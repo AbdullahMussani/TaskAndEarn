@@ -12,7 +12,7 @@
                 <div class="card bg-dark">
                     <div class="card-body">
                         <h6 class="card-title text-white">Total Level Income</h6>
-                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($levelIncome->sum('amount'),2)}} </h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($levelIncome->sum('amount') ?? '',2)}} </h6>
                     </div>
                 </div>
             </div>
@@ -20,7 +20,7 @@
                 <div class="card bg-dark">
                     <div class="card-body">
                         <h6 class="card-title text-white">Remaining Level Income</h6>
-                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format(Auth::user()->level_income,2)}}</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format(Auth::user()->level_income ?? '0',2)}}</h6>
                     </div>
                 </div>
             </div>
@@ -28,7 +28,7 @@
                 <div class="card bg-dark">
                     <div class="card-body">
                         <h6 class="card-title text-white">Withdraw Level Income</h6>
-                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($withdrawProfit,2)}}</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($withdrawProfit- ?? '0',2)}}</h6>
                     </div>
                 </div>
             </div>
