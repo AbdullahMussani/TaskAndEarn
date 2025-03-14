@@ -8,6 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class Referral extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'parent_id',
+        'child_id',
+        'level',
+       
+    ];
 
     public function parent()
     {

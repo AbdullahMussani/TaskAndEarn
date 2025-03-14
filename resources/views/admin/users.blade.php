@@ -132,7 +132,7 @@
         <input type="hidden" name="id" id="userId">
         <div class="form-group">
             <label class="font-weight-bold mt-2">@lang('Username')</label>
-            <input type="text" name="username" id="username" class="form-control" placeholder=""  required>
+            <input type="text" readonly name="username" id="userna" class="form-control" placeholder=""  required>
         </div>
       <div class="form-group">
             <label class="font-weight-bold mt-2">@lang('Parent Username') <span class="text-danger">*</span></label>
@@ -305,16 +305,19 @@ function getAjaxDataTable() {
 
 </script>
 <script>
-    "use strict";
-    $(document).on('click', '.changeBtn', function(){
-            var modal = $('#changeParentModal');
+$(document).ready(function(){
+    $(document).on("click", ".changeBtn", function(e){
+        e.preventDefault();
+        var modal = $('#changeParentModal');
             modal.find('form').attr('action', $(this).data('action'));
             $('#userId').val($(this).data('id'));
-            $('#username').val($(this).data('username'));
-          
+            $('#userna').val($(this).data('userna'));
             modal.modal('show');
-        });
+    });
+});
+
 </script>
+
 
 <script>
     "use strict";

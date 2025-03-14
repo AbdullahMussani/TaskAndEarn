@@ -134,7 +134,7 @@ class UserController extends Controller
                     <button class="btn dropdown-toggle mb-1 btn-primary" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</button>
                     <div class="dropdown-menu">
                         <a class="dropdown-item addPromo" data-userid="'.$row->id.'" data-user="'.$row->username.'" data-action="'.route('admin.add.promo').'">Add Promo</a>
-                        <a class="dropdown-item changeBtn" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.parent').'">Change Parent</a>
+                        <a class="dropdown-item changeBtn" data-id="'.$row->id.'" data-userna="'.$row->username.'" data-action="'.route('admin.change.parent').'">Change Parent</a>
                         <a class="dropdown-item changePassword" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.password').'">Change Password</a>
                         <a class="dropdown-item "  href="'.route('admin.edit.role',$row->id).'">Edit Role</a>
                         <a class="dropdown-item " onclick="confirmation(event)"  href="'.route('admin.user.activate',$row->id).'">Activate</a>
@@ -186,24 +186,94 @@ class UserController extends Controller
 
     }
 
-    public function changeParent(Request $request){
-       $user = User::find($request->id);
-       $checkParent = User::where('username',$request->parent_id)->first();
-       if(!isset($checkParent)){
-        return redirect()->back()->with('error','This parent username cannot exist');
-       }
-       $checkReferral = User::where('referral_id',$user->id)->first();
-    //    if(isset($checkReferral)){
-    //     return redirect()->back()->with('error','You cannot change parent of this account!');
+    // public function changeParent(Request $request){
+    //    $user = User::find($request->id);
+    //    $checkParent = User::where('username',$request->parent_id)->first();
+    //    if(!isset($checkParent)){
+    //     return redirect()->back()->with('error','This parent username cannot exist');
     //    }
-       $referral = Referral::where('child_id',$user->id)->get();
-       $referral->each->delete();
-       $user->referral_id = $checkParent->id;
-       $user->update();
-       referrals($user->referral_id, $user->id);
-       return redirect()->back()->with('message','Parent change successfully!');
+    //    $checkReferral = User::where('referral_id',$user->id)->first();
+    // //    if(isset($checkReferral)){
+    // //     return redirect()->back()->with('error','You cannot change parent of this account!');
+    // //    }
+    //    $referral = Referral::where('child_id',$user->id)->get();
+    //    $referral->each->delete();
+    //    $user->referral_id = $checkParent->id;
+    //    $user->update();
+    //    referrals($user->referral_id, $user->id);
+    //    return redirect()->back()->with('message','Parent change successfully!');
 
+    // }
+
+    public function changeParent(Request $request)
+{
+        $user = User::findOrFail($request->id);
+        $newParent = User::where('username',$request->parent_id)->first();
+        if(!isset($newParent)){
+        return redirect()->back()->with('error','This parent username cannot exist');
+        }
+        // Prevent assigning a child as a parent (avoid cycles)
+        if ($this->isChildOf($user->id, $newParent->id)) {
+            return redirect()->back()->with('error','Cannot assign a downline user as a parent'); 
+        }
+
+        // Step 1: Remove Old Referrals
+        Referral::where('child_id', $user->id)->delete();
+
+        // Step 2: Update the user's direct parent
+        $user->referral_id = $newParent->id;
+        $user->update();
+
+        // Step 3: Assign new referral levels
+    
+        referrals($newParent->id, $user->id);
+        return redirect()->back()->with('message','Parent change successfully!');
+
+}
+
+private function assignReferralLevels($childId, $parentId)
+{
+    // Level 1
+    Referral::create([
+        'parent_id' => $parentId,
+        'child_id' => $childId,
+        'level' => 'level1',
+    ]);
+
+    // Level 2 (parent's parent)
+    $level2Parent = User::where('id', $parentId)->value('referral_id');
+    if ($level2Parent) {
+        Referral::create([
+            'parent_id' => $level2Parent,
+            'child_id' => $childId,
+            'level' => 'level2',
+        ]);
     }
+
+    // Level 3 (grandparent's parent)
+    $level3Parent = User::where('id', $level2Parent)->value('referral_id');
+    if ($level3Parent) {
+        Referral::create([
+            'parent_id' => $level3Parent,
+            'child_id' => $childId,
+            'level' => 'level3',
+        ]);
+    }
+}
+// Prevent assigning a child as a new parent
+private function isChildOf($userId, $potentialParentId)
+{
+    $parent = Referral::where('child_id', $userId)->value('parent_id');
+    
+    while ($parent) {
+        if ($parent == $potentialParentId) {
+            return true;
+        }
+        $parent = Referral::where('child_id', $parent)->value('parent_id');
+    }
+
+    return false;
+}
 
     public function loginToUserAccount($id){
         $adminid = Auth::user()->id;
