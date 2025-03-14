@@ -1,15 +1,17 @@
 @extends('auth.auth-layout')
 @section('title','Signup')
-@section('header','Signup - Step 2')
+@section('header','Signup')
 @section('content')
 <div class="app-content style-3 pb-32 signUp-area">
         <div class="tf-container">
-            <form class="mt-24" id="" method="POST" action="{{ route('register') }}">
-            @csrf
+		<form class="mt-24" id="" method="POST" action="{{ route('register') }}">
+		@csrf
                 <p class="body-6 text-black-5">Give creadential to create your account</p>
+              
                 <fieldset class="input-icon mt-20">
+                   
                     <span class="icon icon-user"></span>
-					<input type="text" class="form-control" name="referral_id"  readonly value="{{ $parent->username }}"  placeholder="Enter Referral ID">
+					<input type="text" class="form-control" name="referral_id" @if(isset($request->ref)) readonly value="{{ $request->ref }}" @endif  placeholder="Enter Referral ID">
                     <x-input-error :messages="$errors->get('referral_id')" class="mt-2" />
                 </fieldset>
 				<!-- <fieldset class="input-icon mt-16">
@@ -60,8 +62,7 @@
                 </span>
                 @endif
 				</fieldset>
-
-             
+		
 				<div class="auth-line body-6">or continue with</div>
                 <div class="d-flex gap-16 justify-content-center">
                 <button type="submit"  name="submit_button" class="tf-btn outline-btn-primary btn-social-icon" value="google">
@@ -71,7 +72,7 @@
             </form>
            
             
-            <p class="mt-24 text-center body-2 fw-5 text-black-5">Already have account?<a href="{{route('login')}}" class="text-primary fw-7 body-2">sign In</a></p>
+            <p class="mt-24 text-center body-2 fw-5 text-black-5">Don’t have account?<a href="{{route('login')}}" class="text-primary fw-7 body-2">sign In</a></p>
         </div>
     </div>
 

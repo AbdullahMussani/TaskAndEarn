@@ -23,12 +23,6 @@ class RegisteredUserController extends Controller
     public function create(Request $request)
     {
         
-        if(!session()->has('parentid')) {
-            return redirect()->route('register')->with('error', 'Please complete Step 1 first.');
-        }
-        $parentid = Session::has('parentid')? Session::get('parentid'): 0;
-       
-        $parent = User::find($parentid);
         return view('auth.register',get_defined_vars());
     }
 
@@ -51,7 +45,7 @@ class RegisteredUserController extends Controller
         if($request->submit_button == 'google')
         {
             $request->validate([
-                // 'g-recaptcha-response' => 'required',
+                'g-recaptcha-response' => 'required',
             ]);
             if(isset($parentID))
             {

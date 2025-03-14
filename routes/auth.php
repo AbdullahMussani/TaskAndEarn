@@ -12,18 +12,14 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    Route::get('signup-step-two', [RegisteredUserController::class, 'create'])
-                ->name('signup.steptwo');
+    Route::get('signup', [RegisteredUserController::class, 'create'])
+                ->name('register');
 
     Route::post('signup', [RegisteredUserController::class, 'store']);
 
-    Route::get('signup', [AuthenticatedSessionController::class, 'showFirstStepLoginForm'])->name('register');
-    Route::post('signup-check-account', [AuthenticatedSessionController::class, 'checkAccount'])->name('signup.checkAccount');
-
     Route::get('signin', [AuthenticatedSessionController::class, 'create'])
                 ->name('login');
-    
-    
+
     Route::post('signin', [AuthenticatedSessionController::class, 'store']);
 
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
