@@ -50,7 +50,7 @@
                     @csrf
                     <fieldset class=" mt-20 mb-20">
                         <label for="">Withdraw Account Number <span class="text-danger">(Ex.3031122333)</span></label>
-                        <input  type="number" name="account"  :value="old('account')" class="form-control" required placeholder="Enter Your Withdraw Account Number">
+                        <input  type="text" name="account"  :value="old('account')" class="form-control" required placeholder="Enter Your Withdraw Account Number">
                         <small class="text-danger">NOTE! Those who have taken a withdrawal should enter the account in which they received the withdrawal (such as JazzCash, Easypaisa, bank account, or USDT address) when logging into their ID.</small>
                         <x-input-error :messages="$errors->get('email')" class="mt-2 text-danger" />
                     </fieldset>

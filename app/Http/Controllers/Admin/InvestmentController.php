@@ -10,6 +10,7 @@ use App\Models\Task;
 use App\Models\Withdraw;
 use Carbon\Carbon;
 use App\Models\Deposit;
+use App\Models\Profit;
 use App\Models\LevelBonus;
 use App\Models\TaskView;
 use App\Models\Plan;
@@ -311,6 +312,43 @@ public function addRealStatus($id){
     $investment->update();
     return redirect()->back()->with('message','Investment Change from gift to real!');
 
+}
+
+public function investRevert($id){
+    $investment = Investment::find($id);
+    if($investment->status == 'revert'){
+        return redirect()->back()->with('error','This Investment Already Revert');
+    }
+    if($investment->status != 'approved'){
+        return redirect()->back()->with('error','This Investment cannot approved yet!');
+    }
+    $user = User::find($investment->user_id);
+    $user->total_investment -= $investment->amount;
+    $user->update();
+    $investment->status = 'revert';
+    $investment->update();
+    investPlan($user->id);
+
+            // revert level Bonus
+            $revertInvestBonus = LevelBonus::where('invest_id' , $investment->id)->get();
+            foreach($revertInvestBonus as $data){
+                $touser = User::find($data->user_id);
+                $touser->total_earning -= $data->amount;
+                $touser->level_income -= $data->amount;
+                $touser->update();
+                $data->delete();
+            }
+          
+    
+       
+            $revertProfit = Profit::where('invest_id' , $investment->id)->get();
+            foreach($revertProfit as $data){
+                $profitUser = User::find($data->user_id);
+                $profitUser->profit -= $data->profit;
+                $profitUser->update();
+                $data->delete();
+            }
+    return redirect()->back()->with('message','This Investment Revert Successfully!');
 }
 
 }

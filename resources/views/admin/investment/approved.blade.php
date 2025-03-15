@@ -82,6 +82,10 @@
                         @else
                         <a class="dropdown-item" onclick="confirmation(event)" href="{{route('admin.invest.real',$data->id)}}">Make Real Investment</a>
                         @endif
+                        @can('admin_revert_investment')
+                        <a class="dropdown-item" onclick="confirmation(event)" href="{{route('admin.invest.revert',$data->id)}}">Revert Investment</a>
+                        @endcan
+
                     </div>
                 </td>
             </tr>
