@@ -201,6 +201,22 @@ class UserController extends Controller
        $user->referral_id = $checkParent->id;
        $user->update();
        referrals($user->referral_id, $user->id);
+
+       $lvl2users = User::where('referral_id',$user->id)->get();
+       foreach($lvl2users as $user2){
+        $referral = Referral::where('child_id',$user2->id)->get();
+        $referral->each->delete();
+      
+        referrals($user2->referral_id, $user2->id);
+       }
+       $lvl2usersids = User::where('referral_id',$user->id)->pluck('id');
+       $lvl3users = User::whereIn('referral_id',$lvl2usersids)->get();
+       foreach($lvl3users as $user3){
+        $referral = Referral::where('child_id',$user3->id)->get();
+        $referral->each->delete();
+      
+        referrals($user3->referral_id, $user3->id);
+       }
        return redirect()->back()->with('message','Parent change successfully!');
 
     }
