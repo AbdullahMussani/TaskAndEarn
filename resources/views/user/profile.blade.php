@@ -397,5 +397,53 @@ $('#profile-picture-input').on('change', function() {
   $('#profile-picture-form').submit();
 });
 </script>
+<script>
+$(document).ready(function () {
+    $("#myForm").submit(function (e) {
+        let isValid = true;
+        let allowedExtensions = ["jpg", "jpeg", "png"];
+        let maxSize = 2 * 1024 * 1024; // 3MB in bytes
 
+        $(".error-message").remove(); // Clear previous errors
+
+        function validateFile(input) {
+            let file = input[0].files[0];
+            let errorMessage = "";
+            
+            if (!file) {
+                errorMessage = "This field is required.";
+            } else {
+                let fileName = file.name.toLowerCase();
+                let fileSize = file.size;
+                let fileExtension = fileName.split('.').pop();
+
+                if (!allowedExtensions.includes(fileExtension)) {
+                    errorMessage = "Invalid file type! Only JPG, JPEG, and PNG are allowed.";
+                } else if (fileSize > maxSize) {
+                    errorMessage = "File size exceeds 2MB limit.";
+                }
+            }
+
+            if (errorMessage) {
+                input.after(`<small class="text-danger error-message">${errorMessage}</small>`);
+                return false;
+            }
+
+            return true;
+        }
+
+        if (!validateFile($("input[name='identity_front_side']"))) {
+            isValid = false;
+        }
+
+        if (!validateFile($("input[name='identity_back_side']"))) {
+            isValid = false;
+        }
+
+        if (!isValid) {
+            e.preventDefault(); // Prevent form submission
+        }
+    });
+});
+</script>
 @endsection

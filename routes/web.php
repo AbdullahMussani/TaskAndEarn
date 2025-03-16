@@ -65,6 +65,7 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::get('/upgrade-card/{plan}','UserController@upgradePlan')->name('upgrade.plan');
     Route::post('/purchase-card/{id}','UserController@purchasePlan')->name('purchase.plan');
 
+    Route::get('/account','UserController@account')->name('account');
     Route::post('/account/update','UserController@accountUpdate')->name('account.update');
 
     Route::post('/avatar/update','UserController@avatarUpdate')->name('avatar.update');
