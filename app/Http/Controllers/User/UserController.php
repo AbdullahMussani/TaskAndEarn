@@ -502,7 +502,7 @@ class UserController extends Controller
     }
 
     public function accountUpdate(Request $request){
-dd($request);
+       
         $request->validate([
             'account_type' => ['required', 'string', 'max:555'],
         ]);
@@ -510,14 +510,12 @@ dd($request);
             $request->validate([
                 'account_number' => ['required', 'string', 'max:255'],
             ]);
-            $account = $request->account_number;
         }
 
         else if($request->account_type == 'usdt'){
             $request->validate([
                 'account_number' => ['required', 'string', 'max:255'],
             ]);
-            $account = $request->account_number;
         }
 
         else if($request->account_type == 'bank'){
@@ -526,7 +524,6 @@ dd($request);
                 'account_title' => ['required', 'string', 'max:555'],          
                 'account_number' => ['required', 'string', 'max:255'],
             ]);
-            $account = $request->account_number;
         }
 
         else{
@@ -534,7 +531,6 @@ dd($request);
                 'account_title' => ['required', 'string', 'max:555'],          
                 'account_number' => ['required', 'string', 'max:255'],
             ]);
-            $account = $request->account_number;
         }
        
 
@@ -549,7 +545,7 @@ dd($request);
         $account->bank_name = $request->bank_name;
         $account->account_type = $request->account_type;
         $account->account_title = $request->account_title;
-        $account->account_number = $account;
+        $account->account_number = $request->account_number;
         $account->save();
 
         Session::flash('message', 'Your '.$request->account_type.' Account Updated Successfully!'); 
