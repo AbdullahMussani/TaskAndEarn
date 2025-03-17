@@ -58,22 +58,20 @@
             </div>
             @endif
 
-            <div class="form-group{{ $errors->has('captcha') ? ' has-error' : '' }}">
-            @if(config('services.recaptcha.key'))
-                <div class="g-recaptcha"
-                data-sitekey="{{config('services.recaptcha.key')}}">
-                </div>
-                @endif
-                @if ($errors->has('g-recaptcha-response'))
-                    <span class="help-block text-danger">
-                    <strong>{{ $errors->first('g-recaptcha-response') }}</strong>
-                </span>
-
-                @endif
+          
                 <input type="hidden" value="{{$task->id}}" name="taskId" >
-                   <div class="watch-complted">
-
-                   </div>
+                <input type="hidden" name="num1" id="cap_number_1" class="form-control" value="{{ $n1 }}" readonly>
+                <input type="hidden" name="num2" id="cap_number_2" class="form-control" value="{{ $n2 }}" readonly>
+                <input type="hidden" name="res" value="{{ encrypt($res)}}">
+                
+                <div class="form-group mt-16">
+                <label for="result" class="text-danger fw-bold">{{ $n1 }} + {{ $n2 }} =</label>
+                <input name="result" type="number" placeholder="Enter Sum of numbers"  id="cap_result" class="form-control" required>
+                </div>
+            
+                <div class="watch-complted">
+                </div>
+            
             <div class="confirmbtn mt-16"></div>
           </form>
         </div>
@@ -81,13 +79,40 @@
         </div>
       </div>
 
-`
+
     </div>
 </div>
 
 @endsection
 
 @section('js')
+<script>
+            "use strict";
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return ;
+            });
+
+            (function ($) {
+                $('#cap_result').on('input',function(){
+                    var val1 = document.getElementById("cap_number_1").value;
+                    var val2 = document.getElementById("cap_number_2").value;
+                    var val3 = document.getElementById("cap_result").value;
+                    var confirmButton = document.getElementById("confirm");
+
+                    var sum = parseInt(+val1 + +val2);
+
+                    if(sum==val3){
+                        confirmButton.setAttribute('type', 'submit');
+                        confirmButton.className = "btn btn-success";
+                    }else{
+                        confirmButton.setAttribute('type', 'button');
+                        confirmButton.className = "btn btn-danger";
+                    }
+                });
+
+            })(jQuery);
+</script>
 <script>
     function startTimer() {
     var time = $('#timer').text(); 
@@ -121,10 +146,10 @@
                     <i class="icon-close"></i>
                 </button>
             </div>
-            
-            <button type="submit" class="mt-16 btn btn-primary confirm-btn">
+             <button type="submit" id="confirm" class="mt-16 btn btn-primary confirm-btn">
                 Confirm and add earnings
             </button>
+           
         `);
 
         }
@@ -145,6 +170,14 @@
     }
 </script>
 <script>
+     "use strict";
+
+document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    return ;
+});
+
+
   $('.watchbtn').click(function(){
        startTimer();
 });

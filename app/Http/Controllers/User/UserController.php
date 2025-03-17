@@ -299,13 +299,21 @@ class UserController extends Controller
     public function taskConfirm(Request $request, $hash)
     {
         $request->validate([
-            // 'g-recaptcha-response' => 'required',
-            'taskId' => 'required',
-        ]);        
+            'num1'      => 'required|integer|between:0,10',
+            'num2'      => 'required|integer|between:0,10',
+            'result'    => 'required|integer|between:0,20',
+            'res'       => 'required|string',
+            
+        ]);     
+        if(decrypt($request->res) !== intval(decrypt(encrypt($request->result)))){
+            $notify[] = ['error',"Sorry the reuslt of your calculation is invalid"];
+            return redirect()->back()->with($notify);
+        }
         $decrypted = Crypt::decryptString($hash);
         $dcdata  = explode('|', $decrypted);
         $id = $dcdata[0];
         if($dcdata[1] != auth()->user()->id){
+           
             $notify[] = ['error',"Opps! You are not aligable for this link"];
             return redirect()->back()->with($notify);
         }
