@@ -402,7 +402,7 @@ $(document).ready(function () {
     $("#myForm").submit(function (e) {
         let isValid = true;
         let allowedExtensions = ["jpg", "jpeg", "png"];
-        let maxSize = 2 * 1024 * 1024; // 3MB in bytes
+        let maxSize = 4 * 1024 * 1024; // 3MB in bytes
 
         $(".error-message").remove(); // Clear previous errors
 

@@ -258,10 +258,12 @@
                 </a>
                </center>
                 @endif
+                @elseif($plan->id == 0 && $totalEarning >= 5 )
+                <a class="btn btn-success mt-16" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
                 @else
                 <div class="mt-32">
                     <div class="section-title d-flex justify-content-between align-items-center">
-                        <h3>Today Tasks</h3>
+                        <h3>Today Tasks </h3>
                     </div>
                     @if($countTodayTasks >= $plan->watch_videos)
 					<p class="text-danger fw-bold">Your task limit is completed. To Earn more upgrade your plan and watch more ads.</p>
