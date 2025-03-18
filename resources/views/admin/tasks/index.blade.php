@@ -65,13 +65,13 @@ function getAjaxDataTable() {
         data: {},
         columns: [
             {data: 'id', name: 'id', "orderable": true, "searchable": true},
-            {data: 'title', name: 'title',"orderable": true, "searchable": true},
-            {data: "task_type", name: 'task_type', "orderable": true, "searchable": true},
+            {data: 'title', name: 'title',"orderable": true, "searchable": true, defaultContent: 'n/a',},
+            {data: "task_type", name: 'task_type', "orderable": true, "searchable": true, defaultContent: 'n/a',},
             {data: "social_media", name: 'social_media', defaultContent: 'n/a',},
             {data: "link", name: 'link', defaultContent: 'n/a',},
             {data: "views", name: 'views', defaultContent: 'n/a',},
             {data: "viewby", name: 'viewby', defaultContent: 'n/a',},
-            {data: "amount", render: $.fn.dataTable.render.number(',', '.', 6, ''), name: 'amount'},
+            {data: "amount", render: $.fn.dataTable.render.number(',', '.', 6, ''), name: 'amount', defaultContent: 'n/a',},
 
             {data: "created_at", "title": "Created At", "orderable": true, "searchable": true,
             'render': function (data, type, row) {

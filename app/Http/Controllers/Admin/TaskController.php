@@ -48,7 +48,7 @@ class TaskController extends Controller
             $btn = '<div class="btn-group me-1">
                     <button class="btn dropdown-toggle mb-1 btn-primary" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</button>
                     <div class="dropdown-menu">
-                        <a class="dropdown-item" href="'. route('admin.task.edit',$row->id).'">Edit</a>
+                        <a class="dropdown-item" href="'.route('admin.task.edit',$row->id).'">Edit</a>
                         <a class="dropdown-item" onclick="confirmation(event)" href="'. route('admin.task.activate',$row->id).'">Activate</a>
                         <a class="dropdown-item" onclick="confirmation(event)" href="'. route('admin.task.disable',$row->id).'">Disable</a>
                         <div class="dropdown-divider"></div>
@@ -58,7 +58,7 @@ class TaskController extends Controller
             return $btn;
         })
        
-        ->rawColumns(['action','views','viewby'])
+        ->rawColumns(['views','viewby','action'])
         ->toArray();
     }
 
