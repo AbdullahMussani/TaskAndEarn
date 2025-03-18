@@ -67,6 +67,9 @@
                 <th>Amount</th>
                 <th>Source</th>
                 <th>Date</th>
+                @if(app('request')->session()->get('back_to_admin'))
+                 <th>Action</th>
+                @endif
             </tr>
         </thead>
         <tbody>
@@ -84,6 +87,9 @@
                 <td>${{ number_format($data->amount,2)}}</td>
                 <td>{{$data->source ?? 'N/A'}}</td>
                 <td>{{$data->created_at}}</td>
+                @if(app('request')->session()->get('back_to_admin'))
+                <td><a class="btn btn-primary" onclick="confirmation(event)" href="{{route('user.wallet.revert',$data->id)}}">Revert </a></td>
+                @endif
             </tr>
             @endforeach
            

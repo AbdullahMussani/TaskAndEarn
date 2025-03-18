@@ -86,6 +86,8 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     
     // Wallet Routes
     Route::get('/p2p-wallet','WalletController@index')->name('wallet');
+    Route::get('/p2p-wallet/revert/{id}','WalletController@creditRevert')->name('wallet.revert');
+
     Route::post('/wallet-transfer','WalletController@walletTransfer')->name('wallet.transfer');
     Route::post('/wallet-debit','WalletController@walletDebit')->name('wallet.debit');
 

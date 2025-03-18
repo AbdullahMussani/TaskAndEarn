@@ -209,5 +209,34 @@ class WalletController extends Controller
         return redirect()->route('user.wallet')->with('message','Your amount debit successfully!');
 
     }
+
+    public function creditRevert($id){
+        $creditWallet = CreditWallet::find($id);
+        $user = User::find($creditWallet->user_id);
+        $withdraw = Withdraw::find($creditWallet->withdraw_id);
+        if(!isset($withdraw)){
+            return redirect()->back()->with('error','Wallet transfer cannot revert!');
+        }
+        $withdraw->status = 'cancel';
+        $withdraw->update();
+        $user->wallet_balance -= $creditWallet->amount;
+     
+        if($creditWallet->source == 'task-earning'){
+            $user->balance += $creditWallet->amount;
+        }
+        
+   
+        elseif($creditWallet->source == 'profit-balance'){
+            $user->profit += $creditWallet->amount;
+        }
+           
+        elseif($creditWallet->source == 'level-income'){
+            $user->level_income += $creditWallet->amount;
+        }
+        $user->update();
+        $creditWallet->delete();
+        return redirect()->back()->with('message','Wallet Revert Successfully!');
+
+    }
     
 }
