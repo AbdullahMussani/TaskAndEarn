@@ -24,6 +24,7 @@ class TaskController extends Controller
 
 
     public function tasksAjax(){
+        ini_set('memory_limit', '256M'); 
         $tasks = Task::where('status','active')->orderBy('id','DESC');
         return datatables()->of($tasks)
         ->addIndexColumn()
@@ -35,12 +36,16 @@ class TaskController extends Controller
         ->addColumn('viewby', function($row) {
             $viewsBy = '';
             $viewsBy = '<button class="btn btn-sm btn-warning dropdown-toggle" id="activeLinkExample" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Show</button>';
-            $viewsBy .= '<div class="dropdown-menu" aria-labelledby="activeLinkExample">'; // Add the dropdown menu div
-            foreach ($row->views as $view) {
+            $viewsBy .= '<div class="dropdown-menu" aria-labelledby="activeLinkExample">';
+        
+            // Only load the first 5 views, or paginate views if necessary
+            $views = $row->views()->take(5)->get(); // Limit to 5 views
+        
+            foreach ($views as $view) {
                 $viewsBy .= '<a class="dropdown-item" href="#">' . ($view->user ? $view->user->username : 'Unknown') . '</a>';
             }
+        
             $viewsBy .= '</div>';
-            
             return $viewsBy;
         })
         ->addColumn('action', function($row) {

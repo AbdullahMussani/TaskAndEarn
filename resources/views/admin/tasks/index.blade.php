@@ -62,6 +62,7 @@ function getAjaxDataTable() {
         scrollX: false,
         "order": [[ 0, "asc" ]],
         ajax: "{{ route('admin.tasks.ajax') }}",
+        
         data: {},
         columns: [
             {data: 'id', name: 'id', "orderable": true, "searchable": true},
