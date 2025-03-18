@@ -34,12 +34,13 @@ class TaskController extends Controller
         })
         ->addColumn('viewBy', function($row) {
             $viewsBy = '';
-            $viewsBy ='<button class="btn btn-sm btn-warning dropdown-toggle" id="activeLinkExample" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Show</button>
-                <div class="dropdown-menu" aria-labelledby="activeLinkExample">';
-                foreach($row->views as $users ){
-                '<a class="dropdown-item" href="#">'. $users .'</a>';
-                 }
-                '</div>';
+            $viewsBy = '<button class="btn btn-sm btn-warning dropdown-toggle" id="activeLinkExample" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Show</button>';
+            $viewsBy .= '<div class="dropdown-menu" aria-labelledby="activeLinkExample">'; // Add the dropdown menu div
+            foreach ($row->views as $view) {
+                $viewsBy .= '<a class="dropdown-item" href="#">' . $view->user->username . '</a>'; // Concatenate each view
+            }
+            $viewsBy .= '</div>'; // Close the dropdown menu div
+            
             return $viewsBy;
         })
         ->addColumn('action', function($row) {

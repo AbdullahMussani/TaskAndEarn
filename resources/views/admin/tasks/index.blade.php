@@ -64,13 +64,13 @@ function getAjaxDataTable() {
         ajax: "{{ route('admin.tasks.ajax') }}",
         data: {},
         columns: [
-            {data: 'id', name: 'id'},
-            {data: 'title', name: 'title'},
-            {data: "task_type", name: 'task_type'},
-            {data: "social_media", name: 'social_media'},
-            {data: "link", name: 'link'},
-            {data: "views", name: 'views'},
-            {data: "viewBy", name: 'viewBy'},
+            {data: 'id', name: 'id', "orderable": true, "searchable": true},
+            {data: 'title', name: 'title',"orderable": true, "searchable": true},
+            {data: "task_type", name: 'task_type', "orderable": true, "searchable": true},
+            {data: "social_media", name: 'social_media', defaultContent: 'n/a',},
+            {data: "link", name: 'link', defaultContent: 'n/a',},
+            {data: "views", name: 'views', defaultContent: 'n/a',},
+            {data: "viewBy", name: 'viewBy', defaultContent: 'n/a',},
             {data: "amount", render: $.fn.dataTable.render.number(',', '.', 6, ''), name: 'amount'},
 
             {data: "created_at", "title": "Created At", "orderable": true, "searchable": true,
@@ -98,7 +98,7 @@ function getAjaxDataTable() {
                     }
                 }
             },
-            {data: "action", name: 'action'},
+            {data: "action", name: 'action', defaultContent: 'n/a',},
         ]
     });
 }

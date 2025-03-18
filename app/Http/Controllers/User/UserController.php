@@ -402,7 +402,6 @@ class UserController extends Controller
     }
 
     public function purchasePlan(Request $request,$id){
-    
         $request->validate([
             'payment_method' => ['required', 'string', 'max:255'],
         ]);
