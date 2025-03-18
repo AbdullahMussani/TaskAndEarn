@@ -30,7 +30,7 @@ class TaskController extends Controller
         ->addColumn('views', function($row) {
             $views = '';
             $views ='<span class="badge bg-primary">'.$row->views->count().'</span>';
-            return $views;
+            return $views ;
         })
         ->addColumn('viewby', function($row) {
             $viewsBy = '';

@@ -266,7 +266,6 @@ function getAjaxDataTable() {
             {data: 'id', name: 'id',"orderable": true, "searchable": true},
             {data: "name", name: 'name', "orderable": true, "searchable": true},
             {data: 'username', name: 'username', "orderable": true, "searchable": true},
-           
             {data: "parentId", name: 'parentId', defaultContent: 'n/a', "orderable": true, "searchable": true},
             {data: "email", name: 'email', "orderable": true, "searchable": true},
             {data: "plan", name: 'plan'},

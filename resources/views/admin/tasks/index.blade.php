@@ -54,7 +54,7 @@ function getAjaxDataTable() {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
-    $('.ajaxtable').DataTable({
+    $('#ajaxtable').DataTable({
         processing: true,
         serverSide: true,
         autoWidth: false,
