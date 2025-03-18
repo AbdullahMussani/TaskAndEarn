@@ -13,6 +13,7 @@ use App\Models\Kyc;
 use App\Models\PioneerForm;
 use App\Models\TaskView;
 use App\Models\Plan;
+use App\Models\PurchaseCard;
 use App\Models\Reward;
 use App\Models\InvestPlan;
 use App\Models\ReffEarning;
@@ -76,8 +77,9 @@ class WithdrawalController extends Controller
         $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
         $totalAmt = $totalWithdraw + $request->amount;
         $userPlan = Plan::find($user->plan);
+        $cardsAmt = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
         $userInvestPlan = InvestPlan::find($user->invest_plan);
-        $threeX = $userPlan->amount * 3; 
+        $threeX = $cardsAmt * 3; 
 
         if($request->withdraw_method == 'task-earning'){
         if(app('request')->session()->get('back_to_admin')){
