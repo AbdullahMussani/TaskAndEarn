@@ -70,7 +70,7 @@ function getAjaxDataTable() {
             {data: "social_media", name: 'social_media', defaultContent: 'n/a',},
             {data: "link", name: 'link', defaultContent: 'n/a',},
             {data: "views", name: 'views', defaultContent: 'n/a',},
-            {data: "viewBy", name: 'viewBy', defaultContent: 'n/a',},
+            {data: "viewby", name: 'viewby', defaultContent: 'n/a',},
             {data: "amount", render: $.fn.dataTable.render.number(',', '.', 6, ''), name: 'amount'},
 
             {data: "created_at", "title": "Created At", "orderable": true, "searchable": true,
@@ -79,6 +79,7 @@ function getAjaxDataTable() {
                             return created_date.toISOString().slice(0, 10);
                     }
             },
+            
             {data: "status", name: 'status',
                 'render': function (data, type, row) {
                     if(row.status == 'active'){

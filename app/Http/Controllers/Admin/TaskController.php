@@ -24,7 +24,7 @@ class TaskController extends Controller
 
 
     public function tasksAjax(){
-        $tasks = Task::where('status','active')->with('views')->orderBy('id','DESC');
+        $tasks = Task::where('status','active')->orderBy('id','DESC');
         return datatables()->of($tasks)
         ->addIndexColumn()
         ->addColumn('views', function($row) {
@@ -32,14 +32,14 @@ class TaskController extends Controller
             $views ='<span class="badge bg-primary">'.$row->views->count().'</span>';
             return $views;
         })
-        ->addColumn('viewBy', function($row) {
+        ->addColumn('viewby', function($row) {
             $viewsBy = '';
             $viewsBy = '<button class="btn btn-sm btn-warning dropdown-toggle" id="activeLinkExample" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Show</button>';
             $viewsBy .= '<div class="dropdown-menu" aria-labelledby="activeLinkExample">'; // Add the dropdown menu div
             foreach ($row->views as $view) {
                 $viewsBy .= '<a class="dropdown-item" href="#">' . $view->user->username . '</a>'; // Concatenate each view
             }
-            $viewsBy .= '</div>'; // Close the dropdown menu div
+            $viewsBy .= '</div>';
             
             return $viewsBy;
         })
@@ -58,7 +58,7 @@ class TaskController extends Controller
             return $btn;
         })
        
-        ->rawColumns(['action','views','viewBy'])
+        ->rawColumns(['action','views','viewby'])
         ->toArray();
     }
 
