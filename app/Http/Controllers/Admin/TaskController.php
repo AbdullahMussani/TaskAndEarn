@@ -37,7 +37,7 @@ class TaskController extends Controller
             $viewsBy = '<button class="btn btn-sm btn-warning dropdown-toggle" id="activeLinkExample" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Show</button>';
             $viewsBy .= '<div class="dropdown-menu" aria-labelledby="activeLinkExample">'; // Add the dropdown menu div
             foreach ($row->views as $view) {
-                $viewsBy .= '<a class="dropdown-item" href="#">' . $view->user->username . '</a>'; // Concatenate each view
+                $viewsBy .= '<a class="dropdown-item" href="#">' . ($view->user ? $view->user->username : 'Unknown') . '</a>';
             }
             $viewsBy .= '</div>';
             

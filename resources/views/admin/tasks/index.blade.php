@@ -44,7 +44,6 @@
 
 @endsection
 @section('js')
-
 <script>
 $(document).ready(function () {
 getAjaxDataTable();
@@ -54,6 +53,7 @@ function getAjaxDataTable() {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
+    
     $('#ajaxtable').DataTable({
         processing: true,
         serverSide: true,
@@ -72,7 +72,6 @@ function getAjaxDataTable() {
             {data: "views", name: 'views', defaultContent: 'n/a',},
             {data: "viewby", name: 'viewby', defaultContent: 'n/a',},
             {data: "amount", render: $.fn.dataTable.render.number(',', '.', 6, ''), name: 'amount', defaultContent: 'n/a',},
-
             {data: "created_at", "title": "Created At", "orderable": true, "searchable": true,
             'render': function (data, type, row) {
                 var created_date = new Date(row.created_at);
@@ -102,8 +101,7 @@ function getAjaxDataTable() {
             {data: "action", name: 'action', defaultContent: 'n/a',},
         ]
     });
-}
-
+  }
 });
 
 </script>
