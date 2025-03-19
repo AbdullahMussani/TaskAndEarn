@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Task;
+use App\Models\PurchaseCard;
 use Carbon\Carbon;
 use App\Models\Withdraw;
 use App\Models\TaskView;
@@ -28,6 +29,7 @@ class WalletController extends Controller
     }
 
     public function index(){
+        $plans = Plan::where('id','>','0')->get();
         $creditWallet = CreditWallet::where('user_id',Auth::Id())->get();
         $debitWallet = DebitWallet::where('from_id',Auth::Id())->get();
         $totalCredit = CreditWallet::where('user_id',Auth::Id())->sum('amount');
@@ -110,15 +112,31 @@ class WalletController extends Controller
             'debit_type' => ['required', 'string', 'max:255'],
         ]);
 
-        if(DebitWallet::where('user_id', Auth::Id())->where('created_at', '>', \Carbon\Carbon::now()->subMinutes(5))->count()) {
-            return redirect()->back()->with('error', 'You can make only 1 debit every 5 mints. please wait 5 mints to make new debit');
-        }
+        // if(DebitWallet::where('user_id', Auth::Id())->where('created_at', '>', \Carbon\Carbon::now()->subMinutes(5))->count()) {
+        //     return redirect()->back()->with('error', 'You can make only 1 debit every 5 mints. please wait 5 mints to make new debit');
+        // }
 
        
         $fromUser = User::find(Auth::Id());
-        if($fromUser->wallet_balance < $request->amount ){
-            return redirect()->back()->with('error','Wallet Balance is not enough!');
+        $plan = Plan::find($request->card);
+        if($request->debit_type == 'card'){
+            if(!isset($plan)){
+                return redirect()->back()->with('error','Card Plan Not Found!');
+            }
+            if($fromUser->wallet_balance < $plan->amount ){
+                return redirect()->back()->with('error','Wallet Balance is not enough!');
+            }
+            if($fromUser->plan == $plan->id){
+                return redirect()->back()->with('error','You Already purchase this card.');
+            }
+    
         }
+        else {
+            if($fromUser->wallet_balance < $request->amount ){
+                return redirect()->back()->with('error','Wallet Balance is not enough!');
+            }
+        }
+       
 
         $debitBalance = new DebitWallet();
         // if type is p2p transfer
@@ -155,10 +173,25 @@ class WalletController extends Controller
               $debitBalance->user_id = $toUser->id;
             
         }
+        // For card purchase
+        elseif($request->debit_type == 'card'){
+            $debitBalance->user_id = $fromUser->id;
+            $transaction = new PurchaseCard();
+            $transaction->user_id = $fromUser->id;
+            $transaction->payment_method = 'wallet-balance';
+            $transaction->trx = getTrx();
+            $transaction->plan_id = $plan->id;
+            $transaction->currency = 'USD';
+            $transaction->amount = $plan->amount;
+            $transaction->status = 'approved';
+            $transaction->save();
+            $fromUser->plan = $plan->id;
+            $fromUser->update();
+        }
         // if type is reinvest
         else{
-            if($request->amount < 10000 ){
-                return redirect()->back()->with('error','Minimum Re Invest Limit is $10000!');
+            if($request->amount < 38 ){
+                return redirect()->back()->with('error','Minimum Re Invest Limit is $38!');
             }
             $debitBalance->user_id = $fromUser->id;
         }
@@ -183,6 +216,10 @@ class WalletController extends Controller
             $creditWallet->save();
             $toUser->wallet_balance += $request->amount;
             $toUser->update();
+            $fromUser->wallet_balance -= $request->amount;
+        }
+        elseif($request->debit_type == 'card'){
+            $fromUser->wallet_balance -= $plan->amount;
         }
         else{
             $investment = new Investment();
@@ -197,13 +234,15 @@ class WalletController extends Controller
     
             $fromUser->total_investment += $request->amount;;
             $fromUser->update();
+
             investPlan($fromUser->id);
             $investment->invest_plan = $fromUser->invest_plan;
             $investment->update();
             $debitBalance->invest_id =$investment->id;
             $debitBalance->save();
+            $fromUser->wallet_balance -= $request->amount;
         }
-        $fromUser->wallet_balance -= $request->amount;
+     
         $fromUser->update();
 
         return redirect()->route('user.wallet')->with('message','Your amount debit successfully!');

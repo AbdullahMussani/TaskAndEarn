@@ -138,8 +138,7 @@
         </div>
         </div>
         <!-- End debit -->
-    </div>
-       
+    </div>   
     </div>
 </div>
 
@@ -166,8 +165,18 @@
               <option selected="" disabled="" value="">Choose...</option>
               <option value="reinvest">Re Invest</option>
               <option value="p2p-transfer">P2P Transfer</option>
+              <option value="card">Buy Card</option>
               </select>
               </div>
+              </fieldset>
+
+              <fieldset class="mt-20 input-fill cardpurchase">
+                <label class="form-label" for="">Select Card</label>
+                <select name="card" class="form-select" id="">
+                    @foreach($plans as $plan)
+                    <option value="{{$plan->id}}">{{$plan->title}} - ${{$plan->amount}}</option>
+                    @endforeach
+                </select>
               </fieldset>
 
 
@@ -202,13 +211,20 @@
 <script>
       $(document).ready(function() {
         $('.username').hide();
+        $('.cardpurchase').hide();
         $('#debit-type').on('change', function() {
           var selectedMethod = $('#debit-type').val();
           if (selectedMethod === 'reinvest') {
             $('.username').hide();
+            $('.cardpurchase').hide();
+          } 
+          else if (selectedMethod === 'card') {
+            $('.username').hide();
+            $('.cardpurchase').show();
           } 
           else{
             $('.username').show();
+            $('.cardpurchase').hide();
           }
         });
       });
