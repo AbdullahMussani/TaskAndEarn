@@ -39,7 +39,7 @@
                                  <select name="payment_method" class="form-select " id="payment-method" required>
                                  <option selected="" disabled="" value="">Choose...</option>
                                  <option value="deposit">Deposit Balance</option>
-                                 @if(Auth::user()->created_at->month === 3)
+                                 @if(Auth::user()->created_at->month === 3 && $plan->id == 1)
                                  <option value="balance">Earning Balance</option>
                                  @endif
                                  </select>
