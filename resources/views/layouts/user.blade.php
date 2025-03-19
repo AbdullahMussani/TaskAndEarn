@@ -22,7 +22,7 @@
 	<meta name="author" content="Task & Earn">
     <style>
         .crisp-client .cc-1brb6[data-full-view=true] .cc-1yy0g .cc-1m2mf .cc-157aw {
-            margin-bottom: 30px !important;
+            margin-bottom: 50px !important;
          }
     </style>
     @yield('css')
