@@ -17,18 +17,24 @@ class WithdrawExport implements  FromView
 
     public $from;
     public $to;
-    public $status;
-    public function __construct($from , $to, $status)
+    public $request;
+    public function __construct($from , $to, $request)
     {
         $this->from= $from;
         $this->to= $to;
-        $this->status= $status;
+        $this->request = $request;
     }
 
     public function view(): View
     {  
-        $withdraw_data = Withdraw::where('status',$this->status)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
-        return view('admin.withdraw-excel', get_defined_vars());
+        if(isset($this->request->username)){
+            $user = User::where('username',$this->request->username)->first();
+            $withdraw_data = Withdraw::where('user_id',$user->id)->where('status',$this->request->status)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
+        }
+        else{
+            $withdraw_data = Withdraw::where('status',$this->request->status)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
+        }
+        return view('admin.reports.withdraw-excel', get_defined_vars());
 
      }
 

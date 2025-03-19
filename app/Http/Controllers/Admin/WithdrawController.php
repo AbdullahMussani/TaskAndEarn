@@ -99,13 +99,7 @@ class WithdrawController extends Controller
         return redirect()->back()->with('message','Withdrawal has been Rejected.');
     }
 
-    public function downloadWithdrawal(Request $request){
-        $from = $request->from;
-        $to   = $request->to;
-        $get_withdraw_report = Excel::download(new WithdrawExport($from, $to, $request->status ), date('d-M-Y').'_withdraw.csv');
-        return  $get_withdraw_report;
-
-    }
+   
 
     public function paidWithdraw(Request $request){
         $withdraw = Withdraw::find($request->id);

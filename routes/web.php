@@ -96,6 +96,9 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::post('/kyc/update/{id}','KycController@update')->name('kyc.update');
 
     Route::get('/referrals/ajax','UserController@referralsAjax')->name('referrals.ajax');
+
+   
+
 });
 
 Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->group(function() {
@@ -177,7 +180,6 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/withdrawals/verified','WithdrawController@verifiedWithdraw')->name('withdraw.verified');
 
     Route::get('/withdrawals/paids','WithdrawController@WithdrawPaid')->name('withdraw.paid');
-    Route::post('/download-csv/withdrawal','WithdrawController@downloadWithdrawal')->name('withdrawal.download');
    
     Route::get('/withdraw/verify{id}','WithdrawController@verify')->name('verify.withdraw');
     Route::get('/withdraw/approve{id}','WithdrawController@approve')->name('approve.withdraw');
@@ -199,6 +201,13 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
 
     Route::get('/pioneer-achievers','UserController@pioneerAchievers')->name('pioneer.achiever');
 
+    // Reports
+    Route::get('/reports','ReportController@reports')->name('reports');
+    Route::post('/download-csv/withdrawal','ReportController@downloadWithdrawal')->name('withdrawal.download');
+    Route::post('/download-csv/investment','ReportController@downloadInvestment')->name('investment.download');
+    Route::post('/download-csv/card-deposits','ReportController@downloadDeposits')->name('deposits.download');
+    Route::post('/download-csv/user','ReportController@downloadUserReport')->name('user.report.download');
+    Route::post('/download-csv/website-report','ReportController@downloadWebsiteReport')->name('website.report.download');
 
 });
 

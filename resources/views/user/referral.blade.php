@@ -85,6 +85,8 @@
                         <thead>
                             <th>#</th>
                             <th>Username</th>
+                            <th>Email</th>
+                            <th>Phone Number</th>
                             <th>Level</th>
                             <th>Today task Earning</th>
                             <th>Total Task Earning</th>
@@ -121,6 +123,8 @@ function getAjaxDataTable() {
         columns: [
             { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
             {data: "username", name: 'username', "orderable": true,  "searchable": true,},
+            {data: "email", name: 'email', "orderable": true,  "searchable": true,},
+            {data: "phone", name: 'phone', "orderable": true,  "searchable": true,},
             {data: "level", name: 'level', defaultContent: 'n/a',  "searchable": true,},
             {data: "todayEarning", name: 'todayEarning',  "searchable": true,},
             {data: "totalEarning", name: 'totalEarning'},

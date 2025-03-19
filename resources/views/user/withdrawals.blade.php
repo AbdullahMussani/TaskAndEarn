@@ -102,7 +102,7 @@
                 @elseif($data->status == 'cancel')
                 <td><span class="badge bg-danger">Cancel</span></td>
                 @elseif($data->status == 'proccess')
-                <td><span class="badge bg-info">Verified</span></td>
+                <td><span class="badge bg-info">In Process</span></td>
                 @else
                   <td><span class="badge bg-success">{{$data->status}}</span></td>
                 @endif

@@ -674,6 +674,21 @@ class UserController extends Controller
             $username = '';
             return  $row->child->username;
         })
+        ->addColumn('email', function($row) {
+            $email = '';
+            return  $row->child->email;
+        })
+
+        ->addColumn('phone', function($row) {
+            $phone = '';
+            if($row->level == 'level1'){
+                $phone = $row->child->kyc->phone_number ?? 'n/a';
+            }
+            else{
+                $phone = 'n/a';
+            }
+            return  $phone;
+        })
 
         ->addColumn('todayEarning', function($row) {
             $todayEarning = '';
@@ -685,7 +700,7 @@ class UserController extends Controller
         })
        
        
-        ->rawColumns(['username','todayEarning','totalEarning',])
+        ->rawColumns(['username','email','phone','todayEarning','totalEarning',])
         ->toArray();
     }
 
