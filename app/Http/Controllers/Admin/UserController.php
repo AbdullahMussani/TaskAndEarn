@@ -297,13 +297,12 @@ class UserController extends Controller
 
     public function testing(){
     
-        $accounts = Account::get();
-        foreach($accounts as $account){
-        $user = User::find($account->user_id);
-        if (!$user) {
-            $account->delete();
-        }
-    }
+        $tasks = TaskView::whereNotExists(function ($query) {
+            $query->select(DB::raw(1))
+                  ->from('users')
+                  ->whereColumn('task_views.user_id', 'users.id');
+        })->get();
+        dd($tasks);
 
    dd('account done');
      $tasks = Task::where('social_media','youtube')->where('task_type','video')->get();
