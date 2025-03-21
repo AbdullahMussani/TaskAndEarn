@@ -1,276 +1,158 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<!-- CSS -->
-	<link rel="stylesheet" href="{{asset('front/css/bootstrap.min.css')}}">
-	<link rel="stylesheet" href="{{asset('front/css/blueimp-gallery.min.css')}}">
-	<link rel="stylesheet" href="{{asset('front/css/splide.min.css')}}">
-	<link rel="stylesheet" href="{{asset('front/css/slimselect.css')}}">
-	<link rel="stylesheet" href="{{asset('front/css/main.css')}}">
-	<link rel="stylesheet" href="{{asset('front/css/style.css')}}">
-	<link rel="stylesheet" href="{{asset('front/css/flag-icon.css')}}">
-	<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
-	<link rel="stylesheet" type="text/css" href="{{ asset('admin/assets/css/toastr.min.css')}}">
-    <link rel="stylesheet" type="text/css" href="{{asset('admin/assets/css/ext-component-toastr.css')}}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Task & Earn - Your Gateway to Infinite Earnings Online!">
+    <meta name="author" content="Mosaddek">
+    <link rel="icon" type="image/png" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}">
+    <link href="http://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800" rel="stylesheet">
+    <link href="http://fonts.googleapis.com/css?family=Roboto+Slab:300,400,700" rel="stylesheet">
+    <link href="{{asset('front/assets/vendor/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
+    <link href="{{asset('front/assets/vendor/font-awesome/css/font-awesome.min.css')}}" rel="stylesheet">
+    <link href="{{asset('front/assets/vendor/bicon/css/bicon.min.css')}}" rel="stylesheet">
+    <link href="{{asset('front/assets/vendor/animate.css')}}" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css" integrity="sha512-58P9Hy7II0YeXLv+iFiLCv1rtLW47xmiRpC1oFafeKNShp8V5bKV/ciVtYqbk2YfxXQMt58DjNfkXFOn62xE+g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-	<!-- Favicons -->
-	<link rel="icon" type="image/png" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}" sizes="32x32">
-	<link rel="apple-touch-icon" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}">
-	<link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
-	<meta name="description" content="Your Gateway to Earning Money Online!">
-	<meta name="keywords" content="">
-	<meta name="author" content="Task And Earn">
-    <title>@yield('title') - {{ setting()['title_name'] ?? ''  }}</title>
+    <link href="{{asset('front/assets/vendor/owl/assets/owl.carousel.min.css')}}" rel="stylesheet">
+    <link href="{{asset('front/assets/vendor/magnific-popup/magnific-popup.css')}}" rel="stylesheet">
+    <link href="{{asset('front/assets/css/main.css')}}" rel="stylesheet">
+	<title>@yield('title') - {{ setting()['title_name'] ?? ''  }}</title>
     @yield("css")
-
 </head>
+<body class="">
 
-<body>
+<!--header start-->
+<header class="app-header navbar-purple">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="navbar navbar-expand-md" id="mainNav">
+                    <!--logo-->
+                    <a class="navbar-brand mr-5" href="/">
+                        <img class="" width="80px" height="80px" src="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['logo'] ?? '' }}" alt=""/>
+                    </a>
+                    <!--logo-->
 
-	<!-- header -->
-	<header class="header">
-		<div class="container">
-			<div class="row">
-				<div class="col-12">
-					<div class="header__content">
-						<!-- btn -->
-						<button class="header__btn" type="button" aria-label="header__nav">
-							<span></span>
-							<span></span>
-							<span></span>
-						</button>
-						<!-- end btn -->
+                    <!--responsive toggle icon-->
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon">
+                            <i class="fa fa-bars"> </i>
+                        </span>
+                    </button>
+                    <!--responsive toggle icon-->
 
-						<!-- logo -->
-						<a href="/" class="header__logo">
-							<img src="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['logo'] ?? '' }}"  alt="logo">
-						</a>
-						<!-- end logo -->
-						@if(isset(Auth::user()->id))
-						 <ul>
-							<li><p class="text-danger fw-bold mt-3">{{Auth::user()->username}}</p></li>
-						 </ul>
-						 @endif
-						<!-- tagline -->
-						<span class="header__tagline"></span>
-						<!-- end tagline -->
+                    <!--nav link-->
+                    <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+                        <ul class="navbar-nav ml-auto">
+                            <li class="nav-item">
+                                <a class="nav-link js-scroll-trigger" href="/">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link js-scroll-trigger" href="#about">About</a>
+                            </li>
+                           
+                            <li class="nav-item">
+                                <a class="nav-link js-scroll-trigger" href="#roadmap">Roadmap</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link js-scroll-trigger" href="#faq">Faq</a>
+                            </li>
+							<li class="nav-item pr-2">
+                                <a class="nav-link btn btn-pill buy-token js-scroll-trigger " href="{{route('register')}}">Sign Up</a>
+                            </li>
+                            
+                            <li class="nav-item">
+                                <a class="nav-link btn btn-pill buy-token js-scroll-trigger" href="{{route('login')}}">Sign in</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <!--nav link-->
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+<!--header end-->
+@yield('content')
 
-						<!-- navigation -->
-						<ul class="header__nav" id="header__nav">
-						@if(isset(Auth::user()->id) && Auth::user()->hasRole('Admin'))
-                            <li>
-								<a href="{{route('admin.dashboard')}}">Dashboard</a>
-							</li>
-						@elseif(isset(Auth::user()->id) && Auth::user()->hasRole('User'))
-						<li>
-								<a href="{{route('user.dashboard')}}">Dashboard</a>
-							</li>
-						@endif
-                       
-						     <li>
-								<a href="/">Home</a>
-							</li>
-							
-							<li>
-								<a href="#about">About Us</a>
-							</li>
-							<li>
-								<a href="#faq">Faq</a>
-							</li>
-                          
-						</ul>
-						<!-- end navigation -->
-
-				<a href="{{route('register')}}" class="header__cta mx-2">
-				<i class="fa-regular fa-user"></i>
-				<span class="mx-2">Sign Up</span>
-			</a>
-			<a href="{{route('login')}}" class="header__cta">
-			<i class="fa fa-sign-in" aria-hidden="true"></i>
+<!--footer start-->
+<footer class="app-footer">
+    <div class="primary-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 " >
+                    <h4 class="text-uppercase">Task & Earn</h4>
+                    <p>Your Gateway to Infinite Earnings Online!</p>
+                    <p class="copyright"> {{ setting()['copyright'] ?? ''  }}</p>
+                </div>
+                <div class="col-md-4 mb-md-0 mb-3 " >
+                    <h6 class="text-uppercase">Resources</h6>
+                    <ul class="list-unstyled">
 					
-				<span class="mx-2"> Sign In</span>
-			</a>
-			
-			<!-- end wallet -->
-					</div>
-				</div>
-			</div>
-		</div>
-	</header>
-	<!-- end header -->
-     @yield('content')
-
-    <!-- footer -->
-	<footer class="footer">
-		<div class="container">
-			<div class="row">
-				<div class="col-12 col-sm-8 col-md-6 col-lg-6 col-xl-4 order-4 order-md-1 order-lg-4 order-xl-1">
-					<div class="footer__logo">
-						<img src="img/logo.svg" alt="">
-					</div> 
-					<p class="footer__tagline">Task & Earn - Your Gateway to Infinite Earnings Online!</p>
-
-				</div>
-
-				
-				<div class="col-12 col-md-8 col-lg-6 col-xl-4 order-3 order-md-3 order-lg-1 order-xl-2">
-					<div class="row">
-						<div class="col-12">
-							<h6 class="footer__title">Features & Benefits</h6>
-						</div>
-
-						<div class="col-6">
-							<div class="footer__nav">
-								<a href="#">Task Variety</a>
-								<a href="#">User-Friendly Interface</a>
-								<a href="#">Earning Potential</a>
-
-							</div>
-						</div>
-
-						<div class="col-6">
-							<div class="footer__nav">
-								<a href="/">Referral Program</a>
-								<a href="/">Instant Withdrawals</a>
-								<a href="/">Progress Tracking</a>
-							
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<div class="col-6 col-md-4 col-lg-3 col-xl-2 order-2 order-md-4 order-lg-3 order-xl-4">
-					<h6 class="footer__title">Support</h6>
-					<div class="footer__nav">
-						<a href="/">Help center</a>
-						
-						<a href="{{route('privacy')}}">Privacy policy</a>
-						<a href="{{route('tos')}}">Terms & conditions</a>
-					</div>
-				</div>
-			</div>
-
-			<div class="row">
-				<div class="col-12">
-					<div class="footer__content">
-						<div class="footer__social">
-							<a href="{{ setting()['facebook'] ?? ''  }}" target="_blank"><i class="fa-brands fa-facebook-square"></i></a>
-							<a href="{{ setting()['instagram'] ?? ''  }}" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-							<a href="{{ setting()['youtube'] ?? ''  }}" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-							<a href="{{ setting()['tiktok'] ?? ''  }}" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
-						</div>
-
-						<small class="footer__copyright"> {{ setting()['copyright'] ?? ''  }}</small>
-					</div>
-				</div>
-			</div>
-		</div>
-	</footer>
-    
-	<!-- end footer -->
-
-
-<!-- promos -->
-<div id="myModal" style="z-index:10000" class="modal fade">
-   <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
-            <div class="modal-body">
-            <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
-                <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" class="active" aria-current="true" aria-label="Slide 2"></button>
-					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" class="active" aria-current="true" aria-label="Slide 3"></button>
-					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" class="active" aria-current="true" aria-label="Slide 4"></button>
-					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" class="active" aria-current="true" aria-label="Slide 5"></button>
-					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5" class="active" aria-current="true" aria-label="Slide 6"></button>
+                        <li><a href="{{route('privacy')}}">Privacy policy</a></li>
+                        <li><a href="{{route('tos')}}">Terms & conditions</a></li>
+                
+                    </ul>
                 </div>
-                <div class="carousel-inner">
-				<div class="carousel-item active">
-                    <img src="{{asset('front/images/offers/reward.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                <div class="col-md-4 " >
+                    <h6 class="text-uppercase">About & Contacts</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#roadmap">Road Map</a></li>
+                        <li><a href="#faq">Faq</a></li>
+                        <li><a href="#about">About Us</a></li>
+                   
+                    </ul>
                 </div>
-				<div class="carousel-item">
-                    <img src="{{asset('front/images/offers/reward1.gif')}}" class="d-block w-100 h-100" alt="reward">
-                </div>
-				<div class="carousel-item">
-                    <img src="{{asset('front/images/offers/reward2.gif')}}" class="d-block w-100 h-100" alt="reward">
-                </div>
-				<div class="carousel-item">
-                    <img src="{{asset('front/images/offers/reward3.gif')}}" class="d-block w-100 h-100" alt="reward">
-                </div>
-				<div class="carousel-item">
-                    <img src="{{asset('front/images/offers/reward4.gif')}}" class="d-block w-100 h-100" alt="reward">
-                </div>
-				<div class="carousel-item">
-                    <img src="{{asset('front/images/offers/reward5.gif')}}" class="d-block w-100 h-100" alt="reward">
-                </div>
-             
-                </div>
-                <button class="carousel-control-prev " type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden ">Previous</span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Next</span>
-                </button>
-                </div>
-			</div>
-		</div>
-	</div>
+            </div>
+        </div>
+    </div>
+    <div class="secondary-footer text-md-left text-center">
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-md-12 text-md-right " >
+                    <div class="float-md-right  mb-md-0 mb-3">
+                        <span class="sm-txt pr-2">Language:</span>
+                        <div class="btn-group ">
+                            <button type="button" class="btn-language dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                English
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <button class="dropdown-item" type="button">English</button>
+                               
+                            </div>
+                        </div>
+                    </div>
 
-<!-- end model -->
+                    <div class="social-links float-md-right">
+                        <a href="{{ setting()['facebook'] ?? ''  }}"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="{{ setting()['instagram'] ?? ''  }}"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="{{ setting()['youtube'] ?? ''  }}"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="{{ setting()['tiktok'] ?? ''  }}"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!--footer end-->
 
-	<!-- JS -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-	<script src="{{asset('front/js/bootstrap.bundle.min.js')}}"></script>
-	<script src="{{asset('front/js/smooth-scrollbar.js')}}"></script>
-	<script src="{{asset('front/js/splide.min.js')}}"></script>
-	<script src="{{asset('front/js/slimselect.min.js')}}"></script>
-	<script src="{{asset('front/js/chart.js')}}"></script>
-	<script src="{{asset('front/js/three.min.js')}}"></script>
-	<script src="{{asset('front/js/vanta.cells.min.js')}}"></script>
-	<script src="{{asset('front/js/main.js')}}"></script>
-    <script src="{{asset('admin/assets/js/toastr.min.js')}}"></script>
-    <script src="{{asset('admin/assets/js/ext-component-toastr.js')}}"></script>
-	<script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
-	<script src='https://www.google.com/recaptcha/api.js'></script>
-	<script>
-		!function(f,b,e,v,n,t,s)
-		{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-		n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-		if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-		n.queue=[];t=b.createElement(e);t.async=!0;
-		t.src=v;s=b.getElementsByTagName(e)[0];
-		s.parentNode.insertBefore(t,s)}(window, document,'script',
-		'https://connect.facebook.net/en_US/fbevents.js');
-		fbq('init', '481519961682276');
-		fbq('track', 'PageView');
-		fbq('track', 'Purchase', {
-			value: 5,
-			currency: 'USD'
-			});
+<!--js initialized-->
+<script src="{{asset('front/assets/vendor/jquery/jquery.min.js')}}"></script>
+<script src="{{asset('front/assets/vendor/popper.min.js')}}"></script>
+<script src="{{asset('front/assets/vendor/bootstrap/js/bootstrap.min.js')}}"></script>
+<script src="{{asset('front/assets/vendor/wow.min.js')}}"></script>
+<script src="{{asset('front/assets/vendor/jquery.easing.min.js')}}"></script>
+<script src="{{asset('front/assets/vendor/owl/owl.carousel.min.js')}}"></script>
+<script src="{{asset('front/assets/vendor/jquery.countdown.min.js')}}"></script>
+<script src="{{asset('front/assets/vendor/magnific-popup/jquery.magnific-popup.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('front/assets/vendor/contact-form/form-validator.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('front/assets/vendor/contact-form/contact-form-script.js')}}"></script>
+<script src="{{asset('front/assets/js/scripts.js')}}"></script>
+@yield("js")
+<script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="2d2c2209-5d57-4994-920e-c4fe25a7dcdd";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
 
-		</script>
-		<noscript><img height="1" width="1" style="display:none"
-		src="https://www.facebook.com/tr?id=481519961682276&ev=PageView&noscript=1"
-		/></noscript>
-    <script>
-        @if(session('message'))
-            toastr.success("{{ session('message') }}");
-        @elseif(session('error'))
-            toastr.error("{{ session('error') }}");
-        @endif
-		$('.datatable').dataTable({
-			"order": [[ 0, "desc" ]],
-			"pageLength": 25
-		});
-    </script>
-
-
-    @yield("js")
-	<script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="2d2c2209-5d57-4994-920e-c4fe25a7dcdd";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
 </body>
 </html>

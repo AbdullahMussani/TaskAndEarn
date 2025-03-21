@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Session;
 use App\Models\User;
 use App\Models\Withdraw;
+use Carbon\Carbon;
 use App\Models\Plan;
 class FrontController extends Controller
 {
@@ -49,6 +50,24 @@ class FrontController extends Controller
         return response()->json(['captcha'=> captcha_img()]);
     }
 
-   
+    public function getTopWithdrawals(Request $request)
+    {
+        // Get the page number, default to 1
+        $page = $request->input('page', 1);
+
+        // Get today's date
+        $today = Carbon::today();
+
+        // Fetch 4 withdrawals for today, ordered by amount
+        $topWithdrawals = Withdraw::with('user') // Assuming the user relationship exists
+            ->whereIn('status',['approved','paid'])
+            ->orderBy('amount', 'desc')
+            ->skip(($page - 1) * 4) 
+            ->take(4) 
+            ->get();
+
+        return response()->json($topWithdrawals);
+    }
+
    
 }

@@ -13,7 +13,7 @@ class Withdraw extends Model
         'account_type',
     ];
 
-    public function User()
+    public function user()
     {
         return $this->belongsTo('App\Models\User', 'user_id');
     }

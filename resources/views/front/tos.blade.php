@@ -1,39 +1,24 @@
 @extends('front.front-layout')
 @section('title','Terms & Condition')
 @section('content')
+<!--banner start-->
+<div class="hero-banner creative-banner blog-banner text-center" id="home">
+    <div class="hero-text ">
+        <div class="container">
+            <div class="row ">
+                <div class="col-md-12">
+                    <h4 class="hero-title text-light mb-0" >Terms & Condition</h4>
+                </div>
 
-<!-- leaderboard -->
-<section class="section section--first">
-		<!-- section head -->
-		<div class="section__head">
-			<div class="container">
-				<div class="row">
-					<!-- breadcrumb -->
-					<div class="col-12">
-						<ul class="breadcrumbs">
-							<li class="breadcrumbs__item"><a href="{{route('user.dashboard')}}">Dashboard</a></li>
-							<li class="breadcrumbs__item breadcrumbs__item--active">Terms & Condition</li>
-						</ul>
-					</div>
-					<!-- end breadcrumb -->
+            </div>
+        </div>
+    </div>
+</div>
+<!--banner end-->
 
-					<!-- section title -->
-					<div class="col-12">
-						<div class="section__title section__title--left section__title--page">
-							<h1>Terms & Condition</h1>
-						</div>
-					</div>
-					<!-- end section title -->
-				</div>
-			</div>
-
-			<!-- bg animation -->
-			<div id="canvas2" class="section__canvas"></div>
-			<!-- end bg animation -->
-		</div>
-		<!-- end section head -->
-         <div class="container mt-4 text-white">
-            {!! setting()['tos'] ?? '' !!}
-         </div>
+<section class="section-gap">
+    <div class="container">
+	{!! setting()['tos'] ?? '' !!}
+	</div>
 </section>
 @endsection

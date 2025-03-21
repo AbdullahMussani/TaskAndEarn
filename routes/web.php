@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/','FrontController@index')->name('home');
+Route::get('/top-withdrawals','FrontController@getTopWithdrawals');
+
 
 Route::get('/privacy','FrontController@privacy')->name('privacy');
 Route::get('/tos','FrontController@tos')->name('tos');
