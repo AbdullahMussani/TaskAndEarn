@@ -269,7 +269,7 @@ class UserController extends Controller
         ->count();
         $remainingTasks = $plan->watch_videos - $countTodayTasks;
         if($remainingTasks < 1){
-        return redirect()->back()->with('error','Opps! Your limit is over.');
+            return redirect()->route('user.dashboard')->with('error','Opps! Your limit is over.');
         }
 
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
@@ -315,11 +315,11 @@ class UserController extends Controller
         if($dcdata[1] != auth()->user()->id){
            
             $notify[] = ['error',"Opps! You are not aligable for this link"];
-            return redirect()->back()->with($notify);
+            return redirect()->route('user.dashboard')->with($notify);
         }
         $user = auth()->user();
         if(Auth::user()->status == 'blocked'){
-            return redirect()->back()->with('error','You Account is blocked!');
+            return redirect()->route('user.dashboard')->with('error','You Account is blocked!');
         }
         // if($id != $user->id){
         //     return redirect()->back()->with('error','Opps! You are not aligable for this link');

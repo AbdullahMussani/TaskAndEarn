@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <meta name="description" content="Task & Earn - Your Gateway to Infinite Earnings Online!">
-    <meta name="author" content="Mosaddek">
+    <meta name="author" content="task and earn">
     <link rel="icon" type="image/png" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}">
     <link href="http://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800" rel="stylesheet">
     <link href="http://fonts.googleapis.com/css?family=Roboto+Slab:300,400,700" rel="stylesheet">
@@ -138,6 +138,100 @@
     </div>
 </footer>
 <!--footer end-->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-body">
+		<div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+  <ol class="carousel-indicators">
+    <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+    <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+    <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+	<li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
+	<li data-target="#carouselExampleIndicators" data-slide-to="4"></li>
+	<li data-target="#carouselExampleIndicators" data-slide-to="5"></li>
+  </ol>
+  <div class="carousel-inner">
+  	<div class="carousel-item active">
+                    <img src="{{asset('front/images/offers/reward.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward1.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward2.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward3.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward4.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward5.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				</div>
+				
+				</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="modal fade" id="">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+	  <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" class="active" aria-current="true" aria-label="Slide 2"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" class="active" aria-current="true" aria-label="Slide 3"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" class="active" aria-current="true" aria-label="Slide 4"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" class="active" aria-current="true" aria-label="Slide 5"></button>
+					<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5" class="active" aria-current="true" aria-label="Slide 6"></button>
+                </div>
+                <div class="carousel-inner">
+				<div class="carousel-item active">
+                    <img src="{{asset('front/images/offers/reward.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward1.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward2.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward3.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward4.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+				<div class="carousel-item">
+                    <img src="{{asset('front/images/offers/reward5.gif')}}" class="d-block w-100 h-100" alt="reward">
+                </div>
+             
+                </div>
+                <button class="carousel-control-prev " type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden ">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+                </div>
+			</div>
+      </div>
+     
+    </div>
+  </div>
+</div>
 
 <!--js initialized-->
 <script src="{{asset('front/assets/vendor/jquery/jquery.min.js')}}"></script>
