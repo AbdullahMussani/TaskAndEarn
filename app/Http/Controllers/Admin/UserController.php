@@ -296,7 +296,11 @@ class UserController extends Controller
     }
 
     public function testing(){
-    
+      $users  = User::where('check_balance','!=',4)->where('balance','>',2)->get();
+      foreach($users as $user){
+        echo $user->id.' '. $user->username.' ==='.$user->balance.'<br>';
+      }
+      dd('done');
         $tasks = TaskView::whereNotExists(function ($query) {
             $query->select(DB::raw(1))
                   ->from('users')
