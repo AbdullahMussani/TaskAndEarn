@@ -296,6 +296,27 @@ class UserController extends Controller
     }
 
     public function testing(){
+        $investment = Investment::find(128);
+        $user = User::find($investment->user_id);
+        $daysPassed = Carbon::parse($investment->created_at)->diffInDays(Carbon::now());
+        
+        for ($i = 0; $i < $daysPassed; $i++) {
+            $calDailyProfit = round($investment->amount * (0.83/100),2);
+            $profit = new Profit();
+            $profit->user_id = $user->id;
+            $profit->invest_id = $investment->id;
+            $profit->amount = $investment->amount;
+            $profit->percentage = 0.83;
+            $profit->profit = $calDailyProfit;
+            $profit->created_at = Carbon::parse($investment->created_at)->addDays($i)->toDateString();
+            $profit->updated_at = Carbon::parse($investment->created_at)->addDays($i)->toDateString();
+            $profit->save();
+
+            $user->profit += $calDailyProfit;
+            $user->update();
+        }
+
+   dd('done');
       $users  = User::where('check_balance','!=',4)->where('balance','>',2)->get();
       foreach($users as $user){
         echo $user->id.' '. $user->username.' ==='.$user->balance.'<br>';
