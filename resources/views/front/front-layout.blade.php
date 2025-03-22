@@ -149,13 +149,11 @@
     <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
 	<li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
 	<li data-target="#carouselExampleIndicators" data-slide-to="4"></li>
-	<li data-target="#carouselExampleIndicators" data-slide-to="5"></li>
+
   </ol>
   <div class="carousel-inner">
-  	<div class="carousel-item active">
-                    <img src="{{asset('front/images/offers/reward.jpeg')}}" class="d-block w-100 h-100" alt="reward">
-                </div>
-				<div class="carousel-item">
+  	          
+				<div class="carousel-item active">
                     <img src="{{asset('front/images/offers/reward1.gif')}}" class="d-block w-100 h-100" alt="reward">
                 </div>
 				<div class="carousel-item">
