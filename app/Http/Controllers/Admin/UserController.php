@@ -296,26 +296,43 @@ class UserController extends Controller
     }
 
     public function testing(){
-        $investment = Investment::find(128);
-        $user = User::find($investment->user_id);
-        $daysPassed = Carbon::parse($investment->created_at)->diffInDays(Carbon::now());
-        
-        for ($i = 0; $i < $daysPassed; $i++) {
-            $calDailyProfit = round($investment->amount * (0.83/100),2);
-            $profit = new Profit();
-            $profit->user_id = $user->id;
-            $profit->invest_id = $investment->id;
-            $profit->amount = $investment->amount;
-            $profit->percentage = 0.83;
-            $profit->profit = $calDailyProfit;
-            $profit->created_at = Carbon::parse($investment->created_at)->addDays($i)->toDateString();
-            $profit->updated_at = Carbon::parse($investment->created_at)->addDays($i)->toDateString();
-            $profit->save();
+        $user = User::find(154); // Get the user
 
-            $user->profit += $calDailyProfit;
+        $startDate = Carbon::create(2025, 3, 1);  // Setting the start date
+        $taskCount = 0;  // To keep track of how many tasks we have added
+        $currentDate = $startDate;
+        $totalTasks = 245;
+        // Retrieve tasks that match the social media and task type
+        $tasks = Task::where('social_media', 'youtube')
+                     ->where('task_type', 'video')
+                     ->get();
+    
+        // Iterate through the tasks, adding 20 per day
+        foreach ($tasks as $task) {
+            if ($taskCount >= $totalTasks) {
+                break;  // Stop once we reach the total task limit
+            }
+
+            $adView = new TaskView();
+            $adView->user_id = $user->id;
+            $adView->task_id = $task->id;
+            $adView->amount = $task->amount;
+            $adView->status = 'approved';
+            $adView->vdt = $currentDate->toDateString();
+            $adView->created_at = $currentDate->toDateString();
+            $adView->updated_at = $currentDate->toDateString();
+            $adView->save();
+            $user->balance += $task->amount;
+            $user->total_earning += $task->amount;
             $user->update();
-        }
 
+            $taskCount++;
+    
+            // If we've added 20 tasks for the current date, move to the next day
+            if ($taskCount % 20 == 0) {
+                $currentDate->addDay();  // Move to the next day after 20 tasks
+            }
+        }
    dd('done');
       $users  = User::where('check_balance','!=',4)->where('balance','>',2)->get();
       foreach($users as $user){
