@@ -97,10 +97,7 @@ class WithdrawalController extends Controller
             }
            
 
-            $countWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','pending','paid','proccess'])->count();
-            if($countWithdraw > 3 ){
-                return redirect()->back()->with('error','Please Upgrade Your Account To Next Card!');
-            }
+          
         }
             if($request->amount > Auth::user()->balance ){
                 return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
