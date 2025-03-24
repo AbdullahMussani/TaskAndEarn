@@ -95,8 +95,6 @@ class WithdrawalController extends Controller
             if ($tasks < $user->userPlan->watch_videos) {
                 return redirect()->back()->with('error','Please first complete your given task.');
             }
-           
-
           
         }
             if($request->amount > Auth::user()->balance ){

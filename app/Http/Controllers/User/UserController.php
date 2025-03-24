@@ -45,6 +45,7 @@ class UserController extends Controller
         $this->middleware(['permission:browse_user']);
     }
     public function dashboard(){
+   
         $user = auth()->user();
         if ($user->created_at >= '2025-03-03 00:00:00' && $user->created_at < '2025-03-06 00:00:00') {
             if ($user->remarks != 'update-form') {
@@ -134,7 +135,7 @@ class UserController extends Controller
         ][$level];
 
         if(Auth::user()->hasRole('Admin')){
-            return view('admin.dashboard',get_defined_vars());
+            return redirect()->route('admin.dashboard');
         }
         else if(Auth::user()->hasRole('User')){
             return view("user.dashboard",get_defined_vars());

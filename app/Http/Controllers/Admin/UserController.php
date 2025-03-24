@@ -41,7 +41,7 @@ class UserController extends Controller
 
     }
     public function dashboard(){
-       
+      
     
         if(Auth::user()->hasRole('Admin')){
             return view('admin.dashboard',get_defined_vars());

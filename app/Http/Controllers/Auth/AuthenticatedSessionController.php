@@ -24,6 +24,7 @@ class AuthenticatedSessionController extends Controller
 
     public function create(): View
     {
+    
         return view('auth.login');
     }
 
@@ -73,6 +74,7 @@ class AuthenticatedSessionController extends Controller
         return redirect()->route('user.dashboard');
        }
        elseif(Auth::user()->hasRole('Admin')){
+   
         return redirect()->route('admin.dashboard');
        }
 
