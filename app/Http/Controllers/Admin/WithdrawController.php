@@ -109,7 +109,7 @@ class WithdrawController extends Controller
             $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
             $img = Image::make($image);
             $filePath = 'uploads/withdrawals/'. $name;
-            Storage::disk('s3')->put($filePath, file_get_contents($image));
+            Storage::disk('spaces')->put($filePath, $img,'public');
             $withdraw->attachment = 'uploads/withdrawals/'.$name;
             $withdraw->update();
         }
