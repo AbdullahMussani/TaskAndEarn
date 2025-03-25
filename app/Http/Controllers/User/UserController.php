@@ -95,6 +95,7 @@ class UserController extends Controller
         $plan = Plan::find(Auth::user()->plan);
         $cardBuy = PurchaseCard::where('user_id',$user->id)->sum('amount');
         $threeX = $cardBuy * 3;
+        $threeX = $threeX + 5;
         $tasks = Task::where('status', 'active')
         ->where(function ($query) use ($checkWithdraw) {
         if (!isset($checkWithdraw)) {

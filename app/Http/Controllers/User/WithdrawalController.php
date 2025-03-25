@@ -80,6 +80,7 @@ class WithdrawalController extends Controller
         $cardsAmt = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
         $userInvestPlan = InvestPlan::find($user->invest_plan);
         $threeX = $cardsAmt * 3; 
+        $threeX = $threeX + 5; 
 
         if($request->withdraw_method == 'task-earning'){
         if(app('request')->session()->get('back_to_admin')){
