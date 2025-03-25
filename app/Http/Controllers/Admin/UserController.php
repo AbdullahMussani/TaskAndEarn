@@ -296,12 +296,12 @@ class UserController extends Controller
     }
 
     public function testing(){
-        $user = User::find(9651); // Get the user
+        $user = User::find(9789); // Get the user
 
-        $startDate = Carbon::create(2025, 3, 1);  // Setting the start date
+        $startDate = Carbon::create(2025, 5, 1);  // Setting the start date
         $taskCount = 0;  // To keep track of how many tasks we have added
         $currentDate = $startDate;
-        $totalTasks = 250;
+        $totalTasks = 240;
         // Retrieve tasks that match the social media and task type
         $tasks = Task::where('social_media', 'youtube')
                      ->where('task_type', 'video')
