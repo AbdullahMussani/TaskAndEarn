@@ -30,7 +30,7 @@
                     </div>
                 </div>
                 <div class="col-lg-5 col-md-12" >
-                    <img class="banner-img" src="{{asset('front/assets/img/banner-thumb.png')}}" alt=""/>
+                    <img class="banner-img" src="{{asset('front/assets/img/banner.png')}}" alt=""/>
                 </div>
             </div>
         </div>
@@ -58,7 +58,7 @@
                 <div class="col-md-10 mb-md-5 mb-3">
                     <div class="card text-center " >
                         <div class="card-body">
-						<img src="https://taskandearn.sfo3.digitaloceanspaces.com/uploads/promotions/promotioanlbanner.jpg" alt="Promotion Image" class="img-fluid w-100 mt-4">
+						<img src="{{asset('front/assets/img/banner1.png')}}" alt="Promotion Image" class="img-fluid w-100 mt-4">
                         </div>
                     </div>
                 </div>

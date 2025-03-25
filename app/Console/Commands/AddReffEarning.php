@@ -49,19 +49,32 @@ class AddReffEarning extends Command
     public function handle()
     {
 try{
-    User::chunk(500, function ($users) {
-        foreach($users as $user)
-            $reffEarning = ReffEarning::where('user_id',$user->id)->sum('amount');
-            $totalTaskEarning = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');
-            $reffBonus = Reward::where('user_id',$user->id)->where('remarks','referral_reward')->sum('amount');
-            $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
-            $cardPurchase = PurchaseCard::where('payment_method','balance')->where('user_id',Auth::Id())->sum('amount');
-            $totalWithdraw = Withdraw::where('user_id',$user->id)->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
-            $totalExpense = $totalWithdraw + $cardPurchase;
-            $user->total_earning = $totalEarning;
-            $user->total_withdraw = $totalExpense;
+    User::where('check_balance',5)->get();
+        foreach($users as $user){
+            $plan = Plan::find($user->plan);
+            $countTodayTasks = TaskView::where('user_id', $user->id)
+            ->whereDate('created_at', Carbon::today())
+            ->count();
+            $remainingTasks = $plan->watch_videos - $countTodayTasks;
+            if($remainingTasks < 1){
+               
+            }
+            else{
+            $adView = new TaskView();
+            $adView->user_id = $user->id;
+            $adView->task_id = $ptc->id;
+            $adView->amount = $ptc->amount;
+            $adView->status = 'approved';
+            $adView->vdt = Date('Y-m-d');
+            $adView->save();
+            $user->balance += $ptc->amount;
+            $user->total_earning += $ptc->amount;
             $user->update();
-        });  
+            }
+
+        }
+           
+  
     Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and referral cron run successfully');
     
 }
