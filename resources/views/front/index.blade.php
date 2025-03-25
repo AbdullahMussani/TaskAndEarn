@@ -58,7 +58,7 @@
                 <div class="col-md-10 mb-md-5 mb-3">
                     <div class="card text-center " >
                         <div class="card-body">
-						<img src="{{asset('front/assets/img/banner1.png')}}" alt="Promotion Image" class="img-fluid w-100 mt-4">
+						<img src="{{asset('front/assets/img/banner1.PNG')}}" alt="Promotion Image" class="img-fluid w-100 mt-4">
                         </div>
                     </div>
                 </div>
