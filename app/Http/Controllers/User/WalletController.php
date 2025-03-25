@@ -56,7 +56,8 @@ class WalletController extends Controller
             if($request->amount > Auth::user()->balance ){
                 return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
             }
-            $threeX = $userPlan->amount * 3; 
+            $cardsAmt = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
+            $threeX = $cardsAmt * 3; 
             if($totalAmt > $threeX ){
                 return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
             }
