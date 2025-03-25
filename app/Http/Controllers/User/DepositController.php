@@ -32,8 +32,9 @@ class DepositController extends Controller
     public function addDeposit(Request $request){
     
         $request->validate([
-            'amount' => 'required|numeric|min:1|max:10000',
+            'amount' => 'required|numeric|min:1|max:100000',
             'payment_method' => ['required', 'string', 'max:255'],
+            'deposit_type' => ['required', 'string', 'max:255'],
             'trans_id' => ['required', 'string', 'max:255'],
             'attachment' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
@@ -49,9 +50,18 @@ class DepositController extends Controller
             $amount = round($request->amount,2); 
         }
 
-        if($amount < 5){
-            return redirect()->back()->with('error','Mini Deposit Limit is 5$');
+        if($request->deposit_type == 'eid_reward'){
+            if($amount < 55){
+                return redirect()->back()->with('error','Mini eid reward deposit limit is $55');
+            }
         }
+        else{
+            if($amount < 5){
+                return redirect()->back()->with('error','Mini Deposit Limit is 5$');
+            }
+        }
+
+       
 
         if(Deposit::where('user_id', Auth::Id())->where('created_at', '>', \Carbon\Carbon::now()->subMinutes(5))->count()) {
             return redirect()->back()->with('error', 'You can make only 1 deposit every 5 mints. please wait 5 mints to make new deposit');
@@ -67,6 +77,7 @@ class DepositController extends Controller
         $deposit->user_id = Auth::Id();
         $deposit->payment_method = $request->payment_method;
         $deposit->trx = getTrx();
+        $deposit->detail = $request->deposit_type;
         $deposit->currency = $request->currency;
         if($request->currency == "PKR"){
            $deposit->rate = 270;

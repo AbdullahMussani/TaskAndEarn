@@ -29,6 +29,7 @@
                <th>#</th>
                 <th>trx</th>
                 <th>Username</th>
+                <th>Type</th>
                 <th>Currency</th>
                 <th>Rate</th>
                 <th>Amount</th>
@@ -47,6 +48,7 @@
                 <td>{{$data->id}}</td>
                 <td>{{$data->trx}}</td>
                 <td>{{$data->user->username ?? ''}}</td>
+                <td>{{$data->detail ?? 'n/a'}}</td>
                 <td>{{$data->currency ?? ''}}</td>
                 <td>{{$data->rate ?? ''}}</td>
                 <td>${{number_format($data->amount,3)}}</td>

@@ -51,6 +51,7 @@
         <thead>
             <tr>
                 <th>#</th>
+                <th>Type</th>
                 <th>Amount</th>
                 <th>Currency</th>
                 <th>Payment Method</th>
@@ -66,6 +67,7 @@
             @foreach($deposits as $data)
             <tr>
                 <td>{{$data->trx}}</td>
+                <td>{{$data->detail ?? 'n/a'}}</td>
                 <td>${{number_format($data->amount,2)}}</td>
                 <td>USD</td>
                 <td>{{$data->payment_method ?? ''}}</td>
@@ -118,6 +120,13 @@
           <div class="modal-body">
           <form action="{{route('user.add.deposit')}}" method="post" enctype="multipart/form-data">
             @csrf
+            <fieldset class="mt-20 input-icon">
+            <label class="" for="">Deposit Type <span class="text-danger">*</span></label>
+            <select name="deposit_type"  class="form-select " id="" required>
+                <option value="card">Card Deposit</option>
+                <option value="eid_reward">Eid Reward Deposit</option>
+            </select>
+             </fieldset>
 
             <fieldset class="mt-20 input-icon">
             <label class="" for="">Currency <span class="text-danger">*</span></label>

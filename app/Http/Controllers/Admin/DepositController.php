@@ -12,6 +12,8 @@ use App\Models\Deposit;
 use App\Models\TaskView;
 use App\Models\Plan;
 use App\Models\Account;
+use App\Models\CreditWallet;
+
 use Image;
 use Illuminate\Support\Facades\Storage;
 class DepositController extends Controller
@@ -43,9 +45,22 @@ class DepositController extends Controller
         $user = User::find($deposit->user_id);
         $deposit->status = 'approved';
         $deposit->update();
-
+        if($deposit->detail == 'eid_reward'){
+            $creditWallet = new CreditWallet();
+            $creditWallet->user_id = $user->id;
+            $creditWallet->amount = 5;
+            $creditWallet->fee = 0;
+            $creditWallet->source = 'eid_reward';
+            $creditWallet->status = 'approved';
+            $creditWallet->save();
+    
+            $user->wallet_balance += 5;
+            $user->update();
+        }
+        else{
         $user->total_deposits += $deposit->amount;
         $user->update();
+        }
         return redirect()->back()->with('message','This Deposit Approved Successfully!');
     }
 
