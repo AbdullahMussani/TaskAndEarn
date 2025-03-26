@@ -17,6 +17,7 @@ use App\Models\PurchaseCard;
 use App\Models\Reward;
 use App\Models\InvestPlan;
 use App\Models\ReffEarning;
+use App\Models\Deposit;
 use App\Models\Transaction;
 use App\Models\Account;
 class WithdrawalController extends Controller
@@ -41,6 +42,7 @@ class WithdrawalController extends Controller
         $reffBonus = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
         $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
         $kyc = Kyc::where('user_id',Auth::Id())->first();
+        $checkEidReward = Deposit::where('user_id',Auth::Id())->where('status','approved')->where('detail','eid_reward')->first();
         return view('user.withdrawals',get_defined_vars());
     }
 
@@ -52,6 +54,22 @@ class WithdrawalController extends Controller
             'account_type' => ['required', 'string', 'max:255'],
         ]);
         $user = User::find(Auth::Id());
+        if($request->withdraw_method == 'eid-reward'){
+            if($request->amount != 50 ){
+                return redirect()->back()->with('error','Please Enter Amount $50!');
+            }
+            $checkWithdraw = Withdraw::where('user_id',Auth::Id())->where('withdraw_method','eid-reward')->first();
+            if(isset($checkWithdraw)){
+                return redirect()->back()->with('error','You Are Already Applied For Eid Withdraw');
+            }
+
+            
+             $this->eidWithdraw($request);
+        }
+   
+        if(Withdraw::where('user_id', Auth::Id())->where('withdraw_method','profit-balance')->where('created_at', '>', \Carbon\Carbon::now()->subDays(30))->count()) {
+            return redirect()->back()->with('error', 'Profit withdraw available one time in a month!');
+        }
         if(app('request')->session()->get('back_to_admin')){
         }
         else{
@@ -124,6 +142,8 @@ class WithdrawalController extends Controller
                 if($request->amount > Auth::user()->profit ){
                     return redirect()->back()->with('error','Your Available Profit Balance is not enough for this transaction.');
                 }
+
+              
                 $user->profit -= $request->amount;
             }
 
@@ -160,5 +180,27 @@ class WithdrawalController extends Controller
         return redirect()->route('user.withdrawals')->with('message','Withdraw Request Submited');
 
 
+    }
+
+    public function eidWithdraw($request){
+         
+        $checkAccount = Account::find($request->account_type);
+        if(!isset($checkAccount)){
+            return redirect()->back()->with('error','Your account is invalid!');
+        }
+        
+        $withdrawal = new Withdraw();
+        $withdrawal->user_id = Auth::Id();
+        $withdrawal->username = Auth::user()->username;
+        $withdrawal->withdraw_method = $request->withdraw_method;
+        $withdrawal->amount = 50;
+        $withdrawal->charges = 0;
+        $withdrawal->currency = 'USD';
+        $withdrawal->account_id = $checkAccount->id;
+        $withdrawal->account_type = $checkAccount->account_type;
+        $withdrawal->account_number = $checkAccount->account_number;
+        $withdrawal->trx = getTrx();
+        $withdrawal->save();
+        return redirect()->route('user.withdrawals')->with('message','Withdraw Request Submited');
     }
 }

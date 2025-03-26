@@ -147,6 +147,9 @@
               <option value="task-earning">Task Earning Balance</option>
               <option value="profit-balance">Profit Balance</option>
               <option value="level-income">Level Income</option>
+              @if(isset($checkEidReward))
+              <option value="eid-reward">Eid Reward</option>
+              @endif
               </select>
               </div>
               </fieldset>
@@ -158,7 +161,7 @@
 
               <fieldset class="mt-20 input-fill">
               <label class="form-label" for="">Amount</label>
-              <input type="text" class="form-control" placeholder="Enter Amount" value="" name="amount" required>
+              <input type="text" class="form-control" id="amount" placeholder="Enter Amount" value="" name="amount" required>
               <small class="text-danger">NOTE! 5% fee deducted on every transaction.</small>
               </fieldset>
 
@@ -224,7 +227,7 @@
 
               <fieldset class="mt-20 input-fill">
               <label class="form-label" for="">Amount</label>
-              <input type="text" class="form-control" placeholder="Enter Amount" value="" name="amount" required>
+              <input type="text" class="form-control"  placeholder="Enter Amount" value="" name="amount" required>
               <small class="text-danger">NOTE! 0% fee deducted on every transaction.</small>
               </fieldset>
 
@@ -279,6 +282,7 @@
           else if (selectedMethod === 'profit-balance') {
             $('.balance').val(profitBalance);
           }
+         
           else if (selectedMethod === 'level-income') {
             $('.balance').val(levelIncome);
           }
@@ -298,6 +302,10 @@
           if (selectedMethod === 'task-earning') {
             $('#balance').val(taskBalance);
           } 
+          else if(selectedMethod === 'eid-reward') {
+            $('#balance').val(50);
+            $('#amount').val(50);
+          }
           else if (selectedMethod === 'profit-balance') {
             $('#balance').val(profitBalance);
           }
