@@ -159,7 +159,7 @@
                     <img src="{{asset('front/images/offers/reward22.jpeg')}}" class="d-block w-100 h-100" alt="reward">
                 </div>
 				<div class="carousel-item">
-                    <img src="{{asset('front/images/offers/reward33.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                    <img src="{{asset('front/images/offers/reward44.jpeg')}}" class="d-block w-100 h-100" alt="reward">
                 </div>
 				</div>
 				
