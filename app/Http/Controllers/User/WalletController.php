@@ -61,6 +61,11 @@ class WalletController extends Controller
             if($totalAmt > $threeX ){
                 return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
             }
+            $countReferrals = User::where('referral_id',Auth::Id())->where('status','active')->count();
+            if($countReferrals < 5){
+               return redirect()->back()->with('error','Please first register 5 referrals in your first downline!');
+   
+            }
             $user->balance -= $request->amount;
         }
         // For Investment Transfer
