@@ -92,7 +92,7 @@ class WithdrawalController extends Controller
             return redirect()->back()->with('error','Your Email Address is unverified. Please first Verify Your email address!');
         }
     }
-        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
+        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->where('withdraw_method','!=','eid-reward')->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
         $totalAmt = $totalWithdraw + $request->amount;
         $userPlan = Plan::find($user->plan);
         $cardsAmt = PurchaseCard::where('user_id',Auth::Id())->sum('amount');

@@ -43,7 +43,7 @@ class WalletController extends Controller
             'withdraw_method' => ['required', 'string', 'max:255'],
         ]);
         $user = User::find(Auth::Id());
-        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
+        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->where('withdraw_method','!=','eid-reward')->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
         $totalAmt = $totalWithdraw + $request->amount;
         $userPlan = Plan::find($user->plan);
         $userInvestPlan = InvestPlan::find($user->invest_plan);
