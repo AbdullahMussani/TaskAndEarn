@@ -45,6 +45,7 @@ class RegisteredUserController extends Controller
         if($request->submit_button == 'google')
         {
             $request->validate([
+                'referral_id' => ['required', 'string', 'max:255'],
                 'g-recaptcha-response' => 'required',
             ]);
             if(isset($parentID))

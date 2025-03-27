@@ -29,7 +29,13 @@ public function googleRedirect(Request $request)
     try{
 
     $get_user = Socialite::driver('google')->stateLess()->user();
+    $email = $get_user->getEmail();
+    $allowedDomains = ['gmail.com', 'yahoo.com'];
+    $domain = substr(strrchr($email, "@"), 1);  // Get the domain part of the email
 
+    if (!in_array($domain, $allowedDomains)) {
+        return redirect()->route('login')->with('error', 'Only emails from gmail.com and yahoo.com are allowed.');
+    }
     $user  =  User::where(['email' => $get_user->getEmail()])->first();
     if(Session::has('type')){
         $userVerify = User::find(Auth::Id());
@@ -45,6 +51,10 @@ public function googleRedirect(Request $request)
     {
 
         $ref_id = Session::has('referral_id')? Session::get('referral_id'): 0;
+        if(!isset($ref_id)){
+            return redirect()->route('login')->with('error', 'Please Enter Referral ID.');
+
+        }
         $password = Str::random(12);
       
         $user = User::create([
