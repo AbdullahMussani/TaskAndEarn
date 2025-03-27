@@ -8,7 +8,10 @@ use Session;
 use App\Models\User;
 use App\Models\Withdraw;
 use Carbon\Carbon;
+use Illuminate\Auth\Events\Registered;
 use App\Models\Plan;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules;
 class FrontController extends Controller
 {
     public function index(){
@@ -69,5 +72,61 @@ class FrontController extends Controller
         return response()->json($topWithdrawals);
     }
 
+    public function register(){
+        return view('register');
+    }
+
+
+    public function userStore(Request $request){
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        ]);
+        if(isset($request->referral_id)) {
+            $chckReferral = User::where('username',$request->referral_id)->first();
+            if(!isset($chckReferral)){
+                return redirect()->back()->with('error','Referral Id is Invalid!');
+            }
+
+            $parentID = $chckReferral->id;  
+        }
+
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'referral_id' => $parentID ?? '0',
+            'username' => getUserName($request->name),
+            'password' => Hash::make($request->password),
+            'auth_provider' => 'google',
+            'email_verified' => 'verified',
+            'role' => 'user',
+        ]);
+
+        event(new Registered($user));
+        referrals($user->referral_id, $user->id);
+        $user->assignRole('User');
+        $user->check_balance = 4;
+        $user->update();
+        if ($user->referral_id != 0) {
+            $referrer = User::find($user->referral_id);
+            $referralCount = User::where('referral_id',$referrer->id)->where('status','active')->whereDate('created_at', '>=', '2025-02-15')->count();
+            if ($referralCount % 10 == 0) {
+                $rewards = new Reward();
+                $rewards->user_id = $referrer->id;
+                $rewards->trx = getTrx();
+                $rewards->amount = 1;
+                $rewards->detail = '1$ reward on 10 referrals';
+                $rewards->remarks = 'referral_reward';
+                $rewards->save();
+                
+                $referrer->total_earning += 1;
+                $referrer->referral_income += 1;
+                $referrer->balance += 1;
+                $referrer->update();
+            }
+        }
+        return redirect()->back();
+    }
    
 }
