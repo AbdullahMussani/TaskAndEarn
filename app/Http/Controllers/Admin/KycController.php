@@ -53,4 +53,20 @@ class KycController extends Controller
         return redirect()->route('admin.kyc')->with('message','Kyc Cancel Successfully!');
 
     }
+
+    public function editKyc(Request $request){
+        $request->validate([
+            'full_name' => ['required', 'string', 'max:255'],
+            'identity_number' => ['required', 'string', 'max:255'],
+        ]);
+        $usersKyc = Kyc::find($request->id);
+        $checkIdentity = Kyc::where('identity_number',$request->identity_number)->where('status','approved')->first();
+        if(isset($checkIdentity)){
+            return redirect()->back()->with('error','This Identity Number Already Exist!');
+        }
+        $usersKyc->full_name = $request->full_name;
+        $usersKyc->identity_number = $request->identity_number;
+        $usersKyc->update();
+        return redirect()->route('admin.kyc')->with('message','Kyc Update Successfully!');
+    }
 }

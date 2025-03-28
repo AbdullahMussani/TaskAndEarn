@@ -201,6 +201,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
 
     Route::get('/kyc/approve/{id}','KycController@approveKyc')->name('approve.kyc');
     Route::post('/kyc/cancel','KycController@cancelKyc')->name('cancel.kyc');
+    Route::post('/kyc/edit/{id}','KycController@editKyc')->name('edit.kyc');
 
     Route::get('/pioneer-achievers','UserController@pioneerAchievers')->name('pioneer.achiever');
 
