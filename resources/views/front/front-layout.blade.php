@@ -162,8 +162,6 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
     <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
     <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
     <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
-
-
   </ol>
   <div class="carousel-inner">
   	          
