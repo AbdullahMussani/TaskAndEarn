@@ -20,6 +20,21 @@
     <link href="{{asset('front/assets/css/main.css')}}" rel="stylesheet">
 	<title>@yield('title') - {{ setting()['title_name'] ?? ''  }}</title>
     @yield("css")
+    <script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1007464864781903');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
+/></noscript>
 </head>
 <body class="">
 
@@ -183,51 +198,6 @@
 <script src="{{asset('front/assets/js/scripts.js')}}"></script>
 @yield("js")
 <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="2d2c2209-5d57-4994-920e-c4fe25a7dcdd";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
-<script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Event data (provided JSON)
-            const eventData = {
-                "data": [
-                    {
-                        "event_name": "Purchase",
-                        "event_time": 1743152544,
-                        "action_source": "website",
-                        "user_data": {
-                            "em": [
-                                "7b17fb0bd173f625b58636fb796407c22b3d16fc78302d79f0fd30c2fc2fc068" // example hashed email
-                            ],
-                            "ph": [
-                                null // example phone (null if not provided)
-                            ]
-                        },
-                        "attribution_data": {
-                            "attribution_share": "0.3"
-                        },
-                        "custom_data": {
-                            "currency": "USD",
-                            "value": "142.52" // Purchase amount
-                        },
-                        "original_event_data": {
-                            "event_name": "Purchase",
-                            "event_time": 1743152544
-                        }
-                    }
-                ]
-            };
 
-            // Send the event data to the Laravel backend using the Fetch API
-            fetch('/track-event', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content') // CSRF protection
-                },
-                body: JSON.stringify(eventData)
-            })
-            .then(response => response.json())
-            .then(data => console.log('Event tracked successfully:', data))
-            .catch((error) => console.error('Error tracking event:', error));
-        });
-    </script>
 </body>
 </html>
