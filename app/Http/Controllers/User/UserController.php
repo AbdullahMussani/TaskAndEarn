@@ -135,6 +135,30 @@ class UserController extends Controller
             5 => 100,
         ][$level];
 
+
+    $twoHoursAgo = now()->subHours(2);
+    $recentWatch = TaskView::where('user_id', Auth::id())
+    ->where('created_at', '>=', $twoHoursAgo)
+    ->orderBy('created_at', 'desc')
+    ->first();
+    $recentWatches = TaskView::where('user_id', Auth::Id())
+    ->where('created_at', '>=', $twoHoursAgo)
+    ->count();
+
+    if ($recentWatch) {
+    $timePassed = now()->diffInSeconds($recentWatch->created_at);  // Time passed in seconds
+    $remainingTime = 7200 - $timePassed; // 7200 seconds = 2 hours
+
+    if ($remainingTime <= 0) {
+      
+    } else {
+        $hours = floor($remainingTime / 3600);
+        $minutes = floor(($remainingTime % 3600) / 60);
+        $seconds = $remainingTime % 60;
+    }
+}
+
+
         if(Auth::user()->hasRole('Admin')){
             return redirect()->route('admin.dashboard');
         }

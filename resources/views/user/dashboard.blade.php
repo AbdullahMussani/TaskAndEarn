@@ -284,7 +284,11 @@
                     @if($countTodayTasks >= $plan->watch_videos)
 					<p class="text-danger fw-bold">Your task limit is completed. To Earn more upgrade your plan and watch more ads.</p>
 					@else
+                   
 					@if ($nextTask)
+                    @if($recentWatches >=8)
+                    <p class="text-success">Remainig Time: <span class="text-danger">{{$hours}}:{{$minutes}}</span></p>
+                    @else
                     <a href="{{route('user.task.watch',Crypt::encryptString($nextTask->id.'|'.auth()->user()->id)) }}" class="mt-20 box-task style-2">
                         <div class="box-icon w-52 radius-8">
                         @if($nextTask->task_type == 'review') 
@@ -311,9 +315,11 @@
                         @endif
                         </div>
                         </a>
+                        @endif
                         @else
                             <p class="text-danger fw-bold">No more tasks available.</p>
                             
+                  
                     @endif
                     @endif
                 </div>
