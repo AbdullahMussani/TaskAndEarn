@@ -149,10 +149,11 @@ class UserController extends Controller
 }
     $firstDayOfLastMonth = Carbon::now()->subMonth()->startOfMonth();
     $lastDayOfLastMonth = Carbon::now()->subMonth()->endOfMonth();
+
     $totalProfitLastMonth = Profit::where('user_id', Auth::Id())
         ->whereBetween('created_at', [$firstDayOfLastMonth, $lastDayOfLastMonth])
-        ->sum('profit');
-
+      ->sum('percentage');
+   
         if(Auth::user()->hasRole('Admin')){
             return redirect()->route('admin.dashboard');
         }
