@@ -36,10 +36,12 @@
             </div>
             <div class="col-md-4 mt-3">
                 <div class="card bg-dark">
+                <a href="{{route('user.daily.profit')}}">
                     <div class="card-body">
-                        <h6 class="card-title text-white">Eid Reward</h6>
-                        <h6 class="card-subtitle mb-2 text-muted" id="">$<span id="">{{$eidiReward->amount ?? '0'}}</span></h6>
+                        <h6 class="card-title text-white">Last Month  Profit</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id=""><span id="">{{$totalProfitLastMonth ?? ""}}%</span></h6>
                     </div>
+                </a>
                 </div>
             </div>
                 <div class="col-md-4 mt-3">
