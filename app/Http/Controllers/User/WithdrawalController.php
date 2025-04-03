@@ -54,18 +54,7 @@ class WithdrawalController extends Controller
             'account_type' => ['required', 'string', 'max:255'],
         ]);
         $user = User::find(Auth::Id());
-        if($request->withdraw_method == 'eid-reward'){
-            if($request->amount != 50 ){
-                return redirect()->back()->with('error','Please Enter Amount $50!');
-            }
-            $checkWithdraw = Withdraw::where('user_id',Auth::Id())->where('withdraw_method','eid-reward')->first();
-            if(isset($checkWithdraw)){
-                return redirect()->back()->with('error','You Are Already Applied For Eid Withdraw');
-            }
-
-            
-             $this->eidWithdraw($request);
-        }
+  
    
         if(Withdraw::where('user_id', Auth::Id())->where('withdraw_method','profit-balance')->where('created_at', '>', \Carbon\Carbon::now()->subDays(30))->count()) {
             return redirect()->back()->with('error', 'Profit withdraw available one time in a month!');
