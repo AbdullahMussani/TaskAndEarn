@@ -74,7 +74,7 @@ class WithdrawalController extends Controller
         }
         else{
         $today = Carbon::now()->dayOfWeek;
-        if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY || $today == Carbon::MONDAY || $today == Carbon::TUESDAY || WEDNESDAY) {
+        if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY) {
             return redirect()->back()->with('error','Withdrawals are not allowed on weekends.');
         } 
 
