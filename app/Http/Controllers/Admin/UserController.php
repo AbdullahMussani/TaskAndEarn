@@ -296,6 +296,14 @@ class UserController extends Controller
     }
 
     public function testing(){
+        $user = User::find(2801);
+        $referrals = $user->referrals()
+        ->whereBetween('created_at', ['2025-03-01', '2025-03-31'])
+        ->with(['kyc' => function ($query) {
+            $query->where('status', 'approved'); // Only approved KYC status
+        }])
+        ->get();
+        dd($referrals);
         $user = User::find(9789); // Get the user
 
         $startDate = Carbon::create(2025, 5, 1);  // Setting the start date
