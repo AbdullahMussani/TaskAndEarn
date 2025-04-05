@@ -296,36 +296,39 @@ class UserController extends Controller
     }
 
     public function testing(){
-        $user = User::find(2801);
-       // Get referrals of the referrer (users referred by referrerId)
-    $referrals = User::where('referral_id', 2801)
-    ->whereBetween('created_at', ['2025-03-01', '2025-03-31'])
-    ->get();
+        $referrals = User::with(['purchases' => function ($query) {
+            $query->where('payment_method', 'deposit'); // Filter purchases by 'deposit' payment method
+        }, 'kyc'])
+        ->where('referral_id', 2801)
+        ->whereBetween('created_at', ['2025-03-01', '2025-03-31'])
+        ->get();
 
-// Count of referrals registered in March 2025
-$referralCount = $referrals->count();
+    // Count of referrals registered in March 2025
+    $referralCount = $referrals->count();
 
-// Count of referrals who purchased cards
-$purchasedCardCount = $referrals->filter(function($referral) {
-    return $referral->purchases()->exists(); // Check if the user has any purchases (cards)
-})->count();
+    // Count of referrals who purchased cards using 'deposit' payment method
+    $purchasedWithDepositCount = $referrals->filter(function($referral) {
+        // Check if the referral has any purchases with 'deposit' as payment method
+        return $referral->purchases->isNotEmpty(); 
+    })->count();
 
-// Count of referrals who submitted KYC
-$submittedKycCount = $referrals->filter(function($referral) {
-    return $referral->kyc()->exists(); // Check if the user has submitted KYC
-})->count();
+    // Count of referrals who submitted KYC
+    $submittedKycCount = $referrals->filter(function($referral) {
+        return $referral->kyc != null; // Check if the user has submitted KYC
+    })->count();
 
-// Count of referrals with KYC approved
-$approvedKycCount = $referrals->filter(function($referral) {
-    return $referral->kyc && $referral->kyc->status == 'approved'; // Check if KYC status is approved
-})->count();
+    // Count of referrals with KYC approved
+    $approvedKycCount = $referrals->filter(function($referral) {
+        return $referral->kyc && $referral->kyc->status == 'approved'; // Check if KYC status is approved
+    })->count();
 
-return response()->json([
-    'referral_count' => $referralCount,
-    'purchased_card_count' => $purchasedCardCount,
-    'submitted_kyc_count' => $submittedKycCount,
-    'approved_kyc_count' => $approvedKycCount
-]);
+    return response()->json([
+        'referral_count' => $referralCount,
+        'purchased_with_deposit_count' => $purchasedWithDepositCount,
+        'submitted_kyc_count' => $submittedKycCount,
+        'approved_kyc_count' => $approvedKycCount
+    ]);
+
 dd('dd');
 
         $user = User::find(9789); // Get the user
