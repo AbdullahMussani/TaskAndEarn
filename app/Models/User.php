@@ -115,6 +115,11 @@ class User extends Authenticatable
         return $this->belongsTo('App\Models\InvestPlan', 'invest_plan');
     }
 
+    public function purchases()
+    {
+        return $this->hasMany(PurchaseCard::class);
+    }
+
    
 
 
