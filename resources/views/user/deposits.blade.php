@@ -124,7 +124,7 @@
             <label class="" for="">Deposit Type <span class="text-danger">*</span></label>
             <select name="deposit_type"  class="form-select " id="" required>
                 <option value="card">Card Deposit</option>
-                <option value="eid_reward">Eid Reward Deposit</option>
+              
             </select>
              </fieldset>
 
