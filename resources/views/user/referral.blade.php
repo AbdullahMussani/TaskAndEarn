@@ -129,6 +129,7 @@ function getAjaxDataTable() {
             {data: "level", name: 'level', defaultContent: 'n/a',  "searchable": true,},
             {data: "todayEarning", name: 'todayEarning',  "searchable": true,},
             {data: "totalEarning", name: 'totalEarning'},
+            {data: "kyc", name: 'kyc'},
             {data: "created_at", "title": "Created At", "orderable": true, "searchable": true,
             'render': function (data, type, row) {
                 var created_date = new Date(row.created_at);
