@@ -51,11 +51,23 @@ class WalletController extends Controller
         if($request->amount < 5 ){
             return redirect()->back()->with('error','Minimum Transfer Limit is $5!');
         }
+
+        if($user->plan == 0){
+            return redirect()->back()->with('error','Please First Upgrade Your Plan. Thanks!');
+        }
         // For Task Balance
         if($request->withdraw_method == 'task-earning'){
+
             if($request->amount > Auth::user()->balance ){
                 return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
             }
+
+            $tasks = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->count();
+             
+            if ($tasks < $user->userPlan->watch_videos) {
+                return redirect()->back()->with('error','Please first complete your given task.');
+            }
+            
             $cardsAmt = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
             $threeX = $cardsAmt * 3; 
             if($totalAmt > $threeX ){
