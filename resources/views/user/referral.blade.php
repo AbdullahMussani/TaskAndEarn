@@ -90,6 +90,7 @@
                             <th>Level</th>
                             <th>Today task Earning</th>
                             <th>Total Task Earning</th>
+                            <th>KYC Status</th>
                             <th>Date</th> 
                         </thead>
                     </table>   

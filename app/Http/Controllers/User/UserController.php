@@ -719,9 +719,20 @@ class UserController extends Controller
             $totalEarning = '';
             return number_format($row->child->clicks->sum('amount') ?? '0.00',4);
         })
+
+        ->addColumn('kyc', function($row) {
+            $kyc = '';
+            if($row->child->kyc->status == 'approved'){
+              return 'Approved';
+            }
+            else{
+                return  'N/A';
+            }
+           
+        })
        
        
-        ->rawColumns(['username','email','phone','todayEarning','totalEarning',])
+        ->rawColumns(['username','email','phone','todayEarning','totalEarning','kyc'])
         ->toArray();
     }
 
