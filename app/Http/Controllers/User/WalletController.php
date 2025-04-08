@@ -130,9 +130,9 @@ class WalletController extends Controller
             'debit_type' => ['required', 'string', 'max:255'],
         ]);
 
-        // if(DebitWallet::where('user_id', Auth::Id())->where('created_at', '>', \Carbon\Carbon::now()->subMinutes(5))->count()) {
-        //     return redirect()->back()->with('error', 'You can make only 1 debit every 5 mints. please wait 5 mints to make new debit');
-        // }
+        if(DebitWallet::where('user_id', Auth::Id())->where('created_at', '>', \Carbon\Carbon::now()->subMinutes(5))->count()) {
+            return redirect()->back()->with('error', 'You can make only 1 debit every 5 mints. please wait 5 mints to make new debit');
+        }
 
        
         $fromUser = User::find(Auth::Id());
@@ -141,7 +141,7 @@ class WalletController extends Controller
             if(!isset($plan)){
                 return redirect()->back()->with('error','Card Plan Not Found!');
             }
-            if($fromUser->wallet_balance < $plan->amount ){
+            if($fromUser->wallet_balance < $request->amount ){
                 return redirect()->back()->with('error','Wallet Balance is not enough!');
             }
             if($fromUser->plan == $plan->id){
