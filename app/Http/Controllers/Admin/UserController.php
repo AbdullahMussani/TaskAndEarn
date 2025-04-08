@@ -297,7 +297,8 @@ class UserController extends Controller
 
     public function testing(){
         $referral = User::where('referral_id',629)->pluck('id');
-        $investment = Investment::whereIn('user_id',$referral)->where('status','approved')->where('invest_type','real')->sum('amount');
+        $secondLine = User::whereIn('referral_id',$referral)->pluck('id');
+        $investment = Investment::whereIn('user_id',$secondLine)->where('status','approved')->where('invest_type','real')->sum('amount');
         dd($investment);
         $referrals = User::with(['purchases' => function ($query) {
             $query->where('payment_method', 'deposit'); // Filter purchases by 'deposit' payment method
