@@ -299,8 +299,8 @@ class UserController extends Controller
         $referrals = User::with(['purchases' => function ($query) {
             $query->where('payment_method', 'deposit'); // Filter purchases by 'deposit' payment method
         }, 'kyc'])
-        ->where('referral_id', 2801)
-        ->whereBetween('created_at', ['2025-03-01', '2025-03-31'])
+        ->where('referral_id',629)
+
         ->get();
 
     // Count of referrals registered in March 2025
