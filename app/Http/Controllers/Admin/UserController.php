@@ -296,7 +296,7 @@ class UserController extends Controller
     }
 
     public function testing(){
-        $referral = Referral::where('parent_id',629)->where('level','level3')->pluck('child_id');
+        $referral = Referral::where('parent_id',629)->where('level','level2')->pluck('child_id');
         $investment = Investment::whereIn('user_id',$referral)->where('status','approved')->where('invest_type','real')->sum('amount');
         dd($investment);
         $referrals = User::with(['purchases' => function ($query) {
