@@ -722,12 +722,17 @@ class UserController extends Controller
 
         ->addColumn('kyc', function($row) {
             $kyc = '';
+            if(isset($$row->child->kyc)){
             if($row->child->kyc->status == 'approved'){
               return 'Approved';
             }
             else{
                 return  'N/A';
             }
+        }
+        else{
+            return  'N/A';
+        }
            
         })
        
