@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Session;
 use App\Models\User;
+use App\Models\Account;
 use App\Models\Withdraw;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
@@ -127,6 +128,16 @@ class FrontController extends Controller
             }
         }
         return redirect()->back();
+    }
+
+    public function getUserAccount($id){
+        $paymentMethod = Account::find($id);
+        return response()->json([
+        'account_type' => $paymentMethod->account_type ?? '',
+          'bank_name' => $paymentMethod->bank_name ?? '',
+          'account_title' => $paymentMethod->account_title,
+          'account_number' => $paymentMethod->account_number,
+        ]);
     }
    
 }

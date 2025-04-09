@@ -3,8 +3,10 @@
 @section('content')
 <div class="main-section">
             <div class="tf-container">
-
-
+             @can('browse_merchant_account')   
+             <a class="btn btn-danger btn-sm" href="{{route('user.convert.merchant')}}"><i class="fa fa-exchange" aria-hidden="true"></i>
+             Convert To Merchant Account</a>
+             @endcan
             <div class="row">
             <div class="col-md-4 mt-3">
                 <div class="card bg-dark">

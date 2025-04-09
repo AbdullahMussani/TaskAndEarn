@@ -36,7 +36,7 @@ Route::get('/dashboard', function () {
     return view('user.earning');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::get('/get-payment-method-details/{id}','User\UserController@getUserAccount');
+Route::get('/get-payment-method-details/{id}','FrontController@getUserAccount');
 
 Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')->group(function() {
   
@@ -86,7 +86,7 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     // Withdraw Routes
     Route::get('/withdrawals','WithdrawalController@index')->name('withdrawals');
     Route::post('/withdraw-request','WithdrawalController@withdrawRequest')->name('withdraw.request');
-    
+
     // Wallet Routes
     Route::get('/p2p-wallet','WalletController@index')->name('wallet');
     Route::get('/p2p-wallet/revert/{id}','WalletController@creditRevert')->name('wallet.revert');
@@ -99,6 +99,10 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::post('/kyc/update/{id}','KycController@update')->name('kyc.update');
 
     Route::get('/referrals/ajax','UserController@referralsAjax')->name('referrals.ajax');
+
+
+    Route::get('/convert-to-merchant-account','MerchantController@convertToMerchant')->name('convert.merchant');
+
 
    
 
@@ -188,8 +192,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/withdraw/approve{id}','WithdrawController@approve')->name('approve.withdraw');
     Route::post('/withdraw/reject','WithdrawController@reject')->name('reject.withdraw');
     Route::post('/withdraw/paid','WithdrawController@paidWithdraw')->name('paid.withdraw');
+    Route::get('/search-account-detail','WithdrawController@searchAccountDetail')->name('withdraw.search.account');
+    Route::post('/add-withdraw/store','WithdrawController@addWithdraw')->name('add.withdraw');
 
-  
     Route::get('/tasks/verification','TaskController@taskVerfication')->name('task.verification');
     Route::get('/tasks/verification/approve/{id}','TaskController@taskVerficationApprove')->name('task.verification.approve');
     Route::get('/tasks/verification/reject/{id}','TaskController@taskVerficationReject')->name('task.verification.reject');

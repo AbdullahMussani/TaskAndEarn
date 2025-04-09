@@ -149,4 +149,83 @@ class WithdrawController extends Controller
         ]);
     }
 
+    public function searchAccountDetail(Request $request){
+        $request->validate([
+            'username' => 'required|string|min:3',
+        ]);
+        $user = User::where('username', $request->username)->first();
+        if(isset($user)){
+        $accounts = Account::where('user_id',$user->id)->get();
+        return response()->json([
+            'accounts' => $accounts,
+        ]);
+    }
+    else{
+        return response()->json([
+            'error' => '',
+        ]);
+    }
+    }
+
+    public function addWithdraw(Request $request){
+
+        $request->validate([
+            'amount' => 'required|numeric|min:1|max:10000',
+            'withdraw_method' => ['required', 'string', 'max:255'],
+            'account_type' => ['required', 'string', 'max:255'],
+        ]);
+        $user = User::where('username',$request->username)->first();
+        if(!isset($user)){
+            return redirect()->back()->with('error','Username not found!');
+        }
+
+        $totalWithdraw = Withdraw::where('user_id',$user->id)->where('withdraw_method','!=','eid-reward')->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
+        $totalAmt = $totalWithdraw + $request->amount;
+        if($request->withdraw_method == 'task-earning'){
+            if($request->amount > $user->balance ){
+                return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
+            }
+            $user->balance -= $request->amount;
+        }
+        else{
+            if($request->withdraw_method == 'profit-balance'){
+                if($request->amount > $user->profit ){
+                    return redirect()->back()->with('error','Your Available Profit Balance is not enough for this transaction.');
+                }
+
+              
+                $user->profit -= $request->amount;
+            }
+
+            if($request->withdraw_method == 'level-income'){
+                if($request->amount > $user->level_income ){
+                    return redirect()->back()->with('error','Your Available Level Income Balance is not enough for this transaction.');
+                }
+                $user->level_income -= $request->amount;
+            }
+        }
+
+        $checkAccount = Account::find($request->account_type);
+        if(!isset($checkAccount)){
+            return redirect()->back()->with('error','Your account is invalid!');
+        }
+        $charges  = $request->amount * (5/100);
+        $remaining = $request->amount - $charges;
+        $withdrawal = new Withdraw();
+        $withdrawal->user_id = $user->id;
+        $withdrawal->username = $user->username;
+        $withdrawal->withdraw_method = $request->withdraw_method;
+        $withdrawal->amount = $remaining;
+        $withdrawal->charges = $charges;
+        $withdrawal->currency = 'USD';
+        $withdrawal->account_id = $checkAccount->id;
+        $withdrawal->account_type = $checkAccount->account_type;
+        $withdrawal->account_number = $checkAccount->account_number;
+        $withdrawal->trx = getTrx();
+        $withdrawal->save();
+        $user->update();
+        return redirect()->back()->with('message','Withdraw Added Successfully!');
+
+    }
+
 }

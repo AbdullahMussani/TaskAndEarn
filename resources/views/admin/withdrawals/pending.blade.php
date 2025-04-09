@@ -22,6 +22,7 @@
     <a href="{{route('admin.withdraw.rejected')}}" class="btn btn-danger">Rejected</a> 
 </div>
 <button data-bs-toggle="modal" data-bs-target="#downloadCsv" class="btn btn-sm btn-warning"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
+<button data-bs-toggle="modal" data-bs-target="#addWithdraw" class="btn btn-sm btn-danger"><i class="fa-solid fa-dollar"></i> Add Withdraw</button>
 
 <div class="card mt-2">
     <div class="card-body">
@@ -147,6 +148,73 @@
   </div>
 </div>
 
+
+<!-- add withdraw Model -->
+<div class="modal fade" id="addWithdraw" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Add Withdraw</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <form action="{{route('admin.add.withdraw')}}" method="post" >
+              @csrf
+              <fieldset class="mt-3 input-fill">
+                <label class="form-label" for="">Username</label>
+                <input type="text" id="username" class="form-control " name="username" value="">
+                <div id="username-error" style="color: red; display: none;">
+                    <p>No user found with that username. Please try again.</p>
+                </div>
+              </fieldset>
+              <fieldset class="mt-3 input-fill">
+              <label class="form-label" for="">Balance Type</label>
+              <select name="withdraw_method"  class="form-select " id="withdraw-method" required>
+              <option selected="" disabled="" value="">Choose...</option>
+              <option value="task-earning">Task Earning Balance</option>
+              <option value="profit-balance">Profit Balance</option>
+              <option value="level-income">Level Income</option>
+              </select>
+           
+              </fieldset>
+
+            
+              <fieldset class="mt-3">
+              <label class="form-label" for="">Amount</label>
+              <input type="text" class="form-control" id="amount" placeholder="Enter Amount" value="" name="amount" required>
+              <small class="text-danger">NOTE! 5% fee deducted on every transaction.</small>
+              </fieldset>
+
+              <fieldset class="mt-3">
+              <label class="form-label " for="">Payment Method</label>
+              <select name="account_type"  class="form-select text-danger" id="payment-method"  required>
+             
+            
+              </select>
+              </fieldset>
+              <div class="table-responsive">
+                <table class="table table-dark mt-3" id="payment-method-details">
+                  <thead class="thead-dark">
+                    <tr>
+                      <th>Type</th>
+                      <th>Account Title</th>
+                      <th>Account Number</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  </tbody>
+                </table>
+              </div>
+              <div class="d-flex gap-16 mt-20">
+                <div class="btn-group">
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                  <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+              </div>
+          </form>
+    </div>
+  </div>
+</div>
+
 @endsection
 @section('js')
 <script>
@@ -160,5 +228,56 @@
             modal.modal('show');
         });
     </script>
+<script>
+    // AJAX request on username input
+    $('#username').on('input', function() {
+        var username = $(this).val();
+            $.ajax({
+                url: "{{ route('admin.withdraw.search.account') }}", // Route to search for users
+                method: 'GET',
+                data: { username: username },
+                success: function(response) {
+                    // Clear the previous options
+                    $('#payment-method').empty().append(' <option selected="" disabled="" value="">Choose...</option>');
+                    if (response.accounts.length > 0) {
+                        $.each(response.accounts, function(index, account) {
+                            $('#payment-method').append(
+                                $('<option>', { value: account.id }).text(account.account_type) // Assuming 'id' and 'username'
+                            );
+                        });
+                    } else {
+                        $('#payment-method').append('<option value="">No Account found</option>');
+                    }
+                }
+            });
+        
+    });
+</script>
 
+<script>
+  $(document).ready(function() {
+  $('#payment-method').on('change', function() {
+    var paymentMethodId = $(this).val();
+    $.ajax({
+      type: 'GET',
+      url: '/get-payment-method-details/' + paymentMethodId,
+      success: function(data) {
+        var html = '';
+        html += '<tr>';
+        if(data.account_type == 'bank'){
+          html += '<td>' + data.bank_name + '</td>';
+        }
+        else{
+          html += '<td>' + data.account_type + '</td>';
+        }
+        html += '<td>' + data.account_title + '</td>';
+        html += '<td>' + data.account_number + '</td>';
+        html += '</tr>';
+        $('#payment-method-details tbody').html(html);
+      }
+    });
+  });
+});
+
+</script>
 @endsection
