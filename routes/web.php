@@ -104,8 +104,8 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::get('/referrals/ajax','UserController@referralsAjax')->name('referrals.ajax');
 
    //Merchant 
-    Route::get('/convert-to-merchant-account','MerchantController@convertToMerchant')->name('convert.merchant');
-    Route::post('/be-merchnat/store','MerchantController@merchantStore')->name('merchant.store');
+    Route::get('/convert-to-merchant-account','UserController@convertToMerchant')->name('convert.merchant');
+    Route::post('/be-merchnat/store','UserController@merchantStore')->name('merchant.store');
 
     Route::get('/merchant','MerchantController@dashboard')->name('merchant.dashboard');
     Route::get('/merchant/profile','MerchantController@profile')->name('merchant.profile');

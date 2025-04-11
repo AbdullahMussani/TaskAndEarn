@@ -758,4 +758,49 @@ class UserController extends Controller
         return redirect()->route('user.dashboard');
         
     }
+
+    public function convertToMerchant(){
+        $plans = MerchantPlan::get();
+        return view('user.merchant-form',get_defined_vars());
+    }
+
+    public function merchantStore(Request $request){
+        $request->validate([
+            'amount' => 'required|numeric|min:1|max:100000',
+            'payment_method' => ['required', 'string', 'max:255'],
+            'merchant_id' => ['required', 'string', 'max:255'],
+            'trans_id' => ['required', 'string', 'max:255'],
+            'attachment' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            'confirm_deposit' => 'required|accepted',
+        ]);
+        $checkMerchant = Merchant::where('user_id',Auth::Id())->first();
+        if(isset($checkMerchant)){
+            return redirect()->back()->with('error','Your request for merchant account already submited');
+        }
+        $lastMerchant = Merchant::orderBy('id', 'desc')->first();
+        $merchantId = $lastMerchant ? 'TM' . str_pad((int) substr($lastMerchant->uid, 2) + 1, 4, '0', STR_PAD_LEFT) : 'TM0001';
+   
+        $merchant = new Merchant();
+        $merchant->user_id = Auth::Id();
+        $merchant->merchant_plan_id = $request->merchant_id;
+        $merchant->uid = $merchantId;
+        $merchant->security_deposit = $request->amount;
+        $merchant->payment_method = $request->payment_method;
+        $merchant->trans_id = $request->trans_id;
+        $merchant->status = 'pending';
+
+        if($request->hasfile('attachment')){
+            $string = mt_rand(300000, 400000);
+            $image = $request->file('attachment');
+            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+            $img = Image::make($image);
+            $img->encode('jpg', 75); 
+            $filePath = 'uploads/deposits/'. $name;
+            Storage::disk('spaces')->put($filePath, $img,'public');
+            $merchant->attachment = 'uploads/deposits/'.$name;
+          
+        }
+        $merchant->save();
+        return redirect()->route('user.dashboard')->with('message','Your Request for merchant account send successfully!');
+    }
 }
