@@ -119,53 +119,8 @@
 </div>
 
 
-
-<div class="modal modal--auto fade" id="addWithdraw" tabindex="-1" aria-labelledby="modal-wallet" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-          <div class="modal-content p-16">
-            <div class="modal-header justify-content-center">
-                <h4 class="modal-title fw-6">Cashback</h4>
-            </div>
-        <div class="modal-body">
-          <form action="{{route('user.investment.cashback')}}" method="post" >
-              @csrf
-              <input type="hidden" value="" id="investId" name="investid">
-              <fieldset class="mt-20 input-fill">
-              <label class="form-label " for="">Payment Method</label>
-              <select name="account_type"  class="form-select text-danger" id="payment-method" required>
-              <option selected="" disabled="" value="">Choose...</option>
-              @foreach($paymentMethods as $data)
-                <option value="{{$data->id}}">{{ucfirst($data->account_type)}}</option>
-              @endforeach
-              </select>
-              </fieldset>
-              <div class="table-responsive">
-                <table class="table table-dark mt-3" id="payment-method-details">
-                  <thead class="thead-dark">
-                    <tr>
-                      <th>Type</th>
-                      <th>Account Title</th>
-                      <th>Account Number</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                  </tbody>
-                </table>
-              </div>
-              <div class="d-flex gap-16 mt-20">
-                <div class="btn-group">
-                  <button type="button" class="tf-btn danger" data-bs-dismiss="modal">Close</button>
-                  <button type="submit" class="tf-btn primary">Save</button>
-                </div>
-              </div>
-          </form>
-      </div>
-  </div>
-</div>
-
-
      <!-- wallet modal -->
-	<div class="modal  fade" id="modal-wallet" >
+     <div class="modal  fade" id="modal-wallet" >
     <div class="modal-dialog" role="document">
         <div class="modal-content p-16">
 				<div class="modal-header justify-content-center">
@@ -241,6 +196,51 @@
 		</div>
 	
 	<!-- end wallet modal -->
+
+<div class="modal modal--auto fade" id="addWithdraw" tabindex="-1" aria-labelledby="modal-wallet" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+          <div class="modal-content p-16">
+            <div class="modal-header justify-content-center">
+                <h4 class="modal-title fw-6">Cashback</h4>
+            </div>
+        <div class="modal-body">
+          <form action="{{route('user.investment.cashback')}}" method="post" >
+              @csrf
+              <input type="hidden" value="" id="investId" name="investid">
+              <fieldset class="mt-20 input-fill">
+              <label class="form-label " for="">Payment Method</label>
+              <select name="account_type"  class="form-select text-danger" id="payment-method" required>
+              <option selected="" disabled="" value="">Choose...</option>
+              @foreach($paymentMethods as $data)
+                <option value="{{$data->id}}">{{ucfirst($data->account_type)}}</option>
+              @endforeach
+              </select>
+              </fieldset>
+              <div class="table-responsive">
+                <table class="table table-dark mt-3" id="payment-method-details">
+                  <thead class="thead-dark">
+                    <tr>
+                      <th>Type</th>
+                      <th>Account Title</th>
+                      <th>Account Number</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  </tbody>
+                </table>
+              </div>
+              <div class="d-flex gap-16 mt-20">
+                <div class="btn-group">
+                  <button type="button" class="tf-btn danger" data-bs-dismiss="modal">Close</button>
+                  <button type="submit" class="tf-btn primary">Save</button>
+                </div>
+              </div>
+          </form>
+      </div>
+  </div>
+</div>
+
+
 
 
 
