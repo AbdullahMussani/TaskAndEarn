@@ -13,6 +13,7 @@ use Illuminate\Auth\Events\Registered;
 use App\Models\Plan;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
+use DB;
 class FrontController extends Controller
 {
     public function index(){
