@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->string('phone_number')->nullable();
             $table->string('selfie')->nullable();
+            $table->string('selfie_status')->nullable();
             $table->string('kyc_status')->nullable();
             $table->string('referrals')->nullable();
             $table->string('security_deposit')->default('0');
@@ -26,6 +27,7 @@ return new class extends Migration
             $table->string('trans_id')->nullable();
             $table->string('attachment')->nullable();
             $table->string('cv')->nullable();
+            $table->string('remarks')->nullable();
             $table->string('status')->nullable();
             $table->timestamps();
         });
