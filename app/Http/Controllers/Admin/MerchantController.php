@@ -43,7 +43,7 @@ class MerchantController extends Controller
         $user->role = 'Merchant';
         $user->username = $merchant->uid;
         $user->update();
-        DB::table('model_has_roles')->where('model_id',$id)->delete();
+        DB::table('model_has_roles')->where('model_id',$merchant->user_id)->delete();
         $user->assignRole('Merchant');
         return redirect()->back()->with('message','This Merchant Account Approved Successfully!');
     }
