@@ -26,7 +26,7 @@ class MerchantController extends Controller
 {
     public function __construct()
     {
-        $this->middleware(['permission:browse_merchant_account']);
+        $this->middleware(['permission:browse_merchant']);
     }
 
     public function dashboard(){

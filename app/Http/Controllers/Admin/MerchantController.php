@@ -13,6 +13,10 @@ use DB;
 use Illuminate\Support\Facades\Storage;
 class MerchantController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['permission:admin_browse_merchant']);
+    }
     public function merchantAccount(){
         $merchants = Merchant::where('status','pending')->get();
        return view('admin.merchant.index',get_defined_vars());
