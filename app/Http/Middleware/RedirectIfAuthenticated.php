@@ -25,6 +25,9 @@ class RedirectIfAuthenticated
             if(Auth::user()->hasRole('Admin')){
                 return redirect()->route('admin.dashboard');
             }
+            else if(Auth::user()->hasRole('Merchant')){
+                return redirect()->route('user.merchant.dashboard');
+            }
             else{
                 return redirect()->route('user.dashboard');
             }

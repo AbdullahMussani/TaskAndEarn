@@ -24,6 +24,7 @@ use App\Models\Account;
 use App\Models\Promo;
 use App\Models\PromoUse;
 use App\Models\Deposit;
+use App\Models\Merchant;
 use Spatie\Permission\Models\Permission;
 use Validator;
 use Illuminate\Support\Facades\Hash;
@@ -154,8 +155,13 @@ class UserController extends Controller
         ->whereBetween('created_at', [$firstDayOfLastMonth, $lastDayOfLastMonth])
       ->sum('percentage');
    
+      $merchant = Merchant::where('user_id',Auth::Id())->first();
+
         if(Auth::user()->hasRole('Admin')){
             return redirect()->route('admin.dashboard');
+        }
+        else if(Auth::user()->hasRole('Merchnat')){
+            return redirect()->route('user.merchant.dashboard');
         }
         else if(Auth::user()->hasRole('User')){
             return view("user.dashboard",get_defined_vars());

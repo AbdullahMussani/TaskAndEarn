@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\User;
+use App\Models\Merchant;
+use Illuminate\Support\Facades\Auth;
+use App\Models\MerchantPlan;
+use Image;
+use DB;
+use Illuminate\Support\Facades\Storage;
+class MerchantController extends Controller
+{
+    public function merchantAccount(){
+        $merchants = Merchant::where('status','pending')->get();
+       return view('admin.merchant.index',get_defined_vars());
+    }
+
+    public function approvedMerchant(){
+        $merchants = Merchant::where('status','approved')->get();
+        return view('admin.merchant.approved',get_defined_vars());
+    }
+
+    public function rejectedMerchant(){
+        $merchants = Merchant::where('status','rejected')->get();
+        return view('admin.merchant.rejected',get_defined_vars());
+    }
+
+    public function merchantApprove($id){
+        $merchant = Merchant::find($id);
+        $user = User::find($merchant->user_id);
+        if($merchant->status == 'approved'){
+            return redirect()->back()->with('error','This Merchant Account Already Approved!');
+        }
+        $merchant->status ='approved';
+        $merchant->update();
+        $user->role = 'Merchant';
+        $user->username = $merchant->uid;
+        $user->update();
+        DB::table('model_has_roles')->where('model_id',$id)->delete();
+        $user->assignRole('Merchant');
+        return redirect()->back()->with('message','This Merchant Account Approved Successfully!');
+    }
+
+    public function merchantReject(Request $request){
+        $merchant = Merchant::find($request->id);
+        $merchant->status ='rejected';
+        $merchant->remarks = $request->remarks;
+        $merchant->update();
+        return redirect()->back()->with('message','This Merchant Account Rejected Successfully!');
+    }
+}

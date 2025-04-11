@@ -95,6 +95,11 @@ class User extends Authenticatable
         return $this->hasOne('App\Models\Kyc', 'user_id');
     }
 
+    public function merchant()
+    {
+        return $this->hasOne('App\Models\Merchant', 'user_id');
+    }
+
     public function addPromo()
     {
         return $this->hasOne('App\Models\PromoUse', 'user_id');

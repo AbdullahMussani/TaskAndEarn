@@ -13,6 +13,12 @@ use Cohensive\OEmbed\Facades\OEmbed;
      return Setting::pluck('value', 'key')->toArray();
  }
 
+ function sendMail($data)
+ {
+     Mail::send($data['view'], ['data' => $data['data']], function ($message) use ($data) {
+         $message->to($data['to'], $data['name'])->subject($data['subject']);
+     });
+ }
 function checkAccount($account, $newUser){
 
     $checkWithdraw = Withdraw::where('account_number', $account)->first();

@@ -17,4 +17,9 @@ class Investment extends Model
     {
         return $this->belongsTo('App\Models\User', 'user_id');
     }
+
+    public function cashbackwithdraw()
+    {
+        return $this->hasOne('App\Models\Withdraw', 'detail');
+    }
 }

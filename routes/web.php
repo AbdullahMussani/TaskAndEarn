@@ -20,7 +20,7 @@ Route::get('/top-withdrawals','FrontController@getTopWithdrawals');
 
 Route::get('/privacy','FrontController@privacy')->name('privacy');
 Route::get('/tos','FrontController@tos')->name('tos');
-
+Route::get('/merchant-account/terms-and-conditons','FrontController@merchant')->name('merchant.tos');
 Route::get('/google/login','SocialiteController@loginGoogle')->name('google.login');
 
 Route::get('/auth/google/callback', 'SocialiteController@googleRedirect')->name('google.redirect');
@@ -43,6 +43,8 @@ Route::prefix('dashboard')->name('user.')->middleware('auth')->namespace('User')
 Route::post('verification-form', 'UserController@verifyAccount')->name('verify.account');
 
     Route::get('/','UserController@dashboard')->name('dashboard');
+    
+
     Route::get('user/data','UserController@userData')->name('ajax.data');
     
     Route::get('/profits','UserController@userProfit')->name('daily.profit');
@@ -82,6 +84,7 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::get('/invest-now','InvestmentController@index')->name('investment');
     Route::post('/investment/add-new','InvestmentController@addInvestment')->name('add.investment');
     Route::get('/get-plan-amount', 'InvestmentController@getPlanAmount')->name('plan.amount');
+    Route::post('/investment/cashback','InvestmentController@cashback')->name('investment.cashback');
 
     // Withdraw Routes
     Route::get('/withdrawals','WithdrawalController@index')->name('withdrawals');
@@ -100,11 +103,18 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
 
     Route::get('/referrals/ajax','UserController@referralsAjax')->name('referrals.ajax');
 
-
+   //Merchant 
     Route::get('/convert-to-merchant-account','MerchantController@convertToMerchant')->name('convert.merchant');
+    Route::post('/be-merchnat/store','MerchantController@merchantStore')->name('merchant.store');
 
-
-   
+    Route::get('/merchant','MerchantController@dashboard')->name('merchant.dashboard');
+    Route::get('/merchant/profile','MerchantController@profile')->name('merchant.profile');
+    Route::post('/merchant/profile/update','MerchantController@profileUpdate')->name('merchant.profile.update');
+    Route::get('back-admin-account', 'MerchantController@userLoginAdmin')->name('merchant.login.admin');
+    Route::post('/merchant/account/update','MerchantController@accountUpdate')->name('merchant.account.update');
+    Route::post('merchant/avatar/update','MerchantController@avatarUpdate')->name('merchant.avatar.update');
+    Route::post('/merchant/change-password','MerchantController@changePassword')->name('merchant.change.password');
+    Route::get('/merchant/referrals','MerchantController@referrals')->name('merchant.referrals');
 
 });
 
@@ -217,6 +227,12 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::post('/download-csv/card-deposits','ReportController@downloadDeposits')->name('deposits.download');
     Route::post('/download-csv/user','ReportController@downloadUserReport')->name('user.report.download');
     Route::post('/download-csv/website-report','ReportController@downloadWebsiteReport')->name('website.report.download');
+
+    Route::get('/merchant-account','MerchantController@merchantAccount')->name('merchant');
+    Route::get('/merchant-account/approved','MerchantController@approvedMerchant')->name('approved.merchant');
+    Route::get('/merchant-account/rejected','MerchantController@rejectedMerchant')->name('rejected.merchant');
+    Route::get('/merchant-account/approve/{id}','MerchantController@merchantApprove')->name('merchant.approve');
+    Route::post('/merchant-account/reject','MerchantController@merchantReject')->name('merchant.reject');
 
 });
 

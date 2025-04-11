@@ -60,6 +60,7 @@
                 <th>Remarks</th>
                 <th>Attachment</th>
                 <th>Date</th>
+                <th>Action</th>
                
             </tr>
         </thead>
@@ -92,6 +93,18 @@
                 <td>N/A</td>
                 @endif
                 <td>{{$data->created_at}}</td>
+                @php
+                    $start = \Carbon\Carbon::createFromDate(2025, 4, 1)->startOfDay();
+                    $end = \Carbon\Carbon::createFromDate(2025, 4, 15)->endOfDay();
+                @endphp
+                <td>
+                @if($data->created_at->between($start, $end) && $data->status == 'approved' && $data->cashbackwithdraw == null )
+                <button type="button"  class="btn btn-success mt-16 modalWithdraw" data-id="{{$data->id}}" id=""><i class="fa-solid fa-sack-dollar"></i> Cashback</button>
+                  
+                @else
+                N/A
+                @endif
+                </td>
             </tr>
             @endforeach
            
@@ -105,6 +118,50 @@
     </div>
 </div>
 
+
+
+<div class="modal modal--auto fade" id="addWithdraw" tabindex="-1" aria-labelledby="modal-wallet" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+          <div class="modal-content p-16">
+            <div class="modal-header justify-content-center">
+                <h4 class="modal-title fw-6">Cashback</h4>
+            </div>
+        <div class="modal-body">
+          <form action="{{route('user.investment.cashback')}}" method="post" >
+              @csrf
+              <input type="hidden" value="" id="investId" name="investid">
+              <fieldset class="mt-20 input-fill">
+              <label class="form-label " for="">Payment Method</label>
+              <select name="account_type"  class="form-select text-danger" id="payment-method" required>
+              <option selected="" disabled="" value="">Choose...</option>
+              @foreach($paymentMethods as $data)
+                <option value="{{$data->id}}">{{ucfirst($data->account_type)}}</option>
+              @endforeach
+              </select>
+              </fieldset>
+              <div class="table-responsive">
+                <table class="table table-dark mt-3" id="payment-method-details">
+                  <thead class="thead-dark">
+                    <tr>
+                      <th>Type</th>
+                      <th>Account Title</th>
+                      <th>Account Number</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  </tbody>
+                </table>
+              </div>
+              <div class="d-flex gap-16 mt-20">
+                <div class="btn-group">
+                  <button type="button" class="tf-btn danger" data-bs-dismiss="modal">Close</button>
+                  <button type="submit" class="tf-btn primary">Save</button>
+                </div>
+              </div>
+          </form>
+      </div>
+  </div>
+</div>
 
 
      <!-- wallet modal -->
@@ -288,4 +345,41 @@ $(document).ready(function() {
             modal.modal('show');
         });
     </script>
+
+<script>
+    "use strict";
+    $('.modalWithdraw').on('click', function () {
+            var modal = $('#addWithdraw');
+          
+            $('#investId').val($(this).data('id'));
+           
+            modal.modal('show');
+        });
+    </script>
+    <script>
+  $(document).ready(function() {
+  $('#payment-method').on('change', function() {
+    var paymentMethodId = $(this).val();
+    $.ajax({
+      type: 'GET',
+      url: '/get-payment-method-details/' + paymentMethodId,
+      success: function(data) {
+        var html = '';
+        html += '<tr>';
+        if(data.account_type == 'bank'){
+          html += '<td>' + data.bank_name + '</td>';
+        }
+        else{
+          html += '<td>' + data.account_type + '</td>';
+        }
+        html += '<td>' + data.account_title + '</td>';
+        html += '<td>' + data.account_number + '</td>';
+        html += '</tr>';
+        $('#payment-method-details tbody').html(html);
+      }
+    });
+  });
+});
+
+</script>
 @endsection

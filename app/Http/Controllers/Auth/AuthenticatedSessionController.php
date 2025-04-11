@@ -78,6 +78,10 @@ class AuthenticatedSessionController extends Controller
         return redirect()->route('admin.dashboard');
        }
 
+       elseif(Auth::user()->hasRole('Merchant')){
+        return redirect()->route('user.merchant.dashboard');
+    }
+
        elseif(Auth::user()->status == 'blocked'){
         Auth::guard('web')->logout();
         return redirect()->route('login')->with('error', 'You are blocked by the admin.');

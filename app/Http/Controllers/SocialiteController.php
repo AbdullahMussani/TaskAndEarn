@@ -85,6 +85,9 @@ public function googleRedirect(Request $request)
     elseif(Auth::user()->hasRole('Admin')){
         return redirect()->route('admin.dashboard');
     }
+    elseif(Auth::user()->hasRole('Merchant')){
+        return redirect()->route('user.merchant.dashboard');
+    }
     else{
         Auth::guard('web')->logout();
         return redirect()->route('login')->with('error', 'You Are Not Allowed To Login Here');

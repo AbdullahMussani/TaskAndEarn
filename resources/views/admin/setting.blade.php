@@ -114,7 +114,7 @@
                                     <div class="col-md-12">
                                         <div class="mb-1">
                                             <label class="bmd-label-floating">TOS</label>
-                                            <textarea class="description" name="tos" id="" cols="30" rows="10">{!! $setting['tos'] ?? ''!!}</textarea>
+                                            <textarea class="tos" name="tos" id="" cols="30" rows="10">{!! $setting['tos'] ?? ''!!}</textarea>
 
                                         </div>
                                     </div>
@@ -142,6 +142,28 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="col-md-12 mt-4">
+                        <div class="card">
+                            <div class="card-header card-header-primary">
+                                <h4 class="card-title">Merchant Terms & Conditions</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+
+                                    <div class="col-md-12">
+                                        <div class="mb-1">
+                                            <label class="bmd-label-floating">Privacy Policy</label>
+                                            <textarea class="merchanttos" name="merchant_tos" id="" cols="30" rows="10">{!! $setting['merchant_tos'] ?? ''!!}</textarea>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
                     <div class="col-md-12 mt-4">
                         <div class="card">
                             <div class="card-header card-header-primary">
@@ -192,4 +214,32 @@
         </div>
     </div>
     </div>
+@endsection
+@section('js')
+<script>
+  $(document).ready(function () {
+      ClassicEditor
+          .create(document.querySelector('.merchanttos'))
+          .then(editor => {
+              descriptionEditor = editor;
+          })
+          .catch(error => {
+              console.error(error);
+          });
+  });
+
+</script>
+<script>
+  $(document).ready(function () {
+      ClassicEditor
+          .create(document.querySelector('.tos'))
+          .then(editor => {
+              descriptionEditor = editor;
+          })
+          .catch(error => {
+              console.error(error);
+          });
+  });
+
+</script>
 @endsection

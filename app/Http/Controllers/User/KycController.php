@@ -78,8 +78,13 @@ class KycController extends Controller
         $kyc->save();
         $user->country = $request->country;
         $user->update();
-
-      return redirect()->route('user.profile')->with('message','Your Kyc Submited Successfully!');
+        if(Auth::user()->hasRole('Merchant')){
+            return redirect()->route('user.merchant.profile');
+        }
+        else{
+            return redirect()->route('user.profile')->with('message','Your Kyc Submited Successfully!');
+        }
+      
     }
 
 
@@ -130,6 +135,11 @@ class KycController extends Controller
         $user->country = $request->country;
         $user->update();
 
-      return redirect()->route('user.profile')->with('message','Your Kyc Updated Successfully!');
+        if(Auth::user()->hasRole('Merchant')){
+            return redirect()->route('user.merchant.profile');
+        }
+        else{
+            return redirect()->route('user.profile')->with('message','Your Kyc Submited Successfully!');
+        }
     }
 }

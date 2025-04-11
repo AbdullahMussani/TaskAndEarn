@@ -28,6 +28,10 @@ class FrontController extends Controller
         return view('front.tos');
     }
 
+    public function merchant(){
+        return view('front.merchant-tos');
+    }
+
 
     Public function getData(Request $request){   
         $withdrawals  = Withdraw::where('status', 'approved')->with('user')->orderBy('amount','desc')->take('10')->get();

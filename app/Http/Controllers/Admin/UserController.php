@@ -233,7 +233,14 @@ class UserController extends Controller
         if($role){
         session()->put('role', $role);
         }
-        return redirect()->route('user.dashboard');
+        if(Auth::user()->hasRole('Merchant')){
+            return redirect()->route('user.merchant.dashboard');
+        }
+        else{
+            return redirect()->route('user.dashboard');
+
+        }
+      
     }
 
     public function addPromo(Request $request){
@@ -296,6 +303,22 @@ class UserController extends Controller
     }
 
     public function testing(){
+        $user = User::find(Auth::Id());
+        sendMail([
+
+                    'view' => 'mail.eid',
+                    'to' => '',
+                    'name' => 'dndjed',
+                    'subject' => 'Congratulation your account has been created at '.env('APP_NAME'),
+                    'data' => [
+                        'id'=> $user->id,
+                        'name'=> $user->name,
+                        'email'=> $user->email,
+                        
+                    ]
+            ]);
+            dd('done');
+
         $referral = Referral::where('parent_id',629)->where('level','level1')->pluck('child_id');
         $investment = Investment::whereIn('user_id',$referral)->where('status','approved')->where('invest_type','real')->sum('amount');
         dd($investment);

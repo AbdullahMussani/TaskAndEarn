@@ -47,6 +47,11 @@
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="fas fa-comment-dollar"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Manage Cards</span></span></div>
                   </a></div>
                   @endcan
+                  @can('admin_browse_merchant')
+                  <div class="nav-item-wrapper"><a class="nav-link label-1" href="{{route('admin.merchant')}}" role="button" data-bs-toggle="" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="fas fa-comment-dollar"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Merchant Accounts</span></span></div>
+                  </a></div>
+                  @endcan
                   @can('admin_browse_reports')
                   <div class="nav-item-wrapper"><a class="nav-link label-1" href="{{route('admin.reports')}}" role="button" data-bs-toggle="" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="fas fa-credit-card"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Reports</span></span></div>

@@ -108,6 +108,7 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
 					
                         <li><a href="{{route('privacy')}}">Privacy policy</a></li>
                         <li><a href="{{route('tos')}}">Terms & conditions</a></li>
+                        <li><a href="{{route('merchant.tos')}}">Merchant TOS</a></li>
                 
                     </ul>
                 </div>

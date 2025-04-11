@@ -28,7 +28,7 @@ class InvestmentController extends Controller
        $investPlans = InvestPlan::get();
        $investments = Investment::where('user_id',Auth::Id())->get();
        $approvedInvest = Investment::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
-
+       $paymentMethods = Account::where('user_id',Auth::Id())->get();
        return view('user.investment',get_defined_vars());
   }
 
@@ -104,6 +104,31 @@ public function getPlanAmount(Request $request)
     $planId = $request->input('plan_id');
     $plan = InvestPlan::find($planId);
     return response()->json(['amount' => $plan->amount]);
+}
+
+public function cashback(Request $request){
+    $investment = Investment::find($request->investid);
+    $checkAccount = Account::find($request->account_type);
+    if(!isset($checkAccount)){
+        return redirect()->back()->with('error','Your account is invalid!');
+    }
+
+    $cashback = $investment->amount * (5/100); 
+    $withdrawal = new Withdraw();
+    $withdrawal->user_id = Auth::Id();
+    $withdrawal->username = Auth::user()->username;
+    $withdrawal->withdraw_method = 'cashback';
+    $withdrawal->amount = $cashback;
+    $withdrawal->charges = 0;
+    $withdrawal->detail = $investment->id;
+    $withdrawal->currency = 'USD';
+    $withdrawal->account_id = $checkAccount->id;
+    $withdrawal->account_type = $checkAccount->account_type;
+    $withdrawal->account_number = $checkAccount->account_number;
+    $withdrawal->trx = getTrx();
+    $withdrawal->save();
+    
+    return redirect()->route('user.withdrawals')->with('message','Withdraw Request Submited');
 }
 
 }

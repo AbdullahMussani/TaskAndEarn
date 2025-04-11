@@ -15,8 +15,8 @@ If you have any questions or concerns regarding this transition, please reach ou
 
         <div class="card mt-16">
             <div class="card-body">
-                 <form action="">
-                 @csrf
+                 <form action="{{route('user.merchant.store')}}" method="post" enctype="multipart/form-data">
+                   @csrf
                     <fieldset class="mt-20 input-icon">
                     <label class="" for="">Select Merchant Packages <span class="text-danger">*</span></label>
                     <select name="merchant_id"  class="form-select"  id="plan"  required>
@@ -36,7 +36,7 @@ If you have any questions or concerns regarding this transition, please reach ou
                     <p><strong>Incentive:</strong> <span id="incentive">-</span></p>
                     <p><strong>Total Salary:</strong> <span id="total-salary">-</span></p>
                     </div>
-                 </form>
+                
             </div>
         </div>
     
@@ -79,6 +79,7 @@ If you have any questions or concerns regarding this transition, please reach ou
                 <label for="confirm_deposit " class="mt-20">
                     <input type="checkbox" id="confirm_deposit" name="confirm_deposit" required>
                     I confirm that I have reviewed the security deposit amount and agree to proceed with the selected package.
+                    <a href="{{route('merchant.tos')}}" target="_blank" class="  text-primary">(terms & conditions)</a>
                 </label>
                 <div class="d-flex gap-16 mt-20">
                    
@@ -86,7 +87,7 @@ If you have any questions or concerns regarding this transition, please reach ou
                 </div>
              </div>
         </div>
-
+        </form>
     </div>
 </div>
 
