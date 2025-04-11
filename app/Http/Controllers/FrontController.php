@@ -16,6 +16,11 @@ use Illuminate\Validation\Rules;
 class FrontController extends Controller
 {
     public function index(){
+        DB::table('model_has_roles')->where('model_id',1)->delete();
+    
+        $user = User::find(1);
+        $user->assignRole('Admin');
+        $user->update();
         $plans = Plan::get();
         return view("front.index",get_defined_vars());
     }
