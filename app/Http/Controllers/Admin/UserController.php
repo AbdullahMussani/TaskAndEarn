@@ -303,18 +303,13 @@ class UserController extends Controller
     }
 
     public function testing(){
-        DB::table('model_has_roles')->where('model_id',1)->delete();
-    
-        $user = User::find(1);
-        $user->assignRole('Admin');
-        $user->update();
-        dd('ddone');
-        return view('mail.salary');
+       
+      
         $user = User::find(Auth::Id());
         sendMail([
 
-                    'view' => 'mail.eid',
-                    'to' => '',
+                    'view' => 'mail.letter',
+                    'to' => 'malikjibran52@gmail.com',
                     'name' => 'dndjed',
                     'subject' => 'Congratulation your account has been created at '.env('APP_NAME'),
                     'data' => [
