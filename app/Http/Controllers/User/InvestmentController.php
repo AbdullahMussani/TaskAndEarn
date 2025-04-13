@@ -44,16 +44,7 @@ class InvestmentController extends Controller
     if(Auth::user()->status == 'blocked'){
         return redirect()->back()->with('error','You Account is blocked!');
     }
-  
-    if($request->plan_id < 5 && Auth::user()->invest_plan ==  $request->plan_id){
-        return redirect()->back()->with('error', 'You are already on this plan.');
 
-    }
-
-    if($request->plan_id < Auth::user()->invest_plan   ){
-        return redirect()->back()->with('error', 'You cannot upgrade to a plan that is not higher than your current plan.');
-
-    }
 
     if(Investment::where('user_id', Auth::Id())->where('created_at', '>', \Carbon\Carbon::now()->subMinutes(5))->count()) {
         return redirect()->back()->with('error', 'You can make only 1 Investment every 5 mints. please wait 5 mints to make new Investment');
