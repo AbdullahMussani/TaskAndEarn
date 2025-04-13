@@ -371,6 +371,8 @@ class UserController extends Controller
                 ];
             }
         }
+
+        dd($qualifiedUsers);
         dd('done');
       
         $user = User::find(Auth::Id());
