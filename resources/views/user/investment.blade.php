@@ -150,7 +150,7 @@
 
             <fieldset class="mt-20 input-fill">
               <label class="" for="">Amount <span class="text-danger currAmt"></span></label>
-              <input type="text" readonly class="form-control" id="display-amount"value="" name="amount" required>
+              <input type="text"  class="form-control" id="display-amount"value="" name="amount" required>
               </fieldset>
             <p class="text-danger" id="result"></p>
           
@@ -165,14 +165,14 @@
             </fieldset>
      
             <div class="text-success" id="bank-details" style="display:none;">
-            <p>Bank Name: Faisal Bank</p>
+            <p>Bank Name: Faysal Bank</p>
             <p>Account Title: Task Media Management </p>
             <p>Account Number: 3316301000003830</p>
             <p>IBAN: PK73FAYS3316301000003830</p>
             </div>
             
             <div   class="text-success"  id="usdt-wallet-details" style="display:none;">
-            <p>USDT Wallet Address: TE7Am7swdEnBUr9H1TFLfAfskbYZwkwKuM</p>
+            <p>USDT (TRC20) Wallet Address: TE7Am7swdEnBUr9H1TFLfAfskbYZwkwKuM</p>
             </div>
 
             <fieldset class="mt-20 input-fill">
@@ -297,10 +297,10 @@ $(document).ready(function() {
     $('#plan,#currency').change(function() {
         var planId = $('#plan').val();
         if ($('#plan').val() == '5') {
-        $('#display-amount').removeAttr('readonly');
+       
         }
         else{
-          $('#display-amount').attr('readonly', 'readonly');
+       
         }
         $.ajax({
             type: 'GET',

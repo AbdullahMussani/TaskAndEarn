@@ -303,7 +303,75 @@ class UserController extends Controller
     }
 
     public function testing(){
-       
+        $users = User::all(['id', 'referral_id']);
+        $investments = Investment::where('status', 'approved')->get(['user_id', 'amount']);
+        
+        // Build sponsor tree
+        $downlineMap = [];
+        foreach ($users as $user) {
+            $downlineMap[$user->referral_id][] = $user->id;
+        }
+        
+        // Map user_id => total investment
+        $investmentMap = [];
+        foreach ($investments as $inv) {
+            $investmentMap[$inv->user_id] = ($investmentMap[$inv->user_id] ?? 0) + $inv->amount;
+        }
+        
+        // Helper to get downlines up to 3 levels
+        function getDownlines($userId, $downlineMap, $level = 3): array {
+            $result = [];
+            $current = [$userId];
+        
+            for ($i = 0; $i < $level; $i++) {
+                $next = [];
+                foreach ($current as $uid) {
+                    if (!empty($downlineMap[$uid])) {
+                        $next = array_merge($next, $downlineMap[$uid]);
+                        $result = array_merge($result, $downlineMap[$uid]);
+                    }
+                }
+                $current = $next;
+            }
+        
+            return $result;
+        }
+        
+        // Calculate filtered users
+        $qualifiedUsers = [];
+        
+        foreach ($users as $user) {
+            $personal = $investmentMap[$user->id] ?? 0;
+        
+            // 1st level
+            $level1 = $downlineMap[$user->id] ?? [];
+            $level1Investment = 0;
+            foreach ($level1 as $downId) {
+                $level1Investment += $investmentMap[$downId] ?? 0;
+            }
+        
+            // Team investment (level 1–3)
+            $teamDownlines = getDownlines($user->id, $downlineMap, 3);
+            $teamInvestment = 0;
+            foreach ($teamDownlines as $downId) {
+                $teamInvestment += $investmentMap[$downId] ?? 0;
+            }
+        
+            // Check condition
+            if (
+                $personal >= 50000 &&
+                $level1Investment >= 300000 &&
+                $teamInvestment >= 400000
+            ) {
+                $qualifiedUsers[] = [
+                    'user_id' => $user->id,
+                    'personal_investment' => $personal,
+                    'level1_investment' => $level1Investment,
+                    'team_investment' => $teamInvestment,
+                ];
+            }
+        }
+        dd('done');
       
         $user = User::find(Auth::Id());
         sendMail([
