@@ -359,9 +359,9 @@ class UserController extends Controller
         
             // Check condition
             if (
-                $personal >= 50000 &&
-                $level1Investment >= 300000 &&
-                $teamInvestment >= 400000
+                $personal >= 185 &&
+                $level1Investment >= 1111.11 &&
+                $teamInvestment >= 1481.48
             ) {
                 $qualifiedUsers[] = [
                     'user_id' => $user->id,
