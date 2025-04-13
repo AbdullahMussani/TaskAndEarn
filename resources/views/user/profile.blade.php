@@ -250,6 +250,9 @@
                                 <option value="The_Bank_of_Punjab">The Bank of Punjab</option>
                                 <option value="Sindh_Bank_Limited">Sindh Bank Limited</option>
                                 <option value="Bank_of_Khyber">Bank of Khyber</option>
+                                <option value="Habib_Metropolitan_Bank">Habib Metropolitan Bank</option>
+    
+
                                 <option value="Zarai_Taraqiati_Bank_Limited">Zarai Taraqiati Bank Limited</option>
 
                                 </select>
