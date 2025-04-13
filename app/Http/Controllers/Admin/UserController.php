@@ -304,7 +304,12 @@ class UserController extends Controller
 
     public function testing(){
         $users = User::all(['id', 'referral_id']);
-        $investments = Investment::where('status', 'approved')->get(['user_id', 'amount']);
+        $investments = Investment::where('status', 'approved')
+        ->whereBetween('created_at', [
+            Carbon::parse('2025-04-01')->startOfDay(),
+            Carbon::parse('2025-04-15')->endOfDay()
+        ])
+        ->get(['user_id', 'amount']);
         
         // Build sponsor tree
         $downlineMap = [];
