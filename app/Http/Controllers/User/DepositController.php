@@ -10,6 +10,7 @@ use App\Models\Task;
 use App\Models\Withdraw;
 use Carbon\Carbon;
 use App\Models\Deposit;
+use App\Models\Investment;
 use App\Models\TaskView;
 use App\Models\Plan;
 use App\Models\Account;
@@ -66,8 +67,14 @@ class DepositController extends Controller
         if(Deposit::where('user_id', Auth::Id())->where('created_at', '>', \Carbon\Carbon::now()->subMinutes(5))->count()) {
             return redirect()->back()->with('error', 'You can make only 1 deposit every 5 mints. please wait 5 mints to make new deposit');
         }
+        $transId = str_replace(' ', '', $request->trans_id);
+        $checkTrans = Deposit::where('trans_id',$transId)->where('status','!=','cancel')->first();
+        if(isset($checkTrans)){
+            return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
 
-        $checkTrans = Deposit::where('trans_id',$request->trans_id)->where('status','!=','cancel')->first();
+        }
+
+        $checkTrans = Investment::where('trans_id',$transId)->where('status','!=','cancel')->first();
         if(isset($checkTrans)){
             return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
 
@@ -86,7 +93,7 @@ class DepositController extends Controller
             $deposit->rate = 1;
         }
         $deposit->amount = $amount;
-        $deposit->trans_id = $request->trans_id;
+        $deposit->trans_id = $transId;
 
         if($request->hasfile('attachment')){
             $string = mt_rand(300000, 400000);

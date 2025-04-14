@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Task;
 use App\Models\Withdraw;
+
 use Carbon\Carbon;
 use App\Models\Deposit;
 use App\Models\TaskView;
@@ -50,12 +51,18 @@ class InvestmentController extends Controller
         return redirect()->back()->with('error', 'You can make only 1 Investment every 5 mints. please wait 5 mints to make new Investment');
     }
 
-    $checkTrans = Investment::where('trans_id',$request->trans_id)->where('status','!=','cancel')->first();
-    if(isset($checkTrans)){
-        return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
+    $transId = str_replace(' ', '', $request->trans_id);
+        $checkTrans = Deposit::where('trans_id',$transId)->where('status','!=','cancel')->first();
+        if(isset($checkTrans)){
+            return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
 
-    }
+        }
 
+        $checkTrans = Investment::where('trans_id',$transId)->where('status','!=','cancel')->first();
+        if(isset($checkTrans)){
+            return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
+
+        }
     $investment = new Investment();
     $investment->user_id = Auth::Id();
     $investment->payment_method = $request->payment_method;
