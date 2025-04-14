@@ -12,6 +12,7 @@ use App\Models\Withdraw;
 use App\Models\Kyc;
 use App\Models\PioneerForm;
 use App\Models\TaskView;
+use App\Models\Investment;
 use App\Models\Plan;
 use App\Models\PurchaseCard;
 use App\Models\Reward;
@@ -121,6 +122,13 @@ class WithdrawalController extends Controller
         else{
             if($user->invest_plan == 0){
                 return redirect()->back()->with('error','Please First Upgrade Your Investment Plan. Thanks!');
+            }
+
+            $invest = Investment::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
+             $invest3x = $invest * 3;
+
+            if($totalAmt > $invest3x ){
+                return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Investment Plan!');
             }
 
             if($request->amount < 25 ){
