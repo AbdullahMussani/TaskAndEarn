@@ -303,15 +303,25 @@ class UserController extends Controller
     }
 
     public function testing(){
+        
         $investment = Investment::find(189);
         $userId = $investment->user_id;
         $user = User::find($userId);
+        $dprofit = Profit::where('user_id',$userId)->get();
+        $dprofit->each->delete();
+        $user->profit = 0;
+        $user->update();
+    
+
         $amount = $investment->amount;
         $startDate = Carbon::parse('2025-02-16');
         $endDate = Carbon::today();
         $date = $startDate->copy();
         while ($date->lte($endDate)) {
-
+            $exists = Profit::where('user_id', $userId)
+            ->whereDate('created_at', $date)
+            ->exists();
+        if (!$exists) {
         $calDailyProfit =round($investment->amount * (0.83/100),2);
         $profit = new Profit();
         if(isset($user) && $user->status == 'active'){
@@ -327,6 +337,7 @@ class UserController extends Controller
             $user->profit += $calDailyProfit;
             $user->update();
         }  
+    }
         $date->addDay();
     }
 
