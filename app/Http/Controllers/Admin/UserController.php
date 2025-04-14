@@ -340,6 +340,7 @@ class UserController extends Controller
                 $teamInvestment >= 1481
             ) {
                 $qualifiedUsers[] = [
+                    'username' => $user->username,
                     'user_id' => $user->id,
                     'personal_investment' => $personal,
                     'level1_investment' => $level1Investment,
