@@ -317,21 +317,25 @@ class UserController extends Controller
         
         foreach ($users as $user) {
             $personal = Investment::where('user_id',$user->id)->where('status', 'approved')
+            ->where('invest_type','real')
         ->whereBetween('created_at', [
             Carbon::parse('2025-04-01')->startOfDay(),
             Carbon::parse('2025-04-15')->endOfDay()
         ])->sum('amount');
         $level1 = Referral::where('parent_id',$user->id)->where('level','level1')->pluck('child_id');
         $level1Investment = Investment::whereIn('user_id',$level1)->where('status', 'approved')
+        ->where('invest_type','real')
         ->whereBetween('created_at', [
             Carbon::parse('2025-04-01')->startOfDay(),
             Carbon::parse('2025-04-15')->endOfDay()
         ])->sum('amount');
         $team = Referral::where('parent_id',$user->id)->pluck('child_id');
-        $teamInvestment = Investment::whereIn('user_id',$team)->where('status', 'approved')
+        $teamInvestment = Investment::whereIn('user_id',$team)->where('status', 'approved')  
+        ->where('invest_type','real')
         ->whereBetween('created_at', [
             Carbon::parse('2025-04-01')->startOfDay(),
             Carbon::parse('2025-04-15')->endOfDay()
+          
         ])->sum('amount');
             // Check condition
             if (
