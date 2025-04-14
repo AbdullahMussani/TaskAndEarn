@@ -309,65 +309,35 @@ class UserController extends Controller
             Carbon::parse('2025-04-01')->startOfDay(),
             Carbon::parse('2025-04-15')->endOfDay()
         ])
-        ->get(['user_id', 'amount']);
-        dd($investments);
-        
-        // Build sponsor tree
-        $downlineMap = [];
-        foreach ($users as $user) {
-            $downlineMap[$user->referral_id][] = $user->id;
-        }
-        
-        // Map user_id => total investment
-        $investmentMap = [];
-        foreach ($investments as $inv) {
-            $investmentMap[$inv->user_id] = ($investmentMap[$inv->user_id] ?? 0) + $inv->amount;
-        }
-        
-        // Helper to get downlines up to 3 levels
-        function getDownlines($userId, $downlineMap, $level = 3): array {
-            $result = [];
-            $current = [$userId];
-        
-            for ($i = 0; $i < $level; $i++) {
-                $next = [];
-                foreach ($current as $uid) {
-                    if (!empty($downlineMap[$uid])) {
-                        $next = array_merge($next, $downlineMap[$uid]);
-                        $result = array_merge($result, $downlineMap[$uid]);
-                    }
-                }
-                $current = $next;
-            }
-        
-            return $result;
-        }
-        
-        // Calculate filtered users
+        ->select('user_id')->distinct()->pluck('user_id');
+        $users = User::whereIn('id',$investments)->get();
+     
+ 
         $qualifiedUsers = [];
         
         foreach ($users as $user) {
-            $personal = $investmentMap[$user->id] ?? 0;
-        
-            // 1st level
-            $level1 = $downlineMap[$user->id] ?? [];
-            $level1Investment = 0;
-            foreach ($level1 as $downId) {
-                $level1Investment += $investmentMap[$downId] ?? 0;
-            }
-        
-            // Team investment (level 1–3)
-            $teamDownlines = getDownlines($user->id, $downlineMap, 3);
-            $teamInvestment = 0;
-            foreach ($teamDownlines as $downId) {
-                $teamInvestment += $investmentMap[$downId] ?? 0;
-            }
-        
+            $personal = Investment::where('user_id',$user->id)->where('status', 'approved')
+        ->whereBetween('created_at', [
+            Carbon::parse('2025-04-01')->startOfDay(),
+            Carbon::parse('2025-04-15')->endOfDay()
+        ])->sum('amount');
+        $level1 = Referral::where('parent_id',$user->id)->where('level','level1')->pluck('child_id');
+        $level1Investment = Investment::whereIn('user_id',$level1)->where('status', 'approved')
+        ->whereBetween('created_at', [
+            Carbon::parse('2025-04-01')->startOfDay(),
+            Carbon::parse('2025-04-15')->endOfDay()
+        ])->sum('amount');
+        $team = Referral::where('parent_id',$user->id)->pluck('child_id');
+        $teamInvestment = Investment::whereIn('user_id',$team)->where('status', 'approved')
+        ->whereBetween('created_at', [
+            Carbon::parse('2025-04-01')->startOfDay(),
+            Carbon::parse('2025-04-15')->endOfDay()
+        ])->sum('amount');
             // Check condition
             if (
                 $personal >= 185 &&
-                $level1Investment >= 1111.11 &&
-                $teamInvestment >= 1481.48
+                $level1Investment >= 1111 &&
+                $teamInvestment >= 1481
             ) {
                 $qualifiedUsers[] = [
                     'user_id' => $user->id,
