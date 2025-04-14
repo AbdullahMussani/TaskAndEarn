@@ -303,7 +303,7 @@ class UserController extends Controller
     }
 
     public function testing(){
-        
+        dd('wdwd');
         $investment = Investment::find(189);
         $userId = $investment->user_id;
         $user = User::find($userId);
