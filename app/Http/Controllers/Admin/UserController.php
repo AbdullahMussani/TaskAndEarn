@@ -310,6 +310,7 @@ class UserController extends Controller
             Carbon::parse('2025-04-15')->endOfDay()
         ])
         ->get(['user_id', 'amount']);
+        dd($investments);
         
         // Build sponsor tree
         $downlineMap = [];
