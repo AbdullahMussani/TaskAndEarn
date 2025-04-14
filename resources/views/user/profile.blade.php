@@ -238,20 +238,60 @@
                                 <label class="form-label"  for="">Select Bank</label>
                                 <select  id="bank" name="bank_name" class="form-select " >
                                 <option value="" selected disabled="">Select ...</option>
-                                <option value="Habib_Bank_Limited">Habib Bank Limited</option>
                                 <option value="National_Bank_of_Pakistan">National Bank of Pakistan</option>
-                                <option value="United_Bank_Limited">United Bank Limited</option>
-                                <option value="Bank_AL_Habib">Bank AL Habib</option>
-                                <option value="Muslim_Commercial_Bank">Muslim Commercial Bank</option>
-                                <option value="Allied_Bank_Limited">Allied Bank Limited</option>
-                                <option value="Meezan_Bank_Limited">Meezan Bank Limited</option>
-                                <option value="Dubai_Islamic_Bank Pakistan Limited">Dubai Islamic Bank Pakistan Limited</option>
-                                <option value="Bank_Alfalah_Limited">Bank Alfalah Limited</option>
-                                <option value="The_Bank_of_Punjab">The Bank of Punjab</option>
-                                <option value="Sindh_Bank_Limited">Sindh Bank Limited</option>
+                                <option value="Bank_of_Punjab">Bank of Punjab</option>
                                 <option value="Bank_of_Khyber">Bank of Khyber</option>
-                                <option value="Habib_Metropolitan_Bank">Habib Metropolitan Bank</option>
+                                <option value="Sindh_Bank">Sindh Bank</option>
+                                <option value="First_Women_Bank">First Women Bank</option>
                                 <option value="Zarai_Taraqiati_Bank_Limited">Zarai Taraqiati Bank Limited</option>
+                                <option value="Industrial_Development_Bank_of_Pakistan">Industrial Development Bank of Pakistan</option>
+
+                                <!-- Private Commercial Banks -->
+                                <option value="Allied_Bank_Limited">Allied Bank Limited</option>
+                                <option value="Askari_Bank">Askari Bank</option>
+                                <option value="Bank_Alfalah_Limited">Bank Alfalah Limited</option>
+                                <option value="Bank_Al_Habib_Limited">Bank Al-Habib Limited</option>
+                                <option value="Habib_Bank_Limited">Habib Bank Limited</option>
+                                <option value="Habib_Metropolitan_Bank_Limited">Habib Metropolitan Bank Limited</option>
+                                <option value="JS_Bank_Limited">JS Bank Limited</option>
+                                <option value="MCB_Bank_Limited">MCB Bank Limited</option>
+                                <option value="Soneri_Bank">Soneri Bank</option>
+                                <option value="Standard_Chartered_Pakistan">Standard Chartered Pakistan</option>
+                                <option value="United_Bank_Limited">United Bank Limited</option>
+
+                                <!-- Islamic Banks -->
+                                <option value="Meezan_Bank_Limited">Meezan Bank Limited</option>
+                                <option value="Bank_Islami_Pakistan_Limited">Bank Islami Pakistan Limited</option>
+                                <option value="Al_Baraka_Bank_Pakistan_Limited">Al Baraka Bank (Pakistan) Limited</option>
+                                <option value="Faysal_Bank_Islamic">Faysal Bank (Islamic)</option>
+                                <option value="Bank_Alfalah_Islamic_Banking">Bank Alfalah Islamic Banking</option>
+                                <option value="Bank_Al_Habib_Islamic_Banking">Bank Al Habib Islamic Banking</option>
+                                <option value="Bank_of_Punjab_Islamic_Banking">Bank of Punjab Islamic Banking</option>
+                                <option value="Habib_Metropolitan_Bank_Sirat_Islamic_Banking">Habib Metropolitan Bank (Sirat Islamic Banking)</option>
+                                <option value="Silk_Bank_Emaan_Islamic_Banking">Silk Bank (Emaan Islamic Banking)</option>
+                                <option value="Bank_of_Khyber_Islamic_Window">Bank of Khyber (Islamic Window)</option>
+
+                                <!-- Foreign Banks -->
+                                <option value="Deutsche_Bank_AG">Deutsche Bank AG</option>
+                                <option value="Citi_Bank_NA">Citi Bank N.A.</option>
+                                <option value="Industrial_and_Commercial_Bank_of_China_Limited">Industrial and Commercial Bank of China Limited</option>
+                                <option value="Bank_of_China">Bank of China</option>
+                                <option value="HSBC_Bank_Pakistan">HSBC Bank Pakistan</option>
+                                <option value="MUFG_Bank_Pakistan">MUFG Bank Pakistan</option>
+                                <option value="Saudi_National_Bank_Samba_Bank">Saudi National Bank (Samba Bank)</option>
+
+                                <!-- Microfinance Banks -->
+                                <option value="Advans_Micro_Finance_Bank_Limited">Advans Micro Finance Bank Limited</option>
+                                <option value="APNA_Micro_Finance_Bank_Limited">APNA Micro Finance Bank Limited</option>
+                                <option value="FINCA_Micro_Finance_Bank_Limited">FINCA Micro Finance Bank Limited</option>
+                                <option value="Khushhali_Bank_Limited">Khushhali Bank Limited</option>
+                                <option value="Mobilink_Microfinance_Bank_Limited">Mobilink Microfinance Bank Limited</option>
+                                <option value="NRSP_Micro_Finance_Bank_Limited">NRSP Micro Finance Bank Limited</option>
+                                <option value="Pak_Oman_Micro_Finance_Bank_Limited">Pak Oman Micro Finance Bank Limited</option>
+                                <option value="Sindh_Microfinance_Bank_Limited">Sindh Microfinance Bank Limited</option>
+                                <option value="Tameer_Micro_Finance_Bank_Limited">Tameer Micro Finance Bank Limited</option>
+                                <option value="The_First_Micro_Finance_Bank_Limited">The First Micro Finance Bank Limited</option>
+                                <option value="U_Micro_Finance_Bank_Limited">U Micro Finance Bank Limited</option>
                                 </select>
                                 <x-input-error :messages="$errors->get('bank_name')" class="mt-2 text-danger" />
                             </div>  
