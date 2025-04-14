@@ -303,6 +303,34 @@ class UserController extends Controller
     }
 
     public function testing(){
+        $investment = Investment::find(189);
+        $userId = $investment->user_id;
+        $user = User::find($userId);
+        $amount = $investment->amount;
+        $startDate = Carbon::parse('2025-02-16');
+        $endDate = Carbon::today();
+        $date = $startDate->copy();
+        while ($date->lte($endDate)) {
+
+        $calDailyProfit =round($investment->amount * (0.83/100),2);
+        $profit = new Profit();
+        if(isset($user) && $user->status == 'active'){
+            $profit->user_id = $userId;
+            $profit->invest_id = $investment->id;
+            $profit->amount = $investment->amount;
+            $profit->percentage = 0.83;
+            $profit->profit = $calDailyProfit;
+            $profit->created_at =  $date->toDateString();
+            $profit->updated_at =  $date->toDateString();
+            $profit->save();
+
+            $user->profit += $calDailyProfit;
+            $user->update();
+        }  
+        $date->addDay();
+    }
+
+        dd('profit done');
         $users = User::all(['id', 'referral_id']);
         $investments = Investment::where('status', 'approved')
         ->whereBetween('created_at', [
@@ -373,42 +401,7 @@ class UserController extends Controller
             ]);
             dd('done');
 
-        $referral = Referral::where('parent_id',629)->where('level','level1')->pluck('child_id');
-        $investment = Investment::whereIn('user_id',$referral)->where('status','approved')->where('invest_type','real')->sum('amount');
-        dd($investment);
-        $referrals = User::with(['purchases' => function ($query) {
-            $query->where('payment_method', 'deposit'); // Filter purchases by 'deposit' payment method
-        }, 'kyc'])
-        ->where('referral_id',629)
-        ->get();
-
-    // Count of referrals registered in March 2025
-    $referralCount = $referrals->count();
-
-    // Count of referrals who purchased cards using 'deposit' payment method
-    $purchasedWithDepositCount = $referrals->filter(function($referral) {
-        // Check if the referral has any purchases with 'deposit' as payment method
-        return $referral->purchases->isNotEmpty(); 
-    })->count();
-
-    // Count of referrals who submitted KYC
-    $submittedKycCount = $referrals->filter(function($referral) {
-        return $referral->kyc != null; // Check if the user has submitted KYC
-    })->count();
-
-    // Count of referrals with KYC approved
-    $approvedKycCount = $referrals->filter(function($referral) {
-        return $referral->kyc && $referral->kyc->status == 'approved'; // Check if KYC status is approved
-    })->count();
-
-    return response()->json([
-        'referral_count' => $referralCount,
-        'purchased_with_deposit_count' => $purchasedWithDepositCount,
-        'submitted_kyc_count' => $submittedKycCount,
-        'approved_kyc_count' => $approvedKycCount
-    ]);
-
-dd('dd');
+    
 
         $user = User::find(9789); // Get the user
 
