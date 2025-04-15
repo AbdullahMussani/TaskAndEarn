@@ -134,6 +134,11 @@ class WithdrawalController extends Controller
             }
 
             if($request->withdraw_method == 'profit-balance'){
+                $investment = Investment::where('user_id',Auth::Id())->where('invest_type','gift')->where('status','approved')->first();
+                if(isset($investment)){
+                     return redirect()->back()->with('error','Profit Withdraw Not Available.');
+                }
+                
                 if($request->amount > Auth::user()->profit ){
                     return redirect()->back()->with('error','Your Available Profit Balance is not enough for this transaction.');
                 }
