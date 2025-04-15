@@ -154,12 +154,7 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
     </div>
 </footer>
 <!--footer end-->
-@php
-    use Carbon\Carbon;
 
-    $now = Carbon::now('Asia/Karachi');
-    $cutoff = Carbon::today('Asia/Karachi')->addHours(23)->addMinutes(59); 
-@endphp
 
 @if($now->lt($cutoff))
    

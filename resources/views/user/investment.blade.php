@@ -97,11 +97,7 @@
                     $start = \Carbon\Carbon::createFromDate(2025, 4, 1)->startOfDay();
                     $end = \Carbon\Carbon::createFromDate(2025, 4, 15)->endOfDay();
                 @endphp
-                @php
-                  use Carbon\Carbon;
-                  $now = Carbon::now('Asia/Karachi');
-                  $cutoff = Carbon::today('Asia/Karachi')->addHours(23)->addMinutes(59); 
-                @endphp
+               
 
                 @if($now->lt($cutoff))
                 <td>

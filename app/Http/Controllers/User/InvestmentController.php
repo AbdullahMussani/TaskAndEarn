@@ -26,6 +26,8 @@ class InvestmentController extends Controller
         $this->middleware(['permission:user_browse_investment']);
     }
   public function index(){
+    $now = Carbon::now('Asia/Karachi');
+    $cutoff = Carbon::today('Asia/Karachi')->addHours(23)->addMinutes(59); 
        $investPlans = InvestPlan::get();
        $investments = Investment::where('user_id',Auth::Id())->get();
        $approvedInvest = Investment::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
