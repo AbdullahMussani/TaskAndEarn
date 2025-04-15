@@ -38,6 +38,9 @@ class MerchantController extends Controller
         if($merchant->status == 'approved'){
             return redirect()->back()->with('error','This Merchant Account Already Approved!');
         }
+        $lastMerchant = Merchant::where('status','approved')->orderBy('id', 'desc')->first();
+        $merchantId = $lastMerchant ? 'TM' . str_pad((int) substr($lastMerchant->uid, 2) + 1, 4, '0', STR_PAD_LEFT) : 'TM0001';
+        $merchant->uid = $merchantId;
         $merchant->status ='approved';
         $merchant->update();
         $user->role = 'Merchant';

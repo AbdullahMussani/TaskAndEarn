@@ -784,7 +784,7 @@ class UserController extends Controller
         $merchant = new Merchant();
         $merchant->user_id = Auth::Id();
         $merchant->merchant_plan_id = $request->merchant_id;
-        $merchant->uid = $merchantId;
+        $merchant->uid = Auth::user()->username;
         $merchant->security_deposit = $request->amount;
         $merchant->payment_method = $request->payment_method;
         $merchant->trans_id = $request->trans_id;
