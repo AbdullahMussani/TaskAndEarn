@@ -154,6 +154,15 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
     </div>
 </footer>
 <!--footer end-->
+@php
+    use Carbon\Carbon;
+
+    $now = Carbon::now('Asia/Karachi');
+    $cutoff = Carbon::today('Asia/Karachi')->addHours(23)->addMinutes(59); 
+@endphp
+
+@if($now->lt($cutoff))
+   
 <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="imageModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -182,7 +191,7 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
       </div>
     </div>
   </div>
-
+  @endif
 <!--js initialized-->
 <script src="{{asset('front/assets/vendor/jquery/jquery.min.js')}}"></script>
 <script src="{{asset('front/assets/vendor/popper.min.js')}}"></script>

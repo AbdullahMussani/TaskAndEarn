@@ -264,6 +264,7 @@
                                 <option value="Bank_Islami_Pakistan_Limited">Bank Islami Pakistan Limited</option>
                                 <option value="Al_Baraka_Bank_Pakistan_Limited">Al Baraka Bank (Pakistan) Limited</option>
                                 <option value="Faysal_Bank_Islamic">Faysal Bank (Islamic)</option>
+                                <option value="Faysal_Bank_Islamic">Faysal Bank</option>
                                 <option value="Bank_Alfalah_Islamic_Banking">Bank Alfalah Islamic Banking</option>
                                 <option value="Bank_Al_Habib_Islamic_Banking">Bank Al Habib Islamic Banking</option>
                                 <option value="Bank_of_Punjab_Islamic_Banking">Bank of Punjab Islamic Banking</option>
