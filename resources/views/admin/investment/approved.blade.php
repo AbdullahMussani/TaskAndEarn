@@ -47,8 +47,8 @@
             <tr>
                 <td>{{$data->trx}}</td>
                 <td>{{$data->user->username ?? 'N/A'}}</td>
-                <td>{{$data->investPlan->name}}</td>
-                <td>{{number_format($data->amount,3)}}</td>
+                <td>{{$data->investPlan->name ?? ''}}</td>
+                <td>{{number_format($data->amount ?? '',3)}}</td>
                 <td>{{$data->currency ?? ''}}</td>
                 <td>{{$data->rate ?? ''}}</td>
                 <td>{{$data->payment_method ?? ''}}</td>
@@ -71,7 +71,7 @@
                 @else 
                 <td>N/A</td>
                 @endif
-                <td><span class="badge bg-primary">{{$data->invest_type}}</span></td>
+                <td><span class="badge bg-primary">{{$data->invest_type ?? ''}}</span></td>
                 <td>{{$data->created_at}}</td>
                 <td>
                 <div class="btn-group me-1">
