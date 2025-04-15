@@ -19,9 +19,9 @@
             @foreach($investments as $data)
             <tr>
                 <td>{{$loop->iteration}}</td>
-                <td>{{$data->trx}}</td>
+                <td>{{$data->trx ?? ''}}</td>
                 <td>{{$data->user->username ?? 'N/A'}}</td>
-                <td>{{$data->investPlan->name}}</td>
+                <td>{{$data->investPlan->name ?? ''}}</td>
                 <td>{{number_format($data->amount,3)}}</td>
                 <td>{{$data->currency ?? ''}}</td>
                 <td>{{$data->rate ?? ''}}</td>
@@ -36,7 +36,7 @@
                 @else
                   <td>{{$data->status}}</td>
                 @endif
-                <td>{{$data->invest_type}}</td>
+                <td>{{$data->invest_type ?? ''}}</td>
                 <td>{{$data->created_at}}</td>
             </tr>
              @endforeach
