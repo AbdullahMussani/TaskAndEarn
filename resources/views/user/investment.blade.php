@@ -60,7 +60,7 @@
                 <th>Remarks</th>
                 <th>Attachment</th>
                 <th>Date</th>
-                <th>Action</th>
+               
                
             </tr>
         </thead>
@@ -93,22 +93,10 @@
                 <td>N/A</td>
                 @endif
                 <td>{{$data->created_at}}</td>
-                @php
-                    $start = \Carbon\Carbon::createFromDate(2025, 4, 1)->startOfDay();
-                    $end = \Carbon\Carbon::createFromDate(2025, 4, 15)->endOfDay();
-                @endphp
+          
                
 
-                @if($now->lt($cutoff))
-                <td>
-                @if($data->created_at->between($start, $end) && $data->status == 'approved' && $data->cashbackwithdraw == null )
-                <button type="button"  class="btn btn-success mt-16 modalWithdraw" data-id="{{$data->id}}" id=""><i class="fa-solid fa-sack-dollar"></i> Cashback</button>
-                  
-                @else
-                N/A
-                @endif
-                </td>
-                @endif
+               
             </tr>
             @endforeach
            
