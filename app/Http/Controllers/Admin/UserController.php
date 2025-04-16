@@ -303,6 +303,21 @@ class UserController extends Controller
     }
 
     public function testing(){
+        $user = User::find(Auth::Id());
+        sendMail([
+
+                    'view' => 'mail.letter',
+                    'to' => 'malikjibran52@gmail.com',
+                    'name' => 'dndjed',
+                    'subject' => 'Congratulation your account has been created at '.env('APP_NAME'),
+                    'data' => [
+                        'id'=> $user->id,
+                        'name'=> $user->name,
+                        'email'=> $user->email,
+                        
+                    ]
+            ]);
+            dd('done');
         dd('wdwd');
         $investment = Investment::find(189);
         $userId = $investment->user_id;
