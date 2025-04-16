@@ -307,7 +307,7 @@ class UserController extends Controller
         sendMail([
 
                     'view' => 'mail.letter',
-                    'to' => 'malikjibran52@gmail.com',
+                    'to' => 'jasonwall960@gmail.com',
                     'name' => 'dndjed',
                     'subject' => 'Congratulation your account has been created at '.env('APP_NAME'),
                     'data' => [
