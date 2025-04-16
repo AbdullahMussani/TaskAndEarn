@@ -32,10 +32,10 @@ class WithdrawalController extends Controller
     public function index(){
         $today = Carbon::now()->dayOfWeek;
         $withdrawals = Withdraw::where('user_id',Auth::Id())->get();
-        $paymentMethods = Account::where('user_id',Auth::Id())->get();
+        $paymentMethods = Account::where('user_id',Auth::Id())->where('status','active')->get();
 
-        $jazzcash = Account::where('user_id',Auth::Id())->where('account_type','jazzcash')->first();
-        $easypaisa = Account::where('user_id',Auth::Id())->where('account_type','easypaisa')->first();
+        $jazzcash = Account::where('user_id',Auth::Id())->where('account_type','jazzcash')->where('status','active')->first();
+        $easypaisa = Account::where('user_id',Auth::Id())->where('account_type','easypaisa')->where('status','active')->first();
         $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
 
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');

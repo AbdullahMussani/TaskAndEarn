@@ -71,7 +71,9 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::post('/purchase-card/{id}','UserController@purchasePlan')->name('purchase.plan');
 
     Route::get('/account','UserController@account')->name('account');
-    Route::post('/account/update','UserController@accountUpdate')->name('account.update');
+    Route::post('/account/store','UserController@accountStore')->name('account.store');
+    Route::get('/account/edit/{id}','UserController@accountEdit')->name('account.edit');
+    Route::post('/account/update/','UserController@accountUpdate')->name('account.update');
 
     Route::post('/avatar/update','UserController@avatarUpdate')->name('avatar.update');
 
@@ -115,6 +117,10 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::post('merchant/avatar/update','MerchantController@avatarUpdate')->name('merchant.avatar.update');
     Route::post('/merchant/change-password','MerchantController@changePassword')->name('merchant.change.password');
     Route::get('/merchant/referrals','MerchantController@referrals')->name('merchant.referrals');
+
+    // OTP Verification
+    Route::post('/otp','UserController@sendOtp')->name('sendOtp');
+    Route::post('/verify-otp','UserController@verifyOtp')->name('verifyOtp');
 
 });
 

@@ -75,8 +75,8 @@
                     <div class="mt-16 box-task style-3">
                         <div class="top">
                             <div class="d-flex justify-content-between">
-                                <div class="title-task h8 fw-bold text-black-2 type-1">{{ucfirst($data->account_type ?? '')}}</div>
-                               
+                                <div class="title-task h8 fw-bold text-black-2 type-1">{{ucfirst($data->account_type ?? '')}} <small class="text-success">({{ str_replace('_', ' ', $data->bank_name  ?? 'n/a') }})</small></div>
+                               <a href="{{route('user.account.edit',Crypt::encryptString($data->id.'|'.auth()->user()->id)) }})}}" class="btn btn-sm btn-primary"><i class="fa-solid fa-pen-to-square"></i> </a>
                             </div>
                             <p class="text-caption-2 mt-4 text-black-4">Account Title: {{ucfirst($data->account_title ?? 'N/A')}}</p>
                         </div>
@@ -155,7 +155,7 @@
                         <li>Bank Transfer</li>
                     </ul>
                     <p class="fw-bold text-danger">Please note that only one payment method can be added to your profile. This will enable us to process your withdrawals accurately and promptly.</p>
-                    <form action="{{route('user.account.update')}}" method="post">
+                    <form action="{{route('user.account.store')}}" method="post">
                     @csrf
                         <div class="payouts-list">
                         <div class="item">

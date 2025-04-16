@@ -11,6 +11,7 @@ use App\Models\Kyc;
 use App\Models\Withdraw;
 use App\Models\Reward;
 use App\Models\MerchantPlan;
+use App\Models\Otp;
 use App\Models\Merchant;
 use App\Models\PioneerForm;
 use App\Models\LevelBonus;
@@ -240,7 +241,7 @@ class UserController extends Controller
     }
 
     public function profile(){
-        $accounts = Account::where('user_id',Auth::Id())->get();
+        $accounts = Account::where('user_id',Auth::Id())->where('status','active')->get();
         $countries  = DB::table('countries')->get();
         $userkyc = Kyc::where('user_id',Auth::Id())->first();
         return view('user.profile',get_defined_vars());
@@ -542,8 +543,8 @@ class UserController extends Controller
         return redirect()->route('user.dashboard')->with('message','Congratulation! Your account upgrade to Level'.$plan->id);
     }
 
-    public function accountUpdate(Request $request){
-       
+    public function accountStore(Request $request){
+    
         $request->validate([
             'account_type' => ['required', 'string', 'max:555'],
         ]);
@@ -576,7 +577,7 @@ class UserController extends Controller
        
 
         $user = User::find(Auth::Id());
-        $chckAccount = Account::where('user_id',Auth::Id())->where('account_type',$request->account_type)->first();
+        $chckAccount = Account::where('user_id',Auth::Id())->where('account_number',$request->account_number)->first();
         if(isset($chckAccount)){
         Session::flash('message', 'Your '.$request->account_type.' Account Already Exist!'); 
         return redirect()->back()->with('error','Your '.$request->account_type.' Account Already Exist!');
@@ -588,6 +589,62 @@ class UserController extends Controller
         $account->account_title = $request->account_title;
         $account->account_number = $request->account_number;
         $account->save();
+
+        Session::flash('message', 'Your '.$request->account_type.' Account Updated Successfully!'); 
+        return redirect()->route('user.profile')->with('message','Your '.$request->account_type.' Account Updated Successfully!');
+
+    }
+
+    public function accountUpdate(Request $request){
+        
+        $request->validate([
+            'account_type' => ['required', 'string', 'max:555'],
+            'otp_code' => ['required', 'string', 'max:555'],
+        ]);
+        if($request->account_type == 'paypal'){
+            $request->validate([
+                'account_number' => ['required', 'string', 'max:255'],
+            ]);
+        }
+
+        else if($request->account_type == 'usdt'){
+            $request->validate([
+                'account_number' => ['required', 'string', 'max:255'],
+            ]);
+        }
+
+        else if($request->account_type == 'bank'){
+            $request->validate([
+                'bank_name' => ['required', 'string', 'max:555'], 
+                'account_title' => ['required', 'string', 'max:555'],          
+                'account_number' => ['required', 'string', 'max:255'],
+            ]);
+        }
+
+        else{
+            $request->validate([
+                'account_title' => ['required', 'string', 'max:555'],          
+                'account_number' => ['required', 'string', 'max:255'],
+            ]);
+        }
+       
+
+        $user = User::find(Auth::Id());
+        $chckAccount = Account::where('user_id',Auth::Id())->where('account_number',$request->account_number)->first();
+        if(isset($chckAccount)){
+        Session::flash('message', 'Your '.$request->account_type.' Account Already Exist!'); 
+        return redirect()->back()->with('error','Your '.$request->account_type.' Account Already Exist!');
+        }
+        $account = new Account();
+        $account->user_id = $user->id;
+        $account->bank_name = $request->bank_name;
+        $account->account_type = $request->account_type;
+        $account->account_title = $request->account_title;
+        $account->account_number = $request->account_number;
+        $account->save();
+        $oldAccount = Account::find($request->old_account);
+        $oldAccount->status ='old';
+        $oldAccount->update();
 
         Session::flash('message', 'Your '.$request->account_type.' Account Updated Successfully!'); 
         return redirect()->route('user.profile')->with('message','Your '.$request->account_type.' Account Updated Successfully!');
@@ -804,4 +861,81 @@ class UserController extends Controller
         $merchant->save();
         return redirect()->route('user.dashboard')->with('message','Your Request for merchant account send successfully!');
     }
+
+    // edit account detail
+    public function accountEdit($id){
+        $decrypted = Crypt::decryptString($id);
+        $dcdata  = explode('|', $decrypted);
+
+        $id = $dcdata[0];
+        $userId = $dcdata[1];
+        $account = Account::find($id);
+        return view('user.edit-account',get_defined_vars());
+   
+    }
+
+    public function sendOtp(Request $request){
+        $request->validate([
+            'type' => 'required|in:change_account',
+        ]);
+        $user = User::find(Auth::Id());
+        $lastOtp = Otp::where('user_id', auth()->id())
+        ->where('type', $request->type)
+        ->latest()
+        ->first();
+
+    if ($lastOtp && $lastOtp->created_at->diffInSeconds(now()) < 60) {
+        return response()->json([
+            'message' => 'Please wait before requesting another OTP.'
+        ], 429); // 429 Too Many Requests
+    }
+
+        $otp = rand(100000, 999999);
+    
+        Otp::create([
+            'user_id' => auth()->id(),
+            'otp' => $otp,
+            'type' => $request->type,
+            'expires_at' => Carbon::now()->addMinutes(5),
+        ]);
+
+        sendMail([
+
+            'view' => 'mail.otp',
+            'to' => $user->email,
+            'name' => $user->name,
+            'subject' => 'OTP Verification at '.env('APP_NAME'),
+            'data' => [
+                'id'=> $user->id,
+                'name'=> $user->name,
+                'email'=> $user->email,
+                'otp'=> $otp,
+            ]
+    ]);
+    return response()->json(['message' => 'OTP sent successfully']);
+    }
+
+public function verifyOtp(Request $request)
+{
+    $request->validate([
+        'otp' => 'required|numeric',
+        'type' => 'required|string|in:change_account',
+    ]);
+
+    $otp = Otp::where('user_id', auth()->id())
+        ->where('type', $request->type)
+        ->where('otp', $request->otp)
+        ->where('is_verified', false)
+        ->where('expires_at', '>', now())
+        ->first();
+
+    if (!$otp) {
+        return response()->json(['message' => 'Invalid or expired OTP'], 422);
+    }
+
+    $otp->update(['is_verified' => true]);
+
+    return response()->json(['message' => 'OTP verified successfully']);
+}
+
 }
