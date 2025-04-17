@@ -163,9 +163,12 @@
             <p>IBAN: PK73FAYS3316301000003830</p>
             </div>
             
-            <div   class="text-success"  id="usdt-wallet-details" style="display:none;">
+            <center>
+            <div   class="text-success mt-16"  id="usdt-wallet-details" style="display:none;">
+            <img style="width:150px !important; height:150px !important" src="{{asset('uploads/usdtqr.png')}}" alt="">
             <p>USDT (TRC20) Wallet Address: TE7Am7swdEnBUr9H1TFLfAfskbYZwkwKuM</p>
             </div>
+            </center>
 
             <fieldset class="mt-20 input-fill">
               <label  for="">Transaction ID <span class="text-danger">*</span></label>

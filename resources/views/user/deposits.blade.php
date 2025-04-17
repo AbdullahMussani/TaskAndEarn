@@ -158,11 +158,12 @@
             <p>Account Number: 6983129319714149394</p>
             <p>IBAN: PK88MPBL9831737140149394</p>
             </div>
-            
+            <center>
             <div   class="text-success mt-16"  id="usdt-wallet-details" style="display:none;">
-            <p>USDT Wallet Address: TE7Am7swdEnBUr9H1TFLfAfskbYZwkwKuM</p>
+            <img style="width:150px !important; height:150px !important" src="{{asset('uploads/usdtqr.png')}}" alt="">
+            <p>USDT (TRC20) Wallet Address: TE7Am7swdEnBUr9H1TFLfAfskbYZwkwKuM</p>
             </div>
-
+            </center>
             <fieldset class="mt-20 input-icon">
               <label class="form-label" for="">Transaction ID <span class="text-danger">*</span></label>
               <input type="text" class="form-control" placeholder="Enter Transaction ID" value="" name="trans_id" required>
