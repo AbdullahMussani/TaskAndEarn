@@ -52,12 +52,13 @@ class WalletController extends Controller
             return redirect()->back()->with('error','Minimum Transfer Limit is $5!');
         }
 
-        if($user->plan == 0){
-            return redirect()->back()->with('error','Please First Upgrade Your Plan. Thanks!');
-        }
+       
         // For Task Balance
         if($request->withdraw_method == 'task-earning'){
 
+            if($user->plan == 0){
+                return redirect()->back()->with('error','Please First Upgrade Your Plan. Thanks!');
+            }
             if($request->amount > Auth::user()->balance ){
                 return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
             }
