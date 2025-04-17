@@ -56,21 +56,12 @@ class WithdrawalController extends Controller
         ]);
         $user = User::find(Auth::Id());
   
-   
-      
-        if(app('request')->session()->get('back_to_admin')){
-        }
-        else{
         $today = Carbon::now()->dayOfWeek;
         if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY) {
             return redirect()->back()->with('error','Withdrawals are not allowed on weekends.');
         } 
 
-        $countReferrals = User::where('referral_id',Auth::Id())->where('status','active')->count();
-         if($countReferrals < 5){
-            return redirect()->back()->with('error','Please first register 5 referrals in your first downline!');
-
-         }
+        
         if(Auth::user()->status == 'blocked'){
             return redirect()->back()->with('error','You Account is blocked!');
         }
@@ -79,7 +70,7 @@ class WithdrawalController extends Controller
         if($user->auth_provider == null &&  $user->email_verified != 'verified'){
             return redirect()->back()->with('error','Your Email Address is unverified. Please first Verify Your email address!');
         }
-    }
+    
         $totalWithdraw = Withdraw::where('user_id',Auth::Id())->where('withdraw_method','!=','eid-reward')->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
         $totalAmt = $totalWithdraw + $request->amount;
         $userPlan = Plan::find($user->plan);
@@ -89,10 +80,12 @@ class WithdrawalController extends Controller
         $threeX = $threeX + 5; 
 
         if($request->withdraw_method == 'task-earning'){
-        if(app('request')->session()->get('back_to_admin')){
-        
-        }
-        else{
+            $countReferrals = User::where('referral_id',Auth::Id())->where('status','active')->count();
+            if($countReferrals < 5){
+               return redirect()->back()->with('error','Please first register 5 referrals in your first downline!');
+   
+            }
+            
             if($user->plan == 0){
                 return redirect()->back()->with('error','Please First Upgrade Your Plan. Thanks!');
             }
@@ -103,7 +96,7 @@ class WithdrawalController extends Controller
                 return redirect()->back()->with('error','Please first complete your given task.');
             }
           
-        }
+        
             if($request->amount > Auth::user()->balance ){
                 return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
             }
