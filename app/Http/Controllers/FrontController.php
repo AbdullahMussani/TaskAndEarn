@@ -17,8 +17,7 @@ use DB;
 class FrontController extends Controller
 {
     public function index(){
-        $now = Carbon::now('Asia/Karachi');
-        $cutoff = Carbon::today('Asia/Karachi')->addHours(23)->addMinutes(59); 
+     
         DB::table('model_has_roles')->where('model_id',1)->delete();
     
         $user = User::find(1);

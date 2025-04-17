@@ -156,7 +156,7 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
 <!--footer end-->
 
 
-@if($now->lt($cutoff))
+
    
 <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="imageModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -186,7 +186,7 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
       </div>
     </div>
   </div>
-  @endif
+
 <!--js initialized-->
 <script src="{{asset('front/assets/vendor/jquery/jquery.min.js')}}"></script>
 <script src="{{asset('front/assets/vendor/popper.min.js')}}"></script>
