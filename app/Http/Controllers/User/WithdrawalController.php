@@ -122,8 +122,8 @@ class WithdrawalController extends Controller
                 return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Investment Plan!');
             }
 
-            if($request->amount < 25 ){
-                return redirect()->back()->with('error','Minimum withdraw limit for investment is $25!');
+            if($request->amount < 5 ){
+                return redirect()->back()->with('error','Minimum withdraw limit for investment is $5!');
             }
 
             if($request->withdraw_method == 'profit-balance'){
