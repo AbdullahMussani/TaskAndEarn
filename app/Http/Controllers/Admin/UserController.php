@@ -303,7 +303,7 @@ class UserController extends Controller
     }
 
     public function testing(){
-        return view('mail.otp');
+        return view('mail.notification');
         $user = User::find(Auth::Id());
         sendMail([
 
