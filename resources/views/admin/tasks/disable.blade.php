@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title','Tasks')
+@section('title','Disable Tasks')
 @section('content')
 
 <div class="content">
@@ -21,11 +21,10 @@
 
 <div class="card mt-2">
     <div class="card-body">
-        <div class="table-responsive">
-        <table class="table datatable">
-        <thead>
-            <tr>
-                <th>#</th>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover ajaxtable" id="ajaxtable">
+            <thead>
+            <th>#</th>
                 <th>Title</th>
                 <th>Task Type</th>
                 <th>Social Media</th>
@@ -36,51 +35,75 @@
                 <th>Date</th>
                 <th>Status</th>
                 <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($tasks as $data)
-            <tr>
-                <td>{{$loop->iteration}}</td>
-                <td>{{$data->title}}</td>
-                <td>{{$data->task_type}}</td>
-                <td>{{$data->social_media}}</td>
-                <td>{{$data->link}}</td>
-                <td><span class="badge bg-primary">{{$data->views->count() ?? ''}}</span> </td>
-                <td>
-                <button class="btn btn-sm btn-warning dropdown-toggle" id="activeLinkExample" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Show</button>
-                <div class="dropdown-menu" aria-labelledby="activeLinkExample">
-                @foreach($data->views as $users )
-                <a class="dropdown-item" href="#">{{$users->User->username ?? ''}}</a>
-                @endforeach
-                </div>
-                </td>
-                <td>{{$data->amount}}</td>
-                <td>{{$data->created_at}}</td>
-                <td><span class="badge bg-success">{{$data->status}}</span></td>
-
-                <td>
-                   <div class="btn-group">
-                <div class="btn-group me-1">
-                    <button class="btn dropdown-toggle mb-1 btn-primary" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Primary</button>
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item" href="{{route('admin.task.edit',$data->id)}}">Edit</a>
-                        <a class="dropdown-item" onclick="confirmation(event)" href="{{route('admin.task.activate',$data->id)}}">Activate</a>
-                        <a class="dropdown-item" onclick="confirmation(event)" href="{{route('admin.task.disable',$data->id)}}">Disable</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" onclick="confirmation(event)" href="{{route('admin.task.delete',$data->id)}}">Delete</a>
-                       </div>
-                    </div>
-                 
-                   </div>
-                </td>
-            </tr>
-            @endforeach
-            </tbody>
-        </table>
+            </thead>
+        </table>   
         </div>
     </div>
 </div>
 </div>
 
+@endsection
+@section('js')
+<script>
+$(document).ready(function () {
+getAjaxDataTable();
+function getAjaxDataTable() {
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    
+    $('#ajaxtable').DataTable({
+        processing: true,
+        serverSide: true,
+        autoWidth: false,
+        pageLength: 10,
+        scrollX: false,
+        "order": [[ 0, "asc" ]],
+        ajax: "{{ route('admin.tasks.disable.ajax') }}",
+        
+        data: {},
+        columns: [
+            {data: 'id', name: 'id', "orderable": true, "searchable": true},
+            {data: 'title', name: 'title',"orderable": true, "searchable": true, defaultContent: 'n/a',},
+            {data: "task_type", name: 'task_type', "orderable": true, "searchable": true, defaultContent: 'n/a',},
+            {data: "social_media", name: 'social_media', defaultContent: 'n/a',},
+            {data: "link", name: 'link', defaultContent: 'n/a',},
+            {data: "views", name: 'views', defaultContent: 'n/a',},
+            {data: "viewby", name: 'viewby', defaultContent: 'n/a',},
+            {data: "amount", render: $.fn.dataTable.render.number(',', '.', 6, ''), name: 'amount', defaultContent: 'n/a',},
+            {data: "created_at", "title": "Created At", "orderable": true, "searchable": true,
+            'render': function (data, type, row) {
+                var created_date = new Date(row.created_at);
+                            return created_date.toISOString().slice(0, 10);
+                    }
+            },
+            
+            {data: "status", name: 'status',
+                'render': function (data, type, row) {
+                    if(row.status == 'active'){
+                      return '<span class="badge bg-success">Active</span>';
+                    }
+                    else if(row.status == 'cancel'){
+                        return '<span class="badge bg-danger">Cancel</span>';
+                    }
+                    else if(row.status == 'revert'){
+                        return '<span class="badge bg-warning">Revert</span>';
+                    }
+                    else if(row.status == 'pending'){
+                        return '<span class="badge bg-primary">Pending</span>';
+                    }
+                    else if(row.status == 'disable'){
+                        return '<span class="badge bg-info">Disable</span>';
+                    }
+                }
+            },
+            {data: "action", name: 'action', defaultContent: 'n/a',},
+        ]
+    });
+  }
+});
+
+</script>
 @endsection

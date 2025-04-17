@@ -68,8 +68,52 @@ class TaskController extends Controller
     }
 
     public function disableTasks(){
-        $tasks = Task::where('status','disable')->get();
+        
         return view('admin.tasks.disable',get_defined_vars());
+    }
+
+    public function tasksDisableAjax(){
+        ini_set('memory_limit', '256M'); 
+        $tasks = Task::where('status','disable')->orderBy('id','DESC');
+        return datatables()->of($tasks)
+        ->addIndexColumn()
+        ->addColumn('views', function($row) {
+            $views = '';
+            $views ='<span class="badge bg-primary">'.$row->views->count().'</span>';
+            return $views ;
+        })
+        ->addColumn('viewby', function($row) {
+            $viewsBy = '';
+            $viewsBy = '<button class="btn btn-sm btn-warning dropdown-toggle" id="activeLinkExample" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Show</button>';
+            $viewsBy .= '<div class="dropdown-menu" aria-labelledby="activeLinkExample">';
+        
+            // Only load the first 5 views, or paginate views if necessary
+            $views = $row->views()->take(5)->get(); // Limit to 5 views
+        
+            foreach ($views as $view) {
+                $viewsBy .= '<a class="dropdown-item" href="#">' . ($view->user ? $view->user->username : 'Unknown') . '</a>';
+            }
+        
+            $viewsBy .= '</div>';
+            return $viewsBy;
+        })
+        ->addColumn('action', function($row) {
+            $btn = '';
+            $btn = '<div class="btn-group me-1">
+                    <button class="btn dropdown-toggle mb-1 btn-primary" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</button>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="'.route('admin.task.edit',$row->id).'">Edit</a>
+                        <a class="dropdown-item" onclick="confirmation(event)" href="'. route('admin.task.activate',$row->id).'">Activate</a>
+                        <a class="dropdown-item" onclick="confirmation(event)" href="'. route('admin.task.disable',$row->id).'">Disable</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" onclick="confirmation(event)" href="'.route('admin.task.delete',$row->id).'">Delete</a>
+                       </div>
+                    </div>';
+            return $btn;
+        })
+       
+        ->rawColumns(['views','viewby','action'])
+        ->toArray();
     }
 
     public function create(){

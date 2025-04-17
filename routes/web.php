@@ -163,6 +163,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/tasks','TaskController@index')->name('tasks');
     Route::get('/tasks/disable','TaskController@disableTasks')->name('tasks.disable');
     Route::get('/tasks/ajax','TaskController@tasksAjax')->name('tasks.ajax');
+    Route::get('/tasks/disable/ajax','TaskController@tasksDisableAjax')->name('tasks.disable.ajax');
 
     Route::get('/tasks/create','TaskController@create')->name('task.create');
     Route::post('/task/store','TaskController@store')->name('task.store');
