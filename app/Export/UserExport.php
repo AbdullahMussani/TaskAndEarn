@@ -10,7 +10,10 @@ use App\Models\Investment;
 use App\Models\Profit;
 use App\Models\ReffEarning;
 use App\Models\LevelBonus;
+use App\Models\PurchaseCard;
 use App\Models\TaskView;
+use App\Models\Kyc;
+use App\Models\Referral;
 use App\Models\Reward;
 use DB;
 use Illuminate\Contracts\View\View;
@@ -41,7 +44,20 @@ class UserExport implements  FromView
         $profit = Profit::where('user_id',$user->id)->sum('profit');
         $levelBonus = LevelBonus::where('user_id',$user->id)->sum('amount');
         $referral1 = User::where('referral_id',$user->id)->count();
-
+        $reff1Id = User::where('referral_id',$user->id)->pluck('id');
+        $referral2 = Referral::where('parent_id',$user->id)->where('level','level2')->count();
+        $reff2Id = Referral::where('parent_id',$user->id)->where('level','level2')->pluck('id');
+        $referral3 = Referral::where('parent_id',$user->id)->where('level','level3')->count();
+        $reff3Id = Referral::where('parent_id',$user->id)->where('level','level3')->pluck('id');
+        $lvl1Investment = Investment::whereIn('user_id',$reff1Id)->where('status','approved')->sum('amount');
+        $lvl2Investment = Investment::whereIn('user_id',$reff2Id)->where('status','approved')->sum('amount');
+        $lvl3Investment = Investment::whereIn('user_id',$reff3Id)->where('status','approved')->sum('amount');
+        $level1Cards = PurchaseCard::whereIn('user_id',$reff1Id)->where('payment_method','deposit')->sum('amount');
+        $level2Cards = PurchaseCard::whereIn('user_id',$reff2Id)->where('payment_method','deposit')->sum('amount');
+        $level3Cards = PurchaseCard::whereIn('user_id',$reff3Id)->where('payment_method','deposit')->sum('amount');
+        $countKyc1 = Kyc::whereIn('user_id',$reff1Id)->where('status','approved')->count();
+        $countKyc2 = Kyc::whereIn('user_id',$reff2Id)->where('status','approved')->count();
+        $countKyc3 = Kyc::whereIn('user_id',$reff3Id)->where('status','approved')->count();
         return view('admin.reports.user-csv', get_defined_vars());
 
      }

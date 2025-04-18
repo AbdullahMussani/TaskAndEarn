@@ -16,6 +16,17 @@
                 <th>Investment Profit</th>
                 <th>Level Bonus</th>
                 <th>Referrals Level1</th>
+                <th>Referrals Level2</th> 
+                <th>Referrals Level3</th>
+                <th>Investment Level1</th>
+                <th>Investment Level2</th>
+                <th>Investment Level3</th>
+                <th>Level1 Cards</th>
+                <th>Level2 Cards</th>
+                <th>Level3 Cards</th>
+                <th>Level1 KYC</th>
+                <th>Level2 KYC</th>
+                <th>Level3 KYC</th>
                 <th>Created At</th>
                
             </tr>
@@ -37,6 +48,17 @@
                 <td>{{number_format($profit,4)}}</td>
                 <td>{{number_format($levelBonus,4)}}</td>
                 <td>{{$referral1 ?? '0'}}</td>
+                <td>{{$referral2 ?? '0'}}</td>
+                <td>{{$referral3 ?? '0'}}</td>
+                <td>{{number_format($lvl1Investment ?? '0',2)}}</td>
+                <td>{{number_format($lvl2Investment ?? '0',2)}}</td>
+                <td>{{number_format($lvl3Investment ?? '0',2)}}</td>
+                <td>{{number_format($level1Cards ?? '0',2)}}</td>
+                <td>{{number_format($level2Cards ?? '0',2)}}</td>
+                <td>{{number_format($level3Cards ?? '0',2)}}</td>
+                <td>{{$countKyc1 ?? '0'}}</td>
+                <td>{{$countKyc2 ?? '0'}}</td>
+                <td>{{$countKyc3 ?? '0'}}</td>
                 <td>{{$user->created_at}}</td>
             </tr>
             </tbody>
