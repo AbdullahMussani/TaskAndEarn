@@ -539,6 +539,22 @@ class UserController extends Controller
         }
     }
                    
+    sendMail([
+
+        'view' => 'mail.card-purchase',
+        'to' => $user->email,
+        'name' => $user->name,
+        'subject' => 'Card purchase at '.env('APP_NAME'),
+        'data' => [
+            'id'=> $user->id,
+            'name'=> $user->name,
+            'email'=> $user->email,
+            'planName'=> $plan->title ?? 'n/a',
+            'planAmount'=> $plan->amount ?? 'n/a',
+            'taskLimit'=> $plan->watch_videos ?? 'n/a',
+            'date' =>  Carbon::now()->format('l, F j, Y'),
+        ]
+]);
         Session::flash('message', 'Congratulation! Your account upgrade to Level'.$plan->id); 
         return redirect()->route('user.dashboard')->with('message','Congratulation! Your account upgrade to Level'.$plan->id);
     }

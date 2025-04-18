@@ -1,37 +1,89 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8">
-  <title>Withdrawal Approved - Task & Earn</title>
-  <style>
-    body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f6f8; }
-    .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-    .header { background-color: #22c55e; color: #ffffff; padding: 20px; text-align: center; }
-    .content { padding: 30px; color: #333333; }
-    .footer { background-color: #f1f5f9; text-align: center; padding: 20px; font-size: 12px; color: #777; }
-    .button { display: inline-block; padding: 12px 20px; margin-top: 20px; background-color: #22c55e; color: #ffffff; text-decoration: none; border-radius: 5px; }
-  </style>
+    <meta charset="UTF-8">
+    <title>Card Purchase Confirmation - Task & Earn</title>
+    <style>
+        /* Email-safe fonts */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            background-color: #ffffff;
+            margin: 40px auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #4A90E2;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+        .content {
+            padding: 30px;
+            color: #333333;
+        }
+        .content h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .card-details {
+            background-color: #f1f3f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .footer {
+            background-color: #f4f6f8;
+            text-align: center;
+            font-size: 12px;
+            color: #888888;
+            padding: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #4A90E2;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
+
+<div class="container">
     <div class="header">
-      <h1>Withdrawal Approved</h1>
+        <h1>Thank You for Your Purchase!</h1>
     </div>
     <div class="content">
-      <p>Hi {{ $user->name   ?? ''}},</p>
-      <p>Your withdrawal request has been approved and processed successfully.</p>
+        <h2>Hello {{ $user->name ?? 'jason wall' }},</h2>
+        <p>We’re excited to confirm your recent card purchase. Below are your order details:</p>
 
-      <p><strong>Amount:</strong> ${{ $amount ?? '0'}}</p>
-      <p><strong>Transaction Date:</strong> {{ $date ?? '0'}}</p>
+        <div class="card-details">
+            <p><strong>Card Name:</strong> ddd</p>
+            <p><strong>Card Type:</strong>ddd</p>
+            <p><strong>Amount:</strong>ddw </p>
+            <p><strong>Purchase Date:</strong> dwd</p>
+        </div>
 
-      <p>You should receive the funds shortly via your selected withdrawal method. Thank you for using <strong>Task & Earn</strong>.</p>
+        <p>If you have any questions or need support, feel free to contact our team.</p>
 
-      <a href="{{ route('user.dashboard') }}" class="button">View Transaction</a>
+        <a href="{{ url('/dashboard') }}" class="btn">Go to Dashboard</a>
     </div>
     <div class="footer">
-      &copy; {{ date('Y') }} Task & Earn. All rights reserved.<br>
-      <a href="https://taskandearn.com" style="color: #22c55e;">Visit our site</a>
+        &copy; {{ date('Y') }} Task & Earn. All rights reserved.
     </div>
-  </div>
+</div>
+
 </body>
 </html>
+
