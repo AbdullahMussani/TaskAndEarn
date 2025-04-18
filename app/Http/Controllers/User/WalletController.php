@@ -154,6 +154,10 @@ class WalletController extends Controller
             if($fromUser->plan == $plan->id){
                 return redirect()->back()->with('error','You Already purchase this card.');
             }
+
+            if($plan->id <= $fromUser->plan){
+                return redirect()->back()->with('error','You Already purchase this card.');
+            }
     
         }
         else {

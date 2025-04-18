@@ -437,9 +437,10 @@ class UserController extends Controller
         
         $plan = Plan::find($id);
         $user = User::find(Auth::Id());
-        if($user->plan == $plan->id){
+        if($plan->id <= $user->plan ){
             return redirect()->back()->with('error','You Already purchase this card.');
         }
+        
 
             $amount = $plan->amount;
             if($request->payment_method == 'deposit'){
