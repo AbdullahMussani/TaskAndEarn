@@ -801,9 +801,9 @@ class UserController extends Controller
             return number_format($row->child->clicks->sum('amount') ?? '0.00',4);
         })
 
-        ->addColumn('kyc', function($row) {
+        ->addColumn('userkyc', function($row) {
             $kyc = '';
-            if(isset($$row->child->kyc)){
+            if(isset($row->child->kyc)){
             if($row->child->kyc->status == 'approved'){
               return 'Approved';
             }
