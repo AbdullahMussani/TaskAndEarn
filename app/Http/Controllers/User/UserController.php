@@ -388,9 +388,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $lastCompletedTask = TaskView::where('user_id', $user->id)
        ->orderByDesc('id') 
        ->first();
-       if($lastCompletedTask->task_id == $id){
-         return redirect()->route('user.dashboard')->with('error','Do not repeat same task at one time');
-       }
+      
         // if ($viewads->where('task_id',$ptc->id)->first()) {
         //     return redirect()->route('user.dashboard')->with('error','You already complete this task');
         // }
