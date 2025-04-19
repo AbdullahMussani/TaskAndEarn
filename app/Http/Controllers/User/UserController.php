@@ -89,30 +89,51 @@ class UserController extends Controller
         $cardBuy = PurchaseCard::where('user_id',$user->id)->sum('amount');
         $threeX = $cardBuy * 3;
         $threeX = $threeX + 5;
-        $tasks = Task::where('status', 'active')
-        ->where(function ($query) use ($checkWithdraw) {
-        if (!isset($checkWithdraw)) {
-            $query->where('task_type', '!=', 'review');
-        }
+        
+
+ $tasks = Task::where('status', 'active')
+    ->when(!isset($checkWithdraw), function ($query) {
+        $query->where('task_type', '!=', 'review');
     })
-    ->orderBy('task_type', 'asc')->get();
-    $userTasks = TaskView::where('user_id', $user->id)->get();
- 
-    // Check if all tasks are completed
-    if ($userTasks->count() == $tasks->count()) {
-        // All tasks are completed, fetch only video tasks
-      
-        $tasks = Task::where('status', 'active')
-                 ->where('social_media','youtube')
-                 ->where('task_type', 'video')
-                 ->orderBy('task_type', 'asc')
-                 ->get();
+    ->orderBy('task_type', 'asc')
+    ->get();
+
+// Get all user-completed tasks
+$userTasks = TaskView::where('user_id', $user->id)->get();
+
+// Step 2: Check if all tasks are completed
+$allTaskIds = $tasks->pluck('id');
+$completedTaskIds = $userTasks->pluck('task_id');
+
+if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) {
+    // User completed all tasks — switch to video cycle mode
+
+    $videoTasks = Task::where('status', 'active')
+        ->where('social_media', 'youtube')
+        ->where('task_type', 'video')
+        ->orderBy('id') // or 'task_type' if that's the order you want
+        ->get();
+
+    // Filter video tasks that the user hasn't completed in this round
+    $completedVideoIds = $completedTaskIds->intersect($videoTasks->pluck('id'));
+
+    if ($completedVideoIds->count() == $videoTasks->count()) {
+        // User has completed all video tasks — reset cycle (start over)
+        $completedVideoIds = collect(); // clear completed videos
     }
 
+    // Get first uncompleted video task
+    $nextVideoTask = $videoTasks->first(function ($task) use ($completedVideoIds) {
+        return !$completedVideoIds->contains($task->id);
+    });
 
-        // Get the current task for the user
-        $nextTask = $this->getCurrentTask($tasks, $userTasks);
-      
+    $nextTask = $nextVideoTask;
+
+} else {
+    // Still in regular task flow
+    $nextTask = $this->getCurrentTask($tasks, $userTasks);
+}
+
         $countTodayTasks = TaskView::where('user_id', $user->id)
         ->whereDate('created_at', Carbon::today())
         ->count();
@@ -327,6 +348,7 @@ class UserController extends Controller
 
     public function taskConfirm(Request $request, $hash)
     {
+
         $request->validate([
             'num1'      => 'required|integer|between:0,10',
             'num2'      => 'required|integer|between:0,10',
@@ -363,7 +385,12 @@ class UserController extends Controller
 
         $ptc = Task::where('id',$id)->where('status','active')->firstOrFail();
         $viewads = TaskView::where('user_id',$user->id)->get();
-       
+        $lastCompletedTask = TaskView::where('user_id', $user->id)
+       ->orderByDesc('id') 
+       ->first();
+       if($lastCompletedTask->task_id == $id){
+         return redirect()->route('user.dashboard')->with('error','Do not repeat same task at one time');
+       }
         // if ($viewads->where('task_id',$ptc->id)->first()) {
         //     return redirect()->route('user.dashboard')->with('error','You already complete this task');
         // }
