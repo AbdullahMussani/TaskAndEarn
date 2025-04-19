@@ -818,7 +818,7 @@ class UserController extends Controller
         })
        
        
-        ->rawColumns(['username','email','phone','todayEarning','totalEarning','kyc'])
+        ->rawColumns(['username','email','phone','todayEarning','totalEarning','userkyc'])
         ->toArray();
     }
 
