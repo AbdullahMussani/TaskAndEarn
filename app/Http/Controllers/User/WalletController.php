@@ -178,9 +178,14 @@ class WalletController extends Controller
                 return redirect()->back()->with('error','Minimum Debit Limit is $5!');
             }
 
+
             $toUser = User::where('username',$request->username)->first();
             if(!isset($toUser)){
                 return redirect()->back()->with('error','This Username cannot find!');
+            }
+
+            if($toUser->id == Auth::Id()){
+                return redirect()->back()->with('error','Do not transfer in same wallet!');
             }
 
             $level1 = User::where('referral_id', $fromUser->id)->pluck('id')->toArray();
