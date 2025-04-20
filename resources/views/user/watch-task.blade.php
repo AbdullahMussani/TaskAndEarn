@@ -57,8 +57,7 @@
                 <input type="text" class="form-control" name="code_number"  required id="">
             </div>
             @endif
-
-          
+             
                 <input type="hidden" value="{{$task->id}}" name="taskId" >
                 <input type="hidden" name="num1" id="cap_number_1" class="form-control" value="{{ $n1 }}" readonly>
                 <input type="hidden" name="num2" id="cap_number_2" class="form-control" value="{{ $n2 }}" readonly>

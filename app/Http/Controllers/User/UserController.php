@@ -367,6 +367,8 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $seconds = $task->duration;
         $time = Carbon::createFromTimestamp($seconds)->format('i:s');
         $url = $task->link;
+
+       
         return view('user.watch-task',get_defined_vars());
     }
 
@@ -392,6 +394,13 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             $notify[] = ['error',"Opps! You are not aligable for this link"];
             return redirect()->route('user.dashboard')->with($notify);
         }
+
+      
+    
+        // Invalidate token to prevent re-use
+        session()->forget('task_submit_token');
+
+        
         $user = auth()->user();
         if(Auth::user()->status == 'blocked'){
             return redirect()->route('user.dashboard')->with('error','You Account is blocked!');
