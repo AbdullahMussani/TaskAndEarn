@@ -8,6 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class TaskView extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'user_id',
+        'task_id',
+        'cycle',
+        'amount',
+        'status',
+        'vdt',
+       
+    ];
     public function user()
     {
         return $this->belongsTo('App\Models\User', 'user_id');

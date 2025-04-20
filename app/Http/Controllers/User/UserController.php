@@ -233,18 +233,42 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
 
     
     private function getCurrentTask($tasks, $userTasks)
-    {
-        foreach ($tasks as $task) {
-            // Check if the user has not completed this task
-            if (!$userTasks->contains('task_id', $task->id)) {
-                return $task; // Return the first incomplete task
-            }
+{
+    // 1. Return the first incomplete task
+    foreach ($tasks as $task) {
+        if (!$userTasks->contains('task_id', $task->id)) {
+            return $task;
         }
-    
-        return $tasks->where('social_media','youtube')
-        ->where('task_type', 'video')
-        ->first(); 
     }
+
+    // 2. All tasks completed, so repeat YouTube video tasks — but cycle through them
+    $youtubeVideoTasks = $tasks->filter(function ($task) {
+        return $task->social_media === 'youtube' && $task->task_type === 'video';
+    })->values(); // reindex for consistent access
+
+    if ($youtubeVideoTasks->isEmpty()) {
+        return null; // no fallback tasks exist
+    }
+
+    // Get the last shown YouTube video task from somewhere (e.g. session, user meta, DB)
+    $lastTaskId = session('last_youtube_task_id'); // example using session
+
+    // Find index of last shown task
+    $lastIndex = $youtubeVideoTasks->search(function ($task) use ($lastTaskId) {
+        return $task->id === $lastTaskId;
+    });
+
+    // Determine the next index (wrap around if needed)
+    $nextIndex = is_int($lastIndex) ? ($lastIndex + 1) % $youtubeVideoTasks->count() : 0;
+
+    $nextTask = $youtubeVideoTasks[$nextIndex];
+
+    // Store the current task ID for next call
+    session(['last_youtube_task_id' => $nextTask->id]);
+
+    return $nextTask;
+}
+
 
     private function getNextTask($currentTask, $userTasks)
     {
