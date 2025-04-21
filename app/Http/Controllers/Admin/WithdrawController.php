@@ -71,20 +71,7 @@ class WithdrawController extends Controller
         $withdraw->action_by = Auth::user()->username;;
         $withdraw->action_date = Carbon::now();
         $withdraw->update();
-        sendMail([
-
-            'view' => 'mail.withdraw-approve',
-            'to' => $user->email,
-            'name' => $user->name,
-            'subject' => 'Withdrawal Approved at '.env('APP_NAME'),
-            'data' => [
-                'id'=> $user->id,
-                'name'=> $user->name,
-                'email'=> $user->email,
-                'amount'=> number_format($withdraw->amount,3),
-                'date' =>  Carbon::now()->format('l, F j, Y'),
-            ]
-    ]);
+    
         return redirect()->back()->with('message','Withdrawal has been Approved.');
     }
 
