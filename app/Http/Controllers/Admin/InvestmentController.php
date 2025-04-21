@@ -124,20 +124,20 @@ class InvestmentController extends Controller
         }
     }
 
-    sendMail([
+//     sendMail([
 
-        'view' => 'mail.invest-approve',
-        'to' => $user->email,
-        'name' => $user->name,
-        'subject' => 'Investment Approved at '.env('APP_NAME'),
-        'data' => [
-            'id'=> $user->id,
-            'name'=> $user->name,
-            'email'=> $user->email,
-            'amount'=> number_format($investment->amount,2),
-            'date' =>  Carbon::now()->format('l, F j, Y'),
-        ]
-]);
+//         'view' => 'mail.invest-approve',
+//         'to' => $user->email,
+//         'name' => $user->name,
+//         'subject' => 'Investment Approved at '.env('APP_NAME'),
+//         'data' => [
+//             'id'=> $user->id,
+//             'name'=> $user->name,
+//             'email'=> $user->email,
+//             'amount'=> number_format($investment->amount,2),
+//             'date' =>  Carbon::now()->format('l, F j, Y'),
+//         ]
+// ]);
         return redirect()->back()->with('message','This Investment Approved Successfully!');
     }
 

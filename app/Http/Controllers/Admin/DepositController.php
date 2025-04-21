@@ -63,20 +63,20 @@ class DepositController extends Controller
         $user->update();
         }
 
-        sendMail([
+    //     sendMail([
 
-            'view' => 'mail.deposit-approve',
-            'to' => $user->email,
-            'name' => $user->name,
-            'subject' => 'Deposit Approved at '.env('APP_NAME'),
-            'data' => [
-                'id'=> $user->id,
-                'name'=> $user->name,
-                'email'=> $user->email,
-                'amount'=> number_format($deposit->amount,2),
-                'date' =>  Carbon::now()->format('l, F j, Y'),
-            ]
-    ]);
+    //         'view' => 'mail.deposit-approve',
+    //         'to' => $user->email,
+    //         'name' => $user->name,
+    //         'subject' => 'Deposit Approved at '.env('APP_NAME'),
+    //         'data' => [
+    //             'id'=> $user->id,
+    //             'name'=> $user->name,
+    //             'email'=> $user->email,
+    //             'amount'=> number_format($deposit->amount,2),
+    //             'date' =>  Carbon::now()->format('l, F j, Y'),
+    //         ]
+    // ]);
         return redirect()->back()->with('message','This Deposit Approved Successfully!');
     }
 
