@@ -338,6 +338,12 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
        
         $viewads = TaskView::where('user_id',auth()->user()->id)->get();
         $plan = Plan::find(Auth::user()->plan);
+        $card = PurchaseCard::where('user_id',Auth::Id())->where('plan_id',Auth::user()->plan)->first();
+        if ($card && $card->isExpired()) {
+            // If the card is expired, block access to tasks
+            return redirect()->back()->with('error','Your card has expired. You cannot access tasks.');
+        }
+
         $countTodayTasks = TaskView::where('user_id', Auth::Id())
         ->whereDate('created_at', Carbon::today())
         ->count();
@@ -402,6 +408,11 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
 
         
         $user = auth()->user();
+        $card = PurchaseCard::where('user_id',Auth::Id())->where('plan_id',Auth::user()->plan)->first();
+        if ($card && $card->isExpired()) {
+            // If the card is expired, block access to tasks
+            return redirect()->back()->with('error','Your card has expired. You cannot access tasks.');
+        }
         if(Auth::user()->status == 'blocked'){
             return redirect()->route('user.dashboard')->with('error','You Account is blocked!');
         }
