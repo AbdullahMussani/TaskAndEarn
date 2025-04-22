@@ -43,7 +43,8 @@
                                 <option value="Soneri_Bank">Soneri Bank</option>
                                 <option value="Standard_Chartered_Pakistan">Standard Chartered Pakistan</option>
                                 <option value="United_Bank_Limited">United Bank Limited</option>
-
+                                <option value="Sada_Pay">SadaPay</option>
+                                <option value="Naya_Pay">NayaPay</option>  
                                 <!-- Islamic Banks -->
                                 <option value="Meezan_Bank_Limited">Meezan Bank Limited</option>
                                 <option value="Bank_Islami_Pakistan_Limited">Bank Islami Pakistan Limited</option>
