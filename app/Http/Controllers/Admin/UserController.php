@@ -11,6 +11,10 @@ use App\Models\TaskView;
 use App\Models\Promo;
 use App\Models\Profit;
 use Carbon\Carbon;
+use App\Models\Merchant;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\AppointmentLetterMail;
+use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\PioneerForm;
 use App\Models\UserDetail;
 use App\Models\ReffEarning;
@@ -303,7 +307,28 @@ class UserController extends Controller
     }
 
     public function testing(){
-        return view('mail.notification');
+
+        $merchant = Merchant::find(1);
+        $user = User::find($merchant->user_id);
+        
+        $data = [
+            'name' =>$user->name ,
+            'username' =>$user->username ,
+            'planTitle' => $merchant->merchantPlan->title,
+            'monthlyReffTarget' => $merchant->merchantPlan->reff_target,
+            'monthlyCardTarget' => $merchant->merchantPlan->card_target,
+            'basicSalary' => $merchant->merchantPlan->basic_salary,
+            'incentive' => $merchant->merchantPlan->incentive,
+            'total' => $merchant->merchantPlan->total_salary,
+            'date' => now()->format('Y-m-d'),
+        ];
+    
+        $pdf = Pdf::loadView('mail.pdf.letter', $data);
+        $pdfContent = $pdf->output();
+    
+        Mail::to('tajalmadenakitchen@gmail.com')->send(new AppointmentLetterMail($pdfContent));
+    dd('ddone');
+        return view('mail.letter');
         $user = User::find(Auth::Id());
         sendMail([
 

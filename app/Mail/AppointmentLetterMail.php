@@ -13,27 +13,22 @@ use Illuminate\Queue\SerializesModels;
 class AppointmentLetterMail extends Mailable
 {
     use Queueable, SerializesModels;
-    public $candidate_name;
+    public $pdfContent;
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public function __construct($pdfContent)
     {
-        $this->candidate_name = $candidate_name;
+        $this->pdfContent = $pdfContent;
     }
 
     public function build()
     {
-        // Render PDF from Blade view
-        $pdf = PDF::loadView('pdf.appointment', [
-            'candidate_name' => $this->candidate_name,
+        return $this->view('mail.appointment')
+        ->subject('Official Appointment Letter')
+        ->attachData($this->pdfContent, 'appointmentletter.pdf', [
+            'mime' => 'application/pdf',
         ]);
-
-        return $this->subject('Your Appointment Letter')
-            ->markdown('emails.appointment') // This can be a basic "you got hired" email
-            ->attachData($pdf->output(), 'Appointment_Letter.pdf', [
-                'mime' => 'application/pdf',
-            ]);
     }
 
     /**
@@ -52,7 +47,7 @@ class AppointmentLetterMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            markdown: 'emails.appointment',
+            markdown: 'mail.appointment',
         );
     }
 

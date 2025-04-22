@@ -9,6 +9,9 @@ use App\Models\Merchant;
 use Illuminate\Support\Facades\Auth;
 use App\Models\MerchantPlan;
 use Image;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\AppointmentLetterMail;
+use Barryvdh\DomPDF\Facade\Pdf;
 use DB;
 use Illuminate\Support\Facades\Storage;
 class MerchantController extends Controller
@@ -48,6 +51,24 @@ class MerchantController extends Controller
         $user->update();
         DB::table('model_has_roles')->where('model_id',$merchant->user_id)->delete();
         $user->assignRole('Merchant');
+
+        $data = [
+            'name' =>$user->name ,
+            'username' =>$user->username ,
+            'planTitle' => $merchant->merchantPlan->title,
+            'monthlyReffTarget' => $merchant->merchantPlan->reff_target,
+            'monthlyCardTarget' => $merchant->merchantPlan->card_target,
+            'basicSalary' => $merchant->merchantPlan->basic_salary,
+            'incentive' => $merchant->merchantPlan->incentive,
+            'total' => $merchant->merchantPlan->total_salary,
+            'date' => now()->format('Y-m-d'),
+        ];
+    
+        $pdf = Pdf::loadView('mail.pdf.letter', $data);
+        $pdfContent = $pdf->output();
+    
+        Mail::to($user->email)->send(new AppointmentLetterMail($pdfContent));
+    
         return redirect()->back()->with('message','This Merchant Account Approved Successfully!');
     }
 
