@@ -716,7 +716,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
        
 
         $user = User::find(Auth::Id());
-        $chckAccount = Account::where('user_id',Auth::Id())->where('account_number',$request->account_number)->first();
+        $chckAccount = Account::where('account_number',$request->account_number)->first();
         if(isset($chckAccount)){
         Session::flash('message', 'Your '.$request->account_type.' Account Already Exist!'); 
         return redirect()->back()->with('error','Your '.$request->account_type.' Account Already Exist!');
