@@ -24,7 +24,7 @@ class PurchaseCard extends Model
         // Ensure purchase date is available (assuming it's the `created_at` or `purchase_date`).
         $purchaseDate = $this->created_at; // or $this->purchase_date if that's the column name.
         
-        if ($$this->plan_id == '0' || $this->plan_id == '1' || $this->plan_id == '2') {
+        if ($this->plan_id == '0' || $this->plan_id == '1' || $this->plan_id == '2') {
             return false; // No expiration check for Basic and Silver cards
         }
     
