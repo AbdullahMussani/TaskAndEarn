@@ -21,22 +21,44 @@ class PurchaseCard extends Model
 
     public function isExpired()
     {
-        $thresholdDate = \Carbon\Carbon::create(2025, 4, 22); // April 22, 2025
-        if ($this->created_at > $thresholdDate) {
-        $now = now();
-
-        // Define expiration logic
-        switch ($this->plan_id) {
-            case '3':
-                return $now->diffInDays($this->created_at) > 42; // Gold card expires in 42 days
-            case '4':
-                return $now->diffInDays($this->created_at) > 39; // Platinum card expires in 39 days
-            case '5':
-                return $now->diffInDays($this->created_at) > 32; // Diamond card expires in 32 days
-            default:
-                return true; // If card type is invalid, consider it expired
+        // Ensure purchase date is available (assuming it's the `created_at` or `purchase_date`).
+        $purchaseDate = $this->created_at; // or $this->purchase_date if that's the column name.
+        
+        if ($$this->plan_id == '0' || $this->plan_id == '1' || $this->plan_id == '2') {
+            return false; // No expiration check for Basic and Silver cards
         }
+    
+        // Set the threshold date: April 22, 2025
+        $thresholdDate = \Carbon\Carbon::create(2025, 4, 22);
+        
+        // Check if the purchase date is on or after the threshold date
+        if ($purchaseDate >= $thresholdDate) {
+            $now = now(); // Get current time
+            
+            // Define expiration logic based on plan ID
+            switch ($this->plan_id) {
+                case '3': // Gold card
+                    $expirationPeriod = 42; // 42 days for Gold card
+                    break;
+                case '4': // Platinum card
+                    $expirationPeriod = 39; // 39 days for Platinum card
+                    break;
+                case '5': // Diamond card
+                    $expirationPeriod = 32; // 32 days for Diamond card
+                    break;
+                default:
+                    return true; // If the card type is invalid, consider it expired
+            }
+            
+            // Check if the number of days from purchase exceeds the expiration period
+            if ($now->diffInDays($purchaseDate) > $expirationPeriod) {
+                return "Error: Your card has expired."; // Card has expired
+            }
+            
+            return false; // Card is still valid
+        }
+        
+        // If the purchase date is before the threshold date, return false (not expired)
+        return false;
     }
-    return false;
-}
 }
