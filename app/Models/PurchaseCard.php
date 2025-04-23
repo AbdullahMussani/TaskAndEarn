@@ -22,7 +22,7 @@ class PurchaseCard extends Model
     public function isExpired()
     {
         $thresholdDate = \Carbon\Carbon::create(2025, 4, 22); // April 22, 2025
-        if ($this->created_at >= $thresholdDate) {
+        if ($this->created_at > $thresholdDate) {
         $now = now();
 
         // Define expiration logic
