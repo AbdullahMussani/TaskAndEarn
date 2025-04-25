@@ -844,58 +844,36 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
     public function referralsAjax(){
-        $referrals = Referral::where('parent_id',Auth::Id());
+        $referrals = Referral::where('parent_id', Auth::id())
+            ->join('users as u', 'referrals.child_id', '=', 'u.id')
+            ->select('referrals.*', 'u.username as child_username', 'u.email as child_email');
+    
         return datatables()->of($referrals)
-        ->addIndexColumn()
-        
-        ->addColumn('username', function($row) {
-            $username = '';
-            return  $row->child->username;
-        })
-        ->addColumn('email', function($row) {
-            $email = '';
-            return  $row->child->email;
-        })
-
-        ->addColumn('phone', function($row) {
-            $phone = '';
-            if($row->level == 'level1'){
-                $phone = $row->child->kyc->phone_number ?? 'n/a';
-            }
-            else{
+            ->addIndexColumn()
+            ->addColumn('username', function($row) {
+                return $row->child_username;
+            })
+            ->addColumn('email', function($row) {
+                return $row->child_email;
+            })
+            ->addColumn('phone', function($row) {
                 $phone = 'n/a';
-            }
-            return  $phone;
-        })
-
-        ->addColumn('todayEarning', function($row) {
-            $todayEarning = '';
-            return  number_format($row->child->clicks->where('vdt',Date('Y-m-d'))->sum('amount') ?? '0.00',4);
-        })
-        ->addColumn('totalEarning', function($row) {
-            $totalEarning = '';
-            return number_format($row->child->clicks->sum('amount') ?? '0.00',4);
-        })
-
-        ->addColumn('userkyc', function($row) {
-            $kyc = '';
-            if(isset($row->child->kyc)){
-            if($row->child->kyc->status == 'approved'){
-              return 'Approved';
-            }
-            else{
-                return  'N/A';
-            }
-        }
-        else{
-            return  'N/A';
-        }
-           
-        })
-       
-       
-        ->rawColumns(['username','email','phone','todayEarning','totalEarning','userkyc'])
-        ->toArray();
+                if($row->level == 'level1' && isset($row->child->kyc)) {
+                    $phone = $row->child->kyc->phone_number ?? 'n/a';
+                }
+                return $phone;
+            })
+            ->addColumn('todayEarning', function($row) {
+                return number_format($row->child->clicks->where('vdt', date('Y-m-d'))->sum('amount') ?? 0, 4);
+            })
+            ->addColumn('totalEarning', function($row) {
+                return number_format($row->child->clicks->sum('amount') ?? 0, 4);
+            })
+            ->addColumn('userkyc', function($row) {
+                return isset($row->child->kyc) && $row->child->kyc->status == 'approved' ? 'Approved' : 'N/A';
+            })
+            ->rawColumns(['username','email','phone','todayEarning','totalEarning','userkyc'])
+            ->toJson();
     }
 
     public function verifyAccount(Request $request){

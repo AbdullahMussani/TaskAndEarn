@@ -147,7 +147,7 @@ function getAjaxDataTable() {
         data: {},
         columns: [
             { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-            {data: "username", name: 'username', "orderable": true,  "searchable": true,},
+            {data: "username", name: 'child_username', orderable: true, searchable: true},
             {data: "email", name: 'email', "orderable": true,  "searchable": true,},
             {data: "phone", name: 'phone', "orderable": true,  "searchable": true,},
             {data: "level", name: 'level', defaultContent: 'n/a',  "searchable": true,},
