@@ -129,45 +129,52 @@
 
 <script>
 $(document).ready(function () {
-getAjaxDataTable();
-function getAjaxDataTable() {
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-    $('.referrals').DataTable({
-        processing: true,
-        serverSide: true,
-        autoWidth: false,
-        pageLength: 10,
-        scrollX: false,
-        "order": [[ 0, "desc" ]],
-        ajax: "{{ route('user.referrals.ajax') }}",
-        data: {},
-        columns: [
-            { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-            {data: "username", name: 'child_username', orderable: true, searchable: true},
-            {data: "email", name: 'email', "orderable": true,  "searchable": true,},
-            {data: "phone", name: 'phone', "orderable": true,  "searchable": true,},
-            {data: "level", name: 'level', defaultContent: 'n/a',  "searchable": true,},
-            {data: "todayEarning", name: 'todayEarning',  "searchable": true,},
-            {data: "totalEarning", name: 'totalEarning'},
-            {data: "userkyc", name: 'userkyc', defaultContent: 'n/a', },
-            {data: "created_at", "title": "Created At", "orderable": true, "searchable": true,
-            'render': function (data, type, row) {
-                var created_date = new Date(row.created_at);
-                            return created_date.toISOString().slice(0, 10);
+    getAjaxDataTable();
+
+    function getAjaxDataTable() {
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        $('.referrals').DataTable({
+            processing: true,
+            serverSide: true,
+            autoWidth: false,
+            pageLength: 10,
+            scrollX: false,
+            order: [[ 0, "desc" ]],
+            destroy: true, // In case of re-initializing
+
+            ajax: "{{ route('user.referrals.ajax') }}",
+
+            columns: [
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                { data: 'username', name: 'u.username', orderable: true, searchable: true },
+                { data: 'email', name: 'u.email', orderable: true, searchable: true },
+                { data: 'phone', name: 'phone', orderable: false, searchable: false },
+                { data: 'level', name: 'referrals.level', defaultContent: 'n/a', searchable: true },
+                { data: 'todayEarning', name: 'todayEarning', searchable: false },
+                { data: 'totalEarning', name: 'totalEarning', searchable: false },
+                { data: 'userkyc', name: 'userkyc', defaultContent: 'n/a' },
+                {
+                    data: 'created_at',
+                    name: 'referrals.created_at',
+                    title: "Created At",
+                    orderable: true,
+                    searchable: true,
+                    render: function (data, type, row) {
+                        var created_date = new Date(row.created_at);
+                        return created_date.toISOString().slice(0, 10);
                     }
-            },
-            
-        ]
-    });
-}
-
+                }
+            ]
+        });
+    }
 });
-
 </script>
+
 <script>
    $( '.copy-btn' ).click( function()
  {
