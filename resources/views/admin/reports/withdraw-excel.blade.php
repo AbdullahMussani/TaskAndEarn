@@ -30,7 +30,7 @@
                 <td>{{$data->accounts->account_title ?? 'n/a'}}</td>
                 <td>{{$data->account_number}}</td>
                 @php
-			    $account = DB::table('accounts')->where('user_id',$data->user_id)->where('account_type',$data->account_type)->first();
+			    $account = DB::table('accounts')->where('user_id',$data->user_id)->where('account_type',$data->account_type)->where('status','active')->first();
 			    @endphp
                 <td>{{$account->account_number ?? ''}}</td>
                 <td>{{$data->status}}</td>
