@@ -848,8 +848,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             ->join('users as u', 'referrals.child_id', '=', 'u.id')
             ->select('referrals.*', 'u.username as child_username', 'u.email as child_email');
     
-            return response()->json(
-                datatables()->of($referrals)
+        return datatables()->of($referrals)
             ->addIndexColumn()
             ->addColumn('username', function($row) {
                 return $row->child_username;
@@ -873,10 +872,8 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             ->addColumn('userkyc', function($row) {
                 return isset($row->child->kyc) && $row->child->kyc->status == 'approved' ? 'Approved' : 'N/A';
             })
-          
             ->rawColumns(['username','email','phone','todayEarning','totalEarning','userkyc'])
-            ->make(true)
-        );
+            ->toJson();
     }
 
     public function verifyAccount(Request $request){
