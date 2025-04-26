@@ -858,6 +858,12 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
 
     public function referralsAjax()
     {
+        $cardData = DB::table('purchase_cards')
+        ->select('user_id',
+            DB::raw('COUNT(*) as total_card_entries'),
+            DB::raw('SUM(amount) as total_card_amount')
+        )
+        ->groupBy('user_id');
         $referrals = Referral::where('referrals.parent_id', Auth::id())
             ->join('users as u', 'referrals.child_id', '=', 'u.id')
     
@@ -879,8 +885,10 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                     ->where('inv.status', '=', 'approved');
             })
     
-            // Join card purchases table
-            ->leftJoin('purchase_cards as cp', 'u.id', '=', 'cp.user_id')
+            ->leftJoinSub($cardData, 'card_stats', function ($join) {
+                $join->on('u.id', '=', 'card_stats.user_id');
+            })
+    
     
             // Select all required fields
             ->select(
@@ -892,8 +900,8 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                 'p.title as plan_name',
                 DB::raw('SUM(tv.amount) as today_earning'),
                 DB::raw('SUM(inv.amount) as total_investment'),
-                DB::raw('COUNT(DISTINCT cp.id) as total_card_entries'),  // Ensure unique card purchase entries
-                DB::raw('SUM(COALESCE(cp.amount, 0)) as total_card_amount') // Ensure NULL values are replaced with 0 before summing
+                DB::raw('COALESCE(card_stats.total_card_entries, 0) as total_card_entries'),
+                DB::raw('COALESCE(card_stats.total_card_amount, 0) as total_card_amount')
             )
     
             // Group by all non-aggregated fields
@@ -903,7 +911,9 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                 'u.email',
                 'kyc.status',
                 'kyc.phone_number',
-                'p.title'
+                'p.title',
+                'card_stats.total_card_entries',
+                'card_stats.total_card_amount'
             );
     
      
@@ -918,8 +928,8 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             ->addColumn('userkyc', fn($row) => $row->kyc_status ?? 'Not Submitted')
             ->addColumn('userplan', fn($row) => $row->plan_name ?? 'No Plan')
             ->addColumn('totalInvestment', fn($row) => number_format($row->total_investment ?? 0, 2))
-            ->addColumn('totalCardsBought', fn($row) => $row->total_card_entries ?? 0) // Total card entries
-            ->addColumn('totalCardAmount', fn($row) => number_format($row->total_card_amount ?? 0, 2)) // Total amount spent on cards
+            ->addColumn('totalCardsBought', fn($row) => $row->total_card_entries ?? 0)
+            ->addColumn('totalCardAmount', fn($row) => number_format($row->total_card_amount ?? 0, 2))
     
             ->rawColumns(['username', 'email', 'phoneno', 'todayEarning', 'userkyc', 'userplan', 'totalInvestment', 'totalCardsBought', 'totalCardAmount'])
             ->make(true);
