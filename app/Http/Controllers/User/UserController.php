@@ -856,91 +856,76 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
 
-
-public function referralsAjax()
-{
-    $referrals = Referral::where('referrals.parent_id', Auth::id())
-        ->join('users as u', 'referrals.child_id', '=', 'u.id')
-
-        // Join KYC table
-        ->leftJoin('kycs as kyc', 'u.id', '=', 'kyc.user_id')
-
-        // Join today's task views
-        ->leftJoin('task_views as tv', function ($join) {
-            $join->on('u.id', '=', 'tv.user_id')
-                ->whereDate('tv.created_at', today());
-        })
-
-        // Join plans table
-        ->leftJoin('plans as p', 'u.plan', '=', 'p.id')
-
-        ->leftJoin('investments as inv', function ($join) {
-            $join->on('u.id', '=', 'inv.user_id')
-                ->where('inv.status', '=', 'approved');
-        })
-
-        ->leftJoin('purchase_cards as cp', 'u.id', '=', 'cp.user_id')
-        // Select all required fields
-        ->select(
-            'referrals.*',
-            'u.username as child_username',
-            'u.email as child_email',
-            'kyc.status as kyc_status',
-            'kyc.phone_number as phoneno',
-            'p.title as plan_name',
-            DB::raw('SUM(tv.amount) as today_earning'),
-            DB::raw('SUM(inv.amount) as total_investment'),
-            DB::raw('COUNT(DISTINCT cp.id) as total_card_entries'), 
-            DB::raw('SUM(COALESCE(cp.amount, 0)) as total_card_amount')
-        )
-
-        // Group by all non-aggregated fields
-        ->groupBy(
-            'referrals.id',
-            'u.username',
-            'u.email',
-            'kyc.status',
-            'kyc.phone_number',
-            'p.title'
-        );
-
-    return datatables()->of($referrals)
-        ->addIndexColumn()
-
-        ->addColumn('username', function ($row) {
-            return $row->child_username;
-        })
-
-        ->addColumn('email', function ($row) {
-            return $row->child_email;
-        })
-
-        ->addColumn('phoneno', function ($row) {
-            return $row->phoneno ?? 'N/A';
-        })
-
-        ->addColumn('todayEarning', function ($row) {
-            return number_format($row->today_earning ?? 0, 4);
-        })
-
-        ->addColumn('userkyc', function ($row) {
-            return $row->kyc_status ?? 'Not Submitted';
-        })
-
-        ->addColumn('userplan', function ($row) {
-            return $row->plan_name ?? 'No Plan';
-        })
-
-        ->addColumn('totalInvestment', fn($row) => number_format($row->total_investment ?? 0, 2))
-
-        ->addColumn('totalCardsBought', fn($row) => $row->total_card_entries ?? 0)
-        ->addColumn('totalCardAmount', fn($row) => number_format($row->total_card_amount ?? 0, 2)) // Total amount spent on cards
-
-
-        ->rawColumns(['username', 'email', 'phoneno', 'todayEarning', 'userkyc', 'userplan','totalInvestment','totalCardsBought','totalCardAmount'])
-        ->make(true);
-}
-
+    public function referralsAjax()
+    {
+        $referrals = Referral::where('referrals.parent_id', Auth::id())
+            ->join('users as u', 'referrals.child_id', '=', 'u.id')
+    
+            // Join KYC table
+            ->leftJoin('kycs as kyc', 'u.id', '=', 'kyc.user_id')
+    
+            // Join today's task views
+            ->leftJoin('task_views as tv', function ($join) {
+                $join->on('u.id', '=', 'tv.user_id')
+                    ->whereDate('tv.created_at', today());
+            })
+    
+            // Join plans table
+            ->leftJoin('plans as p', 'u.plan', '=', 'p.id')
+    
+            // Total approved investments
+            ->leftJoin('investments as inv', function ($join) {
+                $join->on('u.id', '=', 'inv.user_id')
+                    ->where('inv.status', '=', 'approved');
+            })
+    
+            // Join card purchases table
+            ->leftJoin('purchase_cards as cp', 'u.id', '=', 'cp.user_id')
+    
+            // Select all required fields
+            ->select(
+                'referrals.*',
+                'u.username as child_username',
+                'u.email as child_email',
+                'kyc.status as kyc_status',
+                'kyc.phone_number as phoneno',
+                'p.title as plan_name',
+                DB::raw('SUM(tv.amount) as today_earning'),
+                DB::raw('SUM(inv.amount) as total_investment'),
+                DB::raw('COUNT(DISTINCT cp.id) as total_card_entries'),  // Ensure unique card purchase entries
+                DB::raw('SUM(COALESCE(cp.amount, 0)) as total_card_amount') // Ensure NULL values are replaced with 0 before summing
+            )
+    
+            // Group by all non-aggregated fields
+            ->groupBy(
+                'referrals.id',
+                'u.username',
+                'u.email',
+                'kyc.status',
+                'kyc.phone_number',
+                'p.title'
+            );
+    
+        // Debug: Check the generated SQL query to ensure it's correct
+        $sql = $referrals->toSql();
+   
+        return datatables()->of($referrals)
+            ->addIndexColumn()
+    
+            ->addColumn('username', fn($row) => $row->child_username)
+            ->addColumn('email', fn($row) => $row->child_email)
+            ->addColumn('phoneno', fn($row) => $row->phoneno ?? 'N/A')
+            ->addColumn('todayEarning', fn($row) => number_format($row->today_earning ?? 0, 4))
+            ->addColumn('userkyc', fn($row) => $row->kyc_status ?? 'Not Submitted')
+            ->addColumn('userplan', fn($row) => $row->plan_name ?? 'No Plan')
+            ->addColumn('totalInvestment', fn($row) => number_format($row->total_investment ?? 0, 2))
+            ->addColumn('totalCardsBought', fn($row) => $row->total_card_entries ?? 0) // Total card entries
+            ->addColumn('totalCardAmount', fn($row) => number_format($row->total_card_amount ?? 0, 2)) // Total amount spent on cards
+    
+            ->rawColumns(['username', 'email', 'phoneno', 'todayEarning', 'userkyc', 'userplan', 'totalInvestment', 'totalCardsBought', 'totalCardAmount'])
+            ->make(true);
+    }
+    
 
     public function verifyAccount(Request $request){
         $user = User::find(Auth::Id());
