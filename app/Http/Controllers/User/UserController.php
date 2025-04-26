@@ -878,6 +878,8 @@ public function referralsAjax()
             $join->on('u.id', '=', 'inv.user_id')
                 ->where('inv.status', '=', 'approved');
         })
+
+        ->leftJoin('purchase_cards as cp', 'u.id', '=', 'cp.user_id')
         // Select all required fields
         ->select(
             'referrals.*',
@@ -887,7 +889,9 @@ public function referralsAjax()
             'kyc.phone_number as phoneno',
             'p.title as plan_name',
             DB::raw('SUM(tv.amount) as today_earning'),
-            DB::raw('SUM(inv.amount) as total_investment')
+            DB::raw('SUM(inv.amount) as total_investment'),
+            DB::raw('COUNT(cp.id) as total_card_entries'),
+            DB::raw('SUM(cp.amount) as total_card_amount')
         )
 
         // Group by all non-aggregated fields
@@ -929,8 +933,10 @@ public function referralsAjax()
 
         ->addColumn('totalInvestment', fn($row) => number_format($row->total_investment ?? 0, 2))
 
+        ->addColumn('totalCardsBought', fn($row) => $row->total_card_entries ?? 0)
+        ->addColumn('totalCardAmount', fn($row) => number_format($row->total_card_amount ?? 0, 2))
 
-        ->rawColumns(['username', 'email', 'phoneno', 'todayEarning', 'userkyc', 'userplan','totalInvestment'])
+        ->rawColumns(['username', 'email', 'phoneno', 'todayEarning', 'userkyc', 'userplan','totalInvestment','totalCardsBought','totalCardAmount'])
         ->make(true);
 }
 
