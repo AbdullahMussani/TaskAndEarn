@@ -890,7 +890,7 @@ public function referralsAjax()
             'p.title as plan_name',
             DB::raw('SUM(tv.amount) as today_earning'),
             DB::raw('SUM(inv.amount) as total_investment'),
-            DB::raw('COUNT(cp.id) as total_card_entries'),
+            DB::raw('COUNT(cp.user_id) as total_card_entries'),
             DB::raw('SUM(cp.amount) as total_card_amount')
         )
 
