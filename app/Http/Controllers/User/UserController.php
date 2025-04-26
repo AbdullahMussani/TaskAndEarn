@@ -411,7 +411,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         ->latest()
         ->first();
   
-        if($id == $lastTaskView->task_id ){
+        if(isset($lastTaskView) && $id == $lastTaskView->task_id ){
             return redirect()->route('user.dashboard')->with('error','You Already Watch This Task.');
         }
     
@@ -855,42 +855,77 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         return view('user.referral',get_defined_vars());
     }
 
-    public function referralsAjax()
+
+
+public function referralsAjax()
 {
     $referrals = Referral::where('referrals.parent_id', Auth::id())
         ->join('users as u', 'referrals.child_id', '=', 'u.id')
-        ->select('referrals.*', 'u.username as child_username', 'u.email as child_email');
+
+        // Join KYC table
+        ->leftJoin('kycs as kyc', 'u.id', '=', 'kyc.user_id')
+
+        // Join today's task views
+        ->leftJoin('task_views as tv', function ($join) {
+            $join->on('u.id', '=', 'tv.user_id')
+                ->whereDate('tv.created_at', today());
+        })
+
+        // Join plans table
+        ->leftJoin('plans as p', 'u.plan', '=', 'p.id')
+
+        // Select all required fields
+        ->select(
+            'referrals.*',
+            'u.username as child_username',
+            'u.email as child_email',
+            'kyc.status as kyc_status',
+            'kyc.phone_number as phoneno',
+            'p.title as plan_name',
+            DB::raw('SUM(tv.amount) as today_earning')
+        )
+
+        // Group by all non-aggregated fields
+        ->groupBy(
+            'referrals.id',
+            'u.username',
+            'u.email',
+            'kyc.status',
+            'kyc.phone_number',
+            'p.title'
+        );
 
     return datatables()->of($referrals)
         ->addIndexColumn()
-        
-        ->addColumn('username', function($row) {
+
+        ->addColumn('username', function ($row) {
             return $row->child_username;
         })
 
-        ->addColumn('email', function($row) {
+        ->addColumn('email', function ($row) {
             return $row->child_email;
         })
 
-        ->addColumn('phone', function($row) {
-            return 'n/a'; // You can customize this if needed
+        ->addColumn('phoneno', function ($row) {
+            return $row->phoneno ?? 'N/A';
         })
 
-        ->addColumn('todayEarning', function($row) {
-            return '0.0000'; // Placeholder, because $row->child is not available after join
+        ->addColumn('todayEarning', function ($row) {
+            return number_format($row->today_earning ?? 0, 4);
         })
 
-        ->addColumn('totalEarning', function($row) {
-            return '0.0000'; // Same as above
+        ->addColumn('userkyc', function ($row) {
+            return $row->kyc_status ?? 'Not Submitted';
         })
 
-        ->addColumn('userkyc', function($row) {
-            return 'N/A'; // You can't access child->kyc after the join unless you eager load it differently
+        ->addColumn('userplan', function ($row) {
+            return $row->plan_name ?? 'No Plan';
         })
 
-        ->rawColumns(['username','email','phone','todayEarning','totalEarning','userkyc'])
-        ->make(true); // ✅ Correct method for DataTables JSON response
+        ->rawColumns(['username', 'email', 'phoneno', 'todayEarning', 'userkyc', 'userplan'])
+        ->make(true);
 }
+
 
     public function verifyAccount(Request $request){
         $user = User::find(Auth::Id());

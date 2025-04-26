@@ -112,8 +112,8 @@
                             <th>Email</th>
                             <th>Phone Number</th>
                             <th>Level</th>
+                            <th>Current Card</th>
                             <th>Today task Earning</th>
-                            <th>Total Task Earning</th>
                             <th>KYC Status</th>
                             <th>Date</th> 
                         </thead>
@@ -153,10 +153,10 @@ $(document).ready(function () {
                 { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'username', name: 'u.username', orderable: true, searchable: true },
                 { data: 'email', name: 'u.email', orderable: true, searchable: true },
-                { data: 'phone', name: 'phone', orderable: false, searchable: false },
+                { data: 'phoneno', name: 'phoneno', orderable: false, searchable: false },
                 { data: 'level', name: 'referrals.level', defaultContent: 'n/a', searchable: true },
+                { data: 'userplan', name: 'userplan' },
                 { data: 'todayEarning', name: 'todayEarning', searchable: false },
-                { data: 'totalEarning', name: 'totalEarning', searchable: false },
                 { data: 'userkyc', name: 'userkyc', defaultContent: 'n/a' },
                 {
                     data: 'created_at',
