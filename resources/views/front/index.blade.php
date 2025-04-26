@@ -483,6 +483,11 @@ Reward will be credited to your account within 24 hours</p>
 
 @endsection
 @section('js')
-
+<script>
+    $(document).ready(function(){
+        $("#myModal").modal('show');
+    });
+    
+	</script>
 
 @endsection

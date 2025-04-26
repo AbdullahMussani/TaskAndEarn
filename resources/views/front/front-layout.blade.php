@@ -169,23 +169,15 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
     <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
   </ol>
   <div class="carousel-inner">
-  	          
-  <div class="carousel-item active">
-                    <img src="{{asset('front/images/offers/reward11.jpeg')}}" class="d-block w-100 h-100" alt="reward">
-                </div>
-				<div class="carousel-item">
-                    <img src="{{asset('front/images/offers/reward22.jpeg')}}" class="d-block w-100 h-100" alt="reward">
-                </div>
-				<div class="carousel-item">
-                    <img src="{{asset('front/images/offers/reward44.jpeg')}}" class="d-block w-100 h-100" alt="reward">
-                </div>
-				</div>
-				
-				</div>
+  	    <div class="carousel-item active">
+            <img src="{{asset('front/images/offers/newoffer.jpeg')}}" class="d-block w-100 h-100" alt="reward">
         </div>
-      </div>
+	</div>
+		</div>
     </div>
-  </div>
+    </div>
+</div>
+</div>
 
 <!--js initialized-->
 <script src="{{asset('front/assets/vendor/jquery/jquery.min.js')}}"></script>
