@@ -402,7 +402,18 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             return redirect()->route('user.dashboard')->with($notify);
         }
 
-      
+        if (!canUserViewTask($id)) {
+            return redirect()->route('user.dashboard')->with('error','Too many users from your network have viewed this task.');
+
+        }
+
+        $lastTaskView = TaskView::where('user_id', Auth::id())
+        ->latest()
+        ->first();
+  
+        if($id == $lastTaskView->task_id ){
+            return redirect()->route('user.dashboard')->with('error','You Already Watch This Task.');
+        }
     
         // Invalidate token to prevent re-use
         session()->forget('task_submit_token');
@@ -457,6 +468,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
          $adView->amount = $ptc->amount;
          $adView->status = 'proccess';
          $adView->vdt = Date('Y-m-d');
+         $adView->ip_address = getUserIpAddr();
          $adView->save();
             
 

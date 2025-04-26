@@ -4,6 +4,7 @@ use App\Models\User;
 use App\Models\Referral;
 use App\Models\Setting;
 use App\Models\Investment;
+use App\Models\TaskView;
 use App\Models\Withdraw;
 use App\Models\Transaction;
 use Illuminate\Support\Facades\Auth;
@@ -166,6 +167,37 @@ function getVideo($value){
     if($embed){
         return $embed->html();
     }
+}
+
+
+function canUserViewTask($taskId): bool
+{
+    $userId = Auth::id();
+    $ip = getUserIpAddr();
+
+    // Count how many distinct users from this IP have viewed this task
+    $userCountFromIp = TaskView::where('task_id', $taskId)
+        ->where('ip_address', $ip)
+        ->distinct('user_id')
+        ->count('user_id');
+
+    // Check if current user already viewed it
+    $alreadyViewed = TaskView::where('task_id', $taskId)
+        ->where('ip_address', $ip)
+        ->where('user_id', $userId)
+        ->exists();
+
+    if ($alreadyViewed) {
+        return true; // let them view again
+    }
+
+    if ($userCountFromIp >= 2) {
+        return false; // more than 2 users already viewed from this IP
+    }
+
+   
+
+    return true;
 }
 
 function referrals($parentId, $id){
