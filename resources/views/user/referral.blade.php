@@ -115,6 +115,7 @@
                             <th>Current Card</th>
                             <th>Today task Earning</th>
                             <th>KYC Status</th>
+                            <th>Total Investment</th>
                             <th>Date</th> 
                         </thead>
                     </table>   
@@ -158,6 +159,7 @@ $(document).ready(function () {
                 { data: 'userplan', name: 'userplan' },
                 { data: 'todayEarning', name: 'todayEarning', searchable: false },
                 { data: 'userkyc', name: 'userkyc', defaultContent: 'n/a' },
+                { data: 'totalInvestment', name: 'totalInvestment', defaultContent: 'n/a' },
                 {
                     data: 'created_at',
                     name: 'referrals.created_at',

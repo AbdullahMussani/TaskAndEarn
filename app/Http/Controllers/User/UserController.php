@@ -874,6 +874,10 @@ public function referralsAjax()
         // Join plans table
         ->leftJoin('plans as p', 'u.plan', '=', 'p.id')
 
+        ->leftJoin('investments as inv', function ($join) {
+            $join->on('u.id', '=', 'inv.user_id')
+                ->where('inv.status', '=', 'approved');
+        })
         // Select all required fields
         ->select(
             'referrals.*',
@@ -882,7 +886,8 @@ public function referralsAjax()
             'kyc.status as kyc_status',
             'kyc.phone_number as phoneno',
             'p.title as plan_name',
-            DB::raw('SUM(tv.amount) as today_earning')
+            DB::raw('SUM(tv.amount) as today_earning'),
+            DB::raw('SUM(inv.amount) as total_investment')
         )
 
         // Group by all non-aggregated fields
@@ -922,7 +927,10 @@ public function referralsAjax()
             return $row->plan_name ?? 'No Plan';
         })
 
-        ->rawColumns(['username', 'email', 'phoneno', 'todayEarning', 'userkyc', 'userplan'])
+        ->addColumn('totalInvestment', fn($row) => number_format($row->total_investment ?? 0, 2))
+
+
+        ->rawColumns(['username', 'email', 'phoneno', 'todayEarning', 'userkyc', 'userplan','totalInvestment'])
         ->make(true);
 }
 
