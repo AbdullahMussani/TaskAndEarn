@@ -934,7 +934,8 @@ public function referralsAjax()
         ->addColumn('totalInvestment', fn($row) => number_format($row->total_investment ?? 0, 2))
 
         ->addColumn('totalCardsBought', fn($row) => $row->total_card_entries ?? 0)
-        ->addColumn('totalCardAmount', fn($row) => number_format($row->total_card_amount ?? 0, 2))
+        ->addColumn('totalCardAmount', fn($row) => number_format($row->total_card_amount ?? 0, 2)) // Total amount spent on cards
+
 
         ->rawColumns(['username', 'email', 'phoneno', 'todayEarning', 'userkyc', 'userplan','totalInvestment','totalCardsBought','totalCardAmount'])
         ->make(true);

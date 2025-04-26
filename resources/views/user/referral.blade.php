@@ -162,8 +162,8 @@ $(document).ready(function () {
                 { data: 'todayEarning', name: 'todayEarning', searchable: false },
                 { data: 'userkyc', name: 'userkyc', defaultContent: 'n/a' },
                 { data: 'totalInvestment', name: 'totalInvestment', defaultContent: 'n/a' },
-                { data: 'totalCardsBought', name: 'totalInvestment', defaultContent: 'n/a' },
-                { data: 'totalCardAmount', name: 'totalInvestment', defaultContent: 'n/a' },
+                { data: 'totalCardsBought', name: 'totalCardsBought', defaultContent: 'n/a' },
+                { data: 'totalCardAmount', name: 'totalCardAmount', defaultContent: 'n/a' },
                 {
                     data: 'created_at',
                     name: 'referrals.created_at',
