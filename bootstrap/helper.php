@@ -191,7 +191,7 @@ function canUserViewTask($taskId): bool
         return true; // let them view again
     }
 
-    if ($userCountFromIp >= 2) {
+    if ($userCountFromIp >= 4) {
         return false; // more than 2 users already viewed from this IP
     }
 
