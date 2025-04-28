@@ -59,23 +59,28 @@ class RegisteredUserController extends Controller
 
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'g-recaptcha-response' => 'required',
+            'otp_code' => ['required', 'string', 'max:255'],
+            
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
         $user = User::create([
             'name' => $request->name,
+            'username' => getUserName($request->name),
             'email' => $request->email,
             'referral_id' => $parentID ?? '0',
-            'username' => getUserName($request->name),
+            'auth_provider'     => 'google',
             'password' => Hash::make($request->password),
             'role' => 'user',
+            'ip_address' => getUserIpAddr(),
+            'email_verified' => 'verified'
         ]);
 
+      
         event(new Registered($user));
         referrals($user->referral_id, $user->id);
         $user->assignRole('User');
-        $user->check_balance = 4;
+       
         $user->update();
         Auth::login($user);
 

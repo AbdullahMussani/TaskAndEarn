@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/','FrontController@index')->name('home');
 Route::get('/top-withdrawals','FrontController@getTopWithdrawals');
 
+Route::post('/otp','FrontController@sendOtp')->name('sendOtp');
+Route::post('/verify-otp','FrontController@verifyOtp')->name('verifyOtp');
 
 Route::get('/privacy','FrontController@privacy')->name('privacy');
 Route::get('/tos','FrontController@tos')->name('tos');

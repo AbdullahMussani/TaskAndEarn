@@ -11,6 +11,7 @@ use App\Models\Withdraw;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use App\Models\Plan;
+use App\Models\Otp;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use DB;
@@ -150,5 +151,74 @@ class FrontController extends Controller
           'account_number' => $paymentMethod->account_number,
         ]);
     }
+
+
+    public function sendOtp(Request $request){
+        $request->validate([
+            'type' => 'required|in:register',
+            'email' => 'required|email',
+            'name' => 'required|string|max:255',
+        ]);
+       
+       
+        $lastOtp = Otp::where('email', $request->email)
+        ->where('type', $request->type)
+        ->latest()
+        ->first();
+
+    if ($lastOtp && $lastOtp->created_at->diffInSeconds(now()) < 60) {
+        return response()->json([
+            'message' => 'Please wait before requesting another OTP.'
+        ], 429); // 429 Too Many Requests
+    }
+
+        $otp = rand(100000, 999999);
+
+        Otp::create([
+            'email' => $request->email,
+            'otp' => $otp,
+            'type' => $request->type,
+            'expires_at' => Carbon::now()->addMinutes(5),
+        ]);
+
+        sendMail([
+
+            'view' => 'mail.otp',
+            'to' => $request->email,
+            'name' => $request->name,
+            'subject' => 'OTP Verification at '.env('APP_NAME'),
+            'data' => [
+                'name'=> $request->name,
+                'email'=> $request->email,
+                'otp'=> $otp,
+            ]
+    ]);
+    return response()->json(['message' => 'OTP sent successfully']);
+    }
+
+public function verifyOtp(Request $request)
+{
+    $request->validate([
+        'otp' => 'required|numeric',
+        'type' => 'required|string|in:register',
+        'email' => 'required|email',
+        'name' => 'required|string|max:255',
+    ]);
+
+    $otp = Otp::where('email', $request->email)
+        ->where('type', $request->type)
+        ->where('otp', $request->otp)
+        ->where('is_verified', false)
+        ->where('expires_at', '>', now())
+        ->first();
+
+    if (!$otp) {
+        return response()->json(['message' => 'Invalid or expired OTP'], 422);
+    }
+
+    $otp->update(['is_verified' => true]);
+
+    return response()->json(['message' => 'OTP verified successfully']);
+}
    
 }
