@@ -151,20 +151,7 @@
 		<button class="btn-close" type="button" data-bs-dismiss="alert" aria-label="Close"></button>
 		</div>
 		@endif
-		@if($countTodayTasks >= $plan->watch_videos)
-		<div class="alert alert-info alert-dismissible fade show mt-16" role="alert">
-
-                    السّلام و علیکم
-
-            جیسا کہ آپ جانتے ہیں، ٹاسک اینڈ ارن ایک ایسا پلیٹ فارم ہے جہاں آپ بغیر کسی انویسٹمنٹ کے بھی ارننگ کر سکتے ہیں۔ اگر آپ نے آج کے دن اپنے فری کارڈ کے ذریعے ارننگ مکمل کر لی ہے اور مزید ارننگ کے مواقع تلاش کر رہے ہیں تو آپ کے لیے ایک شاندار آپشن موجود ہے۔
-
-            آپ اپنے ریفرل کی ارننگ سے صرف $5 جنریٹ کر کے اضافی ارننگ کا آغاز کر سکتے ہیں۔ اس طرح نہ صرف آپ اپنی آمدنی میں اضافہ کر سکیں گے بلکہ اپنی ٹیم کو مضبوط کر کے مزید فوائد بھی حاصل کریں گے۔
-
-            آج ہی ایک قدم آگے بڑھائیں اور اپنی کامیابی کی کہانی کو مزید روشن کریں!
-                        <button class="btn-close" type="button" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-		   @endif
-
+	
                 <div class="box-progress-task mt-32" style="background-image: url({{asset('user/images/background/bg-task.jpg')}})">
                 <div class="circle_percent" data-percent="{{$percentage}}">
                     <div class="circle_inner">
