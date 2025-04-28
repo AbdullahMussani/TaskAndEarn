@@ -52,9 +52,9 @@ class UserExport implements  FromView
         $lvl1Investment = Investment::whereIn('user_id',$reff1Id)->where('status','approved')->sum('amount');
         $lvl2Investment = Investment::whereIn('user_id',$reff2Id)->where('status','approved')->sum('amount');
         $lvl3Investment = Investment::whereIn('user_id',$reff3Id)->where('status','approved')->sum('amount');
-        $level1Cards = PurchaseCard::whereIn('user_id',$reff1Id)->where('payment_method','deposit')->sum('amount');
-        $level2Cards = PurchaseCard::whereIn('user_id',$reff2Id)->where('payment_method','deposit')->sum('amount');
-        $level3Cards = PurchaseCard::whereIn('user_id',$reff3Id)->where('payment_method','deposit')->sum('amount');
+        $level1Cards = PurchaseCard::whereIn('user_id',$reff1Id)->sum('amount');
+        $level2Cards = PurchaseCard::whereIn('user_id',$reff2Id)->sum('amount');
+        $level3Cards = PurchaseCard::whereIn('user_id',$reff3Id)->sum('amount');
         $countKyc1 = Kyc::whereIn('user_id',$reff1Id)->where('status','approved')->count();
         $countKyc2 = Kyc::whereIn('user_id',$reff2Id)->where('status','approved')->count();
         $countKyc3 = Kyc::whereIn('user_id',$reff3Id)->where('status','approved')->count();
