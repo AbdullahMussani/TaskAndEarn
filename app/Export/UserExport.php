@@ -46,9 +46,9 @@ class UserExport implements  FromView
         $referral1 = User::where('referral_id',$user->id)->count();
         $reff1Id = User::where('referral_id',$user->id)->pluck('id');
         $referral2 = Referral::where('parent_id',$user->id)->where('level','level2')->count();
-        $reff2Id = Referral::where('parent_id',$user->id)->where('level','level2')->pluck('id');
+        $reff2Id = Referral::where('parent_id',$user->id)->where('level','level2')->pluck('child_id');
         $referral3 = Referral::where('parent_id',$user->id)->where('level','level3')->count();
-        $reff3Id = Referral::where('parent_id',$user->id)->where('level','level3')->pluck('id');
+        $reff3Id = Referral::where('parent_id',$user->id)->where('level','level3')->pluck('child_id');
         $lvl1Investment = Investment::whereIn('user_id',$reff1Id)->where('status','approved')->sum('amount');
         $lvl2Investment = Investment::whereIn('user_id',$reff2Id)->where('status','approved')->sum('amount');
         $lvl3Investment = Investment::whereIn('user_id',$reff3Id)->where('status','approved')->sum('amount');
