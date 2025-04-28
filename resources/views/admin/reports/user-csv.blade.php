@@ -50,12 +50,12 @@
                 <td>{{$referral1 ?? '0'}}</td>
                 <td>{{$referral2 ?? '0'}}</td>
                 <td>{{$referral3 ?? '0'}}</td>
-                <td>{{number_format($lvl1Investment ?? '0',2)}}</td>
-                <td>{{number_format($lvl2Investment ?? '0',2)}}</td>
-                <td>{{number_format($lvl3Investment ?? '0',2)}}</td>
-                <td>{{number_format($level1Cards ?? '0',2)}}</td>
-                <td>{{number_format($level2Cards ?? '0',2)}}</td>
-                <td>{{number_format($level3Cards ?? '0',2)}}</td>
+                <td>${{number_format($lvl1Investment ?? '0',2)}}</td>
+                <td>${{number_format($lvl2Investment ?? '0',2)}}</td>
+                <td>${{number_format($lvl3Investment ?? '0',2)}}</td>
+                <td>${{number_format($level1Cards ?? '0',2)}}</td>
+                <td>${{number_format($level2Cards ?? '0',2)}}</td>
+                <td>${{number_format($level3Cards ?? '0',2)}}</td>
                 <td>{{$countKyc1 ?? '0'}}</td>
                 <td>{{$countKyc2 ?? '0'}}</td>
                 <td>{{$countKyc3 ?? '0'}}</td>
