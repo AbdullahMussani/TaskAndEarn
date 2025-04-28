@@ -21,34 +21,18 @@
     <div class="card mt-16">
     <div class="card-body">
         <div class="table-responsive">
-        <table class="table text-white datatable">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Username</th>
-                <th>From</th>
-                <th>Currency</th>
-                <th>Profit</th>
-                <th>Percentage</th>
-                <th>Date</th>
-               
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($teamBonus as $data)
-            <tr>
-                <td>{{$loop->iteration}}</td>
-                <td>{{$data->User->username ?? ''}}</td>
-                <td>{{$data->From->username ?? ''}}</td>
-                <td>USD</td>
-                <td>${{number_format($data->amount,3 ?? '')}}</td>
-                <td>{{$data->percentage ?? ''}}%</td>
-                <td>{{$data->created_at ?? ''}}</td>
-            </tr>
-            @endforeach
-           
-            </tbody>
-        </table>
+        <table class="table table-striped table-bordered table-hover referrals" id="">
+                        <thead>
+                        <th>#</th>
+                        <th>Username</th>
+                        <th>From</th>
+                        <th>Currency</th>
+                        <th>Profit</th>
+                        <th>Percentage</th>
+                        <th>Date</th>
+                        </thead>
+                    </table>   
+       
         </div>
     </div>
 </div>
@@ -59,5 +43,51 @@
 @endsection
 
 @section('js')
+<script>
+$(document).ready(function () {
+    getAjaxDataTable();
+
+    function getAjaxDataTable() {
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        $('.referrals').DataTable({
+            processing: true,
+            serverSide: true,
+            autoWidth: false,
+            pageLength: 10,
+            scrollX: false,
+            order: [[ 0, "desc" ]],
+            destroy: true, // In case of re-initializing
+
+            ajax: "{{ route('user.team.bonus.ajax') }}",
+
+            columns: [
+                { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                { data: 'username', name: 'u.username', orderable: true, searchable: true },
+                { data: 'from', name: 'from', orderable: false, searchable: false },
+                { data: 'currency', name: 'currency', defaultContent: 'n/a', searchable: true },
+                { data: 'amount', name: 'amount' },
+                { data: 'percentage', name: 'percentage', searchable: false },
+               
+                {
+                    data: 'created_at',
+                    name: 'referrals.created_at',
+                    title: "Created At",
+                    orderable: true,
+                    searchable: true,
+                    render: function (data, type, row) {
+                        var created_date = new Date(row.created_at);
+                        return created_date.toISOString().slice(0, 10);
+                    }
+                }
+            ]
+        });
+    }
+});
+</script>
 
 @endsection

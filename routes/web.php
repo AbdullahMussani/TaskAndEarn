@@ -50,6 +50,8 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::get('/profits','UserController@userProfit')->name('daily.profit');
     Route::get('/level-income','UserController@levelIncome')->name('levelincome');
     Route::get('/team-bonus','UserController@teamBonus')->name('team.bonus');
+    Route::get('/team-bonus/ajax','UserController@teamBonusAjax')->name('team.bonus.ajax');
+
     Route::get('/card-purchase','UserController@cardPurchase')->name('card.purchase');
 
 

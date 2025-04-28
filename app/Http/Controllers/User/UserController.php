@@ -1069,4 +1069,38 @@ public function verifyOtp(Request $request)
     return response()->json(['message' => 'OTP verified successfully']);
 }
 
+public function teamBonusAjax(){
+   
+    $teambonus = ReffEarning::where('reff_earnings.user_id', Auth::id())
+        ->join('users as u', 'reff_earnings.user_id', '=', 'u.id')
+        // Select all required fields
+        ->select(
+            'reff_earnings.*',
+            'u.username as user_username',
+            'u.email as user_email',
+        )
+
+        // Group by all non-aggregated fields
+        ->groupBy(
+            'reff_earnings.id',
+            'u.username',
+            'u.email',
+          
+        );
+
+ 
+
+    return datatables()->of($teambonus)
+        ->addIndexColumn()
+
+        ->addColumn('username', fn($row) => $row->user_username)
+        ->addColumn('email', fn($row) => $row->user_email)
+        ->addColumn('from', fn($row) => $row->From->username ?? 'n/a')
+        ->addColumn('amount', fn($row) => number_format($row->amount,3 ?? ''))
+        ->addColumn('currency', fn($row) => 'USD')
+
+        ->rawColumns(['username', 'email','from','currency','amount'])
+        ->make(true);
+}
+
 }
