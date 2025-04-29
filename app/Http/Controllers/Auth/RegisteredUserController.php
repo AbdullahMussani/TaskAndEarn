@@ -33,6 +33,7 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+       
         if(isset($request->referral_id)) {
             $chckReferral = User::where('username',$request->referral_id)->first();
             if(!isset($chckReferral)){
@@ -60,7 +61,8 @@ class RegisteredUserController extends Controller
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'otp_code' => ['required', 'string', 'max:255'],
-            
+            'phone' => ['required', 'string', 'max:255'],
+            'country_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
@@ -68,6 +70,8 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'username' => getUserName($request->name),
             'email' => $request->email,
+            'country' => $request->country_name,
+            'phone_number' => $request->phone,
             'referral_id' => $parentID ?? '0',
             'auth_provider'     => 'google',
             'password' => Hash::make($request->password),

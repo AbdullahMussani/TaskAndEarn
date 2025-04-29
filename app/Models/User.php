@@ -27,6 +27,8 @@ class User extends Authenticatable
         'referral_id',
         'auth_provider',
         'role',
+        'country',
+        'phone_number',
         'email_verified',
         'total_earning',
         'balance',

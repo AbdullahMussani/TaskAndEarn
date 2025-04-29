@@ -1,6 +1,9 @@
 @extends('auth.auth-layout')
 @section('title', 'Signup')
 @section('header', 'Signup')
+@section('css')
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.min.css" />
+@endsection
 @section('content')
 <div class="app-content style-3 pb-32 signUp-area">
     <div class="tf-container">
@@ -41,6 +44,15 @@
                 <span class="icon icon-mail"></span>
                 <input type="email" class="form-control" id="email" name="email" :value="old('email')" placeholder="Email">
                 <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            </fieldset>
+
+            <label for="phone" class="mt-20">Phone Number <span class="text-danger">*</span></label>
+            <fieldset class="input-icon w-100">
+                <span class="icon icon-phone"></span>
+                <input type="tel" class="form-control  w-100" id="phone" name="phone" value="{{ old('phone') }}" >
+                <input type="hidden" name="dial_code" id="dial_code">
+                <input type="hidden" name="country_name" id="country_name">
+                <x-input-error :messages="$errors->get('phone')" class="mt-2" />
             </fieldset>
 
             <div class="row">
@@ -118,6 +130,31 @@
 @endsection
 
 @section('js')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+<script>
+    const phoneInput = document.querySelector("#phone");
+    const iti = window.intlTelInput(phoneInput, {
+        initialCountry: "pk",
+        geoIpLookup: function(callback) {
+            fetch("https://ipinfo.io?token=demo", { headers: { 'Accept': 'application/json' } })
+                .then(resp => resp.json())
+                .then(data => callback(data.country))
+                .catch(() => callback("us"));
+        },
+        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
+    });
+
+    function updateCountryData() {
+        const countryData = iti.getSelectedCountryData();
+        const countryName = countryData.name.split(' (')[0]; // Strips local language
+        document.getElementById("dial_code").value = countryData.dialCode;
+        document.getElementById("country_name").value = countryName;
+    }
+
+    phoneInput.addEventListener("countrychange", updateCountryData);
+    window.addEventListener("load", updateCountryData);
+</script>
+
 <script>
 $(document).ready(function() {
 

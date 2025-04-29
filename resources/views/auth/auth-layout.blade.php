@@ -14,6 +14,7 @@
 	<meta name="description" content="Your Gateway to Earning Money Online!">
 	<title>@yield('title') - {{ setting()['title_name'] ?? ''  }}</title>
 	<meta name="author" content="Task & Earn">
+    @yield('css')
 </head>
 
 <body>
