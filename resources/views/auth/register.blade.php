@@ -38,22 +38,29 @@
                 <input type="text" class="form-control" id="name" name="name" :value="old('name')" placeholder="Name">
                 <x-input-error :messages="$errors->get('name')" class="mt-2" />
             </fieldset>
+            <div class="row">
+                <div class="col-md-6">
+                    <label for="" class="mt-20">Email <span class="text-danger">*</span></label>
+                    <fieldset class="input-icon">
+                        <span class="icon icon-mail"></span>
+                        <input type="email" class="form-control" id="email" name="email" :value="old('email')" placeholder="Email">
+                        <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                    </fieldset>
+                </div>
+                <div class="col-md-6">
+                <label for="phone" class="mt-20">Phone Number <span class="text-danger">*</span></label>
+                <fieldset class="input-icon w-100">
+                    <span class="icon icon-phone"></span>
+                    <input type="tel" class="form-control  w-100" id="phone" name="phone" value="{{ old('phone') }}" >
+                    <input type="hidden" name="dial_code" id="dial_code">
+                    <input type="hidden" name="country_name" id="country_name">
+                    <x-input-error :messages="$errors->get('phone')" class="mt-2" />
+                </fieldset>
+                </div>
+            </div>
             
-            <label for="" class="mt-20">Email <span class="text-danger">*</span></label>
-            <fieldset class="input-icon">
-                <span class="icon icon-mail"></span>
-                <input type="email" class="form-control" id="email" name="email" :value="old('email')" placeholder="Email">
-                <x-input-error :messages="$errors->get('email')" class="mt-2" />
-            </fieldset>
 
-            <label for="phone" class="mt-20">Phone Number <span class="text-danger">*</span></label>
-            <fieldset class="input-icon w-100">
-                <span class="icon icon-phone"></span>
-                <input type="tel" class="form-control  w-100" id="phone" name="phone" value="{{ old('phone') }}" >
-                <input type="hidden" name="dial_code" id="dial_code">
-                <input type="hidden" name="country_name" id="country_name">
-                <x-input-error :messages="$errors->get('phone')" class="mt-2" />
-            </fieldset>
+            
 
             <div class="row">
                 <div class="col-md-6">
