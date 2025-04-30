@@ -12,6 +12,7 @@
         <th>Account Name</th>
         <th>Account Number</th>
         <th>Profile Account Number</th>
+        <th>KYC Name</th>
         <th>Status</th>
         <th>Date</th>
         </tr>
@@ -31,8 +32,10 @@
                 <td>{{$data->account_number}}</td>
                 @php
 			    $account = DB::table('accounts')->where('user_id',$data->user_id)->where('account_type',$data->account_type)->where('status','active')->first();
+                $kyc = DB::table('kycs')->where('user_id',$data->user_id)->where('status','approved')->first();
 			    @endphp
                 <td>{{$account->account_number ?? ''}}</td>
+                <td>{{$kyc->full_name ?? 'n/a'}}</td>
                 <td>{{$data->status}}</td>
                 <td>{{$data->created_at}}</td>
         </tr>

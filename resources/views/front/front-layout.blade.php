@@ -163,30 +163,30 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
       <div class="modal-content">
         <div class="modal-body">
 		<div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
-  <ol class="carousel-indicators">
-    <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
-    <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
-    <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
-    <li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
-    <li data-target="#carouselExampleIndicators" data-slide-to="4"></li>
-  </ol>
-  <div class="carousel-inner">
-       <div class="carousel-item active">
-            <img src="{{asset('front/images/offers/offer1.jpeg')}}" class="d-block w-100 h-100" alt="reward">
-        </div>
-        <div class="carousel-item">
-            <img src="{{asset('front/images/offers/offer2.jpeg')}}" class="d-block w-100 h-100" alt="reward">
-        </div>
-        <div class="carousel-item">
-            <img src="{{asset('front/images/offers/offer3.jpeg')}}" class="d-block w-100 h-100" alt="reward">
-        </div>
-        <div class="carousel-item">
-            <img src="{{asset('front/images/offers/offer4.jpeg')}}" class="d-block w-100 h-100" alt="reward">
-        </div>
-  	    <div class="carousel-item">
-            <img src="{{asset('front/images/offers/newoffer.jpeg')}}" class="d-block w-100 h-100" alt="reward">
-        </div>
-	</div>
+        <ol class="carousel-indicators">
+            <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="4"></li>
+        </ol>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                        <img src="{{asset('front/images/offers/offer1.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="{{asset('front/images/offers/offer2.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="{{asset('front/images/offers/offer3.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="{{asset('front/images/offers/offer4.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="{{asset('front/images/offers/newoffer.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                    </div>
+                </div>
 		</div>
     </div>
     </div>
