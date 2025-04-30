@@ -1,5 +1,22 @@
 @extends('layouts.user')
 @section('title','Withdrawals')
+@section('css')
+<style>
+  .blinking-notification {
+      background-color: #d9534f;
+      color: white;
+      font-family: 'Noto Nastaliq Urdu', 'Arial', sans-serif;
+      padding: 10px;
+      font-size: 17px;
+      text-align: right;
+     
+      border: 1px solid #a94442;
+      margin-top: 20px;
+      border-radius: 10px;
+      line-height: 1.8;
+    }
+</style>
+@endsection
 @section('content')
 
 <div class="main-section">
@@ -8,6 +25,19 @@
       <a href="javascript:void(0);" class="icon back-btn"><i class="icon-back"></i></a>  
       <h3>Withdrawals</h3>
       </div>
+      <div class="blinking-notification">
+    <p>محترم ٹاسک اینڈ ارن فیملی</p>
+    <p>اہم اطلاع!</p>
+    سیکیورٹی کے حوالے سے ایک نہایت ضروری اعلان کیا جا رہا ہے۔ ہمیں مسلسل شکایات موصول ہو رہی ہیں کہ کچھ لوگ کسی دوسرے ممبر کا شناختی کارڈ (سی این آئی سی) استعمال کر کے کسی اور کے بینک اکاؤنٹ کی تفصیلات دے کر پیسے وصول کر رہے ہیں۔ اس کی وجہ سے اصل صارف کو شدید پریشانی کا سامنا کرنا پڑ رہا ہے کیونکہ اسے رقم کی واپسی نہیں ملتی، جبکہ ہماری جانب سے ادائیگی ہو چکی ہوتی ہے۔ بعد میں جب اصل صارف ہم سے رابطہ کرتا ہے تو ہمیں معلوم ہوتا ہے کہ ادائیگی اُس شخص کو ہو چکی ہے جس کا بینک اکاؤنٹ استعمال کیا گیا تھا۔
+
+اس مسئلے سے بچنے کے لیے اب سے صرف اُن صارفین کی ادائیگیاں کی جائیں گی جن کا (سی این آئی سی) اور بینک اکاؤنٹ کا نام آپس میں میچ کرے گا۔ اگر معلومات میں فرق پایا گیا تو ادائیگی روک دی جائے گی۔
+
+تمام ممبران سے گزارش ہے کہ اپنا اصل شناختی کارڈ اور اصل بینک اکاؤنٹ نمبر درج کریں، ورنہ آپ کی ادائیگی ممکن نہیں ہوگی۔
+    <p>
+      شکریہ<br>
+      ٹاسک اینڈ ارن ٹیم
+    </p>
+  </div>
       <div class="row">
             <div class="col-md-4 mt-3">
                 <div class="card bg-dark">
