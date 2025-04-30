@@ -66,8 +66,10 @@
         @else
         @if($paymentMethods->isNotEmpty())
         @if(isset($kyc) && $kyc->status == 'approved' )
+        @if ($today == Carbon\Carbon::THURSDAY) 
+        @else
         <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modalWithdraw"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button>
-       
+        @endif
         @else
         <a class="btn btn-sm btn-primary mt-16" href="{{route('user.profile')}}">Click Here! Please First Complete Your KYC Detail.</a>
 
