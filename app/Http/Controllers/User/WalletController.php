@@ -147,9 +147,11 @@ class WalletController extends Controller
             if(!isset($plan)){
                 return redirect()->back()->with('error','Card Plan Not Found!');
             }
+            
             if($fromUser->wallet_balance < $plan->amount ){
                 return redirect()->back()->with('error','Wallet Balance is not enough!');
             }
+
             if($fromUser->plan == $plan->id){
                 return redirect()->back()->with('error','You Already purchase this card.');
             }
@@ -157,7 +159,6 @@ class WalletController extends Controller
             if($plan->id <= $fromUser->plan){
                 return redirect()->back()->with('error','You Already purchase this card.');
             }
-    
         }
         else {
             if($fromUser->wallet_balance < $request->amount ){
@@ -177,7 +178,6 @@ class WalletController extends Controller
                 return redirect()->back()->with('error','Minimum Debit Limit is $5!');
             }
 
-
             $toUser = User::where('username',$request->username)->first();
             if(!isset($toUser)){
                 return redirect()->back()->with('error','This Username cannot find!');
@@ -190,13 +190,13 @@ class WalletController extends Controller
             $level1 = User::where('referral_id', $fromUser->id)->pluck('id')->toArray();
             if(isset($level1)){
                 $level2 = User::whereIn('referral_id', $level1)->pluck('id')->toArray();
-             if(isset($level2)){
+            if(isset($level2)){
                  $level3 = User::whereIn('referral_id', $level2)->pluck('id')->toArray();
-    
-                 }
-             }
+                }
+            }
 
                 $parentid = User::where('id', $fromUser->referral_id)->pluck('id')->toArray();
+                
                 $array = array_merge_recursive($level1 , $level2,$level3,$parentid);
                 $find = User::whereIn('id',$array)->where('username', $request->username)->first();
                 if($find == NULL){
