@@ -141,14 +141,13 @@ class WalletController extends Controller
             return redirect()->back()->with('error', 'You can make only 1 debit every 5 mints. please wait 5 mints to make new debit');
         }
 
-       
         $fromUser = User::find(Auth::Id());
         $plan = Plan::find($request->card);
         if($request->debit_type == 'card'){
             if(!isset($plan)){
                 return redirect()->back()->with('error','Card Plan Not Found!');
             }
-            if($fromUser->wallet_balance < $request->amount ){
+            if($fromUser->wallet_balance < $plan->amount ){
                 return redirect()->back()->with('error','Wallet Balance is not enough!');
             }
             if($fromUser->plan == $plan->id){
@@ -205,7 +204,7 @@ class WalletController extends Controller
                 }
 
               $debitBalance->user_id = $toUser->id;
-            
+              $debitBalance->amount = $request->amount;
         }
         // For card purchase
         elseif($request->debit_type == 'card'){
@@ -222,6 +221,7 @@ class WalletController extends Controller
             $fromUser->plan = $plan->id;
             $fromUser->update();
             $this->bonus($fromUser->id,$plan->amount);
+            $debitBalance->amount = $plan->amount;
         }
         // if type is reinvest
         else{
@@ -229,11 +229,10 @@ class WalletController extends Controller
                 return redirect()->back()->with('error','Minimum Re Invest Limit is $38!');
             }
             $debitBalance->user_id = $fromUser->id;
+            $debitBalance->amount = $request->amount;
         }
 
-
         $debitBalance->from_id = Auth::Id();
-        $debitBalance->amount = $request->amount;
         $debitBalance->fee = 0;
         $debitBalance->source = 'wallet-balance';
         $debitBalance->remarks = $request->debit_type;

@@ -189,9 +189,9 @@
                 <label class="form-label" for="">Available Balance</label>
                 <input type="text" id="" class="form-control balance" readonly value="{{Auth::user()->wallet_balance}}">
               </fieldset>
-              <fieldset class="mt-20 input-fill">
+              <fieldset class="mt-20 input-fill amount">
               <label class="form-label" for="">Amount</label>
-              <input type="text" class="form-control" placeholder="Enter Amount" value="" name="amount" required>
+              <input type="text"  class="form-control" placeholder="Enter Amount" value="" name="amount" required>
               <small class="text-danger">NOTE! 0% fee deducted on every transaction.</small>
               </fieldset>
               <div class="d-flex gap-16 mt-20">
@@ -212,18 +212,22 @@
       $(document).ready(function() {
         $('.username').hide();
         $('.cardpurchase').hide();
+        $('.amount').show();
         $('#debit-type').on('change', function() {
           var selectedMethod = $('#debit-type').val();
           if (selectedMethod === 'reinvest') {
             $('.username').hide();
             $('.cardpurchase').hide();
+            $('.amount').show();
           } 
           else if (selectedMethod === 'card') {
             $('.username').hide();
+            $('.amount').hide();
             $('.cardpurchase').show();
           } 
           else{
             $('.username').show();
+            $('.amount').show();
             $('.cardpurchase').hide();
           }
         });
