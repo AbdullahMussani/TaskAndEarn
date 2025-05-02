@@ -60,8 +60,7 @@
                 <th>Remarks</th>
                 <th>Attachment</th>
                 <th>Date</th>
-               
-               
+                 <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -93,10 +92,21 @@
                 <td>N/A</td>
                 @endif
                 <td>{{$data->created_at}}</td>
-          
-               
-
-               
+                @php
+                $start = \Carbon\Carbon::create($data->created_at->year, 5, 1)->startOfDay();
+                $end = \Carbon\Carbon::create($data->created_at->year, 5, 15)->endOfDay();
+                @endphp
+                <td>
+                @if($data->created_at->between($start, $end) && $data->status == 'approved')
+                @if(!isset($data->cashbackwithdraw))
+                <a id="" data-id="{{$data->id}}" class="btn btn-sm btn-success modalWithdraw">Cashback</a>
+                @else
+                <span class="text-muted">N/A</span>
+                @endif
+                @else
+                    <span class="text-muted">N/A</span>
+                @endif
+                </td>
             </tr>
             @endforeach
            
@@ -204,7 +214,7 @@
               <input type="hidden" value="" id="investId" name="investid">
               <fieldset class="mt-20 input-fill">
               <label class="form-label " for="">Payment Method</label>
-              <select name="account_type"  class="form-select text-danger" id="payment-method" required>
+              <select name="account_type"  class="form-select text-danger" id="method" required>
               <option selected="" disabled="" value="">Choose...</option>
               @foreach($paymentMethods as $data)
                 <option value="{{$data->id}}">{{ucfirst($data->account_type)}}</option>
@@ -279,12 +289,15 @@
 
 @section('js')
 <script>
-    $(document).ready(function(){
-        $(".view-image").click(function(){
-            var imageUrl = $(this).data("image");
-            $("#modalImage").attr("src", imageUrl);
-        });
+$(document).ready(function(){
+    $(document).on("click", ".view-image", function(e){
+        e.preventDefault();
+        var imageUrl = $(this).data("image");
+        $("#modalImage").attr("src", imageUrl);
+        $("#imageModal").modal("show");
     });
+});
+
 </script>
 <script>
 $(document).ready(function() {
@@ -319,6 +332,8 @@ $(document).ready(function() {
 <script>
       $(document).ready(function() {
         $('#payment-method').on('change', function() {
+
+          
           var selectedMethod = $(this).val();
           if (selectedMethod === 'bank-transfer') {
             $('#bank-details').show();
@@ -351,9 +366,11 @@ $(document).ready(function() {
             modal.modal('show');
         });
     </script>
-    <script>
+    
+<script>
   $(document).ready(function() {
-  $('#payment-method').on('change', function() {
+  $('#method').on('change', function() {
+  
     var paymentMethodId = $(this).val();
     $.ajax({
       type: 'GET',

@@ -26,8 +26,7 @@ class InvestmentController extends Controller
         $this->middleware(['permission:user_browse_investment']);
     }
   public function index(){
-    $now = Carbon::now('Asia/Karachi');
-    $cutoff = Carbon::today('Asia/Karachi')->addHours(23)->addMinutes(59); 
+       
        $investPlans = InvestPlan::get();
        $investments = Investment::where('user_id',Auth::Id())->get();
        $approvedInvest = Investment::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
@@ -113,7 +112,17 @@ public function cashback(Request $request){
         return redirect()->back()->with('error','Your account is invalid!');
     }
 
-    $cashback = $investment->amount * (5/100); 
+    
+    if($investment->invest_plan == 1){
+        $cashback = $investment->amount * (15/100); 
+    }
+    else if($investment->invest_plan == 2){
+        $cashback = $investment->amount * (20/100); 
+    }
+    else{
+        return redirect()->back();
+    }
+  
     $withdrawal = new Withdraw();
     $withdrawal->user_id = Auth::Id();
     $withdrawal->username = Auth::user()->username;
