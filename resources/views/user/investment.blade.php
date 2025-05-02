@@ -97,7 +97,7 @@
                 $end = \Carbon\Carbon::create($data->created_at->year, 5, 15)->endOfDay();
                 @endphp
                 <td>
-                @if($data->created_at->between($start, $end) && $data->status == 'approved')
+                @if($data->created_at->between($start, $end) && $data->status == 'approved' && $data->trans_id != 'reinvest')
                 @if(!isset($data->cashbackwithdraw))
                 <a id="" data-id="{{$data->id}}" class="btn btn-sm btn-success modalWithdraw">Cashback</a>
                 @else
