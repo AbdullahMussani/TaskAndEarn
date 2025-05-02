@@ -324,13 +324,11 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             return redirect()->route('user.dashboard')->with($notify);
         }
 
-        $twoHoursAgo = now()->subHours(2);
+        $twoHoursAgo = now()->subHours(1);
         $recentWatches = TaskView::where('user_id', Auth::Id())
                               ->where('created_at', '>=', $twoHoursAgo)
                               ->count();
-        if ($recentWatches >= 8) {
-            return redirect()->route('user.dashboard')->with('error','You have reached the limit. Please wait 2 hours before watching more tasks.');
-        }
+        
 
         if(Auth::user()->status == 'blocked'){
             return redirect()->back()->with('error','You Account is blocked!');
