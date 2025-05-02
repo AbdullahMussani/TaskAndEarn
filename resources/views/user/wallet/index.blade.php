@@ -191,7 +191,7 @@
               </fieldset>
               <fieldset class="mt-20 input-fill amount">
               <label class="form-label" for="">Amount</label>
-              <input type="text"  class="form-control" placeholder="Enter Amount" value="" name="amount" required>
+              <input type="text"  class="form-control" placeholder="Enter Amount" value="" name="amount" >
               <small class="text-danger">NOTE! 0% fee deducted on every transaction.</small>
               </fieldset>
               <div class="d-flex gap-16 mt-20">

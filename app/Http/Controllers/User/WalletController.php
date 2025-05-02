@@ -133,7 +133,7 @@ class WalletController extends Controller
     // Wallet Debit Balance
     public function walletDebit(Request $request){
         $request->validate([
-            'amount' => 'required|numeric|min:1|max:10000',
+      
             'debit_type' => ['required', 'string', 'max:255'],
         ]);
 
@@ -161,6 +161,10 @@ class WalletController extends Controller
             }
         }
         else {
+            $request->validate([
+                'amount' => 'required|numeric|min:1|max:10000',
+                
+            ]);
             if($fromUser->wallet_balance < $request->amount ){
                 return redirect()->back()->with('error','Wallet Balance is not enough!');
             }
