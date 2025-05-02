@@ -44,6 +44,8 @@
     </div>
   
 @if(isset($userkyc) && $userkyc->status == 'pending')
+<div class="card mt-16">
+    <div class="card-body">
 <div class="d-flex justify-content-center mt-4">
     <table class="table kyc-table">
     <tbody>
@@ -91,8 +93,12 @@
     </tbody>
 </table>
 </div>
+</div>
+</div>
 
 @elseif(isset($userkyc) && $userkyc->status == 'approved')
+<div class="card mt-16">
+    <div class="card-body">
 <div class="d-flex justify-content-center mt-4">
     <table class="table kyc-table">
     <tbody>
@@ -139,6 +145,8 @@
         </tr>
     </tbody>
 </table>
+</div>
+</div>
 </div>
 @elseif(isset($userkyc) && $userkyc->status == 'cancel')
 <span class="badge bg-danger mt-16">Your Kyc Detail Cancel!. Due to  {{$userkyc->remarks ?? ''}}</span>
