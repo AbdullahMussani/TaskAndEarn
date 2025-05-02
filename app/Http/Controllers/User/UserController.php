@@ -642,120 +642,9 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         return redirect()->route('user.dashboard')->with('message','Congratulation! Your account upgrade to Level'.$plan->id);
     }
 
-    public function accountStore(Request $request){
     
-        $request->validate([
-            'account_type' => ['required', 'string', 'max:555'],
-        ]);
-        if($request->account_type == 'paypal'){
-            $request->validate([
-                'account_number' => ['required', 'string', 'max:255'],
-            ]);
-        }
 
-        else if($request->account_type == 'usdt'){
-            $request->validate([
-                'account_number' => ['required', 'string', 'max:255'],
-            ]);
-        }
-
-        else if($request->account_type == 'bank'){
-            $request->validate([
-                'bank_name' => ['required', 'string', 'max:555'], 
-                'account_title' => ['required', 'string', 'max:555'],          
-                'account_number' => ['required', 'string', 'max:255'],
-            ]);
-        }
-
-        else{
-            $request->validate([
-                'account_title' => ['required', 'string', 'max:555'],          
-                'account_number' => ['required', 'string', 'max:255'],
-            ]);
-        }
-       
-
-        $user = User::find(Auth::Id());
-        $chckAccount = Account::where('account_number',$request->account_number)->first();
-        if(isset($chckAccount)){
-        Session::flash('message', 'Your '.$request->account_number.' Account Already Exist!'); 
-        return redirect()->back()->with('error','Your '.$request->account_number.' Account Already Exist!');
-        }
-
-        $chckAccountType = Account::where('user_id',Auth::Id())->where('account_type',$request->account_type)->first();
-        if(isset($chckAccount)){
-        Session::flash('message', 'Your '.$request->account_type.' Account Already Exist!'); 
-        return redirect()->back()->with('error','Your '.$request->account_type.' Account Already Exist!');
-        }
-        $account = new Account();
-        $account->user_id = $user->id;
-        $account->bank_name = $request->bank_name;
-        $account->account_type = $request->account_type;
-        $account->account_title = $request->account_title;
-        $account->account_number = $request->account_number;
-        $account->save();
-
-        Session::flash('message', 'Your '.$request->account_type.' Account Updated Successfully!'); 
-        return redirect()->route('user.profile')->with('message','Your '.$request->account_type.' Account Updated Successfully!');
-
-    }
-
-    public function accountUpdate(Request $request){
-        
-        $request->validate([
-            'account_type' => ['required', 'string', 'max:555'],
-            'otp_code' => ['required', 'string', 'max:555'],
-        ]);
-        if($request->account_type == 'paypal'){
-            $request->validate([
-                'account_number' => ['required', 'string', 'max:255'],
-            ]);
-        }
-
-        else if($request->account_type == 'usdt'){
-            $request->validate([
-                'account_number' => ['required', 'string', 'max:255'],
-            ]);
-        }
-
-        else if($request->account_type == 'bank'){
-            $request->validate([
-                'bank_name' => ['required', 'string', 'max:555'], 
-                'account_title' => ['required', 'string', 'max:555'],          
-                'account_number' => ['required', 'string', 'max:255'],
-            ]);
-        }
-
-        else{
-            $request->validate([
-                'account_title' => ['required', 'string', 'max:555'],          
-                'account_number' => ['required', 'string', 'max:255'],
-            ]);
-        }
-       
-
-        $user = User::find(Auth::Id());
-        $chckAccount = Account::where('account_number',$request->account_number)->first();
-        if(isset($chckAccount)){
-        Session::flash('message', 'Your '.$request->account_type.' Account Already Exist!'); 
-        return redirect()->back()->with('error','Your '.$request->account_type.' Account Already Exist!');
-        }
-        $account = new Account();
-        $account->user_id = $user->id;
-        $account->bank_name = $request->bank_name;
-        $account->account_type = $request->account_type;
-        $account->account_title = $request->account_title;
-        $account->account_number = $request->account_number;
-        $account->save();
-        $oldAccount = Account::find($request->old_account);
-        $oldAccount->status ='old';
-        $oldAccount->update();
-
-        Session::flash('message', 'Your '.$request->account_type.' Account Updated Successfully!'); 
-        return redirect()->route('user.profile')->with('message','Your '.$request->account_type.' Account Updated Successfully!');
-
-    }
-
+    
     public function avatarUpdate(Request $request){
         $request->validate([
             'avatar' => 'image|mimes:jpeg,png,jpg|max:2048',
@@ -999,17 +888,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         return redirect()->route('user.dashboard')->with('message','Your Request for merchant account send successfully!');
     }
 
-    // edit account detail
-    public function accountEdit($id){
-        $decrypted = Crypt::decryptString($id);
-        $dcdata  = explode('|', $decrypted);
-
-        $id = $dcdata[0];
-        $userId = $dcdata[1];
-        $account = Account::find($id);
-        return view('user.edit-account',get_defined_vars());
    
-    }
 
     public function sendOtp(Request $request){
         $request->validate([

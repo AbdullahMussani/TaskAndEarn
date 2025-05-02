@@ -9,11 +9,19 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Image;
+use DB;
 class KycController extends Controller
 {
     public function __construct()
     {
         $this->middleware(['permission:user_browse_kyc']);
+    }
+
+    public function kyc(){
+        $user = User::find(Auth::Id());
+        $userkyc = Kyc::where('user_id',Auth::Id())->first();
+        $countries  = DB::table('countries')->get();
+        return view('user.profile.kyc',get_defined_vars());
     }
     public function store(Request $request){
         $request->validate([
@@ -82,7 +90,7 @@ class KycController extends Controller
             return redirect()->route('user.merchant.profile');
         }
         else{
-            return redirect()->route('user.profile')->with('message','Your Kyc Submited Successfully!');
+            return redirect()->route('user.kyc')->with('message','Your Kyc Submited Successfully!');
         }
       
     }
@@ -139,7 +147,7 @@ class KycController extends Controller
             return redirect()->route('user.merchant.profile');
         }
         else{
-            return redirect()->route('user.profile')->with('message','Your Kyc Submited Successfully!');
+            return redirect()->route('user.kyc')->with('message','Your Kyc Submited Successfully!');
         }
     }
 }

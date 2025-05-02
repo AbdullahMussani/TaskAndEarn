@@ -40,7 +40,14 @@
              Convert To Merchant Account</a>
              @endif
              @endcan
-   
+             <div class="d-flex justify-content-end mb-2">
+                <div class="btn-group" role="group" aria-label="Action buttons">
+                    @can('user_browse_kyc')
+                    <a href="{{route('user.kyc')}}" class="btn btn-sm btn-primary">KYC Detail</a>
+                    @endcan
+                    <a href="{{route('user.account')}}" class="btn btn-sm btn-success">Account Detail</a>
+                </div>
+            </div>
             <div class="row">
             <div class="col-md-4 mt-3">
                 <div class="card bg-dark">
@@ -297,9 +304,7 @@
 					@else
                    
 					@if ($nextTask)
-                    @if($recentWatches >=8)
-                    <p class="text-success">Remainig Time: <span class="text-danger">{{$hours}}:{{$minutes}}</span></p>
-                    @else
+                  
                     <a href="{{route('user.task.watch',Crypt::encryptString($nextTask->id.'|'.auth()->user()->id)) }}" class="mt-20 box-task style-2">
                         <div class="box-icon w-52 radius-8">
                         @if($nextTask->task_type == 'review') 
@@ -326,7 +331,7 @@
                         @endif
                         </div>
                         </a>
-                        @endif
+                      
                         @else
                             <p class="text-danger fw-bold">No more tasks available.</p>
                             

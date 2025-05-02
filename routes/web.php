@@ -60,6 +60,9 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::get('back-to-admin-account', 'UserController@userLoginAdmin')->name('login.admin');
 
     Route::get('/profile','UserController@profile')->name('profile');
+    Route::get('/profile/add-detail','ProfileController@addDetail')->name('profile.detail');
+    Route::post('/profile/store/{step}','ProfileController@profileStore')->name('profile.store.step');
+
     Route::post('/change-password','UserController@changePassword')->name('change.password');
 
     Route::get('/watch/{hash}','UserController@watchTask')->name('task.watch');
@@ -74,10 +77,10 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::get('/upgrade-card/{plan}','UserController@upgradePlan')->name('upgrade.plan');
     Route::post('/purchase-card/{id}','UserController@purchasePlan')->name('purchase.plan');
 
-    Route::get('/account','UserController@account')->name('account');
-    Route::post('/account/store','UserController@accountStore')->name('account.store');
-    Route::get('/account/edit/{id}','UserController@accountEdit')->name('account.edit');
-    Route::post('/account/update/','UserController@accountUpdate')->name('account.update');
+    Route::get('/account','AccountController@account')->name('account');
+    Route::post('/account/store','AccountController@accountStore')->name('account.store');
+    Route::get('/account/edit/{id}','AccountController@accountEdit')->name('account.edit');
+    Route::post('/account/update/','AccountController@accountUpdate')->name('account.update');
 
     Route::post('/avatar/update','UserController@avatarUpdate')->name('avatar.update');
 
@@ -104,6 +107,7 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::post('/wallet-debit','WalletController@walletDebit')->name('wallet.debit');
 
     // Kyc
+    Route::get('/kyc','KycController@kyc')->name('kyc');
     Route::post('/kyc/store','KycController@store')->name('kyc.store');
     Route::post('/kyc/update/{id}','KycController@update')->name('kyc.update');
 
