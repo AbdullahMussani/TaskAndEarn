@@ -757,6 +757,11 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             DB::raw('SUM(amount) as total_card_amount')
         )
         ->groupBy('user_id');
+
+        $approvedInvestments = DB::table('investments')
+        ->select('user_id', DB::raw('SUM(amount) as total_approved_investment'))
+        ->where('status', 'approved')
+        ->groupBy('user_id');
         $referrals = Referral::where('referrals.parent_id', Auth::id())
             ->join('users as u', 'referrals.child_id', '=', 'u.id')
     
@@ -773,9 +778,8 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             ->leftJoin('plans as p', 'u.plan', '=', 'p.id')
     
             // Total approved investments
-            ->leftJoin('investments as inv', function ($join) {
-                $join->on('u.id', '=', 'inv.user_id')
-                    ->where('inv.status', '=', 'approved');
+            ->leftJoinSub($approvedInvestments, 'inv', function ($join) {
+                $join->on('u.id', '=', 'inv.user_id');
             })
     
             ->leftJoinSub($cardData, 'card_stats', function ($join) {
@@ -792,7 +796,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                 'kyc.phone_number as phoneno',
                 'p.title as plan_name',
                 DB::raw('SUM(tv.amount) as today_earning'),
-                DB::raw('SUM(inv.amount) as total_investment'),
+                DB::raw('COALESCE(inv.total_approved_investment, 0) as total_investment'),
                 DB::raw('COALESCE(card_stats.total_card_entries, 0) as total_card_entries'),
                 DB::raw('COALESCE(card_stats.total_card_amount, 0) as total_card_amount')
             )
