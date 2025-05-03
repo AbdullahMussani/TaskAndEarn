@@ -740,8 +740,8 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $fiveReffReward = User::where('referral_id',Auth::Id())->whereDate('created_at', '<', '2025-02-15')->count();
         $tenReffReward = User::where('referral_id',Auth::Id())->whereDate('created_at', '>=', '2025-02-15')->count();
         $lvl1Id = Referral::where('parent_id',Auth::Id())->where('level','level1')->pluck('child_id');
-        $lvl2Id = Referral::where('parent_id',Auth::Id())->where('level','level1')->pluck('child_id');
-        $lvl3Id = Referral::where('parent_id',Auth::Id())->where('level','level1')->pluck('child_id');
+        $lvl2Id = Referral::where('parent_id',Auth::Id())->where('level','level2')->pluck('child_id');
+        $lvl3Id = Referral::where('parent_id',Auth::Id())->where('level','level3')->pluck('child_id');
         $lvl1Invest = Investment::whereIn("user_id",$lvl1Id)->where('status','approved')->sum('amount');
         $lvl2Invest = Investment::whereIn("user_id",$lvl2Id)->where('status','approved')->sum('amount');
         $lvl3Invest = Investment::whereIn("user_id",$lvl3Id)->where('status','approved')->sum('amount');
