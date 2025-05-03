@@ -8,6 +8,7 @@ use Session;
 use App\Models\User;
 use App\Models\Account;
 use App\Models\Withdraw;
+use App\Models\TaskView;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use App\Models\Plan;
@@ -219,6 +220,48 @@ public function verifyOtp(Request $request)
     $otp->update(['is_verified' => true]);
 
     return response()->json(['message' => 'OTP verified successfully']);
+}
+
+
+
+public function canWatchTask()
+{
+    $taskLimit = 8; // Set your task limit per batch
+    $cooldownMinutes = 120; // Set cooldown time
+    $userId = Auth::id();
+
+    // Only get today's task views
+    $taskViews = TaskView::where('user_id', $userId)
+        ->whereDate('created_at', today())
+        ->orderBy('created_at')
+        ->get();
+
+    $totalTodayTasks = $taskViews->count();
+
+    // Check if the user has completed one or more full batches today
+    if ($totalTodayTasks > 0 && $totalTodayTasks % $taskLimit === 0) {
+        // Get the last batch of X tasks
+        $lastBatch = $taskViews->slice(-$taskLimit);
+        $lastTaskTime = Carbon::parse($lastBatch->last()->created_at);
+        $cooldownEnd = $lastTaskTime->copy()->addMinutes($cooldownMinutes);
+
+        // If still in cooldown, block access and return remaining time
+        if (now()->lessThan($cooldownEnd)) {
+            $remaining = now()->diffInSeconds($cooldownEnd);
+
+            return response()->json([
+                'status' => 'blocked',
+                'message' => "You have completed a batch of $taskLimit tasks today. Please wait $cooldownMinutes minutes before continuing.",
+                'remaining_seconds' => $remaining,
+                'next_allowed_at' => $cooldownEnd->toDateTimeString(),
+            ]);
+        }
+    }
+
+    // Otherwise, allow task watching
+    return response()->json([
+        'status' => 'allowed',
+    ]);
 }
    
 }

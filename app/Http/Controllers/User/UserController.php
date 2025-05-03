@@ -324,11 +324,32 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             return redirect()->route('user.dashboard')->with($notify);
         }
 
-        $twoHoursAgo = now()->subHours(1);
-        $recentWatches = TaskView::where('user_id', Auth::Id())
-                              ->where('created_at', '>=', $twoHoursAgo)
-                              ->count();
-        
+        $taskViews = TaskView::where('user_id', Auth::id())
+        ->whereDate('created_at', today())
+        ->orderBy('created_at')
+        ->get();
+
+            $taskViews = $taskViews ?? collect(); // make sure it's always a collection
+            $batches = $taskViews->chunk(8);
+            $lastBatch = $batches->last();
+
+            // ✅ Safely handle null batch
+            if (!$lastBatch || $lastBatch->count() < 8) {
+                // Not enough tasks watched in last batch — allow task
+                // Proceed to show the task
+            } else {
+                // Full batch reached – check cooldown
+                $lastTaskTime = Carbon::parse($lastBatch->last()->created_at);
+                $cooldownEnd = $lastTaskTime->copy()->addMinutes(120);
+
+                if (now()->greaterThanOrEqualTo($cooldownEnd)) {
+                    // Cooldown expired — allow task
+                } else {
+                    // Cooldown active — block
+                    return redirect()->route('user.dashboard')
+                        ->with('error', 'You have completed a batch of tasks. Please wait 2 Hour before continuing.');
+                }
+            }
 
         if(Auth::user()->status == 'blocked'){
             return redirect()->back()->with('error','You Account is blocked!');

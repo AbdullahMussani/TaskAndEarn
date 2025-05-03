@@ -41,7 +41,7 @@
       <div class="mask" style="background-color: rgba(0, 0, 0, 0.7);">
         <div class="d-flex justify-content-center align-items-center h-100">
           <div class="text-white px-4" data-mdb-theme="dark">
-          <div class="countdown" id="countdown" data-countdown-end="2024/09/13 12:00:00"></div>
+       
             <h3 id="" class="border border-light my-4 p-4">Under Maintenance</h3>
 
             <p>We're currently performing maintenance. Please come back later.</p>

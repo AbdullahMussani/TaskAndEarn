@@ -273,7 +273,15 @@
                     </div>
                 </div>
             <!-- section 3 -->
-         
+   
+
+
+                <div id="task-timer-container" style="display: none; text-align:center; margin:20px; font-weight:bold;">
+                    ⏳ You can watch more tasks in: <span id="task-timer" class="text-danger">Loading...</span>
+                </div>
+
+                <!-- Main Task Section -->
+                <div id="task-section" style="display: none;">
                 @if($totalEarning >= $threeX && $plan->id > 0)
                 <p class="text-danger fw-bold mt-32">YOUR 3X EARNING LIMIT IS COMPLETE. PLEASE UPGRADE TO THE NEXT CARD TO CONTINUE WATCH MORE VIDEOS. THANKS!</p>
                 @if($plan->id == 0)
@@ -340,7 +348,7 @@
                     @endif
                 </div>
                 @endif
-
+                 </div>
                 <div class="mt-32">
                     <div class="section-title d-flex justify-content-between align-items-center">
                         <h3>Today Completed Tasks</h3>
@@ -458,4 +466,54 @@ $(document).ready(function() {
     });
     
 	</script>
+    <script>
+    function startTaskCooldownTimer(remainingSeconds) {
+        const timerContainer = document.getElementById('task-timer-container');
+        const timerElement = document.getElementById('task-timer');
+        const taskSection = document.getElementById('task-section');
+
+        timerContainer.style.display = 'block';
+        taskSection.style.display = 'none';
+
+        function updateTimer() {
+            if (remainingSeconds <= 0) {
+                clearInterval(interval);
+                timerContainer.style.display = 'none';
+                taskSection.style.display = 'block';
+                return;
+            }
+
+            const hours = Math.floor(remainingSeconds / 3600);
+            const minutes = Math.floor((remainingSeconds % 3600) / 60);
+            const seconds = remainingSeconds % 60;
+
+            timerElement.innerText = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            remainingSeconds--;
+        }
+
+        updateTimer();
+        const interval = setInterval(updateTimer, 1000);
+    }
+
+    // Fetch cooldown status when page loads
+    window.addEventListener('DOMContentLoaded', function () {
+        fetch('/can-watch-task')
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'blocked') {
+                    startTaskCooldownTimer(data.remaining_seconds);
+                } else {
+                    // Show the task section if allowed
+                    document.getElementById('task-section').style.display = 'block';
+                    document.getElementById('task-timer-container').style.display = 'none';
+                }
+            })
+            .catch(err => {
+                console.error("Cooldown check failed:", err);
+                // Fallback to show task section
+                document.getElementById('task-section').style.display = 'block';
+            });
+    });
+</script>
+
 @endsection
