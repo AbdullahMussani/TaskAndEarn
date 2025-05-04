@@ -51,6 +51,7 @@ class UserController extends Controller
     public function dashboard(){
    
         $user = auth()->user();
+
         if ($user->created_at >= '2025-03-03 00:00:00' && $user->created_at < '2025-03-06 00:00:00') {
             if ($user->remarks != 'update-form') {
                 return view('user.form');
@@ -347,7 +348,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                 } else {
                     // Cooldown active — block
                     return redirect()->route('user.dashboard')
-                        ->with('error', 'You have completed a batch of tasks. Please wait 2 Hour before continuing.');
+                        ->with('error', 'You have completed a batch of 8 tasks. Please wait 2 Hour before continuing.');
                 }
             }
 
