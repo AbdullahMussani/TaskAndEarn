@@ -99,7 +99,11 @@
                 <td>
                 @if($data->created_at->between($start, $end) && $data->status == 'approved' && $data->invest_type == 'real' && $data->trans_id != 'reinvest')
                 @if(!isset($data->cashbackwithdraw))
+                @if($data->invest_plan == 1 || $data->invest_plan == 2)
                 <a id="" data-id="{{$data->id}}" class="btn btn-sm btn-success modalWithdraw">Cashback</a>
+                @else
+                <span class="text-muted">N/A</span>
+                @endif
                 @else
                 <span class="text-muted">N/A</span>
                 @endif
