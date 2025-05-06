@@ -37,7 +37,7 @@
                 <th>City</th>
                 <th>Status</th>
                 <th>Created At</th>
-               
+               <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -74,7 +74,11 @@
                   <td><span class="badge bg-warning">{{$data->status}}</span></td>
                 @endif
                 <td>{{$data->created_at}}</td>
-               
+                @if($data->full_name == null)
+               <td> <a class="btn btn-outline-primary btn-sm editBtn" data-id="{{$data->id}}" data-fullname="{{$data->full_name}}" data-idnumber="{{$data->identity_number}}" data-user="{{$data->user->username}}"    data-route="{{route('admin.edit.kyc',$data->id)}}" > <i class="fas fa-pencil"></i> Edit</a></td>
+               @else
+               <td>N/A</td>
+               @endif
             </tr>
              @endforeach
            
@@ -141,6 +145,43 @@
         </div>
     </div>
 </div>
+
+<!-- edit kyc -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Edit KYC</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <form action="" method="post">
+       @csrf
+        <input type="hidden" name="id" id="depositId">
+
+      <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Username')</label>
+            <input type="text" readonly class="form-control deposit-user" readonly name="username" value="" required>
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Full Name')</label>
+            <input type="text"  class="form-control fullname"  name="full_name" value="" required>
+        </div>
+
+        <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Identity Number') <span class="text-danger">*</span></label>
+            <input type="text" class="form-control idnumber" readonly name="identity_number" value="" required>
+        </div>
+       
+
+      </div>
+      <div class="modal-footer">
+      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
+      <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+</div>
 @endsection
 @section('js')
 <script>
@@ -173,4 +214,17 @@ $(document).ready(function(){
     });
 });
 </script>
+<script>
+    "use strict";
+    $(document).on("click",".editBtn",function(e){
+
+            var modal = $('#editModal');
+            modal.find('form').attr('action', $(this).data('route'));
+            $('#depositId').val($(this).data('id'));
+            modal.find('.idnumber').val($(this).data('idnumber'));
+            modal.find('.deposit-user').val($(this).data('user'));
+            modal.find('.fullname').val($(this).data('fullname'));
+            modal.modal('show');
+        });
+    </script>
 @endsection

@@ -80,13 +80,13 @@ class KycController extends Controller
             'identity_number' => ['required', 'string', 'max:255'],
         ]);
         $usersKyc = Kyc::find($request->id);
-        $checkIdentity = Kyc::where('identity_number',$request->identity_number)->where('status','approved')->first();
+        $checkIdentity = Kyc::where('user_id','!=',$usersKyc->user_id)->where('identity_number',$request->identity_number)->where('status','approved')->first();
         if(isset($checkIdentity)){
             return redirect()->back()->with('error','This Identity Number Already Exist!');
         }
         $usersKyc->full_name = $request->full_name;
         $usersKyc->identity_number = $request->identity_number;
         $usersKyc->update();
-        return redirect()->route('admin.kyc')->with('message','Kyc Update Successfully!');
+        return redirect()->back()->with('message','Kyc Update Successfully!');
     }
 }
