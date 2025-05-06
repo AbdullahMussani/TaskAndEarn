@@ -60,13 +60,13 @@ class AccountController extends Controller
        
 
         $user = User::find(Auth::Id());
-        $chckAccount = Account::where('account_number',$request->account_number)->first();
+        $chckAccount = Account::where('account_number',$request->account_number)->where('status','active')->first();
         if(isset($chckAccount)){
         Session::flash('message', 'Your '.$request->account_number.' Account Already Exist!'); 
         return redirect()->back()->with('error','Your '.$request->account_number.' Account Already Exist!');
         }
 
-        $chckAccountType = Account::where('user_id',Auth::Id())->where('account_type',$request->account_type)->first();
+        $chckAccountType = Account::where('user_id',Auth::Id())->where('account_type',$request->account_type)->where('status','active')->first();
         if(isset($chckAccount)){
         Session::flash('message', 'Your '.$request->account_type.' Account Already Exist!'); 
         return redirect()->back()->with('error','Your '.$request->account_type.' Account Already Exist!');
