@@ -198,23 +198,34 @@ class WalletController extends Controller
                  $level3 = User::whereIn('referral_id', $level2)->pluck('id')->toArray();
                 }
             }
+
+            $par1 = [];
+            $par2 = [];
+            $par3 = [];
             
-            $parent3 = null;
-            $parent2 = null;
-            $parentId = User::where('id', $fromUser->referral_id)->value('id');
-            $user2 = User::find($parentId);
+            if ($fromUser->referral_id) {
+                $parent1 = User::find($fromUser->referral_id);
+                if ($parent1) {
+                    $par1[] = $parent1->id;
             
-            if ($user2) {
-                $parent2 = User::where('id', $user2->referral_id)->value('id');
-                $user3 = User::find($parent2);
+                    if ($parent1->referral_id) {
+                        $parent2 = User::find($parent1->referral_id);
+                        if ($parent2) {
+                            $par2[] = $parent2->id;
             
-                if ($user3) {
-                    $parent3 = User::where('id', $user3->referral_id)->value('id');
-                    // You can use $parent3 safely here
+                            if ($parent2->referral_id) {
+                                $parent3 = User::find($parent2->referral_id);
+                                if ($parent3) {
+                                    $par3[] = $parent3->id;
+                                }
+                            }
+                        }
+                    }
                 }
             }
+           
                 
-                $array = array_merge_recursive($level1 , $level2,$level3,$parentId,$parent2,$parent3);
+                $array = array_merge_recursive($level1 , $level2,$level3,$par1,$par2,$par3);
                 $find = User::whereIn('id',$array)->where('username', $request->username)->first();
                 if($find == NULL){
                 return redirect()->back()->with('error','This Username Cannot Found in Your Tree!');
