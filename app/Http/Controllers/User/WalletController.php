@@ -199,6 +199,8 @@ class WalletController extends Controller
                 }
             }
             
+            $parent3 = null;
+            $parent2 = null;
             $parentId = User::where('id', $fromUser->referral_id)->value('id');
             $user2 = User::find($parentId);
             
