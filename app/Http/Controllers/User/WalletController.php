@@ -212,7 +212,7 @@ class WalletController extends Controller
                 }
             }
                 
-                $array = array_merge_recursive($level1 , $level2,$level3,$parentid,$parent2,$parent3);
+                $array = array_merge_recursive($level1 , $level2,$level3,$parentId,$parent2,$parent3);
                 $find = User::whereIn('id',$array)->where('username', $request->username)->first();
                 if($find == NULL){
                 return redirect()->back()->with('error','This Username Cannot Found in Your Tree!');
