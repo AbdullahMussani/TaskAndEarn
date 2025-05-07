@@ -201,9 +201,14 @@ class WalletController extends Controller
 
                 $parentid = User::where('id', $fromUser->referral_id)->pluck('id')->toArray();
                 $user2 = User::where('id',$parentid)->first();
-                $parent2 = User::where('id',$user2->referral_id)->pluck('id')->toArray();
-                $user3 = User::where('id',$parent2)->first();
-                $parent3 = User::where('id',$user3->referral_id)->pluck('id')->toArray();
+                if(isset($user2)){
+                    $parent2 = User::where('id',$user2->referral_id)->pluck('id')->toArray();
+                    $user3 = User::where('id',$parent2)->first();
+                    if(isset($user3)){
+                        $parent3 = User::where('id',$user3->referral_id)->pluck('id')->toArray();
+                    }
+                }
+           
                 
                 $array = array_merge_recursive($level1 , $level2,$level3,$parentid,$parent2,$parent3);
                 $find = User::whereIn('id',$array)->where('username', $request->username)->first();
