@@ -198,17 +198,19 @@ class WalletController extends Controller
                  $level3 = User::whereIn('referral_id', $level2)->pluck('id')->toArray();
                 }
             }
-
-                $parentid = User::where('id', $fromUser->referral_id)->pluck('id')->toArray();
-                $user2 = User::where('id',$parentid)->first();
-                if(isset($user2)){
-                    $parent2 = User::where('id',$user2->referral_id)->pluck('id')->toArray();
-                    $user3 = User::where('id',$parent2)->first();
-                    if(isset($user3)){
-                        $parent3 = User::where('id',$user3->referral_id)->pluck('id')->toArray();
-                    }
+            
+            $parentId = User::where('id', $fromUser->referral_id)->value('id');
+            $user2 = User::find($parentId);
+            
+            if ($user2) {
+                $parent2 = User::where('id', $user2->referral_id)->value('id');
+                $user3 = User::find($parent2);
+            
+                if ($user3) {
+                    $parent3 = User::where('id', $user3->referral_id)->value('id');
+                    // You can use $parent3 safely here
                 }
-           
+            }
                 
                 $array = array_merge_recursive($level1 , $level2,$level3,$parentid,$parent2,$parent3);
                 $find = User::whereIn('id',$array)->where('username', $request->username)->first();
