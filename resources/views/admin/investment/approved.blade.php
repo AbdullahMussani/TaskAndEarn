@@ -85,6 +85,8 @@
                         @can('admin_revert_investment')
                         <a class="dropdown-item" onclick="confirmation(event)" href="{{route('admin.invest.revert',$data->id)}}">Revert Investment</a>
                         @endcan
+                    </div>
+                    <a class="btn btn-danger btn-sm addProfit" data-id="{{$data->id}}" data-username="{{$data->user->username}}"  data-amount="{{number_format($data->amount,2)}}"   data-action="{{route('admin.add.profit')}}" > Add Profit</a>
 
                     </div>
                 </td>
@@ -105,18 +107,31 @@
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Reject Deposit Confirmation</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title" id="exampleModalLabel">Add Profit</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
       <form action="" method="post">
        @csrf
         <input type="hidden" name="id" id="depositId">
-      <p>@lang('Are you sure to') <span class="font-weight-bold">@lang('reject')</span> $<span class="font-weight-bold withdraw-amount text-success"></span> @lang('Deposit of') <span class="font-weight-bold deposit-user"></span>?</p>
-
-      <div class="form-group">
-            <label class="font-weight-bold mt-2">@lang('Reason for Rejection')</label>
-            <textarea name="admin_feedback" required id="message" placeholder="Reason for Rejection" class="form-control" rows="5"></textarea>
+        <div class="form-group">
+            <label class="font-weight-bold mt-2">@lang('Percentage')</label>
+            <input type="text" name="percentage" id="" class="form-control" placeholder=""  required>
         </div>
+        <div class="row mt-2">
+           <div class="col-md-6">
+                <div class="form-group">
+                    <label for="">From</label>
+                    <input type="date" name="from" class="form-control" required>
+                </div>
+           </div>
+           <div class="col-md-6">
+                <div class="form-group">
+                    <label for="">To</label>
+                    <input type="date" name="to" class="form-control" required>
+                </div>
+           </div>
+        </div>
+      
       </div>
       <div class="modal-footer">
       <button class="btn btn-outline-primary" type="submit" >Submit</button>  
@@ -199,7 +214,7 @@ $(document).ready(function(){
 </script>
 <script>
     "use strict";
-    $('.rejectBtn').on('click', function () {
+    $('.addProfit').on('click', function () {
             var modal = $('#rejectedModal');
             modal.find('form').attr('action', $(this).data('action'));
             $('#depositId').val($(this).data('id'));

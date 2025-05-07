@@ -15,9 +15,11 @@
     <h2 class="mb-0">Active Tasks</h2>
 </div>
 </div>
+<div class="btn-group">
 <a href="{{route('admin.task.create')}}" class="btn btn-sm btn-primary"><span class="fas fa-plus me-2"></span> ADD NEW</a>
 <a href="{{route('admin.tasks')}}" class="btn btn-sm btn-success"><span class="fas fa-arrow-up me-2"></span> Active Tasks</a>
 <a href="{{route('admin.tasks.disable')}}" class="btn btn-sm btn-danger"><span class="fas fa-arrow-up me-2"></span> Disable Tasks</a>
+</div>
 
 <div class="card mt-2">
     <div class="card-body">
@@ -41,6 +43,10 @@
     </div>
 </div>
 </div>
+
+
+
+
 
 @endsection
 @section('js')

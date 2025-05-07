@@ -20,7 +20,7 @@
   <div class="btn-group">
   <button data-bs-toggle="modal" data-bs-target="#addBalance" type="button" class="btn btn-warning"><i class="fa fa-plus"></i> Add Balance</button>
   <button data-bs-toggle="modal" data-bs-target="#upgradePlan" type="button" class="btn btn-success"><i class="fa fa-plus"></i> Upgrade Plan</button>
-
+  
   </div>
 <div class="card">
     <div class="card-body">
@@ -240,6 +240,8 @@
     </div>
   </div>
 </div>
+
+
 @endsection
 @section('js')
 

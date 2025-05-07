@@ -18,6 +18,7 @@ use App\Models\Investment;
 use App\Models\InvestPlan;
 use App\Models\Account;
 use Image;
+use DB;
 use Illuminate\Support\Facades\Storage;
 class InvestmentController extends Controller
 {
@@ -365,4 +366,47 @@ public function investRevert($id){
     return redirect()->back()->with('message','This Investment Revert Successfully!');
 }
 
+public function addProfit(Request $request)
+{
+    $investment = Investment::findOrFail($request->id);
+
+    if (!$investment) {
+        return redirect()->back()->with('error', 'Wrong Data');
+    }
+
+    $user = User::findOrFail($investment->user_id);
+
+    $percentage = $request->percentage; // e.g., 0.8
+    $startDate = Carbon::parse($request->from);
+    $endDate = Carbon::parse($request->to);
+
+    DB::beginTransaction();
+
+    try {
+        for ($date = $startDate->copy(); $date->lte($endDate); $date->addDay()) {
+            $dailyProfitAmount = round($investment->amount * ($percentage / 100), 2);
+
+           
+            $profit = new Profit();
+            $profit->user_id = $user->id;
+            $profit->invest_id = $investment->id;
+            $profit->amount = $investment->amount;
+            $profit->percentage = $percentage;
+            $profit->profit = $dailyProfitAmount;
+            $profit->created_at = $date;
+            $profit->updated_at = $date;
+            $profit->save();
+
+            $user->profit += $dailyProfitAmount;
+        }
+
+        $user->save(); // Save user once, after loop
+
+        DB::commit();
+        return redirect()->back()->with('message', 'Profit Added Successfully!');
+    } catch (\Exception $e) {
+        DB::rollBack();
+        return redirect()->back()->with('error', 'Issue: ' . $e->getMessage());
+    }
+}
 }

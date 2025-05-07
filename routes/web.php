@@ -55,6 +55,7 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::get('/level-income','UserController@levelIncome')->name('levelincome');
     Route::get('/team-bonus','UserController@teamBonus')->name('team.bonus');
     Route::get('/team-bonus/ajax','UserController@teamBonusAjax')->name('team.bonus.ajax');
+    Route::get('/last-month-profit','UserController@lastMonthProfit')->name('last.profit');
 
     Route::get('/card-purchase','UserController@cardPurchase')->name('card.purchase');
 
@@ -175,6 +176,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/tasks/ajax','TaskController@tasksAjax')->name('tasks.ajax');
     Route::get('/tasks/disable/ajax','TaskController@tasksDisableAjax')->name('tasks.disable.ajax');
 
+
     Route::get('/tasks/create','TaskController@create')->name('task.create');
     Route::post('/task/store','TaskController@store')->name('task.store');
     Route::get('/task/edit/{id}','TaskController@edit')->name('task.edit');
@@ -206,6 +208,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
 
     Route::get('/investment/gift/{id}','InvestmentController@addGiftStatus')->name('invest.gift');
     Route::get('/investment/real/{id}','InvestmentController@addRealStatus')->name('invest.real');
+
+    Route::post('/add-profit','InvestmentController@addProfit')->name('add.profit');
 
     // Manage Users Withdrawals
     Route::get('/withdrawals','WithdrawController@index')->name('withdraw');

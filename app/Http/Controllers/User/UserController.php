@@ -752,6 +752,16 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         return view('user.logs.card-purchase',get_defined_vars());
     }
 
+    public function lastMonthProfit(){
+        $firstDayOfLastMonth = Carbon::now()->subMonth()->startOfMonth();
+        $lastDayOfLastMonth = Carbon::now()->subMonth()->endOfMonth();
+    
+        $lastProfit = Profit::where('user_id', Auth::Id())
+        ->whereBetween('created_at', [$firstDayOfLastMonth, $lastDayOfLastMonth])
+         ->get();
+        return view('user.logs.last-month-profit',get_defined_vars());
+    }
+
     public function referrals(){
         $referrals = Referral::where('parent_id',Auth::Id())->get();
 

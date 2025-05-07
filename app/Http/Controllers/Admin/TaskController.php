@@ -290,4 +290,43 @@ class TaskController extends Controller
     }
     return redirect()->route('admin.task.verification')->with('message','This Task Verified Successfully');
     }
+
+
+    public function addTaskEarning(Request $request){
+        $user = User::where('username',$request->username)->first();
+        if(!isset($user)){
+            return redirect()->back()->with('message','This Username Not Found!');
+
+        }
+        $userId = 1; // Set the specific user ID
+        $dailyLimit = 10;
+        
+        $startDate = Carbon::create(2024, 4, 1);
+        $endDate = Carbon::create(2024, 5, 5);
+        
+        $tasks = Task::where('social_media', 'youtube')
+                     ->where('task_type', 'video')
+                     ->get();
+        
+        $currentDate = $startDate->copy();
+        $taskIndex = 0;
+        
+        while ($currentDate->lte($endDate) && $taskIndex < $tasks->count()) {
+            for ($i = 0; $i < $dailyLimit && $taskIndex < $tasks->count(); $i++) {
+                $task = $tasks[$taskIndex];
+        
+                TaskView::create([
+                    'user_id'    => $userId,
+                    'task_id'    => $task->id,
+                    'earning'    => $task->earning, // <-- Pull earning from task
+                    'created_at' => $currentDate->copy()->addSeconds(rand(0, 86400)),
+                    'updated_at' => $currentDate->copy()->addSeconds(rand(0, 86400)),
+                ]);
+        
+                $taskIndex++;
+            }
+        
+            $currentDate->addDay();
+        }
+    }
 }
