@@ -44,9 +44,7 @@ class KycController extends Controller
         }
 
         $checkPhone = Kyc::where('phone_number',$request->phone_number)->first();
-        if(isset($checkPhone)){
-            return redirect()->back()->with('error','This Phone Number Already Exist!');
-        }
+       
 
         $checkIdentity = Kyc::where('identity_number',$request->identity_number)->first();
         if(isset($checkIdentity)){
