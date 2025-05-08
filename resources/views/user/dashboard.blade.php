@@ -273,6 +273,20 @@
                     </div>
                 </div>
             <!-- section 3 -->
+
+            @if(!isset($userKyc))
+            <div class="alert alert-danger alert-dismissible fade show mb-10 mt-16" role="alert">
+                <span><h5 class="text-warning">🚨 Action Required: Complete Your KYC</h5> To proceed further, please complete your <strong>KYC (Know Your Customer)</strong> verification.<br>
+                    This step is mandatory to ensure the security and compliance of your account. <br>
+                    <a href="{{route('user.kyc')}}" class="btn btn-success btn-sm">Complete KYC Now</a>
+
+                </span>
+                <button type="button" class="btn-close text-succcess mt-16" data-bs-dismiss="alert" aria-label="Close">
+                    <i class="icon-close text-danger"></i>
+                </button>
+            </div>
+            @else
+            @endif
    
 
 

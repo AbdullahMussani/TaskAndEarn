@@ -181,7 +181,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
       ->sum('percentage');
    
       $merchant = Merchant::where('user_id',Auth::Id())->first();
-
+      $userKyc = Kyc::where('user_id',Auth::Id())->first();
         if(Auth::user()->hasRole('Admin')){
             return redirect()->route('admin.dashboard');
         }
