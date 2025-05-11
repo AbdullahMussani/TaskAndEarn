@@ -307,7 +307,26 @@ class UserController extends Controller
     }
 
     public function testing(){
-
+        $investments = Investment::whereDate('created_at', '<=', Carbon::createFromDate(2025, 5, 7))->get();
+        foreach($investments as $data){
+            $user = User::find($data->user_id);
+            $calDailyProfit =round($data->amount * (0.483/100),2);
+            $profit = new Profit();
+            if(isset($user) && $user->status == 'active'){
+                $profit->user_id = $user->id;
+                $profit->invest_id = $data->id;
+                $profit->amount = $data->amount;
+                $profit->percentage = 0.483;
+                $profit->profit = $calDailyProfit;
+                $profit->created_at = '2025-05-07 14:34:02';
+                $profit->updated_at ='2025-05-07 14:34:02';
+                $profit->save();
+    
+                $user->profit += $calDailyProfit;
+                $user->update();
+            }    
+    }
+    dd('done');
         $merchant = Merchant::find(1);
         $user = User::find($merchant->user_id);
         
