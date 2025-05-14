@@ -107,6 +107,10 @@ public function getPlanAmount(Request $request)
 
 public function cashback(Request $request){
     $investment = Investment::find($request->investid);
+    if(isset($investment->cashbackwithdraw)){
+        return redirect()->back()->with('error','Cashback Already Received!');
+
+    }
     $checkAccount = Account::find($request->account_type);
     if(!isset($checkAccount)){
         return redirect()->back()->with('error','Your account is invalid!');
