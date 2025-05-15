@@ -112,7 +112,7 @@
                         <a href="{{route('user.daily.profit')}}">
                         <div class="card-body">
                             <h6 class="card-title text-white">Profit Balance</h6>
-                            <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{Auth::user()->profit ?? 'N/A'}} </h6>
+                            <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format(Auth::user()->profit ?? 'N/A',4)}} </h6>
                         </div>
                         </a>
                     </div>
@@ -181,12 +181,13 @@
                         </svg>
                     </div>
                     <p class="body-2">{{$countTodayTasks ?? '0'}} /{{$plan->watch_videos ?? '0'}} Tasks Completed</p>
-                        
+                    <!-- <p class="body-2 mt-2 text-warning">{{$expire ?? ''}}</p> -->
                 </div>
-                <a href="#" class="icon-more vertical">                       
-                </a>
+              
             </div>
 
+
+            
             <!-- section 1 -->
              <!-- section 2 -->
            
@@ -340,7 +341,7 @@
                             <div class="mt-10 d-flex align-items-center gap-16">
                                 <ul class="list-stacked">
                                     <li class="avt-list">
-                                    $ + {{$nextTask->amount }}
+                                    $ + {{$plan->daily_income ?? '' }}
                                     </li>
                                 </ul>
                             </div>

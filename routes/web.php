@@ -68,8 +68,8 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
 
     Route::post('/change-password','UserController@changePassword')->name('change.password');
 
-    Route::get('/watch/{hash}','UserController@watchTask')->name('task.watch');
-    Route::post('/task/confirm/{hash}','UserController@taskConfirm')->name('task.confirm');
+    Route::get('/watch/{hash}','TaskController@watchTask')->name('task.watch');
+    Route::post('/task/confirm/{hash}','TaskController@taskConfirm')->name('task.confirm');
 
     Route::get('/reload/captcha','UserController@reloadCaptcha')->name('reload.captcha');
 

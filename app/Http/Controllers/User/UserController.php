@@ -149,6 +149,8 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             3 => 60,
             4 => 80,
             5 => 100,
+            6 => 100,
+            7 => 100,
         ][$level];
 
 
@@ -182,6 +184,25 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
    
       $merchant = Merchant::where('user_id',Auth::Id())->first();
       $userKyc = Kyc::where('user_id',Auth::Id())->first();
+
+
+        $currentCard = PurchaseCard::where('user_id',Auth::Id())->where('plan_id',Auth::user()->plan)->first();
+        $planDurationDays = $plan->expire; // Duration of the plan in days
+        if(isset($currentCard)){
+        $expiryDate = Carbon::parse($currentCard->created_at)->addDays($planDurationDays);
+        
+        $remainingDays = Carbon::now()->diffInDays($expiryDate, false); // false: returns negative if expired
+
+        if ($remainingDays <= 0) {
+            $expire = "Your plan expires in 0 days";
+        } else {
+            $expire = "Your plan expires in $remainingDays days";
+        }
+    }
+    else{
+        $expire = "Your plan expires in 0 days";
+    }
+
         if(Auth::user()->hasRole('Admin')){
             return redirect()->route('admin.dashboard');
         }
@@ -314,204 +335,6 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
      }
     }
 
-    public function watchTask($hash){
-        $decrypted = Crypt::decryptString($hash);
-        $dcdata  = explode('|', $decrypted);
-
-        $id = $dcdata[0];
-
-        if($dcdata[1] != auth()->user()->id){
-            $notify[] = ['error',"Opps! You are not aligable for this link"];
-            return redirect()->route('user.dashboard')->with($notify);
-        }
-
-        $taskViews = TaskView::where('user_id', Auth::id())
-        ->whereDate('created_at', today())
-        ->orderBy('created_at')
-        ->get();
-
-            $taskViews = $taskViews ?? collect(); // make sure it's always a collection
-            $batches = $taskViews->chunk(8);
-            $lastBatch = $batches->last();
-
-            // ✅ Safely handle null batch
-            if (!$lastBatch || $lastBatch->count() < 8) {
-                // Not enough tasks watched in last batch — allow task
-                // Proceed to show the task
-            } else {
-                // Full batch reached – check cooldown
-                $lastTaskTime = Carbon::parse($lastBatch->last()->created_at);
-                $cooldownEnd = $lastTaskTime->copy()->addMinutes(120);
-
-                if (now()->greaterThanOrEqualTo($cooldownEnd)) {
-                    // Cooldown expired — allow task
-                } else {
-                    // Cooldown active — block
-                    return redirect()->route('user.dashboard')
-                        ->with('error', 'You have completed a batch of 8 tasks. Please wait 2 Hour before continuing.');
-                }
-            }
-
-        if(Auth::user()->status == 'blocked'){
-            return redirect()->back()->with('error','You Account is blocked!');
-        }
-        $task = Task::where('id',$id)->where('status','active')->firstOrFail();
-       
-        $viewads = TaskView::where('user_id',auth()->user()->id)->get();
-        $plan = Plan::find(Auth::user()->plan);
-        $card = PurchaseCard::where('user_id',Auth::Id())->where('plan_id',Auth::user()->plan)->first();
-        if ($card && $card->isExpired()) {
-            // If the card is expired, block access to tasks
-            return redirect()->back()->with('error','Your card has expired. You cannot access tasks.');
-        }
-
-        $countTodayTasks = TaskView::where('user_id', Auth::Id())
-        ->whereDate('created_at', Carbon::today())
-        ->count();
-        $remainingTasks = $plan->watch_videos - $countTodayTasks;
-        if($remainingTasks < 1){
-            return redirect()->route('user.dashboard')->with('error','Opps! Your limit is over.');
-        }
-
-        $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
-        $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
-        $reffBonus = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
-        $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
-        if($plan->id == 0 && $totalEarning >= 5 ){
-            return redirect()->route('user.dashboard')->with('error','Please Upgrade Your Plan!');
-        }
-        // if ($viewads->where('task_id',$task->id)->first()) {
-        //     Session::flash('message', 'You already complete this task'); 
-        //     return redirect()->back()->with('error','You already complete this task');
-        // }
-
-        $n1 = rand(0,9);
-        $n2 = rand(0,9);
-        $res = $n1+$n2;
-        $duration = $task->duration;
-        $milisecond = $duration * 1000;
-
-        $seconds = $task->duration;
-        $time = Carbon::createFromTimestamp($seconds)->format('i:s');
-        $url = $task->link;
-
-       
-        return view('user.watch-task',get_defined_vars());
-    }
-
-    public function taskConfirm(Request $request, $hash)
-    {
-
-        $request->validate([
-            'num1'      => 'required|integer|between:0,10',
-            'num2'      => 'required|integer|between:0,10',
-            'result'    => 'required|integer|between:0,20',
-            'res'       => 'required|string',
-            
-        ]);     
-        if(decrypt($request->res) !== intval(decrypt(encrypt($request->result)))){
-            $notify[] = ['error',"Sorry the reuslt of your calculation is invalid"];
-            return redirect()->back()->with($notify);
-        }
-        $decrypted = Crypt::decryptString($hash);
-        $dcdata  = explode('|', $decrypted);
-        $id = $dcdata[0];
-        if($dcdata[1] != auth()->user()->id){
-           
-            $notify[] = ['error',"Opps! You are not aligable for this link"];
-            return redirect()->route('user.dashboard')->with($notify);
-        }
-
-        if (!canUserViewTask($id)) {
-            return redirect()->route('user.dashboard')->with('error','Too many users from your network have viewed this task.');
-
-        }
-
-        $lastTaskView = TaskView::where('user_id', Auth::id())
-        ->latest()
-        ->first();
-  
-        if(isset($lastTaskView) && $id == $lastTaskView->task_id ){
-            return redirect()->route('user.dashboard')->with('error','You Already Watch This Task.');
-        }
-    
-        // Invalidate token to prevent re-use
-        session()->forget('task_submit_token');
-
-        
-        $user = auth()->user();
-        $card = PurchaseCard::where('user_id',Auth::Id())->where('plan_id',Auth::user()->plan)->first();
-        if ($card && $card->isExpired()) {
-            // If the card is expired, block access to tasks
-            return redirect()->back()->with('error','Your card has expired. You cannot access tasks.');
-        }
-        if(Auth::user()->status == 'blocked'){
-            return redirect()->route('user.dashboard')->with('error','You Account is blocked!');
-        }
-        // if($id != $user->id){
-        //     return redirect()->back()->with('error','Opps! You are not aligable for this link');
-        // }
-
-        $checkCode = Task::find('id');
-        if(isset($checkCode->code_number)){
-            if($checkCode->code_number != $request->code_number){
-                return redirect()->back()->with('error','Your Code Does Not Match.');
-            }
-        }
-
-        $ptc = Task::where('id',$id)->where('status','active')->firstOrFail();
-        $viewads = TaskView::where('user_id',$user->id)->get();
-        $lastCompletedTask = TaskView::where('user_id', $user->id)
-       ->orderByDesc('id') 
-       ->first();
-      
-        // if ($viewads->where('task_id',$ptc->id)->first()) {
-        //     return redirect()->route('user.dashboard')->with('error','You already complete this task');
-        // }
-
-        $plan = Plan::find(Auth::user()->plan);
-        $countTodayTasks = TaskView::where('user_id', Auth::Id())
-        ->whereDate('created_at', Carbon::today())
-        ->count();
-        $remainingTasks = $plan->watch_videos - $countTodayTasks;
-        if($remainingTasks < 1){
-            return redirect()->back()->with('error','Your Today Tasks Completed!');
-        }
-    
-        $ptc->increment('showed');
-        $ptc->decrement('remain');
-        $ptc->update();
-          
-         $adView = new TaskView();
-         $adView->user_id = $user->id;
-         $adView->task_id = $ptc->id;
-         $adView->amount = $ptc->amount;
-         $adView->status = 'proccess';
-         $adView->vdt = Date('Y-m-d');
-         $adView->ip_address = getUserIpAddr();
-         $adView->save();
-            
-
-    $checkWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->first();
-        $tasks = Task::where('status', 'active')
-        ->where(function ($query) use ($checkWithdraw) {
-            if (!isset($checkWithdraw)) {
-                $query->where('task_type','!=', 'review');
-            }
-        })
-        ->orderBy('task_type','asc')
-        ->get();
-        $userTasks = TaskView::where('user_id', $user->id)->get();
-        $nextTask = $this->getCurrentTask($tasks, $userTasks);
-    
-        if(isset($nextTask)){
-            return redirect()->route('user.task.watch',Crypt::encryptString($nextTask->id.'|'.auth()->user()->id))->with('message','Your view has been counted! You have got '.$ptc->amount.'USD to your account after 30 mint!');
-        }
-        return redirect()->route('user.dashboard')->with('message','Your view has been counted! You have got '.$ptc->amount.'USD to your account balance after 30 mint');
-
-    }
-
-
     public function getUserAccount($id){
         $paymentMethod = Account::find($id);
         return response()->json([
@@ -523,9 +346,6 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
      
-
-   
-
     public function upgradePlan($plan){
         $plan = Plan::where('title',$plan)->first();
        
@@ -539,8 +359,8 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         
         $plan = Plan::find($id);
         $user = User::find(Auth::Id());
-        if($plan->id <= $user->plan ){
-            return redirect()->back()->with('error','You Already purchase this card.');
+        if (!in_array($plan->id, [6, 7]) && $plan->id <= $user->plan) {
+            return redirect()->back()->with('error', 'You already purchased this card.');
         }
         
 
@@ -579,7 +399,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             $lvl1 = User::find($user->referral_id);
             if(isset($lvl1)){
                $plan = Plan::find($lvl1->plan);
-               if(isset($plan) && $plan->id > 3){
+               if(isset($plan) && $plan->id == 7){
                $per = $amount * ($plan->lvl1/100);
                $addEarning = new ReffEarning();
                $addEarning->user_id = $lvl1->id;
@@ -599,7 +419,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                 $lvl2 = User::find($lvl1->referral_id);
                 if(isset($lvl2)){
                     $plan2 = Plan::find($lvl2->plan);
-                    if(isset($plan2) && $plan2->id > 3){
+                    if(isset($plan2) && $plan2->id == 7){
                     $per =  $amount * ($plan2->lvl2/100);
                     $addEarning = new ReffEarning();
                     $addEarning->user_id = $lvl2->id;
@@ -619,7 +439,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                         $lvl3 = User::find($lvl2->referral_id);
                         if(isset($lvl3)){
                             $plan3 = Plan::find($lvl3->plan);
-                            if(isset($plan3) && $plan3->id > 3){
+                            if(isset($plan3) && $plan3->id == 7){
                             $per =  $amount * ($plan3->lvl3/100);
                             $addEarning = new ReffEarning();
                             $addEarning->user_id = $lvl3->id;

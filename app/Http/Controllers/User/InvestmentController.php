@@ -73,7 +73,7 @@ class InvestmentController extends Controller
     if($request->currency == "PKR"){
        $investment->rate = 270;
 
-       $amount = round($request->amount/270);
+       $amount = round($request->amount/270,4);
     }
     else{
         $investment->rate = 1;

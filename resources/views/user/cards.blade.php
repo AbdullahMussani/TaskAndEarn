@@ -13,18 +13,28 @@
 		<p>Earn more with our referral program! Refer friends and family to our platform and get rewarded with a referral balance. referral balance used to buy these exclusive cards. Start referring now and boost your earnings!</p>
 		<div class="row justify-content-center mt-16">
 				@foreach($plans as $plan)
-				<div class="col-12 col-lg-4 mt-3">
+				<div class="col-12 col-lg-4 mt-2">
 					<div class="card">
 					<div class="thumbnail">
 						<img class="img1" width="100%" src="{{asset($plan->img1)}}" alt="basic packages">
 						<img class="img2" width="100%" src="{{asset($plan->img2)}}" alt="basic packages">
 					</div>
-					@if(Auth::user()->userPlan->id == $plan->id)
-					<a class="btn btn-success  mb-4 fw-bold"><span> CURRENT PLAN</span></a>
-					@elseif(Auth::user()->userPlan->id > $plan->id)
-					<a class="btn btn-danger  mb-4 fw-bold"><span> Not Available</span></a>
+					@php
+						$currentPlanId = Auth::user()->userPlan->id;
+					@endphp
+
+					@if(in_array($plan->id, [6, 7]))
+						<a href="{{ route('user.plans.upgrade', $plan->title) }}" class="btn btn-primary buy-btn mb-4 fw-bold">
+							<span>UPGRADE NOW</span>
+						</a>
+					@elseif($currentPlanId == $plan->id)
+						<a class="btn btn-success mb-4 fw-bold"><span> CURRENT PLAN</span></a>
+					@elseif($currentPlanId > $plan->id)
+						<a class="btn btn-danger mb-4 fw-bold"><span> Not Available</span></a>
 					@else
-					<a href="{{route('user.plans.upgrade',$plan->title)}}" class="btn btn-primary buy-btn mb-4 fw-bold"><span>UPGRADE NOW</span></a>
+						<a href="{{ route('user.plans.upgrade', $plan->title) }}" class="btn btn-primary buy-btn mb-4 fw-bold">
+							<span>UPGRADE NOW</span>
+						</a>
 					@endif
 					</div>
 				</div>
