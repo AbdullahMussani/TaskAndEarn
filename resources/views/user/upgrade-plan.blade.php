@@ -30,7 +30,7 @@
                         <h6 class="fw-bold">Title  <i class="fa fa-play px-2"></i> <small> {{ucfirst($plan->title ?? '')}}</small></h6>
                         <h6 class="fw-bold">Buying Amount  <i class="fa fa-play px-2"></i> <small> ${{$plan->amount ?? ''}}</small></h6>
                         <h6 class="fw-bold">Videos Watch  <i class="fa fa-play px-2"></i> <small> {{$plan->watch_videos ?? ''}}</small></h6>
-                        <h6 class="fw-bold">Income  <i class="fa fa-play px-2"></i> <small>3X</small></h6>
+                        
                         
                         <form action="{{route('user.purchase.plan',$plan->id)}}" method="post" id="formRegister">
                             @csrf
