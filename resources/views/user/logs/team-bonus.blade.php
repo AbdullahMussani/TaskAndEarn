@@ -60,7 +60,7 @@ $(document).ready(function () {
             autoWidth: false,
             pageLength: 10,
             scrollX: false,
-            order: [[ 6, "desc" ]],
+            order: [[ 7, "desc" ]],
             destroy: true, // In case of re-initializing
 
             ajax: "{{ route('user.team.bonus.ajax') }}",
