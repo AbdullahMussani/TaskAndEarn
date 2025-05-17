@@ -60,7 +60,7 @@ $(document).ready(function () {
             autoWidth: false,
             pageLength: 10,
             scrollX: false,
-            order: [[ 7, "desc" ]],
+            order: [[ 6, "desc" ]],
             destroy: true, // In case of re-initializing
 
             ajax: "{{ route('user.team.bonus.ajax') }}",
@@ -74,16 +74,16 @@ $(document).ready(function () {
                 { data: 'percentage', name: 'percentage', searchable: false },
                
                 {
-                    data: 'created_at',
-                    name: 'referrals.created_at',
-                    title: "Created At",
-                    orderable: true,
-                    searchable: true,
-                    render: function (data, type, row) {
-                        var created_date = new Date(row.created_at);
-                        return created_date.toISOString().slice(0, 10);
-                    }
-                }
+            data: 'created_at',
+            name: 'referrals.created_at',
+            title: "Created At",
+            orderable: true,
+            searchable: true,
+            render: function (data, type, row) {
+                var created_date = new Date(row.created_at);
+                return created_date.toISOString().slice(0, 10);
+            }
+        }
             ]
         });
     }
