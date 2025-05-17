@@ -808,34 +808,40 @@ public function verifyOtp(Request $request)
     return response()->json(['message' => 'OTP verified successfully']);
 }
 
-public function teamBonusAjax(){
-   
+public function teamBonusAjax()
+{
     $teambonus = ReffEarning::where('reff_earnings.user_id', Auth::id())
         ->join('users as u', 'reff_earnings.user_id', '=', 'u.id')
-        // Select all required fields
         ->select(
-            'reff_earnings.*',
+            'reff_earnings.id',
+            'reff_earnings.user_id',
+            'reff_earnings.from_id',
+            'reff_earnings.amount',
+            'reff_earnings.percentage',
+            'reff_earnings.created_at', // ✅ Select this for sorting
             'u.username as user_username',
-            'u.email as user_email',
+            'u.email as user_email'
         )
-
-        // Group by all non-aggregated fields
         ->groupBy(
             'reff_earnings.id',
+            'reff_earnings.user_id',
+            'reff_earnings.from_id',
+            'reff_earnings.amount',
+            'reff_earnings.percentage',
+            'reff_earnings.created_at', // ✅ Group by this too
             'u.username',
-            'u.email',
+            'u.email'
         );
+
     return datatables()->of($teambonus)
         ->addIndexColumn()
         ->addColumn('username', fn($row) => $row->user_username)
         ->addColumn('email', fn($row) => $row->user_email)
-        ->addColumn('from', fn($row) => $row->From->username ?? 'n/a')
-        ->addColumn('amount', fn($row) => number_format($row->amount,3 ?? ''))
+        ->addColumn('from', fn($row) => optional($row->fromUser)->username ?? 'n/a') // optional()
+        ->addColumn('amount', fn($row) => number_format($row->amount, 3))
         ->addColumn('currency', fn($row) => 'USD')
-        ->editColumn('created_at', function ($row) {
-            return $row->created_at->toISOString(); // 👈 ISO format for JS sorting
-        })
-        ->rawColumns(['username', 'email','from','currency','amount','created_at'])
+        ->editColumn('created_at', fn($row) => $row->created_at->toISOString()) // ✅ Use ISO string
+        ->rawColumns(['username', 'email', 'from', 'currency', 'amount'])
         ->make(true);
 }
 

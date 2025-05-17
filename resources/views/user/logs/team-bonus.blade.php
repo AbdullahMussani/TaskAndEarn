@@ -74,16 +74,19 @@ $(document).ready(function () {
                 { data: 'percentage', name: 'percentage', searchable: false },
                
                 {
-            data: 'created_at',
-            name: 'referrals.created_at',
-            title: "Created At",
-            orderable: true,
-            searchable: true,
-            render: function (data, type, row) {
-                var created_date = new Date(row.created_at);
-                return created_date.toISOString().slice(0, 10);
-            }
-        }
+                    data: 'created_at',
+                    name: 'reff_earnings.created_at',
+                    title: "Created At",
+                    orderable: true,
+                    searchable: true,
+                    render: function (data, type, row) {
+                        if (type === 'display' || type === 'filter') {
+                            const date = new Date(data);
+                            return date.toISOString().slice(0, 10);
+                        }
+                        return data;
+                    }
+                }
             ]
         });
     }
