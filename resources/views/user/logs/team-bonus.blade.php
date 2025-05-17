@@ -60,31 +60,28 @@ $(document).ready(function () {
             autoWidth: false,
             pageLength: 10,
             scrollX: false,
-            destroy: true,
-            ajax: "{{ route('user.team.bonus.ajax') }}",
+            order: [[ 0, "desc" ]],
+            destroy: true, // In case of re-initializing
 
-            // 👇 Sort by created_at column index (6)
-            order: [[6, "desc"]],
+            ajax: "{{ route('user.team.bonus.ajax') }}",
 
             columns: [
                 { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'username', name: 'u.username', orderable: true, searchable: true },
                 { data: 'from', name: 'from', orderable: false, searchable: false },
-                { data: 'currency', name: 'currency', searchable: true },
+                { data: 'currency', name: 'currency', defaultContent: 'n/a', searchable: true },
                 { data: 'amount', name: 'amount' },
                 { data: 'percentage', name: 'percentage', searchable: false },
+               
                 {
                     data: 'created_at',
-                    name: 'reff_earnings.created_at',
+                    name: 'referrals.created_at',
                     title: "Created At",
                     orderable: true,
                     searchable: true,
                     render: function (data, type, row) {
-                        if (type === 'display' || type === 'filter') {
-                            const date = new Date(data);
-                            return date.toISOString().slice(0, 10);
-                        }
-                        return data;
+                        var created_date = new Date(row.created_at);
+                        return created_date.toISOString().slice(0, 10);
                     }
                 }
             ]
@@ -92,6 +89,5 @@ $(document).ready(function () {
     }
 });
 </script>
-
 
 @endsection
