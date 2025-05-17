@@ -563,7 +563,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
     public function teamBonus(){
-        $teamBonus = ReffEarning::where('user_id',Auth::Id())->get();
+        $teamBonus = ReffEarning::where('user_id',Auth::Id())->orderBy('id','DESC')->get();
         return view('user.logs.team-bonus',get_defined_vars());
     }
 
@@ -824,20 +824,14 @@ public function teamBonusAjax(){
             'reff_earnings.id',
             'u.username',
             'u.email',
-          
         );
-
- 
-
     return datatables()->of($teambonus)
         ->addIndexColumn()
-
         ->addColumn('username', fn($row) => $row->user_username)
         ->addColumn('email', fn($row) => $row->user_email)
         ->addColumn('from', fn($row) => $row->From->username ?? 'n/a')
         ->addColumn('amount', fn($row) => number_format($row->amount,3 ?? ''))
         ->addColumn('currency', fn($row) => 'USD')
-
         ->rawColumns(['username', 'email','from','currency','amount'])
         ->make(true);
 }

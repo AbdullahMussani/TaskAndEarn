@@ -1,10 +1,8 @@
 @extends('layouts.user')
 @section('title','Upgrade Card')
 @section('content')
-
 <div class="main-section">
     <div class="tf-container">
- 
       <div class="section-title d-flex justify-content-between align-items-center mt-16">
       <a href="javascript:void(0);" class="icon back-btn"><i class="icon-back"></i></a>  
       <h3>Upgrade to {{$plan->title}} Card</h3>
