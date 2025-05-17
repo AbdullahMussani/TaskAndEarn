@@ -832,7 +832,10 @@ public function teamBonusAjax(){
         ->addColumn('from', fn($row) => $row->From->username ?? 'n/a')
         ->addColumn('amount', fn($row) => number_format($row->amount,3 ?? ''))
         ->addColumn('currency', fn($row) => 'USD')
-        ->rawColumns(['username', 'email','from','currency','amount'])
+        ->editColumn('created_at', function ($row) {
+            return $row->created_at->toISOString(); // 👈 ISO format for JS sorting
+        })
+        ->rawColumns(['username', 'email','from','currency','amount','created_at'])
         ->make(true);
 }
 
