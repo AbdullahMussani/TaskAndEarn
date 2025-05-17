@@ -563,7 +563,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
     public function teamBonus(){
-        $teamBonus = ReffEarning::where('user_id',Auth::Id())->orderBy('id','DESC')->get();
+        $teamBonus = ReffEarning::where('user_id',Auth::Id())->orderBy('id','asc')->get();
         return view('user.logs.team-bonus',get_defined_vars());
     }
 
