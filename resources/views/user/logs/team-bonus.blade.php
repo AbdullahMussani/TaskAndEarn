@@ -60,19 +60,19 @@ $(document).ready(function () {
             autoWidth: false,
             pageLength: 10,
             scrollX: false,
-            order: [[ 6, "desc" ]],
-            destroy: true, // In case of re-initializing
-
+            destroy: true,
             ajax: "{{ route('user.team.bonus.ajax') }}",
+
+            // 👇 Sort by created_at column index (6)
+            order: [[6, "desc"]],
 
             columns: [
                 { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                 { data: 'username', name: 'u.username', orderable: true, searchable: true },
                 { data: 'from', name: 'from', orderable: false, searchable: false },
-                { data: 'currency', name: 'currency', defaultContent: 'n/a', searchable: true },
+                { data: 'currency', name: 'currency', searchable: true },
                 { data: 'amount', name: 'amount' },
                 { data: 'percentage', name: 'percentage', searchable: false },
-               
                 {
                     data: 'created_at',
                     name: 'reff_earnings.created_at',
@@ -92,5 +92,6 @@ $(document).ready(function () {
     }
 });
 </script>
+
 
 @endsection

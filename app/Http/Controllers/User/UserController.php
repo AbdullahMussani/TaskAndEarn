@@ -810,7 +810,8 @@ public function verifyOtp(Request $request)
 
 public function teamBonusAjax()
 {
-    $teambonus = ReffEarning::where('reff_earnings.user_id', Auth::id())
+    $teambonus = ReffEarning::with('From') // eager load the relationship
+        ->where('reff_earnings.user_id', Auth::id())
         ->join('users as u', 'reff_earnings.user_id', '=', 'u.id')
         ->select(
             'reff_earnings.id',
@@ -818,7 +819,7 @@ public function teamBonusAjax()
             'reff_earnings.from_id',
             'reff_earnings.amount',
             'reff_earnings.percentage',
-            'reff_earnings.created_at', // ✅ Select this for sorting
+            'reff_earnings.created_at',
             'u.username as user_username',
             'u.email as user_email'
         )
@@ -828,19 +829,19 @@ public function teamBonusAjax()
             'reff_earnings.from_id',
             'reff_earnings.amount',
             'reff_earnings.percentage',
-            'reff_earnings.created_at', // ✅ Group by this too
+            'reff_earnings.created_at',
             'u.username',
             'u.email'
         );
 
-    return datatables()->of($teambonus)
+    return DataTables::of($teambonus)
         ->addIndexColumn()
         ->addColumn('username', fn($row) => $row->user_username)
         ->addColumn('email', fn($row) => $row->user_email)
-        ->addColumn('from', fn($row) => optional($row->fromUser)->username ?? 'n/a') // optional()
+        ->addColumn('from', fn($row) => optional($row->From)->username ?? 'n/a')
         ->addColumn('amount', fn($row) => number_format($row->amount, 3))
         ->addColumn('currency', fn($row) => 'USD')
-        ->editColumn('created_at', fn($row) => $row->created_at->toISOString()) // ✅ Use ISO string
+        ->editColumn('created_at', fn($row) => Carbon::parse($row->created_at)->toISOString())
         ->rawColumns(['username', 'email', 'from', 'currency', 'amount'])
         ->make(true);
 }
