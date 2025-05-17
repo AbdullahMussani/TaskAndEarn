@@ -27,7 +27,7 @@
                         <th>Username</th>
                         <th>From</th>
                         <th>Currency</th>
-                        <th>Profit</th>
+                        <th>Bonus</th>
                         <th>Percentage</th>
                         <th>Date</th>
                         </thead>
