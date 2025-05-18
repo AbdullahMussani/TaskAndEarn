@@ -148,7 +148,8 @@
             <select name="payment_method"  class="form-select text-success" id="payment-method" required>
                 <option selected="" disabled="" value="">Choose...</option>
                 <option value="bank-transfer">Bank Transfer</option>
-                <option value="usdt-wallet">USDT Wallet</option>
+                <option value="usdt-wallet">USDT TRC20</option>
+                <option value="usdt-bep">USDT BEP20</option>
             </select>
             </fieldset>
      
@@ -162,6 +163,12 @@
             <div   class="text-success mt-16"  id="usdt-wallet-details" style="display:none;">
             <img style="width:150px !important; height:150px !important" src="{{asset('uploads/usdtqr.png')}}" alt="">
             <p>USDT (TRC20) Wallet Address: TE7Am7swdEnBUr9H1TFLfAfskbYZwkwKuM</p>
+            </div>
+            </center>
+            <center>
+            <div   class="text-success mt-16"  id="usdt-bep" style="display:none;">
+            <img style="width:150px !important; height:150px !important" src="{{asset('uploads/usdtbep.png')}}" alt="">
+            <p>USDT (BEP20) Wallet Address: 0x12104c8C9742dAd65841d9A349823599148506BC</p>
             </div>
             </center>
             <fieldset class="mt-20 input-icon">
@@ -270,9 +277,16 @@ $('#amount').on('input', function() {
           if (selectedMethod === 'bank-transfer') {
             $('#bank-details').show();
             $('#usdt-wallet-details').hide();
+            $('#usdt-bep').hide();
           } else if (selectedMethod === 'usdt-wallet') {
             $('#bank-details').hide();
             $('#usdt-wallet-details').show();
+            $('#usdt-bep').hide();
+          }
+          else if (selectedMethod === 'usdt-bep') {
+            $('#bank-details').hide();
+            $('#usdt-wallet-details').hide();
+            $('#usdt-bep').show();
           }
         });
       });
