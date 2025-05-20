@@ -238,7 +238,7 @@ class WithdrawController extends Controller
         ]);
         $user = User::where('username',$request->username)->first();
         if(!isset($user)){
-            
+            return redirect()->back()->with('error','This Username Not Found!');
         }
     }
 
