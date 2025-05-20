@@ -105,7 +105,9 @@ class WithdrawalController extends Controller
                 return redirect()->back()->with('error','Minimum withdraw limit is $5!');
             }
             
-            if($totalAmt > $threeX ){
+            $withdrawAmt = Withdraw::where('user_id',Auth::Id())->whereIn('withdraw_method','!=',['eid-reward','profit','level-income'])->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
+            $totalWithdraw = $withdrawAmt + $request->amount;
+            if($totalWithdraw > $threeX ){
                 return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
             }
             $user->balance -= $request->amount;
