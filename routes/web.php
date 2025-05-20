@@ -225,6 +225,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::post('/withdraw/paid','WithdrawController@paidWithdraw')->name('paid.withdraw');
     Route::get('/search-account-detail','WithdrawController@searchAccountDetail')->name('withdraw.search.account');
     Route::post('/add-withdraw/store','WithdrawController@addWithdraw')->name('add.withdraw');
+    Route::post('/wallet-transfer','WithdrawController@walletTransfer')->name('wallet.transfer');
 
     Route::get('/tasks/verification','TaskController@taskVerfication')->name('task.verification');
     Route::get('/tasks/verification/approve/{id}','TaskController@taskVerficationApprove')->name('task.verification.approve');

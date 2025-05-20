@@ -14,16 +14,18 @@
     <h2 class="mb-0">Pending Withdrawals</h2>
 </div>
 </div>
-<div class="btn-group">
+<div class="btn-group mt-2">
     <a href="{{route('admin.withdraw')}}" class="btn btn-primary">Pending</a>
     <a href="{{route('admin.withdraw.verified')}}" class="btn btn-info">Verified</a>
     <a href="{{route('admin.withdraw.approved')}}" class="btn btn-success">Approved</a>
     <a href="{{route('admin.withdraw.paid')}}" class="btn btn-warning">Paid</a>
     <a href="{{route('admin.withdraw.rejected')}}" class="btn btn-danger">Rejected</a> 
 </div>
+<div class="btn-group mt-2">
 <button data-bs-toggle="modal" data-bs-target="#downloadCsv" class="btn btn-sm btn-warning"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
 <button data-bs-toggle="modal" data-bs-target="#addWithdraw" class="btn btn-sm btn-danger"><i class="fa-solid fa-dollar"></i> Add Withdraw</button>
-
+<button data-bs-toggle="modal" data-bs-target="#p2ptransfer" class="btn btn-sm btn-primary"><i class="fa-solid fa-dollar"></i> P2P Transfer</button>
+</div>
 <div class="card mt-2">
     <div class="card-body">
         <div class="table-responsive">
@@ -213,6 +215,57 @@
           </form>
     </div>
   </div>
+</div>
+</div>
+
+
+
+
+<!-- add withdraw Model -->
+<div class="modal fade" id="p2ptransfer" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">P2P Wallet Transfer</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      <form action="{{route('admin.wallet.transfer')}}" method="post" >
+              @csrf
+
+              <fieldset class="mt-3 input-fill">
+                <label class="form-label" for="">Username</label>
+                <input type="text" id="user" class="form-control " name="username" value="">
+                <div id="user-error" style="color: red; display: none;">
+                    <p>No user found with that username. Please try again.</p>
+                </div>
+              </fieldset>
+
+              <fieldset class="mt-3 input-fill">
+              <label class="form-label" for="">Balance Type</label>
+              <select name="withdraw_method"  class="form-select " id="withdraw-method" required>
+              <option selected="" disabled="" value="">Choose...</option>
+              <option value="task-earning">Task Earning Balance</option>
+              <option value="profit-balance">Profit Balance</option>
+              <option value="level-income">Level Income</option>
+              </select>
+              </fieldset>
+
+              <fieldset class="mt-3">
+              <label class="form-label" for="">Amount</label>
+              <input type="text" class="form-control" id="amount" placeholder="Enter Amount" value="" name="amount" required>
+              </fieldset>
+
+              <div class="d-flex gap-16 mt-20">
+                <div class="btn-group mt-3">
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                  <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+              </div>
+
+          </form>
+    </div>
+  </div>
+</div>
 </div>
 
 @endsection

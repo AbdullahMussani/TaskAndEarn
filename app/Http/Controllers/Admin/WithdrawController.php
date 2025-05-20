@@ -230,4 +230,16 @@ class WithdrawController extends Controller
 
     }
 
+    public function walletTransfer(Request $request){
+        $request->validate([
+            'amount' => 'required|numeric|min:1|max:10000',
+            'username' => ['required', 'string', 'max:255'],
+            'withdraw_method' => ['required', 'string', 'max:255'],
+        ]);
+        $user = User::where('username',$request->username)->first();
+        if(!isset($user)){
+            
+        }
+    }
+
 }
