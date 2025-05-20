@@ -7,9 +7,15 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Auth;
 use Carbon\Carbon;
+use App\Models\Investment;
+use App\Models\CreditWallet;
 use App\Models\Withdraw;
 use App\Models\Account;
+use App\Models\InvestPlan;
 use App\Models\Task;
+use App\Models\Plan;
+use App\Models\PurchaseCard;
+use App\Models\TaskView;
 use App\Export\WithdrawExport;
 use Validator;
 use Excel;
@@ -240,6 +246,77 @@ class WithdrawController extends Controller
         if(!isset($user)){
             return redirect()->back()->with('error','This Username Not Found!');
         }
+
+        $totalWithdraw = Withdraw::where('user_id',$user->id)->where('withdraw_method','!=','eid-reward')->whereIn('status',['pending','proccess','approved','paid'])->sum(\DB::raw('amount + charges'));
+        $totalAmt = $totalWithdraw + $request->amount;
+        $userPlan = Plan::find($user->plan);
+        $userInvestPlan = InvestPlan::find($user->invest_plan);
+
+        if($request->withdraw_method == 'task-earning'){
+
+          
+            if($request->amount > $user->balance ){
+                return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
+            }
+
+            $tasks = TaskView::where('user_id',$user->id)->whereDate('created_at', Carbon::today())->count();
+             
+            $cardsAmt = PurchaseCard::where('user_id',$user->id)->sum('amount');
+            $threeX = $cardsAmt * 3; 
+            if($totalAmt > $threeX ){
+                return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
+            }
+            $countReferrals = User::where('referral_id',$user->id)->where('status','active')->count();
+           
+            $user->balance -= $request->amount;
+        }
+        // For Investment Transfer
+        else{
+            $invest = Investment::where('user_id',$user->id)->where('status','approved')->sum('amount');
+            $invest3x = $invest * 3;
+
+           if($totalAmt > $invest3x ){
+               return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Investment Plan!');
+           }
+            // check user investment profit
+            if($request->withdraw_method == 'profit-balance'){
+                if($request->amount > $user->profit ){
+                    return redirect()->back()->with('error','Your Available Profit Balance is not enough for this transaction.');
+                }
+                $user->profit -= $request->amount;
+            }
+            // check user investment Level Bonus
+            if($request->withdraw_method == 'level-income'){
+                if($request->amount > $user->level_income ){
+                    return redirect()->back()->with('error','Your Available Level Income Balance is not enough for this transaction.');
+                }
+                $user->level_income -= $request->amount;
+            }
+        }
+
+        $withdrawal = new Withdraw();
+        $withdrawal->user_id = $user->id;
+        $withdrawal->withdraw_method = $request->withdraw_method;
+        $withdrawal->amount = $request->amount;
+        $withdrawal->charges = 0;
+        $withdrawal->currency = 'USD';
+        $withdrawal->detail = 'wallet';
+        $withdrawal->trx = getTrx();
+        $withdrawal->status = 'paid';
+        $withdrawal->save();
+       
+        $creditWallet = new CreditWallet();
+        $creditWallet->user_id = $user->id;
+        $creditWallet->withdraw_id = $withdrawal->id;
+        $creditWallet->amount = $withdrawal->amount;
+        $creditWallet->fee = 0;
+        $creditWallet->source = $request->withdraw_method;
+        $creditWallet->status = 'approved';
+        $creditWallet->save();
+
+        $user->wallet_balance += $withdrawal->amount;
+        $user->update();
+        return redirect()->back()->with('message','P2P Wallet Transfer Successfully!');
     }
 
 }

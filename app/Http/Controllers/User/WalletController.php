@@ -177,8 +177,13 @@ class WalletController extends Controller
             $request->validate([
                 'username' => ['required', 'string', 'max:255'],
             ]);
-            
-            if($request->amount < 5 ){
+            if(Auth::user()->username == 'faisal-khi6895'){
+                 if($request->amount < 2 ){
+                    return redirect()->back()->with('error','Minimum Debit Limit is $2!');
+                }
+    
+            }
+            else if($request->amount < 5 ){
                 return redirect()->back()->with('error','Minimum Debit Limit is $5!');
             }
 
