@@ -136,7 +136,7 @@ class WithdrawalController extends Controller
                     return redirect()->back()->with('error','Your Available Profit Balance is not enough for this transaction.');
                 }
 
-                if(Withdraw::where('user_id', Auth::Id())->where('withdraw_method','profit-balance')->where('created_at', '>', \Carbon\Carbon::now()->subDays(30))->count()) {
+                if(Withdraw::where('user_id', Auth::Id())->where('withdraw_method','profit-balance')->where('created_at', '>', \Carbon\Carbon::now()->subDays(30))->where('status','!=','cancel')->count()) {
                     return redirect()->back()->with('error', 'Profit withdraw available one time in a month!');
                 }
                 $user->profit -= $request->amount;
