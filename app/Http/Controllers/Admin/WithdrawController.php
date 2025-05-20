@@ -263,9 +263,7 @@ class WithdrawController extends Controller
              
             $cardsAmt = PurchaseCard::where('user_id',$user->id)->sum('amount');
             $threeX = $cardsAmt * 3; 
-            if($totalAmt > $threeX ){
-                return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
-            }
+           
             $countReferrals = User::where('referral_id',$user->id)->where('status','active')->count();
            
             $user->balance -= $request->amount;
