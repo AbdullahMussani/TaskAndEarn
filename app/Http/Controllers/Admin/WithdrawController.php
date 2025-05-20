@@ -275,9 +275,7 @@ class WithdrawController extends Controller
             $invest = Investment::where('user_id',$user->id)->where('status','approved')->sum('amount');
             $invest3x = $invest * 3;
 
-           if($totalAmt > $invest3x ){
-               return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Investment Plan!');
-           }
+         
             // check user investment profit
             if($request->withdraw_method == 'profit-balance'){
                 if($request->amount > $user->profit ){
