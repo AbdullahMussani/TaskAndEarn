@@ -6,7 +6,17 @@
 @endsection
 @section('content')
 <div class="app-content style-3 pb-32 signUp-area">
+    
     <div class="tf-container">
+    @if (count($errors) > 0)
+        <div class="alert alert-danger ">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+         @endif
         <form class="mt-24" id="change-account-form" method="POST" action="{{ route('register') }}">
             @csrf
             <p class="body-6 text-black-5">Give credentials to create your account</p>
