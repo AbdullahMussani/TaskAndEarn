@@ -58,6 +58,15 @@ class PurchaseCard extends Model
                 case '7': // Diamond elite card
                     $expirationPeriod = 90; // 90 days for Diamond card
                     break;
+                case '8': // Diamond elite card
+                    $expirationPeriod = 90; // 90 days for Diamond card
+                    break;
+                case '9': // Diamond elite card
+                    $expirationPeriod = 90; // 90 days for Diamond card
+                    break;
+                case '10': // Diamond elite card
+                    $expirationPeriod = 90; // 90 days for Diamond card
+                    break;
                 default:
                     return true; // If the card type is invalid, consider it expired
             }
