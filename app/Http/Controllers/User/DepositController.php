@@ -33,7 +33,7 @@ class DepositController extends Controller
     public function addDeposit(Request $request){
     
         $request->validate([
-            'amount' => 'required|numeric|min:1|max:100000',
+            'amount' => 'required|numeric|min:1|max:100000000',
             'payment_method' => ['required', 'string', 'max:255'],
             'deposit_type' => ['required', 'string', 'max:255'],
             'trans_id' => ['required', 'string', 'max:255'],
