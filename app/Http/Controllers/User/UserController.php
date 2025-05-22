@@ -151,6 +151,9 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             5 => 100,
             6 => 100,
             7 => 100,
+            8 => 100,
+            9 => 100,
+            10 => 100,
         ][$level];
 
 
@@ -399,7 +402,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             $lvl1 = User::find($user->referral_id);
             if(isset($lvl1)){
                $plan = Plan::find($lvl1->plan);
-               if(isset($plan) && $plan->id == 7){
+               if (isset($plan) && in_array($plan->id, [7, 8, 9, 10])) {
                $per = $amount * ($plan->lvl1/100);
                $addEarning = new ReffEarning();
                $addEarning->user_id = $lvl1->id;
@@ -419,7 +422,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                 $lvl2 = User::find($lvl1->referral_id);
                 if(isset($lvl2)){
                     $plan2 = Plan::find($lvl2->plan);
-                    if(isset($plan2) && $plan2->id == 7){
+                    if (isset($plan) && in_array($plan->id, [7, 8, 9, 10])) {
                     $per =  $amount * ($plan2->lvl2/100);
                     $addEarning = new ReffEarning();
                     $addEarning->user_id = $lvl2->id;
@@ -439,7 +442,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                         $lvl3 = User::find($lvl2->referral_id);
                         if(isset($lvl3)){
                             $plan3 = Plan::find($lvl3->plan);
-                            if(isset($plan3) && $plan3->id == 7){
+                            if (isset($plan) && in_array($plan->id, [7, 8, 9, 10])) {
                             $per =  $amount * ($plan3->lvl3/100);
                             $addEarning = new ReffEarning();
                             $addEarning->user_id = $lvl3->id;
