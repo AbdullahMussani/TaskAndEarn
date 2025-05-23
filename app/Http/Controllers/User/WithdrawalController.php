@@ -82,6 +82,11 @@ class WithdrawalController extends Controller
         $threeX = $threeX + 5; 
 
         if($request->withdraw_method == 'task-earning'){
+
+            if($request->amount > Auth::user()->balance ){
+                return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
+            }
+            
             $countReferrals = User::where('referral_id',Auth::Id())->where('status','active')->count();
             if($countReferrals < 5){
                return redirect()->back()->with('error','Please first register 5 referrals in your first downline!');
@@ -99,9 +104,7 @@ class WithdrawalController extends Controller
             }
           
         
-            if($request->amount > Auth::user()->balance ){
-                return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
-            }
+           
     
             if($request->amount < 5 ){
                 return redirect()->back()->with('error','Minimum withdraw limit is $5!');

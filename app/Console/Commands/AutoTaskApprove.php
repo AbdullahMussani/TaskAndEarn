@@ -55,9 +55,11 @@ class AutoTaskApprove extends Command
             $ptc->decrement('remain');
             $ptc->update();
            
+            $amount = round($task->amount, 8);
+
             $user = User::find($task->user_id);
-            $user->balance += $ptc->amount;
-            $user->total_earning += $ptc->amount;
+            $user->balance = round($user->balance + $amount, 8);
+            $user->total_earning = round($user->total_earning + $amount, 8);
             $user->update();
     
     }

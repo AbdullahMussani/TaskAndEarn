@@ -103,7 +103,7 @@
                     <div class="card bg-dark">
                         <div class="card-body">
                             <h6 class="card-title text-white">Current Balance</h6>
-                            <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{ number_format(Auth::user()->balance,2 ?? '0.00')}} </h6>
+                            <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{ number_format(Auth::user()->balance,3 ?? '0.00')}} </h6>
                         </div>
                     </div>
                 </div>
@@ -442,7 +442,7 @@
             success: function(data) {
 				
                 $('#balance').text(parseFloat(data.userBalance).toFixed(4));
-                $('#total-earning').text(parseFloat(data.totalEarning).toFixed(4));
+                $('#total-earning').text(parseFloat(data.totalEarning).toFixed(3));
                 $('#cardPurchase').text(parseFloat(data.cardPurchase).toFixed(2));
                 $('#pendingWithdraw').text(parseFloat(data.pendingWithdraw).toFixed(2));
                 $('#total-deposit').text(parseFloat(data.totalDeposit).toFixed(2));

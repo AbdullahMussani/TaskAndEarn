@@ -308,43 +308,7 @@ class UserController extends Controller
 
     public function testing(){
 
-        
-$users = User::all();
-
-foreach ($users as $user) {
-    $reffEarning = ReffEarning::where('user_id', $user->id)->sum('amount');
-    $totalTaskEarning = TaskView::where('user_id', $user->id)->where('status', 'approved')->sum('amount');
-    $reffBonus = Reward::where('user_id', $user->id)->where('remarks', 'referral_reward')->sum('amount');
-    $totalEarning = $reffEarning + $totalTaskEarning + $reffBonus;
-
-    $approvedWithdraw = Withdraw::where('user_id', $user->id)
-        ->whereIn('status', ['approved', 'paid'])
-        ->sum(DB::raw('amount + charges'));
-
-    $pendingWithdraw = Withdraw::where('user_id', $user->id)
-        ->whereIn('status', ['pending', 'proccess'])
-        ->sum(DB::raw('amount + charges'));
-
-    $totalWithdraw = $approvedWithdraw + $pendingWithdraw;
-
-    $calculatedBalance = $totalEarning - $totalWithdraw;
-
-    if (round($calculatedBalance, 2) != round($user->balance, 2)) {
-        $usersWithMismatch[] = [
-            'user_id' => $user->id,
-            'name' => $user->name,
-            'email' => $user->email,
-            'calculated_balance' => $calculatedBalance,
-            'recorded_balance' => $user->balance,
-            'total_earning' => $totalEarning,
-            'total_withdraw' => $totalWithdraw,
-        ];
-    }
-}
-
-// Output the mismatched users
-dd($usersWithMismatch);
-
+      
     dd('done');
         $merchant = Merchant::find(1);
         $user = User::find($merchant->user_id);
