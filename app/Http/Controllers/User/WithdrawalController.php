@@ -62,6 +62,8 @@ class WithdrawalController extends Controller
         } 
 
         
+
+        
         if(Auth::user()->status == 'blocked'){
             return redirect()->back()->with('error','You Account is blocked!');
         }
