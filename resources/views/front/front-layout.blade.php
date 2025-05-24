@@ -228,6 +228,8 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
 <script type="text/javascript" src="{{asset('front/assets/vendor/contact-form/form-validator.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('front/assets/vendor/contact-form/contact-form-script.js')}}"></script>
 <script src="{{asset('front/assets/js/scripts.js')}}"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4974153424799304"
+     crossorigin="anonymous"></script>
 @yield("js")
 <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="2d2c2209-5d57-4994-920e-c4fe25a7dcdd";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
 
