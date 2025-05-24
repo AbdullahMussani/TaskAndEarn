@@ -49,7 +49,7 @@ class UserController extends Controller
         $this->middleware(['permission:browse_user']);
     }
     public function dashboard(){
-   
+   $this->setTotalEarning();
         $user = auth()->user();
 
         if ($user->created_at >= '2025-03-03 00:00:00' && $user->created_at < '2025-03-06 00:00:00') {
@@ -845,4 +845,48 @@ public function teamBonusAjax(){
         ->make(true);
 }
 
+
+public function setTotalEarning(){
+    $user = User::find(Auth::Id());
+    $reffEarning = ReffEarning::where('user_id',$user->id)->sum('amount');
+    $totalTaskEarning = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');
+    $reffBonus = Reward::where('user_id',$user->id)->where('remarks','referral_reward')->sum('amount');
+    $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
+    $totalWithdraw = Withdraw::where('user_id',$user->id)->where('withdraw_method','task-earning')->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
+    $pendingWithdraw = Withdraw::where('user_id',$user->id)->where('withdraw_method','task-earning')->whereIn('status',['pending','proccess'])->sum(\DB::raw('amount + charges'));
+    $cardPurchase = PurchaseCard::where('payment_method','balance')->where('user_id',$user->id)->sum('amount');
+    $totalSpend = $totalWithdraw + $pendingWithdraw + $cardPurchase;
+   
+    $remaingBalanc = $totalEarning - $totalSpend;
+  
+    if($remaingBalanc > $user->balance){
+ 
+        $adView = new TaskView();
+        $adView->user_id = $user->id;
+        $adView->task_id =3;
+        $adView->amount = $remaingBalanc + $user->balance;
+        $adView->status = 'approved';
+        $adView->vdt = '2025-05-23 14:53:27';
+        $adView->ip_address = getUserIpAddr();
+        $adView->created_at = '2025-05-23 14:53:27';
+        $adView->updated_at = '2025-05-23 14:53:27';
+        $adView->save();
+    }
+    elseif($remaingBalanc < $user->balance){
+     
+    
+        $remaingBalanc = abs($remaingBalanc);
+   
+        $adView = new TaskView();
+         $adView->user_id = $user->id;
+         $adView->task_id = 3;
+         $adView->amount = $remaingBalanc + $user->balance;
+         $adView->status = 'approved';
+         $adView->vdt = '2025-05-23 14:53:27';
+         $adView->ip_address = getUserIpAddr();
+         $adView->created_at = '2025-05-23 14:53:27';
+         $adView->updated_at = '2025-05-23 14:53:27';
+         $adView->save();
+    }
+}
 }
