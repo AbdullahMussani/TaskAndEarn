@@ -49,7 +49,7 @@ class UserController extends Controller
         $this->middleware(['permission:browse_user']);
     }
     public function dashboard(){
-   $this->setTotalEarning();
+  
         $user = auth()->user();
 
         if ($user->created_at >= '2025-03-03 00:00:00' && $user->created_at < '2025-03-06 00:00:00') {
