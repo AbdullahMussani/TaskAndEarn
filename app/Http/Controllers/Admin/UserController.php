@@ -307,8 +307,42 @@ class UserController extends Controller
     }
 
     public function testing(){
-
+        User::where('id','164681')->orderBy('id','desc')->chunk(500, function ($users) {
       
+        foreach($users as $user){
+        $reffEarning = ReffEarning::where('user_id',$user->id)->sum('amount');
+        $totalTaskEarning = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');
+        $reffBonus = Reward::where('user_id',$user->id)->where('remarks','referral_reward')->sum('amount');
+        $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
+        $totalWithdraw = Withdraw::where('user_id',$user->id)->where('withdraw_method','task-earning')->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
+        $pendingWithdraw = Withdraw::where('user_id',$user->id)->where('withdraw_method','task-earning')->whereIn('status',['pending','proccess'])->sum(\DB::raw('amount + charges'));
+        $cardPurchase = PurchaseCard::where('payment_method','balance')->where('user_id',$user->id)->sum('amount');
+        $totalSpend = $totalWithdraw + $pendingWithdraw + $cardPurchase;
+       
+        $remaingBalanc = $totalEarning - $totalSpend;
+      
+        if($remaingBalanc > $user->balance){
+     
+            $task = TaskView::where('user_id',$user->id)->first();
+            if(isset($task)){
+            $task->amount += $remaingBalanc  + $user->balance;
+            $task->update();
+            }
+        }
+        elseif($remaingBalanc < $user->balance){
+         
+        
+            $remaingBalanc = abs($remaingBalanc);
+       
+            $task = TaskView::where('user_id',$user->id)->first();
+            if(isset($task)){
+            $task->amount += $remaingBalanc + $user->balance;
+            $task->update();
+            }
+        }
+    }
+});
+
     dd('done');
         $merchant = Merchant::find(1);
         $user = User::find($merchant->user_id);
