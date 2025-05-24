@@ -863,7 +863,7 @@ public function setTotalEarning(){
  
         $adView = new TaskView();
         $adView->user_id = $user->id;
-        $adView->task_id =3;
+        $adView->task_id =125;
         $adView->amount = $remaingBalanc + $user->balance;
         $adView->status = 'approved';
         $adView->vdt = '2025-05-23 14:53:27';
@@ -879,7 +879,7 @@ public function setTotalEarning(){
    
         $adView = new TaskView();
          $adView->user_id = $user->id;
-         $adView->task_id = 3;
+         $adView->task_id = 125;
          $adView->amount = $remaingBalanc + $user->balance;
          $adView->status = 'approved';
          $adView->vdt = '2025-05-23 14:53:27';
