@@ -307,7 +307,7 @@ class UserController extends Controller
     }
 
     public function testing(){
-        User::where('id','164681')->orderBy('id','desc')->chunk(500, function ($users) {
+        User::where('id','146683')->orderBy('id','desc')->chunk(500, function ($users) {
       
         foreach($users as $user){
         $reffEarning = ReffEarning::where('user_id',$user->id)->sum('amount');
