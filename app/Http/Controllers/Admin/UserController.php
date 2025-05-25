@@ -307,9 +307,8 @@ class UserController extends Controller
     }
 
     public function testing(){
-        User::where('id','146683')->orderBy('id','desc')->chunk(500, function ($users) {
-      
-        foreach($users as $user){
+        $id = 157246;
+        $user = User::find($id);
         $reffEarning = ReffEarning::where('user_id',$user->id)->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');
         $reffBonus = Reward::where('user_id',$user->id)->where('remarks','referral_reward')->sum('amount');
@@ -320,28 +319,41 @@ class UserController extends Controller
         $totalSpend = $totalWithdraw + $pendingWithdraw + $cardPurchase;
        
         $remaingBalanc = $totalEarning - $totalSpend;
-      
+      dd('Remaning Balance: '.$remaingBalanc. '<br>Total Withdraw: '.$totalSpend);
+
         if($remaingBalanc > $user->balance){
-     
-            $task = TaskView::where('user_id',$user->id)->first();
-            if(isset($task)){
-            $task->amount += $remaingBalanc  + $user->balance;
-            $task->update();
+            $checkTaskViews = TaskView::where('user_id',$user->id)->where('ip_address','balance_correction')->first();
+            if(!isset($checkTaskViews)){
+            $adView = new TaskView();
+            $adView->user_id = $user->id;
+            $adView->task_id =125;
+            $adView->amount = $remaingBalanc + $user->balance;
+            $adView->status = 'approved';
+            $adView->vdt = '2025-05-23 14:53:27';
+            $adView->ip_address = 'balance_correction';
+            $adView->created_at = '2025-05-23 14:53:27';
+            $adView->updated_at = '2025-05-23 14:53:27';
+            $adView->save();
             }
         }
         elseif($remaingBalanc < $user->balance){
          
         
             $remaingBalanc = abs($remaingBalanc);
-       
-            $task = TaskView::where('user_id',$user->id)->first();
-            if(isset($task)){
-            $task->amount += $remaingBalanc + $user->balance;
-            $task->update();
+            $checkTaskViews = TaskView::where('user_id',$user->id)->where('ip_address','balance_correction')->first();
+            if(!isset($checkTaskViews)){
+            $adView = new TaskView();
+             $adView->user_id = $user->id;
+             $adView->task_id = 125;
+             $adView->amount = $remaingBalanc + $user->balance;
+             $adView->status = 'approved';
+             $adView->vdt = '2025-05-23 14:53:27';
+             $adView->ip_address = 'balance_correction';
+             $adView->created_at = '2025-05-23 14:53:27';
+             $adView->updated_at = '2025-05-23 14:53:27';
+             $adView->save();
             }
         }
-    }
-});
 
     dd('done');
         $merchant = Merchant::find(1);
