@@ -847,8 +847,8 @@ public function teamBonusAjax(){
 
 
 public function setTotalEarning(){
-    $id = 161880;
-    $user = User::find($id);
+   
+    $user = User::find(Auth::Id());
     
     // Calculate total earnings
     $reffEarning = ReffEarning::where('user_id', $user->id)->sum('amount');
