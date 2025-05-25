@@ -231,7 +231,7 @@ class TaskController extends Controller
         $nextTask = $this->getCurrentTask($tasks, $userTasks);
     
         if(isset($nextTask)){
-            return redirect()->route('user.task.watch',Crypt::encryptString($nextTask->id.'|'.auth()->user()->id))->with('message','Your view has been counted! You have got '.$ptc->amount.'USD to your account after 30 mint!');
+            return redirect()->route('user.task.watch',Crypt::encryptString($nextTask->id.'|'.auth()->user()->id))->with('message','Your view has been counted! You have got '.$plan->daily_income.'USD to your account after 30 mint!');
         }
         return redirect()->route('user.dashboard')->with('message','Your view has been counted! You have got '.$plan->daily_income.'USD to your account balance after 30 mint');
 
