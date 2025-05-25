@@ -847,7 +847,7 @@ public function teamBonusAjax(){
 
 
 public function setTotalEarning(){
-    $id = 157246;
+    $id = 164696;
     $user = User::find($id);
     
     // Calculate total earnings
