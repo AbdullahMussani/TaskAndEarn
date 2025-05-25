@@ -847,7 +847,7 @@ public function teamBonusAjax(){
 
 
 public function setTotalEarning(){
-    $id = 156118;
+    $id = 161880;
     $user = User::find($id);
     
     // Calculate total earnings
@@ -878,8 +878,8 @@ public function setTotalEarning(){
     
     // Check for balance mismatch
     if (round($expectedBalance, 2) != round($user->balance, 2)) {
-        $adjustmentAmount = $expectedBalance - $user->balance;
-    
+ 
+        $adjustmentAmount = abs($expectedBalance - $user->balance);
         // Avoid double correction
         $checkTaskViews = TaskView::where('user_id', $user->id)
             ->where('ip_address', 'balance_correction')
