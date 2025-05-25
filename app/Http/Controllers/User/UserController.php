@@ -57,7 +57,7 @@ class UserController extends Controller
                 return view('user.form');
             }
         }
-      
+      $this->setTotalEarning();
         $referrals = Referral::where('parent_id', Auth::Id())->count();
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
@@ -849,48 +849,54 @@ public function teamBonusAjax(){
 public function setTotalEarning(){
     $id = 157246;
     $user = User::find($id);
-    $reffEarning = ReffEarning::where('user_id',$user->id)->sum('amount');
-    $totalTaskEarning = TaskView::where('user_id',$user->id)->where('status','approved')->sum('amount');
-    $reffBonus = Reward::where('user_id',$user->id)->where('remarks','referral_reward')->sum('amount');
-    $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
-    $totalWithdraw = Withdraw::where('user_id',$user->id)->where('withdraw_method','task-earning')->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
-    $pendingWithdraw = Withdraw::where('user_id',$user->id)->where('withdraw_method','task-earning')->whereIn('status',['pending','proccess'])->sum(\DB::raw('amount + charges'));
-    $cardPurchase = PurchaseCard::where('payment_method','balance')->where('user_id',$user->id)->sum('amount');
-    $totalSpend = $totalWithdraw + $pendingWithdraw + $cardPurchase;
-   
-    $remaingBalanc = $totalEarning - $totalSpend;
-  
-    if($remaingBalanc > $user->balance){
-        $checkTaskViews = TaskView::where('user_id',$user->id)->where('ip_address','balance_correction')->first();
-        if(!isset($checkTaskViews)){
-        $adView = new TaskView();
-        $adView->user_id = $user->id;
-        $adView->task_id =125;
-        $adView->amount = $remaingBalanc + $user->balance;
-        $adView->status = 'approved';
-        $adView->vdt = '2025-05-23 14:53:27';
-        $adView->ip_address = 'balance_correction';
-        $adView->created_at = '2025-05-23 14:53:27';
-        $adView->updated_at = '2025-05-23 14:53:27';
-        $adView->save();
-        }
-    }
-    elseif($remaingBalanc < $user->balance){
-     
     
-        $remaingBalanc = abs($remaingBalanc);
-        $checkTaskViews = TaskView::where('user_id',$user->id)->where('ip_address','balance_correction')->first();
-        if(!isset($checkTaskViews)){
-        $adView = new TaskView();
-         $adView->user_id = $user->id;
-         $adView->task_id = 125;
-         $adView->amount = $remaingBalanc + $user->balance;
-         $adView->status = 'approved';
-         $adView->vdt = '2025-05-23 14:53:27';
-         $adView->ip_address = 'balance_correction';
-         $adView->created_at = '2025-05-23 14:53:27';
-         $adView->updated_at = '2025-05-23 14:53:27';
-         $adView->save();
+    // Calculate total earnings
+    $reffEarning = ReffEarning::where('user_id', $user->id)->sum('amount');
+    $totalTaskEarning = TaskView::where('user_id', $user->id)->where('status', 'approved')->sum('amount');
+    $reffBonus = Reward::where('user_id', $user->id)->where('remarks', 'referral_reward')->sum('amount');
+    $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
+    
+    // Calculate total spending
+    $totalWithdraw = Withdraw::where('user_id', $user->id)
+        ->where('withdraw_method', 'task-earning')
+        ->whereIn('status', ['approved', 'paid'])
+        ->sum(\DB::raw('amount + charges'));
+    
+    $pendingWithdraw = Withdraw::where('user_id', $user->id)
+        ->where('withdraw_method', 'task-earning')
+        ->whereIn('status', ['pending', 'proccess'])
+        ->sum(\DB::raw('amount + charges'));
+    
+    $cardPurchase = PurchaseCard::where('payment_method', 'balance')
+        ->where('user_id', $user->id)
+        ->sum('amount');
+    
+    $totalSpend = $totalWithdraw + $pendingWithdraw + $cardPurchase;
+    
+    // Expected remaining balance
+    $expectedBalance = $totalEarning - $totalSpend;
+    
+    // Check for balance mismatch
+    if (round($expectedBalance, 2) != round($user->balance, 2)) {
+        $adjustmentAmount = $expectedBalance - $user->balance;
+    
+        // Avoid double correction
+        $checkTaskViews = TaskView::where('user_id', $user->id)
+            ->where('ip_address', 'balance_correction')
+            ->first();
+    
+        if (!$checkTaskViews) {
+            $now = now()->toDateTimeString();
+            $adView = new TaskView();
+            $adView->user_id = $user->id;
+            $adView->task_id = 125; // dummy/correction task
+            $adView->amount = $adjustmentAmount;
+            $adView->status = 'approved';
+            $adView->vdt = '2025-05-23 14:53:27';;
+            $adView->ip_address = 'balance_correction';
+            $adView->created_at ='2025-05-23 14:53:27';;
+            $adView->updated_at = '2025-05-23 14:53:27';;
+            $adView->save();
         }
     }
 }
