@@ -57,7 +57,7 @@ class UserController extends Controller
                 return view('user.form');
             }
         }
-        $this->setTotalEarning();
+      
         $referrals = Referral::where('parent_id', Auth::Id())->count();
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
