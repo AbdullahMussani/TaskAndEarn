@@ -24,7 +24,7 @@
         @endphp
         <tr>
             <td>{{$data->accounts->account_title ?? ''}}</td>
-            <td>{{ '="' . $data->accounts->account_number. '"' }}</td>
+                 <td>{{ '="' . $data->accounts->account_number. '"' }}</td>
             <td>{{$bankNames->bank_code ?? ''}}</td>
             <td>{{number_format($data->amount * 270,2)}}</td>
             <td>{{$data->trx}}</td>
