@@ -15,7 +15,7 @@
             <td>{{$data->accounts->account_title ?? ''}}</td>
             <td>{{$data->accounts->account_number ?? ''}}</td>
             <td>{{number_format($data->amount * 270,2)}}</td>
-            <td>{{$data->id}}</td>
+            <td>{{$data->trx}}</td>
             <td>{{$data->accounts->account_title ?? 'n/a'}}</td>
         </tr>
         @endif
