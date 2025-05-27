@@ -45,6 +45,14 @@ class ReportController extends Controller
     }
 
     public function downloadWithdrawal(Request $request){
+        if($request->all == 'All Data'){
+        $request->validate([
+            'from' => ['required', 'string', 'max:255'],
+            'to' => ['required', 'string', 'max:255'],
+            'status' => ['required', 'string', 'max:255'],
+          
+        ]);
+    }
         if(isset($request->username)){
             $checkusername = User::where('username',$request->username)->first();
             if(!isset($checkusername)){

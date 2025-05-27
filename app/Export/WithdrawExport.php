@@ -38,13 +38,15 @@ class WithdrawExport implements  FromView
         return view('admin.reports.withdraw-excel', get_defined_vars());
     }
     elseif($this->request->faysal == 'Faysal To Faysal'){
+     
         if(isset($this->request->username)){
-            $user = User::where('username',$this->request->username)->first();
-            $withdraw_data = Withdraw::where('user_id',$user->id)->where('account_type','bank')->where('status',$this->request->status)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
+     
+            $withdraw_data = Withdraw::where('account_type','bank')->where('status','proccess')->get();
         }
         else{
-            $withdraw_data = Withdraw::where('status',$this->request->status)->where('account_type','bank')->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
+            $withdraw_data = Withdraw::where('status','proccess')->where('account_type','bank')->get();
         }
+    
         return view('admin.reports.faysal-withdraw-excel', get_defined_vars());
   
     }
@@ -52,10 +54,10 @@ class WithdrawExport implements  FromView
     elseif($this->request->other == 'Other Banks'){
         if(isset($this->request->username)){
             $user = User::where('username',$this->request->username)->first();
-            $withdraw_data = Withdraw::where('user_id',$user->id)->whereIn('account_type',['bank','easypaisa','jazzcash'])->where('status',$this->request->status)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
+            $withdraw_data = Withdraw::whereIn('account_type',['bank','easypaisa','jazzcash'])->where('status','proccess')->get();
         }
         else{
-            $withdraw_data = Withdraw::where('status',$this->request->status)->whereIn('account_type',['bank','easypaisa','jazzcash'])->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
+            $withdraw_data = Withdraw::where('status','proccess')->whereIn('account_type',['bank','easypaisa','jazzcash'])->get();
         }
         return view('admin.reports.other-withdraw-excel', get_defined_vars());
   

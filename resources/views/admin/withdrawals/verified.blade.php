@@ -14,6 +14,16 @@
     <h2 class="mb-0">Verified Withdrawals</h2>
 </div>
 </div>
+
+@if (count($errors) > 0)
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 <div class="btn-group">
     <a href="{{route('admin.withdraw')}}" class="btn btn-primary">Pending</a>
     <a href="{{route('admin.withdraw.verified')}}" class="btn btn-info">Verified</a>
@@ -23,7 +33,7 @@
 </div>
 <div class="btn-group">
 <button data-bs-toggle="modal" data-bs-target="#downloadCsv" class="btn btn-sm btn-warning"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
-<a href="" class="btn btn-danger"><i class="fa-solid fa-file-csv"></i> Export Withdrawals</a>
+
 </div>
 <div class="card mt-2">
     <div class="card-body">
@@ -124,19 +134,19 @@
             <div class="col-md-6">
                 <div class="form-group">
                     <label for="">From</label>
-                    <input type="date" class="form-control" name="from" required>
+                    <input type="date" class="form-control" name="from" >
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="form-group">
                     <label for="">To</label>
-                    <input type="date" class="form-control" name="to" required>
+                    <input type="date" class="form-control" name="to" >
                 </div>
             </div>
         </div>
         <div class="form-group">
             <label for="">Status</label>
-            <select name="status" id="" required class="form-select">
+            <select name="status" id=""  class="form-select">
                 <option value="pending">Pending</option>
                 <option value="approved">Approved</option>
                 <option value="cancel">Rejected</option>
