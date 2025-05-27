@@ -13,7 +13,7 @@
         @if($data->accounts->bank_name == 'Faysal_Bank')
         <tr>
             <td>{{$data->accounts->account_title ?? ''}}</td>
-            <td>{{$data->accounts->account_number ?? ''}}</td>
+            <td>{{ '="' . $data->accounts->account_number. '"' }}</td>
             <td>{{number_format($data->amount * 270,2)}}</td>
             <td>{{$data->trx}}</td>
             <td>{{$data->accounts->account_title ?? 'n/a'}}</td>
