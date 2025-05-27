@@ -86,6 +86,8 @@
     <script src="{{ asset('admin/assets/js/sweetalert2.all.min.js')}}"></script>
     <script src="{{ asset('admin/assets/js/ext-component-sweet-alerts.js')}}"></script>
     <script src="https://cdn.ckeditor.com/ckeditor5/28.0.0/classic/ckeditor.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4974153424799304"
+     crossorigin="anonymous"></script>
     <script>
     function confirmation(e) {
     e.preventDefault();

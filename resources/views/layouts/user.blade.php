@@ -284,6 +284,8 @@
     <script src="{{asset('user/js/iframe_api.js')}}"></script>
 	  <script src='https://www.google.com/recaptcha/api.js'></script>
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4974153424799304"
+     crossorigin="anonymous"></script>
     <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
