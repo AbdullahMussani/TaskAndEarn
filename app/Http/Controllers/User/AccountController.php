@@ -8,6 +8,7 @@ use App\Models\Kyc;
 use App\Models\User;
 use Illuminate\Support\Facades\Crypt;
 use App\Models\Account;
+use App\Models\Bank;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
@@ -22,6 +23,7 @@ class AccountController extends Controller
         $this->middleware(['permission:browse_user']);
     }
     public function account(){
+        $banks = Bank::all();
         $accounts = Account::where('user_id',Auth::Id())->where('status','active')->get();
         return view('user.profile.account',get_defined_vars());
     }
@@ -92,6 +94,7 @@ class AccountController extends Controller
         $id = $dcdata[0];
         $userId = $dcdata[1];
         $account = Account::find($id);
+        $banks = Bank::all();
         return view('user.edit-account',get_defined_vars());
    
     }

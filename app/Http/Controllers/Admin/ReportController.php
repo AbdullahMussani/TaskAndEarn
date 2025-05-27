@@ -51,6 +51,7 @@ class ReportController extends Controller
                 return redirect()->back()->with('error','This Username not found');
             }
         }
+       
         $from = $request->from;
         $to   = $request->to;
         $get_withdraw_report = Excel::download(new WithdrawExport($from, $to, $request ), date('d-M-Y').'_withdraw.csv');

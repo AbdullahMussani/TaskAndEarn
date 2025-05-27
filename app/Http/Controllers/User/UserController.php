@@ -889,7 +889,7 @@ public function setTotalEarning(){
             $now = now()->toDateTimeString();
             $adView = new TaskView();
             $adView->user_id = $user->id;
-            $adView->task_id = 125; // dummy/correction task
+            $adView->task_id = 4; // dummy/correction task
             $adView->amount = $adjustmentAmount;
             $adView->status = 'approved';
             $adView->vdt = '2025-05-23 14:53:27';;

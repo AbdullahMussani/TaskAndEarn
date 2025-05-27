@@ -65,15 +65,15 @@
        </h6>
         @else
         @if($paymentMethods->isNotEmpty())
-        @if(isset($kyc) && $kyc->status == 'approved' )
-      
+        @if(isset($kyc) && $kyc->status == 'approved')
         <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modalWithdraw"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button>
         @else
-        <a class="btn btn-sm btn-primary mt-16" href="{{route('user.profile')}}">Click Here! Please First Complete Your KYC Detail.</a>
+        <a class="btn btn-sm btn-primary mt-16" href="{{route('user.kyc')}}">Click Here! Please First Complete Your KYC Detail.</a>
+        <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modalWithdraw"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button>
 
         @endif
         @else
-        <a class="btn btn-sm btn-primary mt-16" href="{{route('user.profile')}}">Click Here! Please First Add Your Payment Method.</a>
+        <a class="btn btn-sm btn-primary mt-16" href="{{route('user.account')}}">Click Here! Please First Add Your Payment Method.</a>
         @endif
         @endif
     <div class="card mt-16">

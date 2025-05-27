@@ -21,8 +21,10 @@
     <a href="{{route('admin.withdraw.paid')}}" class="btn btn-warning">Paid</a>
     <a href="{{route('admin.withdraw.rejected')}}" class="btn btn-danger">Rejected</a> 
 </div>
+<div class="btn-group">
 <button data-bs-toggle="modal" data-bs-target="#downloadCsv" class="btn btn-sm btn-warning"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
-
+<a href="" class="btn btn-danger"><i class="fa-solid fa-file-csv"></i> Export Withdrawals</a>
+</div>
 <div class="card mt-2">
     <div class="card-body">
         <div class="table-responsive">
@@ -144,8 +146,13 @@
         </div>
       </div>
       <div class="modal-footer">
-      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
-      <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
+        <div class="btn-group">
+        <input type="submit" value="Faysal To Faysal" name="faysal" class="btn btn-success btn-sm">
+        <input type="submit" value="Other Banks" name="other" class="btn btn-danger btn-sm">
+        <input type="submit" value="All Data" name="all" class="btn btn-primary btn-sm">  
+      <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button>
+      </div>
+    </div>
       </form>
     </div>
   </div>
