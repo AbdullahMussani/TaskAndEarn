@@ -67,7 +67,7 @@
         @if($paymentMethods->isNotEmpty())
         @if(isset($kyc) && $kyc->status == 'approved')
         @if ($today == Carbon\Carbon::WEDNESDAY) 
-        <p class="text-warning">Dear Members,
+        <p class="tex-danger">Dear Members,
 Today, on the occasion of Youm-e-Takbeer, withdrawals will be temporarily closed due to a bank holiday nationwide.
 However, all other operations will continue as usual.
 
