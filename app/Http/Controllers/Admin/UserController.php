@@ -785,4 +785,42 @@ public function updatePlan(Request $request){
 
 }
 
+public function giftCards(){
+    $cards = PurchaseCard::where('payment_method','gift')->get();
+    $plans = Plan::where('id','>',0)->get();
+    return view('admin.cards.gift-cards',get_defined_vars());
+}
+
+public function giftCardStore(Request $request){
+    $request->validate([
+        'username' => ['required', 'string', 'max:255'],
+        'card' => ['required', 'string', 'max:255'],
+       
+    ]);
+    $user = User::where('username',$request->username)->first();
+    if(!isset($user)){
+        return redirect()->back()->with('error','This Username Not Found!');
+    }
+    $plan = Plan::find($request->card);
+    if($user->plan == $plan->id){
+        return redirect()->back()->with('error','This User Already On this Plan!');
+
+    }
+
+    
+    $giftCard = new PurchaseCard();
+    $giftCard->user_id = $user->id;
+    $giftCard->payment_method = 'gift';
+    $giftCard->trx = getTrx();
+    $giftCard->plan_id = $plan->id;
+    $giftCard->currency = 'USD';
+    $giftCard->amount = $plan->amount;
+    $giftCard->status = 'approved';
+    $giftCard->save();
+    $user->plan = $plan->id;
+    $user->update();
+    return redirect()->route('admin.gift.cards')->with('message','Gift Card Added Successfully!');
+
+}
+
 }

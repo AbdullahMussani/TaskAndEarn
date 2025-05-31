@@ -143,6 +143,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/download/backup','UserController@downloadBackup')->name('download.backup');
     Route::post('/update/plan/','UserController@updatePlan')->name('update.plan');
 
+    // Manage Gift Cards
+    Route::get('/manage-gift-cards','UserController@giftCards')->name('gift.cards');
+    Route::post('/gift-card/store','UserController@giftCardStore')->name('gift.card.store');
 
     Route::post('/add-promo','UserController@addPromo')->name('add.promo');
     Route::get('/users','UserController@users')->name('users');
