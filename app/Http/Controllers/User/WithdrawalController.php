@@ -119,7 +119,7 @@ class WithdrawalController extends Controller
             ->sum(\DB::raw('amount + charges'));
             $countWithdraw = $withdrawAmt + $request->amount;
             if($countWithdraw > $threeX ){
-                return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Plan!');
+                return redirect()->back()->with('error','Your Earning Limit is Complete.Please Upgrade Your Plan!');
             }
             $user->balance -= $request->amount;
         }
@@ -132,7 +132,7 @@ class WithdrawalController extends Controller
              $invest3x = $invest * 3;
 
             if($totalAmt > $invest3x ){
-                return redirect()->back()->with('error','Your 3X Limit is Complete.Please Upgrade Your Investment Plan!');
+                return redirect()->back()->with('error','Your Earning Limit is Complete.Please Upgrade Your Investment Plan!');
             }
 
             if($request->amount < 5 ){
