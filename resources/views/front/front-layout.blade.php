@@ -169,22 +169,26 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
             <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
             <li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
             <li data-target="#carouselExampleIndicators" data-slide-to="4"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="5"></li>
         </ol>
             <div class="carousel-inner">
                     <div class="carousel-item active">
-                        <img src="{{asset('front/images/offers/eidoffer1.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                        <img src="{{asset('front/images/offers/offer1.jpeg')}}" class="d-block w-100 h-100" alt="reward">
                     </div>
                     <div class="carousel-item ">
-                        <img src="{{asset('front/images/offers/eidoffer2.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                        <img src="{{asset('front/images/offers/offer2.jpeg')}}" class="d-block w-100 h-100" alt="reward">
                     </div>
                     <div class="carousel-item ">
-                        <img src="{{asset('front/images/offers/eidoffer3.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                        <img src="{{asset('front/images/offers/offer3.jpeg')}}" class="d-block w-100 h-100" alt="reward">
                     </div>
                     <div class="carousel-item ">
-                        <img src="{{asset('front/images/offers/eidoffer4.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                        <img src="{{asset('front/images/offers/offer4.jpeg')}}" class="d-block w-100 h-100" alt="reward">
                     </div>
                     <div class="carousel-item ">
-                        <img src="{{asset('front/images/offers/eidoffer5.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                        <img src="{{asset('front/images/offers/offer5.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                    </div>
+                    <div class="carousel-item ">
+                        <img src="{{asset('front/images/offers/offer6.jpeg')}}" class="d-block w-100 h-100" alt="reward">
                     </div>
                    
                 </div>
