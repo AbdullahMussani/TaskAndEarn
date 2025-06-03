@@ -7126,6 +7126,14 @@
     color: #fff;
   }
   
+  .auth-login-line{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(70, 77, 97, 0.7);
+  }
+
   .auth-line {
     position: relative;
     display: flex;
