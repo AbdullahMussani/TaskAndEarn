@@ -44,7 +44,7 @@
                 </div>
                 <button class="mt-4 tf-btn primary">Sign In</button>
             </form>
-            <div class="auth-line ">or continue with</div>
+            <div class="auth-line body-6">or continue with</div>
             <div class="d-flex justify-content-center">
                
                 <a href="{{route('google.login')}}" class="btn-social-icon">

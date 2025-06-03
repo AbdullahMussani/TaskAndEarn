@@ -34,8 +34,7 @@
 	<script src="{{asset('admin/assets/js/toastr.min.js')}}"></script>
     <script src="{{asset('admin/assets/js/ext-component-toastr.js')}}"></script> 
 	<script src='https://www.google.com/recaptcha/api.js'></script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4974153424799304"
-     crossorigin="anonymous"></script>
+  
 	<script>
         @if(session('message'))
             toastr.success("{{ session('message') }}");
@@ -45,6 +44,8 @@
 		
     </script>
     @yield('js')
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4974153424799304"
+    crossorigin="anonymous"></script>
     <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="2d2c2209-5d57-4994-920e-c4fe25a7dcdd";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
 </body>
 </html>
