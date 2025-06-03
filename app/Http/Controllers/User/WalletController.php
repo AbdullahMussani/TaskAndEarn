@@ -51,7 +51,6 @@ class WalletController extends Controller
         if($request->amount < 5 ){
             return redirect()->back()->with('error','Minimum Transfer Limit is $5!');
         }
-
        
         // For Task Balance
         if($request->withdraw_method == 'task-earning'){

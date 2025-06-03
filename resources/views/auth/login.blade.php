@@ -45,7 +45,7 @@
                 <button class="mt-4 tf-btn primary">Sign In</button>
             </form>
             <div class="auth-line body-6">or continue with</div>
-            <div class="d-flex gap-16 justify-content-center">
+            <div class="d-flex justify-content-center">
                
                 <a href="{{route('google.login')}}" class="btn-social-icon">
                     <img class="img-icon" src="{{asset('user/images/logo/google.png')}}" alt="img">
@@ -53,7 +53,7 @@
                 
             </div>
             
-            <p class="mt-16 text-center body-2 fw-5 text-black-5">Don’t have account?<a href="{{route('register')}}" class="text-primary fw-7 body-2">sign Up</a></p>
+            <p class="mt-3 text-center body-2 fw-5 text-black-5">Don’t have account?<a href="{{route('register')}}" class="text-primary fw-7 body-2">sign Up</a></p>
         </div>
     </div>
 @endsection
