@@ -360,20 +360,20 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             'payment_method' => ['required', 'string', 'max:255'],
         ]);
         
-        $plan = Plan::find($id);
+        $userPlan = Plan::find($id);
         $user = User::find(Auth::Id());
-        if (!in_array($plan->id, [6, 7]) && $plan->id <= $user->plan) {
+        if (!in_array($userPlan->id, [6, 7]) && $userPlan->id <= $user->plan) {
             return redirect()->back()->with('error', 'You already purchased this card.');
         }
         
 
-            $amount = $plan->amount;
+            $amount = $userPlan->amount;
             if($request->payment_method == 'deposit'){
                 if($amount > $user->total_deposits){
                     return redirect()->back()->with('error','Your deposit amount is not enough to purchase this card.');
                 }
                 $user->total_deposits -= $amount;
-                $user->plan = $plan->id;
+                $user->plan = $userPlan->id;
             }
             else if($request->payment_method == 'balance'){
              
@@ -381,7 +381,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                     return redirect()->back()->with('error','Your Balance amount is not enough to purchase this card.');
                 }
                 $user->balance -= $amount;
-                $user->plan = $plan->id;
+                $user->plan = $userPlan->id;
             }
             else{
                 return redirect()->back();
@@ -391,7 +391,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $transaction->user_id = $user->id;
         $transaction->payment_method = $request->payment_method;
         $transaction->trx = getTrx();
-        $transaction->plan_id = $plan->id;
+        $transaction->plan_id = $userPlan->id;
         $transaction->currency = 'USD';
         $transaction->amount = $amount;
         $transaction->status = 'approved';
@@ -401,16 +401,16 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         if(isset($user->referral_id)){
             $lvl1 = User::find($user->referral_id);
             if(isset($lvl1)){
-               $plan = Plan::find($lvl1->plan);
-               if (isset($plan) && in_array($plan->id, [7, 8, 9, 10])) {
-               $per = $amount * ($plan->lvl1/100);
+               $plan1 = Plan::find($lvl1->plan);
+               if(isset($plan1) && in_array($plan1->id, [7, 8, 9, 10])) {
+               $per = $amount * ($plan1->lvl1/100);
                $addEarning = new ReffEarning();
                $addEarning->user_id = $lvl1->id;
                $addEarning->from = $user->id;
                $addEarning->level = 1;
                $addEarning->remarks = 'card-purchase';
-               $addEarning->task_id = $plan->id;
-               $addEarning->percentage = $plan->lvl1;
+               $addEarning->task_id = $plan1->id;
+               $addEarning->percentage = $plan1->lvl1;
                $addEarning->amount = $per;
                $addEarning->save();
                $lvl1->total_earning += $per;
@@ -475,9 +475,9 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             'id'=> $user->id,
             'name'=> $user->name,
             'email'=> $user->email,
-            'planName'=> $plan->title ?? 'n/a',
-            'planAmount'=> $plan->amount ?? 'n/a',
-            'taskLimit'=> $plan->watch_videos ?? 'n/a',
+            'planName'=> $userPlan->title ?? 'n/a',
+            'planAmount'=> $userPlan->amount ?? 'n/a',
+            'taskLimit'=> $userPlan->watch_videos ?? 'n/a',
             'date' =>  Carbon::now()->format('l, F j, Y'),
         ]
 ]);
