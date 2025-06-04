@@ -481,8 +481,8 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             'date' =>  Carbon::now()->format('l, F j, Y'),
         ]
 ]);
-        Session::flash('message', 'Congratulation! Your account upgrade to Level'.$plan->id); 
-        return redirect()->route('user.dashboard')->with('message','Congratulation! Your account upgrade to Level'.$plan->id);
+        Session::flash('message', 'Congratulation! Your account upgrade to Level'.$userPlan->id); 
+        return redirect()->route('user.dashboard')->with('message','Congratulation! Your account upgrade to Level'.$userPlan->id);
     }
 
     
