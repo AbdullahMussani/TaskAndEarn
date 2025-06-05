@@ -104,11 +104,14 @@ class WalletController extends Controller
             }
         }
 
+        $fee = $request->amount * (3/100);
+        $amount = $request->amount - $fee;
+
         $withdrawal = new Withdraw();
         $withdrawal->user_id = Auth::Id();
         $withdrawal->withdraw_method = $request->withdraw_method;
-        $withdrawal->amount = $request->amount;
-        $withdrawal->charges = 0;
+        $withdrawal->amount = $amount;
+        $withdrawal->charges = $fee;
         $withdrawal->currency = 'USD';
         $withdrawal->detail = 'wallet';
         $withdrawal->trx = getTrx();

@@ -234,7 +234,7 @@
               <fieldset class="mt-20 input-fill">
               <label class="form-label" for="">Amount</label>
               <input type="text" class="form-control"  placeholder="Enter Amount" value="" name="amount" required>
-              <small class="text-danger">NOTE! 0% fee deducted on every transaction.</small>
+              <small class="text-danger">NOTE! 3% fee deducted on every transaction.</small>
               </fieldset>
 
               

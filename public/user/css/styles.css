@@ -7134,6 +7134,12 @@
     color: rgba(70, 77, 97, 0.7);
   }
 
+  .btn-block {
+    --mdb-btn-margin-top: 0.5rem;
+    display: block;
+    width: 100%;
+  }
+
   .auth-line {
     position: relative;
     display: flex;

@@ -42,6 +42,9 @@ class RegisteredUserController extends Controller
 
             $parentID = $chckReferral->id;  
         }
+        else{
+            return redirect()->back()->with('error','Please Enter Referral ID!');
+        }
 
         if($request->submit_button == 'google')
         {
@@ -60,7 +63,6 @@ class RegisteredUserController extends Controller
 
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'otp_code' => ['required', 'string', 'max:255'],
             'phone' => ['required', 'string', 'max:255'],
             'country_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
@@ -77,7 +79,9 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
             'role' => 'user',
             'ip_address' => getUserIpAddr(),
-            'email_verified' => 'verified'
+            'email_verified' => 'pending',
+            'balance' => 0,
+            'total_earning'=>0,
         ]);
 
       
