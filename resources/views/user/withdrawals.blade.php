@@ -66,7 +66,7 @@
         @else
         @if($paymentMethods->isNotEmpty())
         @if(isset($kyc) && $kyc->status == 'approved')
-        @if ($today == Carbon\Carbon::FRIDAY || $today == Carbon\Carbon::SATURDAY || $today == Carbon\Carbon::SUNDAY || $today == Carbon\Carbon::MONDAY) 
+        @if ($today == Carbon\Carbon::FRIDAY || $today == Carbon\Carbon::SATURDAY || $today == Carbon\Carbon::SUNDAY || $today == Carbon\Carbon::MONDAY || $today == Carbon\Carbon::TUESDAY) 
         Dear Task & Earn Family,
 
         Wishing you and your loved ones a joyous and blessed Eid-ul-Adha!
