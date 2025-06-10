@@ -34,8 +34,8 @@ Route::get('refresh_captcha', 'FrontController@refreshCaptcha')->name('refresh_c
 
 Route::middleware(['auth'])->get('/can-watch-task', 'FrontController@canWatchTask')->name('can.watch.task');
 
-Route::get('registeruser780', 'FrontController@register')->name('register.user');
-Route::post('registeruser780/store', 'FrontController@userStore')->name('register.user.store');
+Route::get('registeruser/testing', 'FrontController@register')->name('register.user');
+Route::post('registeruser/testing', 'FrontController@userStore')->name('register.user.store');
 Route::get('/dashboard', function () {
     return view('user.earning');
 })->middleware(['auth', 'verified'])->name('dashboard');
