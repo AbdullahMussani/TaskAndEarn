@@ -117,11 +117,17 @@ public function cashback(Request $request){
     }
 
     
-    if($investment->invest_plan == 1){
-        $cashback = $investment->amount * (15/100); 
+    if($investment->invest_plan == 2){
+        $cashback = $investment->amount * (10/100); 
     }
-    else if($investment->invest_plan == 2){
-        $cashback = $investment->amount * (20/100); 
+    else if($investment->invest_plan == 3){
+        $cashback = $investment->amount * (7/100); 
+    }
+    else if($investment->invest_plan == 4){
+        $cashback = $investment->amount * (5/100); 
+    }
+    else if($investment->invest_plan == 5){
+        $cashback = $investment->amount * (5/100); 
     }
     else{
         return redirect()->back();

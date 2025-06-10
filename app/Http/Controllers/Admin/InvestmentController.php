@@ -93,7 +93,7 @@ class InvestmentController extends Controller
                     $addEarning->from = $user->id;
                     $addEarning->level = 2;
                     $addEarning->invest_id = $investment->id;
-                    $addEarning->percentage = $plan->lvl2_bonus;
+                    $addEarning->percentage = $plan2->lvl2_bonus;
                     $addEarning->amount = $per;
                     $addEarning->save();
                     $lvl2->total_earning += $per;
@@ -111,7 +111,7 @@ class InvestmentController extends Controller
                             $addEarning->from = $user->id;
                             $addEarning->level = 3;
                             $addEarning->invest_id = $investment->id;
-                            $addEarning->percentage = $plan->lvl3_bonus;
+                            $addEarning->percentage = $plan3->lvl3_bonus;
                             $addEarning->amount = $per;
                             $addEarning->save();
                             $lvl3->total_earning += $per;

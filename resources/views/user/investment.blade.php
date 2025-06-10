@@ -93,13 +93,13 @@
                 @endif
                 <td>{{$data->created_at}}</td>
                 @php
-                $start = \Carbon\Carbon::create($data->created_at->year, 5, 1)->startOfDay();
-                $end = \Carbon\Carbon::create($data->created_at->year, 5, 15)->endOfDay();
+                $start = \Carbon\Carbon::create($data->created_at->year, 6, 6)->startOfDay();
+                $end = \Carbon\Carbon::create($data->created_at->year, 6, 30)->endOfDay();
                 @endphp
                 <td>
                 @if($data->created_at->between($start, $end) && $data->status == 'approved' && $data->invest_type == 'real' && $data->trans_id != 'reinvest')
                 @if(!isset($data->cashbackwithdraw))
-                @if($data->invest_plan == 1 || $data->invest_plan == 2)
+                @if($data->invest_plan == 2 || $data->invest_plan == 3 || $data->invest_plan == 4 || $data->invest_plan == 5)
                 <a id="" data-id="{{$data->id}}" class="btn btn-sm btn-success modalWithdraw">Cashback</a>
                 @else
                 <span class="text-muted">N/A</span>
@@ -210,6 +210,7 @@
         </div>
 			</div>
 		</div>
+    </div>
 	
 	<!-- end wallet modal -->
 
@@ -254,6 +255,7 @@
           </form>
       </div>
   </div>
+</div>
 </div>
 
 
