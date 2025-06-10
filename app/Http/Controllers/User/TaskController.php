@@ -100,6 +100,8 @@ class TaskController extends Controller
             return redirect()->route('user.dashboard')->with('error','Opps! Your limit is over.');
         }
 
+        
+       
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
         $reffBonus = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
@@ -202,6 +204,11 @@ class TaskController extends Controller
         $remainingTasks = $plan->watch_videos - $countTodayTasks;
         if($remainingTasks < 1){
             return redirect()->back()->with('error','Your Today Tasks Completed!');
+        }
+
+        if($countTodayTasks > 4){
+            $task = Taded::firt();
+
         }
     
         $ptc->increment('showed');
