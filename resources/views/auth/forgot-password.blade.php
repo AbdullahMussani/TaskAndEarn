@@ -23,7 +23,7 @@
                     <span class="icon icon-mail"></span>
                     <input type="email" name="email" placeholder="Enter your email" class="form-control" :value="old('email')" required autofocus>
                   
-                    <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                    <x-input-error :messages="$errors->get('email')" class="mt-2 text-danger" />
                 </fieldset>
                 
                 <div class="footer-fixed button">

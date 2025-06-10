@@ -18,7 +18,8 @@
 
                 <input type="hidden" name="token" value="{{ $request->route('token') }}">
                 <fieldset class="mt-28">
-                    <input class="form-control" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="">
+                <x-input-label for="email" :value="__('Email')" />
+                    <input class="form-control" type="email" name="email" value="{{$request->email}}" required autofocus autocomplete="">
                     <x-input-error :messages="$errors->get('email')" class="mt-2" />
                 </fieldset>
 
