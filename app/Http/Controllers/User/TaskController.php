@@ -206,10 +206,6 @@ class TaskController extends Controller
             return redirect()->back()->with('error','Your Today Tasks Completed!');
         }
 
-        if($countTodayTasks > 4){
-            $task = Taded::firt();
-
-        }
     
         $ptc->increment('showed');
         $ptc->decrement('remain');
