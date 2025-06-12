@@ -233,7 +233,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $lvl1Reff = User::where('referral_id',$user->id)->count();
         $totalProfit = Profit::where('user_id',$user->id)->sum('profit');
         $totalLevelIncome = LevelBonus::where('user_id',$user->id)->sum('amount');
-        $reffReward = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
+        $reffReward = Reward::where('user_id',Auth::Id())->whereIn('remarks',['referral_reward','card-purchase-reward'])->sum('amount');
         $cardPurchase = PurchaseCard::where('payment_method','balance')->where('user_id',Auth::Id())->sum('amount');
 
         return response()->json([
@@ -400,49 +400,47 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
 
     //    Reward Setting 
    
-        // if(isset($user->referral_id)){
-        //     $parent1= User::find($user->referral_id);
-        //     if(isset($parent1)){
-        //         if($userPlan->id  == 1 || $userPlan->id  == 2){
-        //             $rewardAmt = 0.19;
-        //         }
-        //         elseif($userPlan->id  == 3 ){
-        //             $rewardAmt = 0.28;
-        //         }
-        //         elseif($userPlan->id  == 4 ){
-        //             $rewardAmt = 0.46;
-        //         }
-        //         elseif($userPlan->id  == 5){
-        //             $rewardAmt = 0.93;
-        //         }
-        //         elseif($userPlan->id  == 6){
-        //             $rewardAmt = 1.85;
-        //         }
-        //         elseif($userPlan->id  == 7){
-        //             $rewardAmt = 3.70;
-        //         }
-        //         elseif($userPlan->id  == 8){
-        //             $rewardAmt = 5.56;
-        //         }
-        //         elseif($userPlan->id  == 9){
-        //             $rewardAmt = 7.41;
-        //         }
-        //         elseif($userPlan->id  == 10){
-        //             $rewardAmt = 9.26;
-        //         }
-        //             $rewards = new Reward();
-        //             $rewards->user_id = $parent1->id;
-        //             $rewards->trx = getTrx();
-        //             $rewards->amount = $rewardAmt;
-        //             $rewards->detail = $rewardAmt.' reward on '.$userPlan->title.' card purchase';
-        //             $rewards->remarks = 'card_purchase';
-        //             $rewards->save();
-        //             $parent1->total_earning += $rewardAmt;
-        //             $parent1->balance += $rewardAmt;
-        //             $parent1->update();
+        if(isset($user->referral_id)){
+            $parent1= User::find($user->referral_id);
+            if(isset($parent1)){
+                if($userPlan->id  == 1 || $userPlan->id  == 2){
+                    $rewardAmt = 0.19;
+                }
+                elseif($userPlan->id  == 3 ){
+                    $rewardAmt = 0.28;
+                }
+                elseif($userPlan->id  == 4 ){
+                    $rewardAmt = 0.46;
+                }
+                elseif($userPlan->id  == 5){
+                    $rewardAmt = 0.93;
+                }
+                elseif($userPlan->id  == 6){
+                    $rewardAmt = 1.85;
+                }
+                elseif($userPlan->id  == 7){
+                    $rewardAmt = 3.70;
+                }
+                elseif($userPlan->id  == 8){
+                    $rewardAmt = 5.56;
+                }
+                elseif($userPlan->id  == 9){
+                    $rewardAmt = 7.41;
+                }
+                elseif($userPlan->id  == 10){
+                    $rewardAmt = 9.26;
+                }
+                    $rewards = new Reward();
+                    $rewards->user_id = $parent1->id;
+                    $rewards->trx = getTrx();
+                    $rewards->amount = $rewardAmt;
+                    $rewards->detail = $rewardAmt.' reward on '.$userPlan->title.' card purchase';
+                    $rewards->remarks = 'card_purchase_reward';
+                    $rewards->save();
+                  
             
-        //     }
-        // }
+            }
+        }
         if(isset($user->referral_id)){
             $lvl1 = User::find($user->referral_id);
             if(isset($lvl1)){
@@ -947,5 +945,10 @@ public function setTotalEarning(){
             $adView->save();
         }
     }
+}
+
+public function rewards(){
+    $reffRewards = Reward::where('user_id',Auth::Id())->whereIn('remarks',['referral_reward','card_purchase_reward'])->get();
+    return view('user.logs.rewards',get_defined_vars());
 }
 }

@@ -133,6 +133,9 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::post('/otp','UserController@sendOtp')->name('sendOtp');
     Route::post('/verify-otp','UserController@verifyOtp')->name('verifyOtp');
 
+    Route::get('/rewards','UserController@rewards')->name('reward');
+
+
 });
 
 Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->group(function() {

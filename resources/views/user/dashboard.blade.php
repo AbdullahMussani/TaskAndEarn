@@ -129,10 +129,12 @@
                 </div>
                 <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
+                        <a href="{{route('user.reward')}}">
                         <div class="card-body">
-                            <h6 class="card-title text-white">Referral Reward</h6>
+                            <h6 class="card-title text-white">Rewards</h6>
                             <h6 class="card-subtitle mb-2 text-muted" id="total-users">$<span id="reffReward"></span></h6>
                         </div>
+                        </a>
                     </div>
                 </div>
                 <div class="col-md-4 mt-3">
