@@ -148,10 +148,10 @@ class TaskController extends Controller
             return redirect()->route('user.dashboard')->with($notify);
         }
 
-        if (!canUserViewTask($id)) {
-            return redirect()->route('user.dashboard')->with('error','Too many users from your network have viewed this task.');
+        // if (!canUserViewTask($id)) {
+        //     return redirect()->route('user.dashboard')->with('error','Too many users from your network have viewed this task.');
 
-        }
+        // }
 
         $this->checkLimit();
 
