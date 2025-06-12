@@ -255,7 +255,7 @@ class WalletController extends Controller
             $transaction->save();
             $fromUser->plan = $plan->id;
             $fromUser->update();
-            $this->bonus($fromUser->id,$plan->amount);
+          
             $debitBalance->amount = $plan->amount;
         }
         // if type is reinvest
