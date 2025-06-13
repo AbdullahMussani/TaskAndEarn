@@ -492,22 +492,7 @@ class UserController extends Controller
         dd('done');
       
         $user = User::find(Auth::Id());
-        sendMail([
-
-                    'view' => 'mail.letter',
-                    'to' => 'malikjibran52@gmail.com',
-                    'name' => 'dndjed',
-                    'subject' => 'Congratulation your account has been created at '.env('APP_NAME'),
-                    'data' => [
-                        'id'=> $user->id,
-                        'name'=> $user->name,
-                        'email'=> $user->email,
-                        
-                    ]
-            ]);
-            dd('done');
-
-    
+      
 
         $user = User::find(9789); // Get the user
 

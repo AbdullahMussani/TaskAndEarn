@@ -233,7 +233,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $lvl1Reff = User::where('referral_id',$user->id)->count();
         $totalProfit = Profit::where('user_id',$user->id)->sum('profit');
         $totalLevelIncome = LevelBonus::where('user_id',$user->id)->sum('amount');
-        $reffReward = Reward::where('user_id',Auth::Id())->whereIn('remarks',['referral_reward','card-purchase-reward'])->sum('amount');
+        $reffReward = Reward::where('user_id',Auth::Id())->whereIn('remarks',['referral_reward','card_purchase_reward'])->sum('amount');
         $cardPurchase = PurchaseCard::where('payment_method','balance')->where('user_id',Auth::Id())->sum('amount');
 
         return response()->json([
@@ -434,7 +434,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                     $rewards->user_id = $parent1->id;
                     $rewards->trx = getTrx();
                     $rewards->amount = $rewardAmt;
-                    $rewards->detail = $rewardAmt.' reward on '.$userPlan->title.' card purchase';
+                    $rewards->detail = $rewardAmt.' reward on '.$userPlan->title.' card purchase by '.$user->username;
                     $rewards->remarks = 'card_purchase_reward';
                     $rewards->save();
                   
