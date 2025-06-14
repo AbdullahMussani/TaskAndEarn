@@ -307,6 +307,9 @@ class UserController extends Controller
     }
 
     public function testing(){
+    
+    dd('done');
+
         $id = 157246;
         $user = User::find($id);
         
@@ -805,6 +808,26 @@ public function giftCardStore(Request $request){
     $user->plan = $plan->id;
     $user->update();
     return redirect()->route('admin.gift.cards')->with('message','Gift Card Added Successfully!');
+
+}
+
+public function calculateProfit(Request $request){
+    $validated = $request->validate([
+        'start_date' => 'required|date',
+        'end_date' => 'required|date|after_or_equal:start_date',
+    ]);
+
+    $startDate = Carbon::parse($validated['start_date']);
+    $endDate = Carbon::parse($validated['end_date']);
+
+    $totalProfit = DB::table('daily_profits')
+    ->whereBetween('profit_date', [$startDate, $endDate])
+    ->sum('profit_percentage');
+
+    return response()->json([
+        'success' => true,
+        'profit_percentage' => number_format($totalProfit, 2),
+    ]);
 
 }
 

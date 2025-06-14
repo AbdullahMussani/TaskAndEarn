@@ -148,6 +148,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/manage-gift-cards','UserController@giftCards')->name('gift.cards');
     Route::post('/gift-card/store','UserController@giftCardStore')->name('gift.card.store');
 
+    // calculate profit
+    Route::post('/calculate-profit','UserController@calculateProfit')->name('calculate.profit');
+
     Route::post('/add-promo','UserController@addPromo')->name('add.promo');
     Route::get('/users','UserController@users')->name('users');
     Route::get('/edit/role/{id}','UserController@editRole')->name('edit.role');

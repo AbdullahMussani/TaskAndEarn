@@ -6,6 +6,9 @@
 <div class="mb-8">
     <h2 class="mb-2">Dashboard </h2>
 </div>
+
+
+    <button data-bs-toggle="modal" data-bs-target="#calculateProfit" class="btn btn-sm btn-success"><i class="fa-solid fa-calculator"></i> Calculate Profit Percentage</button>
     <div class="row">
         <div class="col-md-3 mt-3">
             <div class="card">
@@ -87,10 +90,82 @@
 
   </div>
 
+
+
+
+  <div class="modal fade" id="calculateProfit" tabindex="-1" aria-labelledby="calculateProfitLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="calculateProfitLabel">Calculate Profit Percentage</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="profitForm">
+          @csrf
+          <div class="mb-3">
+            <label for="startDate" class="form-label">From</label>
+            <input type="date" class="form-control" id="startDate" name="start_date" required>
+          </div>
+          <div class="mb-3">
+            <label for="endDate" class="form-label">To</label>
+            <input type="date" class="form-control" id="endDate" name="end_date" required>
+          </div>
+          <div class="mb-3">
+            <label for="profitPercentage" class="form-label">Profit Percentage</label>
+            <input type="text" class="form-control" id="profitPercentage" name="profit_percentage" readonly>
+          </div>
+          <div id="errorMessage" class="text-danger d-none"></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="calculateBtn">Calculate</button>
+      </div>
+    </div>
+  </div>
+</div>
 @endsection
 
 @section('js')
+<script>
+    document.getElementById('calculateBtn').addEventListener('click', function() {
+  const startDate = document.getElementById('startDate').value;
+  const endDate = document.getElementById('endDate').value;
+  const errorMessage = document.getElementById('errorMessage');
+  
+  if (!startDate || !endDate) {
+    errorMessage.textContent = 'Both dates are required.';
+    errorMessage.classList.remove('d-none');
+    return;
+  }
 
+  errorMessage.classList.add('d-none');
+
+  fetch("{{ route('admin.calculate.profit') }}", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+    },
+    body: JSON.stringify({ start_date: startDate, end_date: endDate })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      document.getElementById('profitPercentage').value = data.profit_percentage;
+    } else {
+      errorMessage.textContent = data.message;
+      errorMessage.classList.remove('d-none');
+    }
+  })
+  .catch(error => {
+    errorMessage.textContent = 'An error occurred. Please try again later.';
+    errorMessage.classList.remove('d-none');
+  });
+});
+
+</script>
 <script>
     $(document).ready(function() {
         $.ajax({
