@@ -815,6 +815,7 @@ public function calculateProfit(Request $request){
     $validated = $request->validate([
         'start_date' => 'required|date',
         'end_date' => 'required|date|after_or_equal:start_date',
+        'investment_amount' => 'required',
     ]);
 
     $startDate = Carbon::parse($validated['start_date']);
@@ -823,10 +824,12 @@ public function calculateProfit(Request $request){
     $totalProfit = DB::table('daily_profits')
     ->whereBetween('profit_date', [$startDate, $endDate])
     ->sum('profit_percentage');
-
+   
+    $investmentProfit = $request->investment_amount * ($totalProfit/100);
     return response()->json([
         'success' => true,
         'profit_percentage' => number_format($totalProfit, 2),
+        'profit' => number_format($investmentProfit, 2),
     ]);
 
 }

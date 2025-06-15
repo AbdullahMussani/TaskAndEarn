@@ -103,18 +103,44 @@
       <div class="modal-body">
         <form id="profitForm">
           @csrf
-          <div class="mb-3">
-            <label for="startDate" class="form-label">From</label>
-            <input type="date" class="form-control" id="startDate" name="start_date" required>
+          <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                <label for="startDate" class="form-label">From</label>
+                <input type="date" class="form-control" id="startDate" name="start_date" required>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-3">
+                <label for="endDate" class="form-label">To</label>
+                <input type="date" class="form-control" id="endDate" name="end_date" required>
+                </div>
+            </div>
           </div>
+          
+         
           <div class="mb-3">
-            <label for="endDate" class="form-label">To</label>
-            <input type="date" class="form-control" id="endDate" name="end_date" required>
+            <label for="amount" class="form-label">Investment Amount</label>
+            <input type="text" class="form-control" id="amount" placeholder="Enter Investment Amount"  name="amount" required>
           </div>
-          <div class="mb-3">
-            <label for="profitPercentage" class="form-label">Profit Percentage</label>
-            <input type="text" class="form-control" id="profitPercentage" name="profit_percentage" readonly>
+
+          <div class="row">
+             <div class="col-md-6">
+                <div class="mb-3">
+                <label for="profitPercentage" class="form-label">Profit Percentage <span class="text-danger">(%)</span></label>
+                <input type="text" class="form-control" id="profitPercentage" name="profit_percentage" readonly>
+                </div>
+             </div>
+             <div class="col-md-6">
+                <div class="mb-3">
+                <label for="totalprofit" class="form-label">Total Profit <span class="text-danger">($)</span></label>
+                <input type="text" class="form-control" id="totalProfit" name="total_profit" readonly>
+                </div>
+             </div>
           </div>
+          
+
+        
           <div id="errorMessage" class="text-danger d-none"></div>
         </form>
       </div>
@@ -132,10 +158,11 @@
     document.getElementById('calculateBtn').addEventListener('click', function() {
   const startDate = document.getElementById('startDate').value;
   const endDate = document.getElementById('endDate').value;
+  const investmentAmount = document.getElementById('amount').value;
   const errorMessage = document.getElementById('errorMessage');
   
-  if (!startDate || !endDate) {
-    errorMessage.textContent = 'Both dates are required.';
+  if (!startDate || !endDate || !investmentAmount) {
+    errorMessage.textContent = 'Both dates and investment amount field are required.';
     errorMessage.classList.remove('d-none');
     return;
   }
@@ -148,12 +175,13 @@
       "Content-Type": "application/json",
       "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute('content')
     },
-    body: JSON.stringify({ start_date: startDate, end_date: endDate })
+    body: JSON.stringify({ start_date: startDate, end_date: endDate, investment_amount:investmentAmount})
   })
   .then(response => response.json())
   .then(data => {
     if (data.success) {
       document.getElementById('profitPercentage').value = data.profit_percentage;
+      document.getElementById('totalProfit').value = data.profit;
     } else {
       errorMessage.textContent = data.message;
       errorMessage.classList.remove('d-none');
