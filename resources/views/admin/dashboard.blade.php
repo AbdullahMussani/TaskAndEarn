@@ -119,10 +119,17 @@
           </div>
           
          
+         
           <div class="mb-3">
-            <label for="amount" class="form-label">Investment Amount</label>
-            <input type="text" class="form-control" id="amount" placeholder="Enter Investment Amount"  name="amount" required>
-          </div>
+                <label for="amount" class="form-label">Investment Amount</label>
+                <input list="amountOptions" type="number" class="form-control" id="amount" name="amount" placeholder="Enter or select amount" required>
+                
+                <datalist id="amountOptions">
+                    @foreach($investments as $data)
+                    <option value="{{number_format($data->amount ?? '0',2)}}">
+                    @endforeach
+                </datalist>
+            </div>
 
           <div class="row">
              <div class="col-md-6">

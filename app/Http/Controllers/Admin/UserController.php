@@ -48,6 +48,7 @@ class UserController extends Controller
       
     
         if(Auth::user()->hasRole('Admin')){
+            $investments = Investment::where('status','approved')->get();
             return view('admin.dashboard',get_defined_vars());
         }
         else{
