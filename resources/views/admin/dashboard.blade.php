@@ -126,7 +126,7 @@
                 
                 <datalist id="amountOptions">
                     @foreach($investments as $data)
-                    <option value="{{number_format($data->amount ?? '0',2)}}">
+                    <option value="{{$data->amount ?? '0'}}">
                     @endforeach
                 </datalist>
             </div>
