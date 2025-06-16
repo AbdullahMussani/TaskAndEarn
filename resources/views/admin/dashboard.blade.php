@@ -126,7 +126,8 @@
                 
                 <datalist id="amountOptions">
                     @foreach($investments as $data)
-                    <option value="{{$data->amount ?? '0'}}">
+
+                    <option value="{{ sprintf('%.2f', $data->amount) }}">
                     @endforeach
                 </datalist>
             </div>
