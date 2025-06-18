@@ -56,9 +56,7 @@
         <button type="button" data-bs-toggle="modal" class="btn btn-warning mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> P2P Wallet</button>
         @endcan
         @if ($today == Carbon\Carbon::SUNDAY || $today == Carbon\Carbon::SATURDAY) 
-        <h4 class="text-danger mt-16">پیارے صارفین،  
-        تکلیف کے لیے معذرت خواہ ہیں۔ ہفتہ اور اتوار کو کمپنی بند ہوتی ہے، اس لیے ان دنوں میں *ویڈراولز  کی سہولت موجود نہیں ہوتی۔ آپ پیر سے جمعہ کے درمیان **ویڈراول* اپلائی کر سکتے ہیں۔  
-        ویڈراول کی منظوری کا وقت *48 ورکنگ گھنٹے* ہے</h4>
+       
         <h6 class="text-danger mt-4">
         We apologize for the inconvenience. The company remains closed on *Saturday and Sunday, so **withdrawals* are not available on these days. You can apply for *withdrawals* from *Monday to Friday*.  
         The approval time for withdrawals is *48 working hours*. 
@@ -269,35 +267,6 @@
 </div>
 </div>
 
-
-
-<div class="modal fade" id="modalLong">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content p-16">
-                <div class="modal-header justify-content-center">
-                
-                   
-                </div>
-                <div class="modal-body popupcontent">
-                <h4>محترم ٹاسک اینڈ ارن فیملی</h4>
-                <h5>اہم اطلاع!</h5>
-                    سیکیورٹی کے حوالے سے ایک نہایت ضروری اعلان کیا جا رہا ہے۔ ہمیں مسلسل شکایات موصول ہو رہی ہیں کہ کچھ لوگ کسی دوسرے ممبر کا شناختی کارڈ (سی این آئی سی) استعمال کر کے کسی اور کے بینک اکاؤنٹ کی تفصیلات دے کر پیسے وصول کر رہے ہیں۔ اس کی وجہ سے اصل صارف کو شدید پریشانی کا سامنا کرنا پڑ رہا ہے کیونکہ اسے رقم کی واپسی نہیں ملتی، جبکہ ہماری جانب سے ادائیگی ہو چکی ہوتی ہے۔ بعد میں جب اصل صارف ہم سے رابطہ کرتا ہے تو ہمیں معلوم ہوتا ہے کہ ادائیگی اُس شخص کو ہو چکی ہے جس کا بینک اکاؤنٹ استعمال کیا گیا تھا۔
-
-                اس مسئلے سے بچنے کے لیے اب سے صرف اُن صارفین کی ادائیگیاں کی جائیں گی جن کا (سی این آئی سی) اور بینک اکاؤنٹ کا نام آپس میں میچ کرے گا۔ اگر معلومات میں فرق پایا گیا تو ادائیگی روک دی جائے گی۔
-
-                تمام ممبران سے گزارش ہے کہ اپنا اصل شناختی کارڈ اور اصل بینک اکاؤنٹ نمبر درج کریں، ورنہ آپ کی ادائیگی ممکن نہیں ہوگی۔
-                    <p>
-                    شکریہ<br>
-                    ٹاسک اینڈ ارن ٹیم
-                    </p>
-                </div>
-                <div class="d-flex gap-16 mt-20">
-                    <button type="button" class="tf-btn secondary" data-bs-dismiss="modal">Close</button>
-                   
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection
 
 @section('js')
