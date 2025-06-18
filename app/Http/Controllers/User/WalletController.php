@@ -255,7 +255,7 @@ class WalletController extends Controller
             $transaction->save();
             $fromUser->plan = $plan->id;
             $fromUser->update();
-          
+            $this->bonus($$fromUser->id,$plan->amount );
             $debitBalance->amount = $plan->amount;
         }
         // if type is reinvest
@@ -352,16 +352,16 @@ class WalletController extends Controller
         if(isset($user->referral_id)){
             $lvl1 = User::find($user->referral_id);
             if(isset($lvl1)){
-               $plan = Plan::find($lvl1->plan);
-               if(isset($plan) && $plan->id > 3){
-               $per = $amount * ($plan->lvl1/100);
+               $plan1 = Plan::find($lvl1->plan);
+               if(isset($plan1) && $plan1->lvl1 > 0) {
+               $per = $amount * ($plan1->lvl1/100);
                $addEarning = new ReffEarning();
                $addEarning->user_id = $lvl1->id;
                $addEarning->from = $user->id;
                $addEarning->level = 1;
                $addEarning->remarks = 'card-purchase';
-               $addEarning->task_id = $plan->id;
-               $addEarning->percentage = $plan->lvl1;
+               $addEarning->task_id = $plan1->id;
+               $addEarning->percentage = $plan1->lvl1;
                $addEarning->amount = $per;
                $addEarning->save();
                $lvl1->total_earning += $per;
@@ -373,7 +373,7 @@ class WalletController extends Controller
                 $lvl2 = User::find($lvl1->referral_id);
                 if(isset($lvl2)){
                     $plan2 = Plan::find($lvl2->plan);
-                    if(isset($plan2) && $plan2->id > 3){
+                    if (isset($plan2) && $plan2->lvl2 > 0) {
                     $per =  $amount * ($plan2->lvl2/100);
                     $addEarning = new ReffEarning();
                     $addEarning->user_id = $lvl2->id;
@@ -393,7 +393,7 @@ class WalletController extends Controller
                         $lvl3 = User::find($lvl2->referral_id);
                         if(isset($lvl3)){
                             $plan3 = Plan::find($lvl3->plan);
-                            if(isset($plan3) && $plan3->id > 3){
+                            if (isset($plan3) && $plan3->lvl3 > 0) {
                             $per =  $amount * ($plan3->lvl3/100);
                             $addEarning = new ReffEarning();
                             $addEarning->user_id = $lvl3->id;
