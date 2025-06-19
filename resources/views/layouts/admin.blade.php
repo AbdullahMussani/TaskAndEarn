@@ -117,7 +117,7 @@
         @endif
        	     $('.dropify').dropify();  
         $('.datatable').dataTable({
-			"order": [[ 0, "asc" ]],
+			"order": [[ 0, "desc" ]],
 			"pageLength": 25
 		});
     </script>

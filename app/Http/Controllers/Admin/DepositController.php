@@ -24,17 +24,17 @@ class DepositController extends Controller
         $this->middleware(['permission:admin_browse_deposits']);
     }
     public function pendingDeposits(){
-        $deposits = Deposit::where('status','pending')->orderBy('created_at','DESC')->get();
+        $deposits = Deposit::where('status','pending')->orderBy('id','DESC')->get();
         return view('admin.deposits.pending', get_defined_vars());
     }
 
     public function approvedDeposits(){
-        $deposits = Deposit::where('status','approved')->orderBy('created_at','DESC')->get();
+        $deposits = Deposit::where('status','approved')->orderBy('id','DESC')->get();
         return view('admin.deposits.approved', get_defined_vars());
     }
 
     public function rejectedDeposits(){
-        $deposits = Deposit::where('status','cancel')->orderBy('created_at','DESC')->get();
+        $deposits = Deposit::where('status','cancel')->orderBy('id','DESC')->get();
         return view('admin.deposits.rejected', get_defined_vars());
     }
 
