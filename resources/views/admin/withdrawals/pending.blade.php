@@ -33,6 +33,7 @@
         <thead>
             <tr>
                 <th>#</th>
+                <th>Trx</th>
                 <th>Username</th>
                 <th>Method</th>
                 <th>Amount</th>
@@ -51,6 +52,7 @@
         <tbody>
             @foreach($pendingWithdraw as $data)
             <tr>
+                <td>{{$data->id}}</td>
                 <td>{{$data->trx}}</td>
                 <td>{{$data->User->username ?? ''}}</td>
                 <td>{{$data->withdraw_method ?? 'N/A'}}</td>
