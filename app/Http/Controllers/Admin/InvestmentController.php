@@ -28,7 +28,7 @@ class InvestmentController extends Controller
     }
     public function pendingInvestments(){
         $investPlans = InvestPlan::get();
-        $investments = Investment::where('status','pending')->orderBy('id','DESC')->get();
+        $investments = Investment::where('status','pending')->orderBy('id','asc')->get();
         return view('admin.investment.pending', get_defined_vars());
     }
 

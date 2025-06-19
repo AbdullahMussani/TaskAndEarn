@@ -24,7 +24,7 @@ class DepositController extends Controller
         $this->middleware(['permission:admin_browse_deposits']);
     }
     public function pendingDeposits(){
-        $deposits = Deposit::where('status','pending')->orderBy('id','DESC')->get();
+        $deposits = Deposit::where('status','pending')->orderBy('id','asc')->get();
         return view('admin.deposits.pending', get_defined_vars());
     }
 
