@@ -38,7 +38,7 @@
 <div class="card mt-2">
     <div class="card-body">
         <div class="table-responsive">
-        <table class="table datatable">
+        <table class="table datatable2">
         <thead>
             <tr>
                 <th>#</th>

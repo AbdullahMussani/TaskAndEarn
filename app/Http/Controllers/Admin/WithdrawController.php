@@ -31,7 +31,7 @@ class WithdrawController extends Controller
 
     }
     public function index(){
-        $pendingWithdraw = Withdraw::where('status','pending')->orderBy('id','desc')->get();
+        $pendingWithdraw = Withdraw::where('status','pending')->orderBy('id','asc')->get();
         return view('admin.withdrawals.pending',get_defined_vars());
     }
 
@@ -46,7 +46,7 @@ class WithdrawController extends Controller
     }
 
     public function verifiedWithdraw(){
-        $withdrawals = Withdraw::where('status','proccess')->orderBy('id','desc')->get();
+        $withdrawals = Withdraw::where('status','proccess')->orderBy('id','asc')->get();
         return view('admin.withdrawals.verified',get_defined_vars());
     }
 

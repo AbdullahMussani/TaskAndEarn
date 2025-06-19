@@ -120,6 +120,11 @@
 			"order": [[ 0, "desc" ]],
 			"pageLength": 25
 		});
+
+    $('.datatable2').dataTable({
+			"order": [[ 0, "asc" ]],
+			"pageLength": 25
+		});
     </script>
 <script>
   $(document).ready(function () {
