@@ -51,6 +51,7 @@
         <thead>
             <tr>
                 <th>#</th>
+                <th>Trx</th>
                 <th>Plan</th>
                 <th>Amount</th>
                 <th>Currency</th>
@@ -66,6 +67,7 @@
         <tbody>
             @foreach($investments as $data)
             <tr>
+                <td>{{$data->id}}</td>
                 <td>{{$data->trx}}</td>
                 <td>{{$data->investPlan->name ?? 'N/A'}}</td>
                 <td>{{number_format($data->amount,2)}}</td>

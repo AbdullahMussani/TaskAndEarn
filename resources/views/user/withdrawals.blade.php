@@ -79,6 +79,7 @@
         <thead>
             <tr>
                 <th>#</th>
+                <th>Trx</th>
                 <th>Method</th>
                 <th>Amount</th>
                 <th>Charges</th>
@@ -96,6 +97,7 @@
         <tbody>
             @foreach($withdrawals as $data)
             <tr>
+                <td>{{$data->id}}</td>
                 <td>{{$data->trx}}</td>
                 <td>{{$data->withdraw_method ?? 'N/A'}}</td>
                 <td>{{number_format($data->amount,4)}}</td>

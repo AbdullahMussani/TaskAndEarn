@@ -28,7 +28,7 @@ class InvestmentController extends Controller
   public function index(){
        
        $investPlans = InvestPlan::get();
-       $investments = Investment::where('user_id',Auth::Id())->get();
+       $investments = Investment::where('user_id',Auth::Id())->orderBy('id','desc')->get();
        $approvedInvest = Investment::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
        $paymentMethods = Account::where('user_id',Auth::Id())->get();
        return view('user.investment',get_defined_vars());

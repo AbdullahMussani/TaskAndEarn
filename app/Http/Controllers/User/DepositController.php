@@ -24,7 +24,7 @@ class DepositController extends Controller
         $this->middleware(['permission:user_browse_deposits']);
     }
     public function index(){
-        $deposits = Deposit::where('user_id',Auth::Id())->get();
+        $deposits = Deposit::where('user_id',Auth::Id())->orderBy('id','desc')->get();
         $pendingDeposits = Deposit::where('user_id',Auth::Id())->where('status','pending')->sum('amount');
         $approveddeposits = Deposit::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
         return view('user.deposits',get_defined_vars());
