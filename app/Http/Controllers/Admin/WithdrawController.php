@@ -254,7 +254,6 @@ class WithdrawController extends Controller
 
         if($request->withdraw_method == 'task-earning'){
 
-          
             if($request->amount > $user->balance ){
                 return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
             }
@@ -290,11 +289,13 @@ class WithdrawController extends Controller
             }
         }
 
+        $fee = $request->amount * (3/100);
+        $amount = $request->amount - $fee;
         $withdrawal = new Withdraw();
         $withdrawal->user_id = $user->id;
         $withdrawal->withdraw_method = $request->withdraw_method;
-        $withdrawal->amount = $request->amount;
-        $withdrawal->charges = 0;
+        $withdrawal->amount = $amount;
+        $withdrawal->charges = $fee;
         $withdrawal->currency = 'USD';
         $withdrawal->detail = 'wallet';
         $withdrawal->trx = getTrx();
