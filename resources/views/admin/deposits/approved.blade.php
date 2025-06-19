@@ -45,7 +45,7 @@
         <tbody>
             @foreach($deposits as $data)
             <tr>
-                <td>#{{$data->id}}</td>
+                <td>{{$data->id}}</td>
                 <td>{{$data->trx}}</td>
                 <td>{{$data->user->username ?? ''}}</td>
                 <td>{{$data->detail ?? 'n/a'}}</td>

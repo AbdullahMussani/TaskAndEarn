@@ -27,6 +27,7 @@
         <thead>
             <tr>
                 <th>#</th>
+                <th>Trx</th>
                 <th>Username</th>
                 <th>Plan</th>
                 <th>Amount</th>
@@ -45,6 +46,7 @@
         <tbody>
             @foreach($deposits as $data)
             <tr>
+                <td>{{$data->id}}</td>
                 <td>{{$data->trx}}</td>
                 <td>{{$data->user->username ?? ''}}</td>
                 <td>{{$data->investPlan->name}}</td>
