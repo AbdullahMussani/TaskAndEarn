@@ -61,7 +61,9 @@ class WithdrawalController extends Controller
             return redirect()->back()->with('error','Withdrawals are not allowed on weekends.');
         } 
 
-        
+        if(Withdraw::where('user_id', Auth::Id())->where('created_at', '>', \Carbon\Carbon::now()->subMinutes(5))->count()) {
+            return redirect()->back()->with('error', 'You can make only 1 withdrawal every 5 mints. please wait 5 mints to make new withdrawal');
+        }
 
         
         if(Auth::user()->status == 'blocked'){
