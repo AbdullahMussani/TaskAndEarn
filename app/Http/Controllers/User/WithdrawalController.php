@@ -135,10 +135,16 @@ class WithdrawalController extends Controller
                 return redirect()->back()->with('error','Please First Upgrade Your Investment Plan. Thanks!');
             }
 
+        $investWithdraw = Withdraw::where('user_id', Auth::id())
+        ->whereNotIn('withdraw_method', ['eid-reward', 'cow-share','full-camel','camel-share'])
+        ->whereIn('status', ['pending', 'proccess', 'approved', 'paid'])
+        ->sum(\DB::raw('amount + charges'));
+        $totalInvestWithdraw = $investWithdraw + $request->amount;
+
             $invest = Investment::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
              $invest3x = $invest * 3;
 
-            if($totalAmt > $invest3x ){
+            if($totalInvestWithdraw > $invest3x ){
                 return redirect()->back()->with('error','Your Earning Limit is Complete.Please Upgrade Your Investment Plan!');
             }
 
