@@ -69,10 +69,10 @@ class AccountController extends Controller
         // }
 
         $chckAccountType = Account::where('user_id',Auth::Id())->where('account_type',$request->account_type)->where('status','active')->first();
-        if(isset($chckAccount)){
-        Session::flash('message', 'Your '.$request->account_type.' Account Already Exist!'); 
-        return redirect()->back()->with('error','Your '.$request->account_type.' Account Already Exist!');
-        }
+        // if(isset($chckAccount)){
+        // Session::flash('message', 'Your '.$request->account_type.' Account Already Exist!'); 
+        // return redirect()->back()->with('error','Your '.$request->account_type.' Account Already Exist!');
+        // }
         $account = new Account();
         $account->user_id = $user->id;
         $account->bank_name = $request->bank_name;
@@ -135,10 +135,10 @@ class AccountController extends Controller
 
         $user = User::find(Auth::Id());
         $chckAccount = Account::where('user_id','!=',Auth::Id())->where('account_number',$request->account_number)->first();
-        if(isset($chckAccount)){
-        Session::flash('message', 'Your '.$request->account_type.' Account Already Exist!'); 
-        return redirect()->back()->with('error','Your '.$request->account_type.' Account Already Exist!');
-        }
+        // if(isset($chckAccount)){
+        // Session::flash('message', 'Your '.$request->account_type.' Account Already Exist!'); 
+        // return redirect()->back()->with('error','Your '.$request->account_type.' Account Already Exist!');
+        // }
         $account = new Account();
         $account->user_id = $user->id;
         $account->bank_name = $request->bank_name;
