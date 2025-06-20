@@ -88,6 +88,11 @@ class WithdrawalController extends Controller
 
         if($request->withdraw_method == 'task-earning'){
 
+            $currentCard = PurchaseCard::where('user_id',Auth::Id())->where('plan_id',Auth::user()->plan)->first();
+            if($currentCard->payment_method == 'gift'){
+                return redirect()->back()->with('error','Gift card withdrawal is currently unavailable. We apologize for the inconvenience and appreciate your understanding.');
+            }
+
             if($request->amount > Auth::user()->balance ){
                 return redirect()->back()->with('error','Your Available Balance is not enough for this transaction.');
             }

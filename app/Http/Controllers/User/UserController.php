@@ -154,6 +154,9 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             8 => 100,
             9 => 100,
             10 => 100,
+            11 => 100,
+            12 => 100,
+            13 => 100,
         ][$level];
 
 
@@ -430,6 +433,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                 elseif($userPlan->id  == 10){
                     $rewardAmt = 9.26;
                 }
+                if(isset($rewardAmt)){
                     $rewards = new Reward();
                     $rewards->user_id = $parent1->id;
                     $rewards->trx = getTrx();
@@ -437,6 +441,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                     $rewards->detail = $rewardAmt.' reward on '.$userPlan->title.' card purchase by '.$user->username;
                     $rewards->remarks = 'card_purchase_reward';
                     $rewards->save();
+                }
                   
             
             }

@@ -69,7 +69,7 @@
         <p>We’re excited to confirm your recent card purchase. Below are your order details:</p>
 
         <div class="card-details">
-            <p><strong>Card Name:</strong> {{ $data['planName'] ?? ''}}</p>
+            <p><strong>Card Name:</strong> {{ ucfirst($data['planName'] ?? '')}}</p>
             <p><strong>Task Limit:</strong> {{ $data['taskLimit'] ?? ''}}</p>
             <p><strong>Amount:</strong> ${{ $data['planAmount'] ?? ''}}</p>
             <p><strong>Purchase Date:</strong> {{ $data['date'] ?? ''}}</p>
