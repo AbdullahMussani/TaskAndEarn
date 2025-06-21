@@ -90,7 +90,7 @@ class WithdrawalController extends Controller
 
             $currentCard = PurchaseCard::where('user_id',Auth::Id())->where('plan_id',Auth::user()->plan)->first();
             if($currentCard->payment_method == 'gift'){
-                return redirect()->back()->with('error','Gift card withdrawal is currently unavailable. We apologize for the inconvenience and appreciate your understanding.');
+                return redirect()->back()->with('error','Contact with support team. thanks!');
             }
 
             if($request->amount > Auth::user()->balance ){
