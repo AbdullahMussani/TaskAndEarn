@@ -89,7 +89,9 @@ class WithdrawalController extends Controller
         if($request->withdraw_method == 'task-earning'){
 
             $currentCard = PurchaseCard::where('user_id',Auth::Id())->where('plan_id',Auth::user()->plan)->first();
-            if($currentCard->payment_method == 'gift'){
+            $exemptedUsernames = ['hasnain123181544', 'hamza1234173666', 'rao-munib169362'];
+
+            if ($currentCard->payment_method == 'gift' && !in_array(auth()->user()->username, $exemptedUsernames)) {
                 return redirect()->back()->with('error','Contact with support team. thanks!');
             }
 
