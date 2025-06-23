@@ -100,10 +100,10 @@ class WithdrawalController extends Controller
             }
             
             $countReferrals = User::where('referral_id',Auth::Id())->where('status','active')->count();
-            if($countReferrals < 5){
-               return redirect()->back()->with('error','Please first register 5 referrals in your first downline!');
+            // if($countReferrals < 5){
+            //    return redirect()->back()->with('error','Please first register 5 referrals in your first downline!');
    
-            }
+            // }
             
             if($user->plan == 0){
                 return redirect()->back()->with('error','Please First Upgrade Your Plan. Thanks!');
