@@ -29,7 +29,7 @@ class PurchaseCard extends Model
         }
     
         // Set the threshold date: April 22, 2025
-        $thresholdDate = \Carbon\Carbon::create(2025, 4, 22);
+        $thresholdDate = \Carbon\Carbon::create(2025, 5, 15);
         
         // Check if the purchase date is on or after the threshold date
         if ($purchaseDate >= $thresholdDate) {
