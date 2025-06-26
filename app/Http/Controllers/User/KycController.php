@@ -47,9 +47,9 @@ class KycController extends Controller
        
 
         $checkIdentity = Kyc::where('identity_number',$request->identity_number)->first();
-        if(isset($checkIdentity)){
-            return redirect()->back()->with('error','This Identity Number Already Exist!');
-        }
+        // if(isset($checkIdentity)){
+        //     return redirect()->back()->with('error','This Identity Number Already Exist!');
+        // }
         $kyc = new Kyc();
         $kyc->user_id = $user->id;
         $kyc->full_name = $request->full_name;
