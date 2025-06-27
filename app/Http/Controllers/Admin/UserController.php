@@ -308,7 +308,28 @@ class UserController extends Controller
     }
 
     public function testing(){
-    
+        $uniqueUserIds = TaskView::where('amount', 0.01191)
+        ->whereDate('created_at', '2025-06-27')
+        ->distinct()
+        ->pluck('user_id');
+   
+        $users  = User::whereIn('id',$uniqueUserIds)->get();
+        foreach($users as $user){
+          $todayTask = TaskView::where('user_id',$user->id)->where('amount', 0.01191)
+            ->whereDate('created_at', '2025-06-27')->count();
+            $addBalance = $todayTask * 0.10719;
+            $user->balance +=$addBalance;
+            $user->update();
+            
+        $tasks = TaskView::where('user_id',$user->id)->where('amount', 0.01191)
+            ->whereDate('created_at', '2025-06-27')->get();
+            foreach($tasks as $data){
+                $data->amount =0.1191;
+                $data->update();
+            }
+
+            
+        }
     dd('done');
 
         $id = 157246;
