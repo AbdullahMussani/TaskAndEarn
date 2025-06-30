@@ -209,6 +209,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $expire = "Your plan expires in 0 days";
     }
 
+
         if(Auth::user()->hasRole('Admin')){
             return redirect()->route('admin.dashboard');
         }
@@ -396,6 +397,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $transaction->trx = getTrx();
         $transaction->plan_id = $userPlan->id;
         $transaction->currency = 'USD';
+        $transaction->earning_limit = $amount * 2;
         $transaction->amount = $amount;
         $transaction->status = 'approved';
         $transaction->save();
@@ -914,4 +916,6 @@ public function rewards(){
     $reffRewards = Reward::where('user_id',Auth::Id())->whereIn('remarks',['referral_reward','card_purchase_reward'])->get();
     return view('user.logs.rewards',get_defined_vars());
 }
+
+
 }

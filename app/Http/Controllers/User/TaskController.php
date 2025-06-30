@@ -215,6 +215,7 @@ class TaskController extends Controller
          $adView->user_id = $user->id;
          $adView->task_id = $ptc->id;
          $adView->amount = $plan->daily_income;
+         $adView->plan_id = $user->plan;
          $adView->status = 'proccess';
          $adView->vdt = Date('Y-m-d');
          $adView->ip_address = getUserIpAddr();
