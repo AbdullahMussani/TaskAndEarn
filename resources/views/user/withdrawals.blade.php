@@ -64,7 +64,13 @@
         @else
         @if($paymentMethods->isNotEmpty())
         @if(isset($kyc) && $kyc->status == 'approved')
+        @if ($today == Carbon\Carbon::TUESDAY) 
+        <h6 class="text-danger mt-4">
+        Due to the scheduled banking holiday, all withdrawal requests are temporarily suspended. Services will resume on the next official banking day. We appreciate your understanding and cooperation.
+       </h6>
+        @else
         <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modalWithdraw"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button>
+         @endif
         @else
         <a class="btn btn-sm btn-primary mt-16" href="{{route('user.kyc')}}">Click Here! Please First Complete Your KYC Detail.</a>
         @endif
