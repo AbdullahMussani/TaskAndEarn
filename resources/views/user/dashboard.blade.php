@@ -325,7 +325,7 @@
                         <h3>Today Tasks </h3>
                     </div>
                     @if($countTodayTasks >= $plan->watch_videos)
-					<p class="text-danger fw-bold">Your task limit is completed. To Earn more upgrade your plan and watch more ads.</p>
+					<p class="text-success fw-bold">Congratulation! Your today task limit is completed.</p>
 					@else
                    
 					@if ($nextTask)
