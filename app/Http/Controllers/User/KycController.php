@@ -46,10 +46,10 @@ class KycController extends Controller
         $checkPhone = Kyc::where('phone_number',$request->phone_number)->first();
        
 
-        $checkIdentity = Kyc::where('identity_number',$request->identity_number)->first();
-        // if(isset($checkIdentity)){
-        //     return redirect()->back()->with('error','This Identity Number Already Exist!');
-        // }
+        $checkIdentity = Kyc::where('identity_number',$request->identity_number)->count();
+        if(isset($checkIdentity) && $checkIdentity >=10){
+            return redirect()->back()->with('error','This Identity Number Already Exist!');
+        }
         $kyc = new Kyc();
         $kyc->user_id = $user->id;
         $kyc->full_name = $request->full_name;
@@ -106,6 +106,12 @@ class KycController extends Controller
             'identity_back_side' => 'image|mimes:jpeg,png,jpg,gif|max:4096',
         ]);
        
+        
+        $checkIdentity = Kyc::where('identity_number',$request->identity_number)->count();
+        if(isset($checkIdentity) && $checkIdentity >=10){
+            return redirect()->back()->with('error','This Identity Number Already Exist!');
+        }
+        
         $user = User::find(Auth::Id());
         $kyc = Kyc::find($id);
         $kyc->user_id = $user->id;
