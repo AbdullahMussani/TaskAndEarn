@@ -56,9 +56,9 @@ try{
                     ->sum('amount');
 
                 // Update the user's total task earning
-                $user->update([
-                    'total_task_earning' => $totalEarning,
-                ]);
+                
+                    $user->total_task_earning = $totalEarning;
+                    $user->update();
             }
         });
 
