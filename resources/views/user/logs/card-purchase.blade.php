@@ -18,6 +18,32 @@
         </div>
          @endif
     
+         <div class="row">
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Balance Purchase</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($balancePurchase,2)}} </h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Deposit Purchase</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($depositPurchase,2)}}</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mt-3">
+                <div class="card bg-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-white">Wallet Purchase</h6>
+                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($walletPurchase,2)}}</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
     <div class="card mt-16">
     <div class="card-body">
         <div class="table-responsive">

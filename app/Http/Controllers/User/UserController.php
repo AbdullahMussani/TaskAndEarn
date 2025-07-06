@@ -64,7 +64,7 @@ class UserController extends Controller
         $reffBonus = Reward::where('user_id',Auth::Id())->whereIn('remarks',['referral_reward','card_purchase'])->sum('amount');
         $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
         if($user->check_balance == 0 || $user->check_balance == 1 || $user->check_balance == 2 || $user->check_balance == 3 ){
-        $cardPurchase = PurchaseCard::where('payment_method','balance')->where('user_id',Auth::Id())->sum('amount');
+        $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
         $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess','approved','paid'])->where('withdraw_method','task-earning')->sum(\DB::raw('amount + charges'));
         $totalExpense = $totalWithdraw + $cardPurchase ;
         $remBalance = $totalEarning - $totalExpense;
@@ -582,6 +582,10 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
     public function cardPurchase(){
+        $balancePurchase = PurchaseCard::where('payment_method','balance')->where('user_id',Auth::Id())->sum('amount');
+        $depositPurchase = PurchaseCard::where('payment_method','deposit')->where('user_id',Auth::Id())->sum('amount');
+        $walletPurchase = PurchaseCard::where('payment_method','wallet-balance')->where('user_id',Auth::Id())->sum('amount');
+
         $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->orderBy('created_at','asc')->get();
         return view('user.logs.card-purchase',get_defined_vars());
     }
