@@ -31,6 +31,7 @@
                 <th>Plan</th>
                 <th>Amount</th>
                 <th>Status</th>
+                <th>Date</th>
             </tr>
         </thead>
         <tbody>
@@ -51,6 +52,7 @@
                 @else
                   <td><span class="badge bg-warning">{{$data->status}}</span></td>
                 @endif
+                <td>{{$data->created_at }}</td>
             </tr>
             @endforeach
            
