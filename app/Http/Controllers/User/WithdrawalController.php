@@ -60,6 +60,11 @@ class WithdrawalController extends Controller
         if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY) {
             return redirect()->back()->with('error','Withdrawals are not allowed on weekends.');
         } 
+        $kyc = Kyc::where('user_id',Auth::Id())->first();
+        if (!$kyc || $kyc->status !== 'approved') {
+            return redirect()->back()->with('error', 'KYC verification required. Please complete your KYC to proceed.');
+        }
+
 
         if(Withdraw::where('user_id', Auth::Id())->where('created_at', '>', \Carbon\Carbon::now()->subMinutes(5))->count()) {
             return redirect()->back()->with('error', 'You can make only 1 withdrawal every 5 mints. please wait 5 mints to make new withdrawal');

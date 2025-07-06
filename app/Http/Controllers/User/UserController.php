@@ -770,7 +770,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
 
     public function sendOtp(Request $request){
         $request->validate([
-            'type' => 'required|in:change_account',
+            'type' => 'required|in:change_account,withdrawal,wallet_transfer,verify_email',
         ]);
         $user = User::find(Auth::Id());
         $lastOtp = Otp::where('user_id', auth()->id())
@@ -813,7 +813,7 @@ public function verifyOtp(Request $request)
 {
     $request->validate([
         'otp' => 'required|numeric',
-        'type' => 'required|string|in:change_account',
+        'type' => 'required|in:change_account,withdrawal,wallet_transfer,verify_email',
     ]);
 
     $otp = Otp::where('user_id', auth()->id())

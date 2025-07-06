@@ -52,29 +52,62 @@
             </ul>
         </div>
          @endif
-         @can('user_browse_wallet')
-         @if(isset($kyc) && $kyc->status == 'approved')
-        <button type="button" data-bs-toggle="modal" class="btn btn-warning mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> P2P Wallet</button>
-         @endif
+         @php
+            use Carbon\Carbon;
+            $today = Carbon::now()->dayOfWeek;
+        @endphp
+
+        @can('user_browse_wallet')
+            @if(isset($kyc) && $kyc->status === 'approved')
+                <div class="d-flex flex-wrap gap-2 mt-16">
+                    {{-- P2P Wallet (Always Active) --}}
+                    <button type="button"
+                            class="btn btn-warning flex-fill"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modal-wallet"
+                            data-bs-toggle="tooltip"
+                            title="Send or receive funds via secure P2P Wallet">
+                        <i class="fa-solid fa-wallet me-1"></i> P2P Wallet
+                    </button>
+
+                    {{-- Withdraw Balance (Weekdays Only) --}}
+                    @if(!in_array($today, [Carbon::SATURDAY, Carbon::SUNDAY]))
+                        @if($paymentMethods->isNotEmpty())
+                            <button type="button"
+                                    class="btn btn-success flex-fill"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalWithdraw"
+                                    data-bs-toggle="tooltip"
+                                    title="Withdraw your balance securely">
+                                <i class="fa-solid fa-money-bill-wave me-1"></i> Withdraw Balance
+                            </button>
+                        @else
+                            <a href="{{ route('user.account') }}"
+                              class="btn btn-outline-primary flex-fill"
+                              data-bs-toggle="tooltip"
+                              title="Add a payment method to enable withdrawals">
+                                <i class="fa-solid fa-plus me-1"></i> Add Payment Method
+                            </a>
+                        @endif
+                    @endif
+                </div>
+            @else
+                {{-- KYC Not Approved --}}
+                <a href="{{ route('user.kyc') }}" class="btn btn-outline-primary mt-4">
+                    <i class="fa-solid fa-id-card me-1"></i> Complete Your KYC to Access Wallet Features
+                </a>
+            @endif
         @endcan
-        @if ($today == Carbon\Carbon::SUNDAY || $today == Carbon\Carbon::SATURDAY) 
-       
-        <h6 class="text-danger mt-4">
-        We apologize for the inconvenience. The company remains closed on *Saturday and Sunday, so **withdrawals* are not available on these days. You can apply for *withdrawals* from *Monday to Friday*.  
-        The approval time for withdrawals is *48 working hours*. 
-       </h6>
-        @else
-        @if($paymentMethods->isNotEmpty())
-        @if(isset($kyc) && $kyc->status == 'approved')
-      
-        <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modalWithdraw"><i class="fa-solid fa-sack-dollar"></i> Withdraw Balance</button>
-        @else
-        <a class="btn btn-sm btn-primary mt-16" href="{{route('user.kyc')}}">Click Here! Please First Complete Your KYC Detail.</a>
+
+        {{-- Weekend Notice --}}
+        @if(in_array($today, [Carbon::SATURDAY, Carbon::SUNDAY]))
+            <div class="alert alert-danger mt-4" role="alert">
+                <strong>Note:</strong> Withdrawals are unavailable on <strong>Saturday and Sunday</strong> due to company closure.<br>
+                You may request withdrawals from <strong>Monday to Friday</strong>. Approval time is <strong>within 48 working hours</strong>.
+            </div>
         @endif
-        @else
-        <a class="btn btn-sm btn-primary mt-16" href="{{route('user.account')}}">Click Here! Please First Add Your Payment Method.</a>
-        @endif
-        @endif
+
+
     <div class="card mt-16">
     <div class="card-body">
         <div class="table-responsive">
@@ -149,7 +182,7 @@
                 <h4 class="modal-title fw-6">Withdraw Balance</h4>
             </div>
         <div class="modal-body">
-          <form action="{{route('user.withdraw.request')}}" method="post" >
+          <form action="{{route('user.withdraw.request')}}" method="post" id="change-account-form">
               @csrf
               <fieldset class="mt-20 input-fill">
               <label class="form-label" for="">Balance Type</label>
@@ -195,6 +228,19 @@
                   </tbody>
                 </table>
               </div>
+
+              <div class="form-group mt-3">
+                    <button type="button" id="send-otp-btn" class="btn btn-success">
+                        <span class="spinner-border spinner-border-sm d-none" id="otp-spinner" role="status" aria-hidden="true"></span>
+                        Send OTP Code
+                    </button>
+                </div>
+
+                <!-- OTP Input Field (hidden initially) -->
+                <div class="form-group mt-3" id="otp-input-group" style="display: none;">
+                    <label for="otp_code">Enter OTP</label>
+                    <input type="text" id="otp_code" name="otp_code" class="form-control" placeholder="Enter the OTP" required>
+                </div>
               <div class="d-flex gap-16 mt-20">
                 <div class="btn-group">
                   <button type="button" class="tf-btn danger" data-bs-dismiss="modal">Close</button>
@@ -215,7 +261,7 @@
                 <h4 class="modal-title fw-6">Wallet Transfer</h4>
             </div>
         <div class="modal-body">
-          <form action="{{route('user.wallet.transfer')}}" method="post" >
+          <form action="{{route('user.wallet.transfer')}}" method="post" id="wallet-transfer-form" >
               @csrf
               <fieldset class="mt-20 input-fill">
               <label class="form-label" for="">Balance Type</label>
@@ -239,7 +285,18 @@
               <small class="text-danger">NOTE! 3% fee deducted on every transaction.</small>
               </fieldset>
 
-              
+              <div class="form-group mt-3">
+                <button type="button" id="send-otp-wallet-btn" class="btn btn-success">
+                    <span class="spinner-border spinner-border-sm d-none" id="otp-wallet-spinner" role="status" aria-hidden="true"></span>
+                    Send OTP Code
+                </button>
+            </div>
+
+            <div class="form-group mt-3" id="otp-wallet-input-group" style="display: none;">
+                <label for="otp_wallet_code">Enter OTP</label>
+                <input type="text" id="otp_wallet_code" name="otp_code" class="form-control" placeholder="Enter the OTP" required>
+            </div>
+
               <div class="d-flex gap-16 mt-20">
                 <div class="btn-group">
                   <button type="button" class="tf-btn danger" data-bs-dismiss="modal">Close</button>
@@ -362,4 +419,213 @@
     });
     
 	</script>
+
+<script>
+$(document).ready(function() {
+    $('#send-otp-btn').click(function() {
+       
+
+        $('#send-otp-btn').attr('disabled', true);
+        $('#otp-spinner').removeClass('d-none');
+
+        $.ajax({
+            url: '{{ route("user.sendOtp") }}',
+            type: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                type: 'withdrawal'
+            },
+            success: function(response) {
+                $('#otp-input-group').slideDown();
+                showToast('OTP sent successfully. Please check your email.', 'success');
+                startOtpCooldown(); // 🔁 Start cooldown here
+            },
+            error: function(xhr) {
+                showToast('Failed to send OTP. Try again.', 'error');
+                $('#send-otp-btn').attr('disabled', false); // Re-enable on failure
+            },
+            complete: function() {
+                $('#otp-spinner').addClass('d-none');
+            }
+        });
+    });
+
+    // Form submission with OTP validation
+    $('#change-account-form').submit(function(e) {
+        e.preventDefault();
+
+        const otp = $('#otp_code').val();
+        const form = this;
+
+        if (!otp) {
+            showToast('Please enter the OTP before submitting.', 'error');
+            return;
+        }
+
+        $.ajax({
+            url: '{{ route("user.verifyOtp") }}',
+            type: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                otp: otp,
+                type: 'withdrawal'
+            },
+            success: function(response) {
+                showToast('OTP verified successfully!', 'success');
+                form.submit(); // Native submit after success
+            },
+            error: function(xhr) {
+                showToast('OTP verification failed. Please check your code.', 'error');
+            }
+        });
+    });
+
+    // 🔁 Cooldown logic
+    function startOtpCooldown() {
+        let timer = 60;
+        const btn = $('#send-otp-btn');
+        const originalText = 'Send OTP Code';
+
+        btn.prop('disabled', true);
+
+        const interval = setInterval(() => {
+            btn.text(`Wait (${timer}s)`);
+            timer--;
+
+            if (timer < 0) {
+                clearInterval(interval);
+                btn.text(originalText);
+                btn.prop('disabled', false);
+            }
+        }, 1000);
+    }
+
+    // ✅ Toast alert
+    function showToast(message, type = 'success') {
+        const color = type === 'success' ? '#4caf50' : '#f44336';
+        const toast = $('<div></div>')
+            .text(message)
+            .css({
+                position: 'fixed',
+                bottom: '30px',
+                right: '30px',
+                background: color,
+                color: 'white',
+                padding: '12px 20px',
+                borderRadius: '5px',
+                boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+                zIndex: 9999,
+                opacity: 0,
+            }).appendTo('body').animate({opacity: 1}, 300);
+
+        setTimeout(() => toast.fadeOut(300, () => toast.remove()), 3000);
+    }
+});
+</script>
+
+<script>
+  $(document).ready(function() {
+    // P2P WALLET OTP
+    $('#send-otp-wallet-btn').click(function() {
+        $('#send-otp-wallet-btn').attr('disabled', true);
+        $('#otp-wallet-spinner').removeClass('d-none');
+
+        $.ajax({
+            url: '{{ route("user.sendOtp") }}',
+            type: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                type: 'wallet_transfer'
+            },
+            success: function(response) {
+                $('#otp-wallet-input-group').slideDown();
+                showToast('OTP sent successfully for wallet transfer.', 'success');
+                startOtpWalletCooldown();
+            },
+            error: function(xhr) {
+                showToast('Failed to send OTP. Try again.', 'error');
+                $('#send-otp-wallet-btn').attr('disabled', false);
+            },
+            complete: function() {
+                $('#otp-wallet-spinner').addClass('d-none');
+            }
+        });
+    });
+
+    $('#wallet-transfer-form').submit(function(e) {
+        e.preventDefault();
+
+        const otp = $('#otp_wallet_code').val();
+        const form = this;
+
+        if (!otp) {
+            showToast('Please enter the OTP before submitting.', 'error');
+            return;
+        }
+
+        $.ajax({
+            url: '{{ route("user.verifyOtp") }}',
+            type: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                otp: otp,
+                type: 'wallet_transfer'
+            },
+            success: function(response) {
+                showToast('OTP verified successfully!', 'success');
+                form.submit();
+            },
+            error: function(xhr) {
+                showToast('OTP verification failed. Please check your code.', 'error');
+            }
+        });
+    });
+
+    function startOtpWalletCooldown() {
+        let timer = 60;
+        const btn = $('#send-otp-wallet-btn');
+        const originalText = 'Send OTP Code';
+
+        btn.prop('disabled', true);
+
+        const interval = setInterval(() => {
+            btn.text(`Wait (${timer}s)`);
+            timer--;
+
+            if (timer < 0) {
+                clearInterval(interval);
+                btn.text(originalText);
+                btn.prop('disabled', false);
+            }
+        }, 1000);
+    }
+
+    function showToast(message, type = 'success') {
+        const color = type === 'success' ? '#4caf50' : '#f44336';
+        const toast = $('<div></div>')
+            .text(message)
+            .css({
+                position: 'fixed',
+                bottom: '30px',
+                right: '30px',
+                background: color,
+                color: 'white',
+                padding: '12px 20px',
+                borderRadius: '5px',
+                boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+                zIndex: 9999,
+                opacity: 0,
+            }).appendTo('body').animate({opacity: 1}, 300);
+
+        setTimeout(() => toast.fadeOut(300, () => toast.remove()), 3000);
+    }
+});
+
+</script>
+<script>
+  var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+tooltipTriggerList.map(function (tooltipTriggerEl) {
+  return new bootstrap.Tooltip(tooltipTriggerEl);
+});
+</script>
 @endsection

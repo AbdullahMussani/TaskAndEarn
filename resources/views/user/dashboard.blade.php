@@ -281,12 +281,13 @@
                             <div class="col-6">
                                 <div class="card bg-dark h-100">
                                     <div class="card-body">
-                                        <h6 class="card-title text-white">Current Card</h6>
-                                        <h6 class="card-subtitle mb-2 text-muted">
-                                            {{ ucfirst(Auth::user()->userPlan->title ?? 'N/A') }}
+                                        <h6 class="card-title text-white">Current Card 
                                             @if(isset($currentCard) && $currentCard->status == 'expire')
                                                 <span class="text-danger">(Expired)</span>
-                                            @endif
+                                            @endif</h6>
+                                        <h6 class="card-subtitle mb-2 text-muted">
+                                            {{ ucfirst(Auth::user()->userPlan->title ?? 'N/A') }}
+                                            
                                         </h6>
                                     </div>
                                 </div>
