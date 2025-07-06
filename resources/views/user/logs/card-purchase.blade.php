@@ -30,6 +30,7 @@
                 <th>Payment Method</th>
                 <th>Plan</th>
                 <th>Amount</th>
+                <th>Status</th>
             </tr>
         </thead>
         <tbody>
@@ -41,6 +42,15 @@
                 <td>{{$data->payment_method}}</td>
                 <td>{{$data->plan->title ?? ''}}</td>
                 <td>${{number_format($data->amount,2 ?? '')}}</td>
+                @if($data->status == 'pending')
+                <td><span class="badge bg-primary">Pending</span></td>
+                @elseif($data->status == 'expire')
+                <td><span class="badge bg-danger">Expire</span></td>
+                @elseif($data->status == 'approved')
+                <td><span class="badge bg-success">Approved</span></td>
+                @else
+                  <td><span class="badge bg-warning">{{$data->status}}</span></td>
+                @endif
             </tr>
             @endforeach
            
