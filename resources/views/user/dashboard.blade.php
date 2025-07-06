@@ -268,7 +268,7 @@
                                 <div class="card bg-dark">
                                     <div class="card-body">
                                         <h6 class="card-title text-white">Current Card</h6>
-                                        <h6 class="card-subtitle mb-2 text-muted" id="">{{Auth::user()->userPlan->title ?? 'N/A'}}</h6>
+                                        <h6 class="card-subtitle mb-2 text-muted" id="">{{ucfirst(Auth::user()->userPlan->title ?? 'N/A')}}</h6>
                                     </div>
                                 </div>
                             </div>
