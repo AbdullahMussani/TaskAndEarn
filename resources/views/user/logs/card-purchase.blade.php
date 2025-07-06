@@ -40,8 +40,8 @@
                 <td>{{$data->trx}}</td>
                 <td>{{$data->User->username}}</td>
                 <td>{{$data->currency}}</td>
-                <td>{{$data->payment_method}}</td>
-                <td>{{$data->plan->title ?? ''}}</td>
+                <td>{{ucfirst($data->payment_method)}}</td>
+                <td>{{ucfirst($data->plan->title ?? '')}}</td>
                 <td>${{number_format($data->amount,2 ?? '')}}</td>
                 @if($data->status == 'pending')
                 <td><span class="badge bg-primary">Pending</span></td>

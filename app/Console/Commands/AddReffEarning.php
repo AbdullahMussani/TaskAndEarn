@@ -50,7 +50,7 @@ class AddReffEarning extends Command
     {
 try{
     
-        User::where('id','3')->chunkById(500, function ($users) {
+        User::chunkById(500, function ($users) {
             foreach ($users as $user) {
                $cards = PurchaseCard::where('user_id',$user->id)->orderBy('id','asc')->get();
                foreach($cards as $card){
