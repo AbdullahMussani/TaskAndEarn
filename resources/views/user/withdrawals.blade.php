@@ -53,7 +53,9 @@
         </div>
          @endif
          @can('user_browse_wallet')
+         @if(isset($kyc) && $kyc->status == 'approved')
         <button type="button" data-bs-toggle="modal" class="btn btn-warning mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> P2P Wallet</button>
+         @endif
         @endcan
         @if ($today == Carbon\Carbon::SUNDAY || $today == Carbon\Carbon::SATURDAY) 
        

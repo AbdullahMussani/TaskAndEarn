@@ -188,108 +188,136 @@
               
             </div>
 
-
             
-            <!-- section 1 -->
-             <!-- section 2 -->
-           
-            <div class="grid-layout-1 mt-32 gap-10">
-                <div class="item1 box-card-project style-2 bg-1">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <h6 class="text-white">Investment Plans</h6>
-                       
-                    </div>
-                        <div class="row">
-                            <div class="col-md-6 mt-3">
-                                <div class="card bg-dark">
+            <div class="row mt-16 g-4">
+                <!-- Investment Plans Section -->
+                <div class="col-md-6 d-flex">
+                    <div class="w-100 box-card-project style-2 bg-1 p-3 rounded d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <h6 class="text-white">📈 Investment Plans</h6>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="card bg-dark h-100">
                                     <div class="card-body">
                                         <h6 class="card-title text-white">Total Investment</h6>
-                                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{ number_format(Auth::user()->total_investment,2 ?? '0.00')}} </h6>
+                                        <h6 class="card-subtitle mb-2 text-muted">
+                                            ${{ number_format(Auth::user()->total_investment ?? 0, 2) }}
+                                        </h6>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6 mt-3">
-                                <div class="card bg-dark">
+                            <div class="col-6">
+                                <div class="card bg-dark h-100">
                                     <div class="card-body">
                                         <h6 class="card-title text-white">Current Plan</h6>
-                                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">{{Auth::user()->investPlan->name ?? 'N/A'}} </h6>
+                                        <h6 class="card-subtitle mb-2 text-muted">
+                                            {{ Auth::user()->investPlan->name ?? 'N/A' }}
+                                        </h6>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6 mt-3">
-                                <div class="card bg-dark">
+                            <div class="col-6">
+                                <div class="card bg-dark h-100">
                                     <div class="card-body">
                                         <h6 class="card-title text-white">Profit</h6>
-                                        <h6 class="card-subtitle mb-2 text-muted" id="">$ <span id="totalProfit"></span></h6>
+                                        <h6 class="card-subtitle mb-2 text-muted">
+                                            $<span id="totalProfit">0.00</span>
+                                        </h6>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6 mt-3">
-                                <div class="card bg-dark">
+                            <div class="col-6">
+                                <div class="card bg-dark h-100">
                                     <div class="card-body">
                                         <h6 class="card-title text-white">Level Income</h6>
-                                        <h6 class="card-subtitle mb-2 text-muted" id="">$ <span id="totalLevelIncome"></span></h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                <div class=" item2 box-card-project style-2 bg-2">
-                <div class="d-flex align-items-center justify-content-between">
-                        <h6 class="text-white">Free Earnings </h6>
-                       
-                    </div>
-                    <div class="row">
-                            <div class="col-md-6 mt-3">
-                                <div class="card bg-dark">
-                                    <div class="card-body">
-                                        <h6 class="card-title text-white">Total Task Earning</h6>
-                                        <h6 class="card-subtitle mb-2 text-muted" id="">$ <span id="totalTaskEarning"></span></h6>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mt-3">
-                                <div class="card bg-dark">
-                                    <div class="card-body">
-                                        <h6 class="card-title text-white">Today Task Earning</h6>
-                                        <h6 class="card-subtitle mb-2 text-muted" id="">$ <span id="todayTaskEarning"></span></h6>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mt-3">
-                                <div class="card bg-dark">
-                                    <div class="card-body">
-                                        <h6 class="card-title text-white">Total Views</h6>
-                                        <h6 class="card-subtitle mb-2 text-muted" id="totalViews"></h6>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mt-3">
-                                <div class="card bg-dark">
-                                    <div class="card-body">
-                                        <h6 class="card-title text-white">Current Card</h6>
-                                        <h6 class="card-subtitle mb-2 text-muted" id="">{{ucfirst(Auth::user()->userPlan->title ?? 'N/A')}} @if($currentCard->status == 'expire') <span class="text-danger">(Expire)</span> @endif</h6>
+                                        <h6 class="card-subtitle mb-2 text-muted">
+                                            $<span id="totalLevelIncome">0.00</span>
+                                        </h6>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <!-- Free Earnings Section -->
+                <div class="col-md-6 d-flex">
+                    <div class="w-100 box-card-project style-2 bg-2 p-3 rounded d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <h6 class="text-white">💰 Free Earnings</h6>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="card bg-dark h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-white">Total Task Earning</h6>
+                                        <h6 class="card-subtitle mb-2 text-muted">
+                                            $<span id="totalTaskEarning">0.00</span>
+                                        </h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card bg-dark h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-white">Today Task Earning</h6>
+                                        <h6 class="card-subtitle mb-2 text-muted">
+                                            $<span id="todayTaskEarning">0.00</span>
+                                        </h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card bg-dark h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-white">Total Views</h6>
+                                        <h6 class="card-subtitle mb-2 text-muted" id="totalViews">0</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card bg-dark h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-white">Current Card</h6>
+                                        <h6 class="card-subtitle mb-2 text-muted">
+                                            {{ ucfirst(Auth::user()->userPlan->title ?? 'N/A') }}
+                                            @if(isset($currentCard) && $currentCard->status == 'expire')
+                                                <span class="text-danger">(Expired)</span>
+                                            @endif
+                                        </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+
             <!-- section 3 -->
 
             @if(!isset($userKyc))
-            <div class="alert alert-danger alert-dismissible fade show mb-10 mt-16" role="alert">
-                <span><h5 class="text-warning">🚨 Action Required: Complete Your KYC</h5> To proceed further, please complete your <strong>KYC (Know Your Customer)</strong> verification.<br>
-                    This step is mandatory to ensure the security and compliance of your account. <br>
-                    <a href="{{route('user.kyc')}}" class="btn btn-success btn-sm">Complete KYC Now</a>
+                <div class="alert alert-info alert-dismissible fade show mb-4 mt-4 shadow-sm border border-primary" role="alert" style="border-left: 5px solid #0d6efd;">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-person-badge-fill text-primary fs-4 me-3"></i>
+                        <div>
+                            <h5 class="mb-1 fw-bold text-warning">Complete Your KYC Verification</h5>
+                            <p class="mb-2">
+                                For your security and to unlock full access, please complete your 
+                                <strong>KYC (Know Your Customer)</strong> verification.
+                            </p>
+                            <a href="{{ route('user.kyc') }}" class="btn btn-sm btn-primary">
+                                Complete KYC Now
+                            </a>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                @endif
 
-                </span>
-                <button type="button" class="btn-close text-succcess mt-16" data-bs-dismiss="alert" aria-label="Close">
-                    <i class="icon-close text-danger"></i>
-                </button>
-            </div>
-            @else
-            @endif
    
 
 
