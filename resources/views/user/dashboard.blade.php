@@ -300,7 +300,9 @@
                 <!-- Main Task Section -->
                 <div id="task-section" style="display: none;">
                 @if(!isset($checkActiveCard) && $plan->id > 0)
-                <p class="text-danger fw-bold mt-32">YOUR EARNING LIMIT IS COMPLETE. PLEASE UPGRADE TO THE NEXT CARD TO CONTINUE WATCH MORE VIDEOS. THANKS!</p>
+                <p class="text-danger fw-bold mt-32">
+                 Your earning limit has been reached. Please upgrade to the next card to unlock more tasks. Thank you!
+                </p>
                 @if($plan->id == 0)
                 <a class="btn btn-success" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
                 @elseif($plan->id == 1)
