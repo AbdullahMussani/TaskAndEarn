@@ -582,7 +582,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
     public function cardPurchase(){
-        $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->get();
+        $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->orderBy('created_at','asc')->get();
         return view('user.logs.card-purchase',get_defined_vars());
     }
 
