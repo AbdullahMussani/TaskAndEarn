@@ -54,7 +54,7 @@ class WalletController extends Controller
        
          $giftCard = PurchaseCard::where('user_id',Auth::Id())->where('payment_method','gift')->first();
          if(isset($giftCard)){
-              return redirect()->back()->with('error','');
+              return redirect()->back()->with('error','Contact with support!');
          }
         $investment = Investment::where('user_id',Auth::Id())->where('invest_type','gift')->where('status','approved')->first();
         if(isset($investment)){

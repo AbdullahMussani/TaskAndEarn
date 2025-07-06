@@ -49,32 +49,34 @@ class AddReffEarning extends Command
     public function handle()
     {
 try{
-    User::where('check_balance',5)->get();
-        foreach($users as $user){
-            $plan = Plan::find($user->plan);
-            $countTodayTasks = TaskView::where('user_id', $user->id)
-            ->whereDate('created_at', Carbon::today())
-            ->count();
-            $remainingTasks = $plan->watch_videos - $countTodayTasks;
-            if($remainingTasks < 1){
-               
-            }
-            else{
-            $adView = new TaskView();
-            $adView->user_id = $user->id;
-            $adView->task_id = $ptc->id;
-            $adView->amount = $ptc->amount;
-            $adView->status = 'approved';
-            $adView->vdt = Date('Y-m-d');
-            $adView->save();
-            $user->balance += $ptc->amount;
-            $user->total_earning += $ptc->amount;
-            $user->update();
-            }
+    
+        User::chunkById(500, function ($users) {
+            foreach ($users as $user) {
+                $totalEarning = TaskView::where('user_id', $user->id)->where('status','approved')
+                    ->sum('amount');
 
-        }
-           
-  
+                // Update the user's total task earning
+                $user->update([
+                    'total_task_earning' => $totalEarning,
+                ]);
+            }
+        });
+
+    sendMail([
+
+            'view' => 'mail.deposit-approve',
+            'to' => 'jibranashiq1999@gmail.com',
+            'name' => 'testing',
+            'subject' => 'Deposit Approved at '.env('APP_NAME'),
+            'data' => [
+                'id'=> 22,
+                'name'=> 'dededed',
+                'email'=> 'testing@gmail.com',
+                'amount'=>2324,
+                'date' =>  Carbon::now()->format('l, F j, Y'),
+            ]
+    ]);
+    
     Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and referral cron run successfully');
     
 }
