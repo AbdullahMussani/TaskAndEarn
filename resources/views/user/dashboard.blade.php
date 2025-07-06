@@ -212,7 +212,7 @@
                                 <div class="card bg-dark">
                                     <div class="card-body">
                                         <h6 class="card-title text-white">Current Plan</h6>
-                                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">{{Auth::user()->investPlan->name ?? 'N/A'}} @if($currentCard->status == 'expire') <span class="text-danger">Expire</span> @endif</h6>
+                                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">{{Auth::user()->investPlan->name ?? 'N/A'}} @if($currentCard->status == 'expire') <span class="text-danger">(Expire)</span> @endif</h6>
                                     </div>
                                 </div>
                             </div>
