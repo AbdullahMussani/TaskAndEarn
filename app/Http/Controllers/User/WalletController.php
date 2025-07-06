@@ -52,6 +52,14 @@ class WalletController extends Controller
             return redirect()->back()->with('error','Minimum Transfer Limit is $5!');
         }
        
+         $giftCard = PurchaseCard::where('user_id',Auth::Id())->where('payment_method','gift')->first();
+         if(isset($giftCard)){
+              return redirect()->back()->with('error','');
+         }
+        $investment = Investment::where('user_id',Auth::Id())->where('invest_type','gift')->where('status','approved')->first();
+        if(isset($investment)){
+             return redirect()->back()->with('error','Profit Withdraw Not Available.');
+        }
         // For Task Balance
         if($request->withdraw_method == 'task-earning'){
 

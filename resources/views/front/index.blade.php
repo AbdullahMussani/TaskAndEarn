@@ -38,8 +38,37 @@
     <div class="hero-footer" style="background-image: url('{{asset('front/assets/img/banner-curve.png')}}')"></div>
 </div>
 <!--banner end-->
+<!-- @auth
+@if(auth()->user()->spin_chances > 0)
+<div class="text-center mt-5">
+    <button id="openSpinPopup" class="btn btn-success btn-lg">
+        🎯 Spin & Win (<span id="totalSpins">{{ auth()->user()->spin_chances }}</span> left)
+    </button>
+</div>
+@endif
 
 
+
+<div class="modal fade" id="spinModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center p-4">
+      <h4 class="modal-title mb-3">Spin & Win</h4>
+
+      <div id="wheelContainer" class="position-relative mx-auto mb-4" style="width: 300px; height: 300px;">
+        <img src="{{ asset('front/images/spin.png') }}" id="wheel" class="img-fluid" style="transition: transform 5s ease-out; ">
+        <div id="pointer" style="position:absolute; top: -10px; left: 47%; transform: translateX(-50%); z-index: 2;">
+          <img src="{{ asset('front/images/pointer.png') }}" width="50">
+        </div>
+      </div>
+
+      <button id="spinBtn" class="btn btn-primary btn-lg">SPIN</button>
+      <div id="result" class="mt-3 h5 text-success"></div>
+      <div class="mt-2">Remaining Spins: <span id="remainingSpins">{{ auth()->user()->spin_chances }}</span></div>
+      <button class="btn btn-secondary mt-3" data-bs-dismiss="modal">Close</button>
+    </div>
+  </div>
+</div>
+@endauth -->
 <!--section start-->
 <div id="">
     <section class="section-gap section-gray-bg">
@@ -489,5 +518,100 @@ Reward will be credited to your account within 24 hours</p>
     });
     
 	</script> -->
+    <script>
+const rewards = [
+    "JACKPOT", "1 TASK EXTRA", "TRY AGAIN", "DIAMOND CARD",
+    "500 TP", "5 TASK SKIP", "50 TP", "100 TP",
+    "1000 TP", "PRIME LEGEND", "SILVER CARD", "PRIMEX",
+    "TRY AGAIN", "GOLD CARD", "3 TASK SKIP", "IPHONE 16"
+];
+
+const segmentAngle = 360 / rewards.length;
+let spinning = false;
+
+$('#openSpinPopup').on('click', function () {
+    $('#result').html('');
+    $('#spinBtn').prop('disabled', false);
+    let spinModal = new bootstrap.Modal(document.getElementById('spinModal'));
+    spinModal.show();
+
+    // Reset wheel position instantly (no animation)
+    $('#wheel').css({
+        'transition': 'none',
+        'transform': 'rotate(0deg)'
+    });
+});
+
+$('#spinBtn').on('click', function () {
+    if (spinning) return;
+    spinning = true;
+    $('#spinBtn').prop('disabled', true);
+    $('#result').html("Spinning...");
+
+    $.ajax({
+        url: "{{ route('spin') }}",
+        type: "POST",
+        data: { _token: "{{ csrf_token() }}" },
+        success: function (response) {
+            if (!response.success) {
+                $('#result').html(response.message);
+                resetSpin();
+                return;
+            }
+
+            let rewardIndex = rewards.indexOf(response.reward);
+            if (rewardIndex === -1) {
+                $('#result').html("Invalid reward.");
+                resetSpin();
+                return;
+            }
+
+            const spins = 5;
+            const stopAngle = rewardIndex * segmentAngle + (segmentAngle / 2);
+            const totalRotation = (spins * 360) + (360 - stopAngle);
+
+            // Spin the wheel clockwise
+            $('#wheel').css({
+                'transition': 'transform 5s ease-out',
+                'transform': `rotate(${totalRotation}deg)`
+            });
+
+            setTimeout(() => {
+                const msg = response.reward === "TRY AGAIN"
+                    ? "😕 No luck this time. Try again!"
+                    : `🎉 You won: <strong>${response.reward}</strong>`;
+                $('#result').html(msg);
+                $('#remainingSpins').text(response.remaining_spins);
+                $('#totalSpins').text(response.remaining_spins);
+
+                if (response.remaining_spins <= 0) {
+                    $('#openSpinPopup').hide();
+                }
+
+                // Reset wheel visually to new position
+                const finalRotation = (360 - stopAngle) % 360;
+                setTimeout(() => {
+                    $('#wheel').css({
+                        'transition': 'none',
+                        'transform': `rotate(${finalRotation}deg)`
+                    });
+                }, 200);
+
+                resetSpin();
+            }, 5200);
+        },
+        error: function () {
+            $('#result').html("Something went wrong. Try again.");
+            resetSpin();
+        }
+    });
+});
+
+function resetSpin() {
+    spinning = false;
+    $('#spinBtn').prop('disabled', false);
+}
+</script>
+
 
 @endsection

@@ -8,6 +8,7 @@ use Session;
 use App\Models\User;
 use App\Models\Account;
 use App\Models\Withdraw;
+use App\Models\SpinResult;
 use App\Models\TaskView;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
@@ -205,6 +206,72 @@ public function canWatchTask()
     // Otherwise, allow task watching
     return response()->json([
         'status' => 'allowed',
+    ]);
+}
+
+public function spin(Request $request)
+{
+    $user = auth()->user();
+
+    if ($user->spin_chances <= 0) {
+        return response()->json(['success' => false, 'message' => 'No spins left']);
+    }
+
+    // All possible rewards
+    $allRewards = [
+        ['label' => 'JACKPOT', 'value' => 'JACKPOT'],
+        ['label' => '1 TASK EXTRA', 'value' => '1 TASK EXTRA'],
+        ['label' => 'TRY AGAIN', 'value' => 'TRY AGAIN'],
+        ['label' => 'DIAMOND CARD', 'value' => 'DIAMOND CARD'],
+        ['label' => '500 TP', 'value' => '500 TP'],
+        ['label' => '5 TASK SKIP', 'value' => '5 TASK SKIP'],
+        ['label' => '50 TP', 'value' => '50 TP'],
+        ['label' => '100 TP', 'value' => '100 TP'],
+        ['label' => '1000 TP', 'value' => '1000 TP'],
+        ['label' => 'PRIME LEGEND', 'value' => 'PRIME LEGEND'],
+        ['label' => 'SILVER CARD', 'value' => 'SILVER CARD'],
+        ['label' => 'PRIMEX', 'value' => 'PRIMEX'],
+        ['label' => 'TRY AGAIN', 'value' => 'TRY AGAIN'],
+        ['label' => 'GOLD CARD', 'value' => 'GOLD CARD'],
+        ['label' => '3 TASK SKIP', 'value' => '3 TASK SKIP'],
+        ['label' => 'IPHONE 16', 'value' => 'IPHONE 16'],
+    ];
+
+    // Example: Limit rewards for Silver plan
+    $plan = $user->plan; // Make sure you have this info on the user
+    $allowedRewards = $allRewards;
+
+    if ($plan === '1') {
+        $allowedRewards = collect($allRewards)->whereIn('label', [
+            'TRY AGAIN',
+            '50 TP',
+            '100 TP',
+            '1 TASK EXTRA',
+            '5 TASK SKIP',
+        ])->values()->all();
+    }
+
+    // Pick reward from allowed list
+    $index = array_rand($allowedRewards);
+    $reward = $allowedRewards[$index];
+
+    // Save result
+    SpinResult::create([
+        'user_id' => $user->id,
+        'reward' => $reward['value'],
+    ]);
+
+    // Decrement spin
+    $user->decrement('spin_chances');
+
+    // Get index in full array for frontend spin position
+    $rewardIndex = collect($allRewards)->pluck('label')->search($reward['label']);
+
+    return response()->json([
+        'success' => true,
+        'reward' => $reward['label'],
+        'reward_index' => $rewardIndex,
+        'remaining_spins' => $user->spin_chances,
     ]);
 }
    
