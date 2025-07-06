@@ -238,7 +238,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $totalProfit = Profit::where('user_id',$user->id)->sum('profit');
         $totalLevelIncome = LevelBonus::where('user_id',$user->id)->sum('amount');
         $reffReward = Reward::where('user_id',Auth::Id())->whereIn('remarks',['referral_reward','card_purchase_reward'])->sum('amount');
-        $cardPurchase = PurchaseCard::where('payment_method','balance')->where('user_id',Auth::Id())->sum('amount');
+        $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
 
         return response()->json([
             'totalLevelIncome' => $totalLevelIncome,
