@@ -304,18 +304,18 @@
                  Your earning limit has been reached. Please upgrade to the next card to unlock more tasks. Thank you!
                 </p>
                 @if($plan->id == 0)
-                <a class="btn btn-success" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
                 @elseif($plan->id == 1)
-                <a class="btn btn-success" href="{{route('user.plans.upgrade','silver')}}">Upgrade To Silver Card</a>
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','silver')}}">Upgrade To Silver Card</a>
                 @elseif($plan->id == 2)
-                <a class="btn btn-success" href="{{route('user.plans.upgrade','gold')}}">Upgrade To Gold Card</a>
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','gold')}}">Upgrade To Gold Card</a>
                 @elseif($plan->id == 3)
-                <a class="btn btn-success" href="{{route('user.plans.upgrade','platinum')}}">Upgrade To Platinum Card</a>
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','platinum')}}">Upgrade To Platinum Card</a>
                 @elseif($plan->id == 4)
-                <a class="btn btn-success" href="{{route('user.plans.upgrade','diamond')}}">Upgrade To Diamond Card</a>
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','diamond')}}">Upgrade To Diamond Card</a>
                 @endif
                 @elseif($plan->id == 0 && $totalEarning >= 5 )
-                <a class="btn btn-success mt-16" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
+                <a class="btn btn-success btn-sm mt-16" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
                 @else
                 <div class="mt-32">
                     <div class="section-title d-flex justify-content-between align-items-center">
