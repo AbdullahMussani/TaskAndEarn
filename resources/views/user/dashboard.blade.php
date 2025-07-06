@@ -299,23 +299,14 @@
 
                 <!-- Main Task Section -->
                 <div id="task-section" style="display: none;">
-                @if($totalEarning >= $threeX && $plan->id > 0)
-                <p class="text-danger fw-bold mt-32">YOUR 3X EARNING LIMIT IS COMPLETE. PLEASE UPGRADE TO THE NEXT CARD TO CONTINUE WATCH MORE VIDEOS. THANKS!</p>
+                @if(!isset($checkActiveCard) && $plan->id > 0)
+                <p class="text-danger fw-bold mt-32">YOUR EARNING LIMIT IS COMPLETE. PLEASE UPGRADE TO THE NEXT CARD TO CONTINUE WATCH MORE VIDEOS. THANKS!</p>
                 @if($plan->id == 0)
                 <a class="btn btn-success" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
                 @elseif($plan->id == 1)
                 <a class="btn btn-success" href="{{route('user.plans.upgrade','silver')}}">Upgrade To Silver Card</a>
                 @elseif($plan->id == 2)
                 <a class="btn btn-success" href="{{route('user.plans.upgrade','gold')}}">Upgrade To Gold Card</a>
-                @elseif($plan->id >= 3)
-                <center class="mt-32">
-                <a  href="{{route('user.investment')}}">
-                    <div class="thumbnail">
-                    <img class="img1" style="width:120px !important" src="{{asset('uploads/plans/life-time-card1.gif')}}" alt="basic packages">
-                    <img class="img2" style="width:120px !important" src="{{asset('uploads/plans/life-time-card2.gif')}}" alt="basic packages">
-                    </div>
-                </a>
-               </center>
                 @endif
                 @elseif($plan->id == 0 && $totalEarning >= 5 )
                 <a class="btn btn-success mt-16" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>

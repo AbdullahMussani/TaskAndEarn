@@ -210,6 +210,9 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
 
+    $checkActiveCard = PurchaseCard::where('user_id',Auth::Id())->where('status','approved')->first();
+
+
         if(Auth::user()->hasRole('Admin')){
             return redirect()->route('admin.dashboard');
         }
