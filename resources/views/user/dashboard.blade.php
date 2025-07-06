@@ -307,6 +307,10 @@
                 <a class="btn btn-success" href="{{route('user.plans.upgrade','silver')}}">Upgrade To Silver Card</a>
                 @elseif($plan->id == 2)
                 <a class="btn btn-success" href="{{route('user.plans.upgrade','gold')}}">Upgrade To Gold Card</a>
+                @elseif($plan->id == 3)
+                <a class="btn btn-success" href="{{route('user.plans.upgrade','platinum')}}">Upgrade To Platinum Card</a>
+                @elseif($plan->id == 4)
+                <a class="btn btn-success" href="{{route('user.plans.upgrade','diamond')}}">Upgrade To Diamond Card</a>
                 @endif
                 @elseif($plan->id == 0 && $totalEarning >= 5 )
                 <a class="btn btn-success mt-16" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
