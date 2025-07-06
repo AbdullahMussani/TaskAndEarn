@@ -65,6 +65,7 @@ class AutoTaskApprove extends Command
             $user->total_earning = $user->total_earning + $amount;
             $user->total_task_earning += $amount;
             $user->update();
+            $this->expiryCheck($user);
     
     }
 });
@@ -76,6 +77,39 @@ class AutoTaskApprove extends Command
         $errorMsg = $ex->getMessage();
         Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and cron not successful, Due to ' . $errorMsg);
     
+        }
+    }
+
+
+    public function expiryCheck($user){
+        $cards = PurchaseCard::where('user_id',$user->id)->orderBy('id','asc')->get();
+        foreach($cards as $card){
+             if($card->status != 'expire'){
+                 $totalTaskEarning = $user->total_task_earning - 5;
+                 $cardDate = Carbon::parse($card->created_at);
+                 $cutoffDate = Carbon::createFromDate(2025, 5, 15); 
+                 if($cardDate->lt($cutoffDate)) {
+                     // Card before 15 May => 3x
+                    $earningLimit = $card->amount * 3;
+                    if($totalTaskEarning >= $earningLimit){
+                     $card->status = 'expire';
+                     $card->update();
+                     $user->total_task_earning -= $earningLimit;
+                     $user->update();
+                    }
+
+                 } else {
+                     // Card on or after 15 May => 2x
+                     $earningLimit = $card->amount * 2;
+                     if($totalTaskEarning >= $earningLimit){
+                         $card->status = 'expire';
+                         $card->update();
+                         $user->total_task_earning -= $earningLimit;
+                         $user->update();
+                     }
+                 }
+                 
+             }
         }
     }
 }

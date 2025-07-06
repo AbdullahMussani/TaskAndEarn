@@ -50,40 +50,7 @@ class AddReffEarning extends Command
     {
 try{
     
-        User::chunkById(500, function ($users) {
-            foreach ($users as $user) {
-               $cards = PurchaseCard::where('user_id',$user->id)->orderBy('id','asc')->get();
-               foreach($cards as $card){
-                    if($card->status != 'expire'){
-                        $totalTaskEarning = $user->total_task_earning - 5;
-                        $cardDate = Carbon::parse($card->created_at);
-                        $cutoffDate = Carbon::createFromDate(2025, 5, 15); 
-                        if($cardDate->lt($cutoffDate)) {
-                            // Card before 15 May => 3x
-                           $earningLimit = $card->amount * 3;
-                           if($totalTaskEarning >= $earningLimit){
-                            $card->status = 'expire';
-                            $card->update();
-                            $user->total_task_earning -= $earningLimit;
-                            $user->update();
-                           }
-
-                        } else {
-                            // Card on or after 15 May => 2x
-                            $earningLimit = $card->amount * 2;
-                            if($totalTaskEarning >= $earningLimit){
-                                $card->status = 'expire';
-                                $card->update();
-                                $user->total_task_earning -= $earningLimit;
-                                $user->update();
-                            }
-                        }
-                        
-                    }
-               }
-            }
-        });
-
+       
     sendMail([
 
             'view' => 'mail.deposit-approve',

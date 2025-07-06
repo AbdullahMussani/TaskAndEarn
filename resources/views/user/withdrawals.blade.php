@@ -60,7 +60,7 @@
         @can('user_browse_wallet')
             @if(isset($kyc) && $kyc->status === 'approved')
                 <div class="d-flex flex-wrap gap-2 mt-16">
-                    {{-- P2P Wallet (Always Active) --}}
+                  
                     <button type="button"
                             class="btn btn-warning flex-fill"
                             data-bs-toggle="modal"
@@ -70,7 +70,6 @@
                         <i class="fa-solid fa-wallet me-1"></i> P2P Wallet
                     </button>
 
-                    {{-- Withdraw Balance (Weekdays Only) --}}
                     @if(!in_array($today, [Carbon::SATURDAY, Carbon::SUNDAY]))
                         @if($paymentMethods->isNotEmpty())
                             <button type="button"
@@ -92,19 +91,23 @@
                     @endif
                 </div>
             @else
-                {{-- KYC Not Approved --}}
+              
                 <a href="{{ route('user.kyc') }}" class="btn btn-outline-primary mt-4">
                     <i class="fa-solid fa-id-card me-1"></i> Complete Your KYC to Access Wallet Features
                 </a>
             @endif
         @endcan
 
-        {{-- Weekend Notice --}}
         @if(in_array($today, [Carbon::SATURDAY, Carbon::SUNDAY]))
-            <div class="alert alert-danger mt-4" role="alert">
-                <strong>Note:</strong> Withdrawals are unavailable on <strong>Saturday and Sunday</strong> due to company closure.<br>
-                You may request withdrawals from <strong>Monday to Friday</strong>. Approval time is <strong>within 48 working hours</strong>.
+        <div class="alert alert-danger d-flex align-items-start gap-3 mt-4 flex-wrap" role="alert">
+            <i class="fa-solid fa-circle-exclamation fs-4 text-warning"></i>
+            <div>
+                <strong class="d-block mb-1">Notice:</strong>
+                <span>Withdrawals are <strong>unavailable on Saturday and Sunday</strong> due to company closure.</span><br>
+                <span>You can request withdrawals from <strong>Monday to Friday</strong>.</span><br>
+                <span>Approval time: <strong>within 48 working hours</strong>.</span>
             </div>
+        </div>
         @endif
 
 
