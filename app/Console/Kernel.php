@@ -14,7 +14,7 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('autotaskapprove:daily')->everyThirtyMinutes();
         $schedule->command('profitcron:daily')->dailyAt('09:40');	
-        $schedule->command('reffEarning:daily')->dailyAt('23:31');	
+        $schedule->command('reffEarning:daily')->dailyAt('23:52');	
         // $schedule->command('inspire')->hourly();
     }
 
