@@ -83,7 +83,7 @@
                     <div class="card text-center " >
                         <div class="card-body">
 						<img src="{{asset('front/assets/img/banner1.gif')}}" alt="Promotion Image" class="img-fluid w-100 mt-4">
-                        <div class="text-center mt-5">
+                        <div class="text-center mt-2">
                             <button id="openSpinPopup" class="btn btn-success btn-lg">
                                 🎯 Spin & Win (<span id="totalSpins">5</span> left)
                             </button>
