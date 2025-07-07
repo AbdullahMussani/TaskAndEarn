@@ -70,7 +70,29 @@ public function googleRedirect(Request $request)
             'email_verified' => 'verified'
         ]);
         
-        
+        $user->tp_points +=100;
+        $user->spin_chances += 1;
+        $user->update();
+        $rewards = new Reward();
+        $rewards->user_id = $user->id;
+        $rewards->trx = getTrx();
+        $rewards->amount = 0;
+        $rewards->detail = '100TP bonus on signup';
+        $rewards->remarks = 'signup_promo';
+        $rewards->save();
+
+        $parent = User::find($parentID);
+        if(isset($parent)){
+            $parent->tp_points += 50;
+            $parent->update();
+            $rewards = new Reward();
+            $rewards->user_id = $parent->id;
+            $rewards->trx = getTrx();
+            $rewards->amount = 0;
+            $rewards->detail = '50TP bonus on referral ('.$user->username.')';
+            $rewards->remarks = 'signup_referral_promo';
+            $rewards->save();
+        }
         event(new Registered($user));
         referrals($user->referral_id, $user->id);
         
