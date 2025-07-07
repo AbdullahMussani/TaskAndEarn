@@ -153,8 +153,8 @@ class TaskController extends Controller
 
         // }
 
-        $currentCard = PurchaseCard::where('user_id', $user->id)
-        ->where('plan_id',$user->plan)
+        $currentCard = PurchaseCard::where('user_id', Auth::Id())
+        ->where('plan_id',Auth::user()->plan)
         ->orderBy('created_at', 'desc')
         ->first();
         if($currentCard->status == 'expire'){
