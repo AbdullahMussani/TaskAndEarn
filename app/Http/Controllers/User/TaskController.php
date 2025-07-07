@@ -154,13 +154,13 @@ class TaskController extends Controller
 
         // }
 
-        $currentCard = PurchaseCard::where('user_id', Auth::Id())
-        ->where('plan_id',Auth::user()->plan)
-        ->orderBy('created_at', 'desc')
-        ->first();
-        if($currentCard->status == 'expire'){
-            return redirect()->route('user.dashboard')->with('error','Your Card Expired');
-        }
+        // $currentCard = PurchaseCard::where('user_id', Auth::Id())
+        // ->where('plan_id',Auth::user()->plan)
+        // ->orderBy('created_at', 'desc')
+        // ->first();
+        // if($currentCard->status == 'expire'){
+        //     return redirect()->route('user.dashboard')->with('error','Your Card Expired');
+        // }
 
         $this->checkLimit();
 
