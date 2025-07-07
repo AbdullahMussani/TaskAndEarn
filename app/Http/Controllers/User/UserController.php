@@ -216,6 +216,12 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         ->orderBy('created_at', 'desc')
         ->first();
 
+        $basicCardPromo = PurchaseCard::where('user_id', Auth::id())
+        ->where('status', 'expire')
+        ->where('plan_id',1)
+        ->where('tp_bonus_given', false)
+        ->whereDate('card_expired_at', '>', Carbon::create(2025, 7, 6))
+        ->first();
         if(Auth::user()->hasRole('Admin')){
             return redirect()->route('admin.dashboard');
         }
@@ -408,10 +414,31 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $transaction->status = 'approved';
         $transaction->save();
         $user->update();
-
-    //    Reward Setting 
-   
+        //  Basic card promo
+        $basicCardPromo = PurchaseCard::where('user_id', Auth::id())
+        ->where('status', 'expire')
+        ->where('plan_id',1)
+        ->where('tp_bonus_given', false)
+        ->whereDate('card_expired_at', '>', Carbon::create(2025, 7, 6))
+        ->first();
+        if ($basicCardPromo && now()->diffInDays($basicCardPromo->card_expired_at) <= 7 &&  $transaction->plan_id > 2) {
+            // Reward 500 TP
+            $user->tp_points += 100;
+            $user->reward_tasks += 5;
+            $user->update();
         
+            $basicCardPromo->tp_bonus_given = true;
+            $basicCardPromo->update();
+
+            $rewards = new Reward();
+            $rewards->user_id = $user->id;
+            $rewards->trx = getTrx();
+            $rewards->amount = 0;
+            $rewards->detail = '200TP + 5 Extra Tasks';
+            $rewards->remarks = 'basic_card_expire_promo';
+            $rewards->save();
+        }
+    //    Reward Setting 
         if(isset($user->referral_id)){
             $lvl1 = User::find($user->referral_id);
             if(isset($lvl1)){
@@ -923,7 +950,7 @@ public function setTotalEarning(){
 }
 
 public function rewards(){
-    $reffRewards = Reward::where('user_id',Auth::Id())->whereIn('remarks',['referral_reward','card_purchase_reward'])->get();
+    $reffRewards = Reward::where('user_id',Auth::Id())->whereNotIn('remarks',['eidi_reward'])->get();
     return view('user.logs.rewards',get_defined_vars());
 }
 

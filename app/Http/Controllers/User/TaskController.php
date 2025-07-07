@@ -95,7 +95,8 @@ class TaskController extends Controller
         $countTodayTasks = TaskView::where('user_id', Auth::Id())
         ->whereDate('created_at', Carbon::today())
         ->count();
-        $remainingTasks = $plan->watch_videos - $countTodayTasks;
+        $totalTasks = $plan->watch_videos + Auth::user()->reward_tasks;
+        $remainingTasks = $totalTasks - $countTodayTasks;
         if($remainingTasks < 1){
             return redirect()->route('user.dashboard')->with('error','Opps! Your limit is over.');
         }
@@ -209,7 +210,8 @@ class TaskController extends Controller
         $countTodayTasks = TaskView::where('user_id', Auth::Id())
         ->whereDate('created_at', Carbon::today())
         ->count();
-        $remainingTasks = $plan->watch_videos - $countTodayTasks;
+        $totalTasks =  $plan->watch_videos + auth::user()->reward_tasks;
+        $remainingTasks = $totalTasks - $countTodayTasks;
         if($remainingTasks < 1){
             return redirect()->back()->with('error','Your Today Tasks Completed!');
         }
@@ -228,6 +230,10 @@ class TaskController extends Controller
          $adView->vdt = Date('Y-m-d');
          $adView->ip_address = getUserIpAddr();
          $adView->save();
+         if($user->reward_tasks > 0 ){
+            $user->reward_tasks -=1;
+            $user->update();
+         }
             
 
     $checkWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->first();

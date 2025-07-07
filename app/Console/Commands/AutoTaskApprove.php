@@ -93,6 +93,8 @@ class AutoTaskApprove extends Command
                     $earningLimit = $card->amount * 3;
                     if($totalTaskEarning >= $earningLimit){
                      $card->status = 'expire';
+                     $card->card_expired_at = now();
+                     $card->tp_bonus_given = false;
                      $card->update();
                      $user->total_task_earning -= $earningLimit;
                      $user->update();
@@ -103,8 +105,11 @@ class AutoTaskApprove extends Command
                      $earningLimit = $card->amount * 2;
                      if($totalTaskEarning >= $earningLimit){
                          $card->status = 'expire';
+                         $card->card_expired_at = now();
+                         $card->tp_bonus_given = false;
                          $card->update();
                          $user->total_task_earning -= $earningLimit;
+                       
                          $user->update();
                      }
                  }

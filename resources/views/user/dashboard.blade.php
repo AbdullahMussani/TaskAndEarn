@@ -157,6 +157,36 @@
                         </a>
                     </div>
                 </div>
+                <!-- <div class="col-md-4 mt-3">
+                    <div class="card bg-dark">
+                        <a href="{{route('user.card.purchase')}}">
+                        <div class="card-body">
+                            <h6 class="card-title text-white">TP Points</h6>
+                            <h6 class="card-subtitle mb-2 text-muted" >{{Auth::user()->tp_points ?? '0'}}<span id=""> </span></h6>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 mt-3">
+                    <div class="card bg-dark">
+                        <a href="{{route('user.card.purchase')}}">
+                        <div class="card-body">
+                            <h6 class="card-title text-white">TP Balance ($)</h6>
+                            <h6 class="card-subtitle mb-2 text-muted" >$<span id="">{{Auth::user()->tp_balance ?? ''}}</span></h6>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 mt-3">
+                    <div class="card bg-dark">
+                        <a href="{{route('user.card.purchase')}}">
+                        <div class="card-body">
+                            <h6 class="card-title text-white">Extra Tasks</h6>
+                            <h6 class="card-subtitle mb-2 text-muted" ><span id="">{{Auth::user()->reward_tasks ?? ''}}</span></h6>
+                        </div>
+                        </a>
+                    </div>
+                </div> -->
             </div>
            
         @if(Auth::user()->email_verified == null && Auth::user()->auth_provider != 'google' )
@@ -168,6 +198,52 @@
 		<button class="btn-close" type="button" data-bs-dismiss="alert" aria-label="Close"></button>
 		</div>
 		@endif
+
+        <!-- @if($basicCardPromo)
+            @php
+                $expiryDate = \Carbon\Carbon::parse($basicCardPromo->card_expired_at)->addDays(7);
+                $now = \Carbon\Carbon::now();
+                $diff = $now->diffInSeconds($expiryDate, false);
+            @endphp
+
+            @if($diff > 0)
+            <div class="alert d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mt-16 shadow-sm border-start border-4 border-primary bg-light">
+                <div>
+                    <h5 class="mb-1 text-primary fw-semibold">🎁 Limited-Time Reward</h5>
+                    <p class="mb-0 text-secondary">
+                        Your basic card recently expired. Upgrade gold card or above within
+                        <span id="rewardCountdown" class="fw-bold text-danger">7d 00h 00m</span>
+                        to earn <strong class="text-success">+100 TP and 5 extra tasks</strong>.
+                        <br class="d-none d-md-block" />
+                        After this, the bonus reward offer will no longer be available.
+                    </p>
+                </div>
+                <a href="{{route('user.cards')}}" class="btn btn-primary fw-semibold px-4">
+                    Upgrade Now
+                </a>
+            </div>
+
+
+            <script>
+                const countDownDate = new Date("{{ $expiryDate }}").getTime();
+                const x = setInterval(function() {
+                    const now = new Date().getTime();
+                    const distance = countDownDate - now;
+                    
+                    if (distance < 0) {
+                        clearInterval(x);
+                        document.getElementById("rewardCountdown").innerHTML = "Offer expired";
+                    } else {
+                        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                        document.getElementById("rewardCountdown").innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+                    }
+                }, 1000);
+            </script>
+            @endif
+        @endif -->
 	
                 <div class="box-progress-task mt-32" style="background-image: url({{asset('user/images/background/bg-task.jpg')}})">
                 <div class="circle_percent" data-percent="{{$percentage}}">
@@ -182,7 +258,10 @@
                             <path d="M1.1235 1.92482C0.455851 1.9718 3.08526 1.8518 3.30778 1.84526C5.07159 1.79331 6.78022 1.73626 8.49498 1.67905C13.3096 1.51837 19.5593 1.25082 27.9891 1.72617C32.2453 1.96614 35.509 2.25885 38.4288 2.61327C41.0808 2.9352 44.0132 3.38209 48.2657 3.60392C52.9207 3.84677 55.7408 3.4481 57.2944 3.29737C62.15 2.82622 66.2372 2.22878 76.6146 2.32283C80.8177 2.36091 85.4771 2.565 90.1076 2.88214C92.6707 3.05768 96.8525 3.44186 99.3936 3.43219C102.109 3.42186 103.132 3.13947 104.692 3.01522C109.638 2.6215 115.32 2.19284 124.994 2.32998C127.577 2.36659 132.441 2.46947 135.435 2.68583" stroke="#F9F9FA" stroke-opacity="0.4" stroke-width="1.5" stroke-miterlimit="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </div>
-                    <p class="body-2">{{$countTodayTasks ?? '0'}} /{{$plan->watch_videos ?? '0'}} Tasks Completed</p>
+                    @php
+                    $totalTasks = $plan->watch_videos + Auth::user()->reward_tasks;
+                    @endphp
+                    <p class="body-2">{{$countTodayTasks ?? '0'}} /{{$totalTasks ?? '0' }}Tasks Completed</p>
                     <!-- <p class="body-2 mt-2 text-warning">{{$expire ?? ''}}</p> -->
                 </div>
               
@@ -350,7 +429,7 @@
                     <div class="section-title d-flex justify-content-between align-items-center">
                         <h3>Today Tasks </h3>
                     </div>
-                    @if($countTodayTasks >= $plan->watch_videos)
+                    @if($countTodayTasks >= $totalTasks)
 					<p class="text-success fw-bold">Congratulation! Your today task limit is completed.</p>
 					@else
                    
@@ -385,8 +464,6 @@
                       
                         @else
                             <p class="text-danger fw-bold">No more tasks available.</p>
-                            
-                  
                     @endif
                     @endif
                 </div>
