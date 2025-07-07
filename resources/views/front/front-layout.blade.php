@@ -202,6 +202,8 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
 <script src="{{asset('front/assets/vendor/jquery/jquery.min.js')}}"></script>
 <script src="{{asset('front/assets/vendor/popper.min.js')}}"></script>
 <script src="{{asset('front/assets/vendor/bootstrap/js/bootstrap.min.js')}}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 <script src="{{asset('front/assets/vendor/wow.min.js')}}"></script>
 <script src="{{asset('front/assets/vendor/jquery.easing.min.js')}}"></script>
 <script src="{{asset('front/assets/vendor/owl/owl.carousel.min.js')}}"></script>
