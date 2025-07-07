@@ -38,32 +38,6 @@
     <div class="hero-footer" style="background-image: url('{{asset('front/assets/img/banner-curve.png')}}')"></div>
 </div>
 <!--banner end-->
-
-
-
-
-
-
-<div class="modal fade" id="spinModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content text-center p-4">
-      <h4 class="modal-title mb-3">Spin & Win</h4>
-
-      <div id="wheelContainer" class="position-relative mx-auto mb-4" style="width: 300px; height: 300px;">
-        <img src="{{ asset('front/images/spin.png') }}" id="wheel" class="img-fluid" style="transition: transform 5s ease-out; ">
-        <div id="pointer" style="position:absolute; top: -10px; left: 47%; transform: translateX(-50%); z-index: 2;">
-          <img src="{{ asset('front/images/pointer.png') }}" width="50">
-        </div>
-      </div>
-
-      <button id="spinBtn" class="btn btn-primary btn-lg">SPIN</button>
-      <div id="result" class="mt-3 h5 text-success"></div>
-      <div class="mt-2">Remaining Spins: <span id="remainingSpins">5</span></div>
-      <button class="btn btn-secondary mt-3" data-bs-dismiss="modal">Close</button>
-    </div>
-  </div>
-</div>
-
 <!--section start-->
 <div id="">
     <section class="section-gap section-gray-bg">
@@ -77,18 +51,47 @@
                     </div>
                 </div>
             </div><!--section title-->
-         
+
             <div class="row justify-content-md-center">
                 <div class="col-md-10 mb-md-5 mb-3">
                     <div class="card text-center " >
                         <div class="card-body">
 						<img src="{{asset('front/assets/img/banner1.gif')}}" alt="Promotion Image" class="img-fluid w-100 mt-4">
-                        <div class="text-center mt-2">
+                        
+                        <!-- spin -->
+                        @auth
+                            @if(auth()->user()->spin_chances > 0)
+                            <div class="text-center mt-2">
                             <button id="openSpinPopup" class="btn btn-success btn-lg">
-                                🎯 Spin & Win (<span id="totalSpins">5</span> left)
+                                🎯 Spin & Win (<span id="totalSpins">{{ auth()->user()->spin_chances }}</span> left)
                             </button>
-                        </div>    
-                    </div>
+                            </div>
+                            @endif
+
+
+
+                            <div class="modal fade" id="spinModal" tabindex="-1">
+                            <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content text-center p-4">
+                                <h4 class="modal-title mb-3">Spin & Win</h4>
+
+                                <div id="wheelContainer" class="position-relative mx-auto mb-4" style="width: 300px; height: 300px;">
+                                <img src="{{ asset('front/images/spin.png') }}" id="wheel" class="img-fluid" style="transition: transform 5s ease-out; ">
+                                <div id="pointer" style="position:absolute; top: -10px; left: 47%; transform: translateX(-50%); z-index: 2;">
+                                    <img src="{{ asset('front/images/pointer.png') }}" width="50">
+                                </div>
+                                </div>
+
+                                <button id="spinBtn" class="btn btn-primary btn-lg">SPIN</button>
+                                <div id="result" class="mt-3 h5 text-success"></div>
+                                <div class="mt-2">Remaining Spins: <span id="remainingSpins">{{ auth()->user()->spin_chances }}</span></div>
+                                <button class="btn btn-secondary mt-3" data-bs-dismiss="modal">Close</button>
+                            </div>
+                            </div>
+                            </div>
+                            @endauth
+
+                       </div>
                     </div>
                 </div>
             </div>
@@ -612,12 +615,6 @@ function resetSpin() {
     $('#spinBtn').prop('disabled', false);
 }
 </script>
-<script>
-    document.querySelector('[data-bs-dismiss="modal"]').addEventListener('click', function () {
-    var modalEl = document.getElementById('spinModal');
-    var modal = bootstrap.Modal.getInstance(modalEl);
-    modal.hide();
-});
-</script>
+
 
 @endsection

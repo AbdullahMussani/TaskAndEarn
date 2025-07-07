@@ -157,9 +157,9 @@
                         </a>
                     </div>
                 </div>
-                <!-- <div class="col-md-4 mt-3">
+                <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
-                        <a href="{{route('user.card.purchase')}}">
+                        <a href="">
                         <div class="card-body">
                             <h6 class="card-title text-white">TP Points</h6>
                             <h6 class="card-subtitle mb-2 text-muted" >{{Auth::user()->tp_points ?? '0'}}<span id=""> </span></h6>
@@ -169,7 +169,7 @@
                 </div>
                 <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
-                        <a href="{{route('user.card.purchase')}}">
+                        <a href="">
                         <div class="card-body">
                             <h6 class="card-title text-white">TP Balance ($)</h6>
                             <h6 class="card-subtitle mb-2 text-muted" >$<span id="">{{Auth::user()->tp_balance ?? ''}}</span></h6>
@@ -179,14 +179,14 @@
                 </div>
                 <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
-                        <a href="{{route('user.card.purchase')}}">
+                        <a href="">
                         <div class="card-body">
                             <h6 class="card-title text-white">Extra Tasks</h6>
                             <h6 class="card-subtitle mb-2 text-muted" ><span id="">{{Auth::user()->reward_tasks ?? ''}}</span></h6>
                         </div>
                         </a>
                     </div>
-                </div> -->
+                </div>
             </div>
            
         @if(Auth::user()->email_verified == null && Auth::user()->auth_provider != 'google' )
@@ -199,7 +199,7 @@
 		</div>
 		@endif
 
-        <!-- @if($basicCardPromo)
+        @if($basicCardPromo)
             @php
                 $expiryDate = \Carbon\Carbon::parse($basicCardPromo->card_expired_at)->addDays(7);
                 $now = \Carbon\Carbon::now();
@@ -243,7 +243,7 @@
                 }, 1000);
             </script>
             @endif
-        @endif -->
+        @endif
 	
                 <div class="box-progress-task mt-32" style="background-image: url({{asset('user/images/background/bg-task.jpg')}})">
                 <div class="circle_percent" data-percent="{{$percentage}}">

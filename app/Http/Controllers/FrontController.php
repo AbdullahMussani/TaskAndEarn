@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\Account;
 use App\Models\Withdraw;
 use App\Models\SpinResult;
+use App\Models\Reward;
 use App\Models\TaskView;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
@@ -209,72 +210,9 @@ public function canWatchTask()
     ]);
 }
 
+
+
 public function spin(Request $request)
-{
-    try {
-        // Default plan = 1
-        $plan = 1;
-
-        // All possible rewards
-        $allRewards = [
-            ['label' => 'JACKPOT', 'value' => 'JACKPOT'],
-            ['label' => '1 TASK EXTRA', 'value' => '1 TASK EXTRA'],
-            ['label' => 'TRY AGAIN', 'value' => 'TRY AGAIN'],
-            ['label' => 'DIAMOND CARD', 'value' => 'DIAMOND CARD'],
-            ['label' => '500 TP', 'value' => '500 TP'],
-            ['label' => '5 TASK SKIP', 'value' => '5 TASK SKIP'],
-            ['label' => '50 TP', 'value' => '50 TP'],
-            ['label' => '100 TP', 'value' => '100 TP'],
-            ['label' => '1000 TP', 'value' => '1000 TP'],
-            ['label' => 'PRIME LEGEND', 'value' => 'PRIME LEGEND'],
-            ['label' => 'SILVER CARD', 'value' => 'SILVER CARD'],
-            ['label' => 'PRIMEX', 'value' => 'PRIMEX'],
-            ['label' => 'TRY AGAIN', 'value' => 'TRY AGAIN'],
-            ['label' => 'GOLD CARD', 'value' => 'GOLD CARD'],
-            ['label' => '3 TASK SKIP', 'value' => '3 TASK SKIP'],
-            ['label' => 'IPHONE 16', 'value' => 'IPHONE 16'],
-        ];
-
-        // Filter allowed rewards based on plan
-        $allowedRewards = $allRewards;
-
-        if ($plan == 1) {
-            $allowedRewards = collect($allRewards)->whereIn('label', [
-                'TRY AGAIN',
-                '50 TP',
-                '100 TP',
-                '1 TASK EXTRA',
-                '5 TASK SKIP',
-            ])->values()->all();
-        }
-
-        // Pick a random reward from the allowed list
-        $index = array_rand($allowedRewards);
-        $reward = $allowedRewards[$index];
-
-        // Get index in the full rewards list for frontend spin wheel
-        $rewardIndex = collect($allRewards)->pluck('label')->search($reward['label']);
-
-        return response()->json([
-            'success' => true,
-            'reward' => $reward['label'],
-            'reward_index' => $rewardIndex,
-            'remaining_spins' => 5, // Replace with real logic if needed
-        ]);
-
-    } catch (\Exception $ex) {
-        $errorMsg = $ex->getMessage();
-        Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and spin not successful. Reason: ' . $errorMsg);
-
-        return response()->json([
-            'success' => false,
-            'message' => 'Something went wrong, please try again later.',
-        ], 500);
-    }
-}
-
-
-public function Data(Request $request)
 {
     $user = auth()->user();
 
@@ -306,13 +244,14 @@ public function Data(Request $request)
     $plan = $user->plan; // Make sure you have this info on the user
     $allowedRewards = $allRewards;
 
-    if ($plan === '1') {
+    if ($plan >= '0') {
         $allowedRewards = collect($allRewards)->whereIn('label', [
             'TRY AGAIN',
             '50 TP',
             '100 TP',
             '1 TASK EXTRA',
             '5 TASK SKIP',
+            '3 TASK SKIP',
         ])->values()->all();
     }
 
@@ -325,6 +264,26 @@ public function Data(Request $request)
         'user_id' => $user->id,
         'reward' => $reward['value'],
     ]);
+
+    $rewards = new Reward();
+    $rewards->user_id = $user->id;
+    $rewards->trx = getTrx();
+    $rewards->amount = 0;
+    $rewards->detail = $reward['value'];
+    $rewards->remarks =  $reward['value'];
+    $rewards->save();
+    if($reward['value'] == '50 TP'){
+        $user->tp_points +=50;
+        $user->update();
+    }
+    elseif($reward['value'] == '100 TP'){
+        $user->tp_points +=100;
+        $user->update();
+    }
+    elseif($reward['value'] == '1 TASK EXTRA'){
+        $user->reward_tasks +=1;
+        $user->update();
+    }
 
     // Decrement spin
     $user->decrement('spin_chances');

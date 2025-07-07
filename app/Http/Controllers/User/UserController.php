@@ -438,6 +438,19 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             $rewards->remarks = 'basic_card_expire_promo';
             $rewards->save();
         }
+
+        // above basic card purchase bonus
+        if($transaction->plan_id >=2){
+            $user->tp_points += 500;
+            $user->update();
+            $rewards = new Reward();
+            $rewards->user_id = $user->id;
+            $rewards->trx = getTrx();
+            $rewards->amount = 0;
+            $rewards->detail = '500TP reward on card purchase';
+            $rewards->remarks = 'basic_card_above_purcase_bonus';
+            $rewards->save();
+        }
     //    Reward Setting 
         if(isset($user->referral_id)){
             $lvl1 = User::find($user->referral_id);

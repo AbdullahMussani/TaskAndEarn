@@ -20,8 +20,11 @@ Route::get('/top-withdrawals','FrontController@getTopWithdrawals');
 Route::post('/otp','FrontController@sendOtp')->name('sendOtp');
 Route::post('/verify-otp','FrontController@verifyOtp')->name('verifyOtp');
 
+Route::middleware(['auth'])->group(function () {
 
-Route::post('/spin','FrontController@spin')->name('spin');
+    Route::post('/spin','FrontController@spin')->name('spin');
+
+});
 
 Route::get('/privacy','FrontController@privacy')->name('privacy');
 Route::get('/tos','FrontController@tos')->name('tos');
