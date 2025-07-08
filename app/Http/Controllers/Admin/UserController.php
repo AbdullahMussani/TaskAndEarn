@@ -308,7 +308,8 @@ class UserController extends Controller
     }
 
     public function testing(){
- 
+        $usersWithoutRoles = User::doesntHave('roles')->get();
+dd($usersWithoutRoles);
     dd('done');
 
         $id = 157246;
