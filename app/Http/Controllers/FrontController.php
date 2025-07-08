@@ -251,6 +251,8 @@ public function spin(Request $request)
             '1 TASK EXTRA',
             '5 TASK SKIP',
             '3 TASK SKIP',
+            '500 TP',
+          
         ])->values()->all();
     }
 

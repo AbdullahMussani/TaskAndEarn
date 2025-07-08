@@ -81,7 +81,7 @@ public function googleRedirect(Request $request)
         $rewards->remarks = 'signup_promo';
         $rewards->save();
 
-        $parent = User::find($parentID);
+        $parent = User::find($ref_id);
         if(isset($parent)){
             $parent->tp_points += 50;
             $parent->update();
