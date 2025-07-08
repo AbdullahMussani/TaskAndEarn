@@ -2577,7 +2577,7 @@ responsive style
     }
     .hero-banner
     {
-        height: 75%;
+        height: 100%;
     }
     .login-bg p,
     .registration-bg p
@@ -2635,7 +2635,7 @@ responsive style
 {
     .hero-banner
     {
-        height: 60%;
+        height: 100%;
     }
     .creative-banner .banner-img
     {
