@@ -29,8 +29,26 @@
                         <a href="https://www.youtube.com/watch?v=Q-9EwXLepws" class="text-light popup-youtube " > Watch Video <i class="fa fa-play-circle pl-2"></i></a>
                     </div>
                 </div>
-                <div class="col-lg-5 col-md-12" >
-                    <img class="banner-img" src="{{asset('front/assets/img/banner.png')}}" alt=""/>
+                <div class="col-lg-5 col-md-12 d-flex justify-content-center align-items-center">
+                    <div id="wheelContainer" class="text-center">
+                        <div class="position-relative mx-auto mb-3" style="max-width: 250px;">
+                            <img src="{{ asset('front/images/spin.png') }}" id="wheel" class="img-fluid w-100" style="transition: transform 5s ease-out;">
+                            <div id="pointer" style="position:absolute; top: -15px; left: 50%; transform: translateX(-50%); z-index: 2;">
+                                <img src="{{ asset('front/images/pointer.png') }}" style="width: 40px;">
+                            </div>
+                        </div>
+                        @auth
+                            <button id="spinBtn" class="btn btn-gradient btn-pill text-uppercase mt-2">
+                                🎯 Spin & Win (<span id="totalSpins">{{ auth()->user()->spin_chances }}</span> left)
+                            </button>
+                            <div id="result" class="mt-3 h5 text-success"></div>
+                            <div class="mt-2 ">Remaining Spins: <span id="remainingSpins">{{ auth()->user()->spin_chances }}</span></div>
+                        @else
+                            <a href="{{ route('login') }}" class="btn btn-gradient btn-pill text-uppercase mt-2">
+                                🎯 Spin & Win
+                            </a>
+                        @endauth
+                    </div>
                 </div>
             </div>
         </div>
@@ -58,39 +76,6 @@
                         <div class="card-body">
 						<img src="{{asset('front/assets/img/banner1.gif')}}" alt="Promotion Image" class="img-fluid w-100 mt-4">
                         
-                        <!-- spin -->
-                        @auth
-                            @if(auth()->user()->spin_chances > 0)
-                            <div class="text-center mt-2">
-                            <button id="openSpinPopup" class="btn btn-success btn-lg">
-                                🎯 Spin & Win (<span id="totalSpins">{{ auth()->user()->spin_chances }}</span> left)
-                            </button>
-                            </div>
-                            @endif
-
-
-
-                            <div class="modal fade" id="spinModal" tabindex="-1">
-                            <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content text-center p-4">
-                                <h4 class="modal-title mb-3">Spin & Win</h4>
-
-                                <div id="wheelContainer" class="position-relative mx-auto mb-4" style="width: 300px; height: 300px;">
-                                <img src="{{ asset('front/images/spin.png') }}" id="wheel" class="img-fluid" style="transition: transform 5s ease-out; ">
-                                <div id="pointer" style="position:absolute; top: -10px; left: 47%; transform: translateX(-50%); z-index: 2;">
-                                    <img src="{{ asset('front/images/pointer.png') }}" width="50">
-                                </div>
-                                </div>
-
-                                <button id="spinBtn" class="btn btn-primary btn-lg">SPIN</button>
-                                <div id="result" class="mt-3 h5 text-success"></div>
-                                <div class="mt-2">Remaining Spins: <span id="remainingSpins">{{ auth()->user()->spin_chances }}</span></div>
-                                <button class="btn btn-secondary mt-3" data-bs-dismiss="modal">Close</button>
-                            </div>
-                            </div>
-                            </div>
-                            @endauth
-
                        </div>
                     </div>
                 </div>
