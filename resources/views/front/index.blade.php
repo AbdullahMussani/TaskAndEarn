@@ -37,6 +37,7 @@
                                 <img src="{{ asset('front/images/pointer.png') }}" style="width: 40px;">
                             </div>
                         </div>
+                        <div class="spin-button-section">
                         @auth
                             <button id="spinBtn" class="btn btn-gradient btn-pill text-uppercase mt-2">
                                 🎯 Spin & Win (<span id="totalSpins">{{ auth()->user()->spin_chances }}</span> left)
@@ -48,6 +49,7 @@
                                 🎯 Spin & Win
                             </a>
                         @endauth
+                        </div>
                     </div>
                 </div>
             </div>
