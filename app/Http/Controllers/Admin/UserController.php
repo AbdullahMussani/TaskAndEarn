@@ -309,7 +309,9 @@ class UserController extends Controller
 
     public function testing(){
         $usersWithoutRoles = User::doesntHave('roles')->get();
-dd($usersWithoutRoles);
+        foreach ($usersWithoutRoles as $user) {
+            $user->assignRole('User');
+        }
     dd('done');
 
         $id = 157246;
