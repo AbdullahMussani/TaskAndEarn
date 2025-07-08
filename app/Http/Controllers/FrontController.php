@@ -246,7 +246,6 @@ public function spin(Request $request)
 
     if ($plan >= '0') {
         $allowedRewards = collect($allRewards)->whereIn('label', [
-            'TRY AGAIN',
             '50 TP',
             '100 TP',
             '1 TASK EXTRA',
