@@ -87,7 +87,7 @@ class AutoTaskApprove extends Command
              if($card->status != 'expire'){
                  $totalTaskEarning = $user->total_task_earning - 5;
                  $cardDate = Carbon::parse($card->created_at);
-                 $cutoffDate = Carbon::createFromDate(2025, 5, 15); 
+                 $cutoffDate = Carbon::createFromDate(2025, 5, 16); 
                  if($cardDate->lt($cutoffDate)) {
                      // Card before 15 May => 3x
                     $earningLimit = $card->amount * 3;
