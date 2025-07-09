@@ -11,36 +11,16 @@
 @section('content')
 <div class="main-section">
             <div class="tf-container">
-             @can('browse_merchant_account')  
-             @if(isset($merchant) && $merchant->status == 'pending') 
-             <div class="alert alert-secondary alert-dismissible fade show mb-10" role="alert">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M21.9375 7.51125C21.7263 7.27193 21.4666 7.08028 21.1757 6.94903C20.8847 6.81778 20.5692 6.74994 20.25 6.75H15V5.25C15 4.25544 14.6049 3.30161 13.9017 2.59835C13.1984 1.89509 12.2446 1.5 11.25 1.5C11.1107 1.4999 10.9741 1.53862 10.8555 1.61181C10.7369 1.685 10.6411 1.78977 10.5787 1.91438L7.03687 9H3C2.60218 9 2.22064 9.15804 1.93934 9.43934C1.65804 9.72064 1.5 10.1022 1.5 10.5V18.75C1.5 19.1478 1.65804 19.5294 1.93934 19.8107C2.22064 20.092 2.60218 20.25 3 20.25H19.125C19.6732 20.2502 20.2025 20.0503 20.6137 19.6878C21.0249 19.3253 21.2896 18.8251 21.3581 18.2812L22.4831 9.28125C22.523 8.9644 22.495 8.64268 22.4009 8.3375C22.3068 8.03232 22.1488 7.75066 21.9375 7.51125ZM3 10.5H6.75V18.75H3V10.5ZM20.9944 9.09375L19.8694 18.0938C19.8465 18.275 19.7583 18.4418 19.6212 18.5626C19.4842 18.6834 19.3077 18.7501 19.125 18.75H8.25V9.92719L11.6916 3.04313C12.2016 3.14521 12.6606 3.4209 12.9903 3.82326C13.32 4.22562 13.5001 4.7298 13.5 5.25V7.5C13.5 7.69891 13.579 7.88968 13.7197 8.03033C13.8603 8.17098 14.0511 8.25 14.25 8.25H20.25C20.3564 8.24996 20.4616 8.27258 20.5587 8.31634C20.6557 8.36011 20.7423 8.42402 20.8127 8.50383C20.8831 8.58363 20.9357 8.67752 20.967 8.77923C20.9984 8.88094 21.0077 8.98816 20.9944 9.09375Z" fill="white"/>
-                </svg>
-                <span>Your request for a merchant account has been successfully submitted and is currently under review. Once your application is approved, your account will be upgraded to a merchant account. Thank you for your patience.</span>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
-                    <i class="icon-close"></i>
-                </button>
-            </div>
-            @elseif(isset($merchant) && $merchant->status == 'rejected') 
-             <div class="alert alert-danger alert-dismissible fade show mb-10" role="alert">
-             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    <path d="M11.25 12.75V7.50001C11.25 7.3011 11.329 7.11033 11.4697 6.96968C11.6103 6.82903 11.8011 6.75001 12 6.75001C12.1989 6.75001 12.3897 6.82903 12.5303 6.96968C12.671 7.11033 12.75 7.3011 12.75 7.50001V12.75C12.75 12.9489 12.671 13.1397 12.5303 13.2803C12.3897 13.421 12.1989 13.5 12 13.5C11.8011 13.5 11.6103 13.421 11.4697 13.2803C11.329 13.1397 11.25 12.9489 11.25 12.75ZM21.75 8.58282V15.4172C21.7506 15.6143 21.7121 15.8095 21.6366 15.9915C21.5611 16.1735 21.4502 16.3387 21.3103 16.4775L16.4775 21.3103C16.3387 21.4502 16.1735 21.5611 15.9915 21.6366C15.8095 21.7121 15.6143 21.7506 15.4172 21.75H8.58282C8.38577 21.7506 8.19055 21.7121 8.00852 21.6366C7.8265 21.5611 7.66129 21.4502 7.52251 21.3103L2.6897 16.4775C2.5498 16.3387 2.43889 16.1735 2.36341 15.9915C2.28792 15.8095 2.24938 15.6143 2.25001 15.4172V8.58282C2.24938 8.38577 2.28792 8.19055 2.36341 8.00852C2.43889 7.8265 2.5498 7.66129 2.6897 7.52251L7.52251 2.6897C7.66129 2.5498 7.8265 2.43889 8.00852 2.36341C8.19055 2.28792 8.38577 2.24938 8.58282 2.25001H15.4172C15.6143 2.24938 15.8095 2.28792 15.9915 2.36341C16.1735 2.43889 16.3387 2.5498 16.4775 2.6897L21.3103 7.52251C21.4502 7.66129 21.5611 7.8265 21.6366 8.00852C21.7121 8.19055 21.7506 8.38577 21.75 8.58282ZM20.25 8.58282L15.4172 3.75001H8.58282L3.75001 8.58282V15.4172L8.58282 20.25H15.4172L20.25 15.4172V8.58282ZM12 15C11.7775 15 11.56 15.066 11.375 15.1896C11.19 15.3132 11.0458 15.4889 10.9606 15.6945C10.8755 15.9001 10.8532 16.1263 10.8966 16.3445C10.94 16.5627 11.0472 16.7632 11.2045 16.9205C11.3618 17.0778 11.5623 17.185 11.7805 17.2284C11.9988 17.2718 12.225 17.2495 12.4305 17.1644C12.6361 17.0792 12.8118 16.935 12.9354 16.75C13.059 16.565 13.125 16.3475 13.125 16.125C13.125 15.8266 13.0065 15.5405 12.7955 15.3295C12.5845 15.1185 12.2984 15 12 15Z" fill="white"/>
-                                </svg>
-             
-                <span>We regret to inform you that your merchant account request has been canceled. The reason for this decision is as follows:</span>
-             
-                <p>{{$merchant->remarks ?? ''}}</p>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
-                    <i class="icon-close"></i>
-                </button>
-            </div>
-             @else
-             <a class="btn btn-danger btn-sm" href="{{route('user.convert.merchant')}}"><i class="fa fa-exchange" aria-hidden="true"></i>
-             Convert To Merchant Account</a>
-             @endif
-             @endcan
-             <div class="d-flex justify-content-end mb-2">
+            
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <!-- Spin Button on Left -->
+                <div>
+                    <button id="openSpinPopup" class="btn btn-sm btn-success btn-lg">
+                        🎯 Spin & Win (<span id="totalSpins">{{ auth()->user()->spin_chances }}</span> left)
+                    </button>
+                </div>
+
+                <!-- KYC + Account Buttons on Right -->
                 <div class="btn-group" role="group" aria-label="Action buttons">
                     @can('user_browse_kyc')
                     <a href="{{route('user.kyc')}}" class="btn btn-sm btn-primary">KYC Detail</a>
@@ -48,6 +28,28 @@
                     <a href="{{route('user.account')}}" class="btn btn-sm btn-success">Account Detail</a>
                 </div>
             </div>
+
+            <!-- spin model -->
+            <div class="modal fade" id="spinModal" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content text-center p-4">
+                    <h4 class="modal-title mb-3">Spin & Win</h4>
+
+                    <div id="wheelContainer" class="position-relative mx-auto mb-4" style="width: 300px; height: 300px;">
+                        <img src="{{ asset('front/images/spin.png') }}" id="wheel" class="img-fluid" style="transition: transform 5s ease-out; ">
+                        <div id="pointer" style="position:absolute; top: -5px; left: 47%; transform: translateX(-50%); z-index: 2;">
+                        <img src="{{ asset('front/images/pointer.png') }}" width="50">
+                        </div>
+                    </div>
+
+                    <button id="spinBtn" class="btn btn-primary btn-lg">SPIN</button>
+                    <div id="result" class="mt-3 h5 text-success"></div>
+                    <div class="mt-2">Remaining Spins: <span id="remainingSpins">{{ auth()->user()->spin_chances }}</span></div>
+                    <button class="btn btn-secondary mt-3" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+                </div>
+                <!-- end spin model -->
             <div class="row">
             <div class="col-md-4 mt-3">
                 <div class="card bg-dark">
@@ -606,6 +608,101 @@ $(document).ready(function() {
                 document.getElementById('task-section').style.display = 'block';
             });
     });
+</script>
+
+<script>
+const rewards = [
+    "JACKPOT", "1 TASK EXTRA", "TRY AGAIN", "DIAMOND CARD",
+    "BASIC CARD", "5 TASK SKIP", "50 TP", "100 TP",
+    "1000 TP", "PRIME LEGEND", "SILVER CARD", "PRIMEX",
+    "500 TP", "GOLD CARD", "3 TASK SKIP", "IPHONE 16"
+];
+
+const segmentAngle = 360 / rewards.length;
+let spinning = false;
+
+$('#openSpinPopup').on('click', function () {
+    $('#result').html('');
+    $('#spinBtn').prop('disabled', false);
+    let spinModal = new bootstrap.Modal(document.getElementById('spinModal'));
+    spinModal.show();
+
+    // Reset wheel position instantly (no animation)
+    $('#wheel').css({
+        'transition': 'none',
+        'transform': 'rotate(0deg)'
+    });
+});
+
+$('#spinBtn').on('click', function () {
+    if (spinning) return;
+    spinning = true;
+    $('#spinBtn').prop('disabled', true);
+    $('#result').html("Spinning...");
+
+    $.ajax({
+        url: "{{ route('spin') }}",
+        type: "POST",
+        data: { _token: "{{ csrf_token() }}" },
+        success: function (response) {
+            if (!response.success) {
+                $('#result').html(response.message);
+                resetSpin();
+                return;
+            }
+
+            let rewardIndex = rewards.indexOf(response.reward);
+            if (rewardIndex === -1) {
+                $('#result').html("Invalid reward.");
+                resetSpin();
+                return;
+            }
+
+            const spins = 5;
+            const stopAngle = rewardIndex * segmentAngle + (segmentAngle / 2);
+            const totalRotation = (spins * 360) + (360 - stopAngle);
+
+            // Spin the wheel clockwise
+            $('#wheel').css({
+                'transition': 'transform 5s ease-out',
+                'transform': `rotate(${totalRotation}deg)`
+            });
+
+            setTimeout(() => {
+                const msg = response.reward === "TRY AGAIN"
+                    ? "😕 No luck this time. Try again!"
+                    : `🎉 You won: <strong>${response.reward}</strong>`;
+                $('#result').html(msg);
+                $('#remainingSpins').text(response.remaining_spins);
+                $('#totalSpins').text(response.remaining_spins);
+
+                if (response.remaining_spins <= 0) {
+                    $('#openSpinPopup').hide();
+                }
+
+                // Reset wheel visually to new position
+                const finalRotation = (360 - stopAngle) % 360;
+                setTimeout(() => {
+                    $('#wheel').css({
+                        'transition': 'none',
+                        'transform': `rotate(${finalRotation}deg)`
+                    });
+                }, 200);
+
+                resetSpin();
+            }, 5200);
+        },
+        error: function () {
+            $('#result').html("Something went wrong. Try again.");
+            resetSpin();
+        }
+    });
+});
+
+function resetSpin() {
+    spinning = false;
+    $('#spinBtn').prop('disabled', false);
+}
 </script>
 
 @endsection

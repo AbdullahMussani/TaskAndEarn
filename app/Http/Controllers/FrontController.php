@@ -226,7 +226,7 @@ public function spin(Request $request)
         ['label' => '1 TASK EXTRA', 'value' => '1 TASK EXTRA'],
         ['label' => 'TRY AGAIN', 'value' => 'TRY AGAIN'],
         ['label' => 'DIAMOND CARD', 'value' => 'DIAMOND CARD'],
-        ['label' => '500 TP', 'value' => '500 TP'],
+        ['label' => 'BASIC VARD', 'value' => 'BASIC CARD'],
         ['label' => '5 TASK SKIP', 'value' => '5 TASK SKIP'],
         ['label' => '50 TP', 'value' => '50 TP'],
         ['label' => '100 TP', 'value' => '100 TP'],
@@ -234,7 +234,7 @@ public function spin(Request $request)
         ['label' => 'PRIME LEGEND', 'value' => 'PRIME LEGEND'],
         ['label' => 'SILVER CARD', 'value' => 'SILVER CARD'],
         ['label' => 'PRIMEX', 'value' => 'PRIMEX'],
-        ['label' => 'TRY AGAIN', 'value' => 'TRY AGAIN'],
+        ['label' => '500 TP', 'value' => '500 TP'],
         ['label' => 'GOLD CARD', 'value' => 'GOLD CARD'],
         ['label' => '3 TASK SKIP', 'value' => '3 TASK SKIP'],
         ['label' => 'IPHONE 16', 'value' => 'IPHONE 16'],
@@ -252,6 +252,7 @@ public function spin(Request $request)
             '5 TASK SKIP',
             '3 TASK SKIP',
             '500 TP',
+            'BASIC CARD',
           
         ])->values()->all();
     }
@@ -279,6 +280,10 @@ public function spin(Request $request)
     }
     elseif($reward['value'] == '100 TP'){
         $user->tp_points +=100;
+        $user->update();
+    }
+    elseif($reward['value'] == '500 TP'){
+        $user->tp_points +=500;
         $user->update();
     }
     elseif($reward['value'] == '1 TASK EXTRA'){
