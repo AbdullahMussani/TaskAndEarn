@@ -173,6 +173,12 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
         </ol>
             <div class="carousel-inner">
                     <div class="carousel-item active">
+                        <img src="{{asset('front/images/offers/offer11.jpg')}}" class="d-block w-100 h-100" alt="reward">
+                    </div>
+                    <div class="carousel-item ">
+                        <img src="{{asset('front/images/offers/offer22.jpg')}}" class="d-block w-100 h-100" alt="reward">
+                    </div>
+                    <div class="carousel-item ">
                         <img src="{{asset('front/images/offers/offer1.png')}}" class="d-block w-100 h-100" alt="reward">
                     </div>
                     <div class="carousel-item ">
