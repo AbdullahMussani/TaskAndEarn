@@ -40,24 +40,31 @@ class KycController extends Controller
         $usersKyc->status = 'approved';
         $usersKyc->update();
         $user = User::find($usersKyc->user_id);
-        // if ($user->referral_id != 0) {
-        //     $referrer = User::find($user->referral_id);
-        //     $referralCount = User::where('referral_id',$referrer->id)->where('status','active')->whereDate('created_at', '>=', '2025-02-15')->count();
-        //     if ($referralCount % 10 == 0) {
-        //         $rewards = new Reward();
-        //         $rewards->user_id = $referrer->id;
-        //         $rewards->trx = getTrx();
-        //         $rewards->amount = 1;
-        //         $rewards->detail = '1$ reward on 10 referrals';
-        //         $rewards->remarks = 'referral_reward';
-        //         $rewards->save();
+     
+
+        if ($user->referral_id != 0) {
+            $referrer = User::find($user->referral_id);
+            if(isset($referrer)){
+                $referrer->kyc_count +=1;
+                $referrer->update();
+            }
+           
+            if ($referrer->kyc_count >= 10) {
+                $rewards = new Reward();
+                $rewards->user_id = $referrer->id;
+                $rewards->trx = getTrx();
+                $rewards->amount = 1;
+                $rewards->detail = '1$ reward on 10 referrals';
+                $rewards->remarks = 'referral_reward';
+                $rewards->save();
                 
-        //         $referrer->total_earning += 1;
-        //         $referrer->referral_income += 1;
-        //         $referrer->balance += 1;
-        //         $referrer->update();
-        //     }
-        // }
+                $referrer->total_earning += 1;
+                $referrer->referral_income += 1;
+                $referrer->balance += 1;
+                $referrer->kyc_count = 0;
+                $referrer->update();
+            }
+        }
         return redirect()->route('admin.kyc')->with('message','Kyc Approved Successfully!');
     }
 
