@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Task;
 use App\Models\Profit;
 use App\Models\Kyc;
+use App\Models\TpSpinRedeem;
 use App\Models\Withdraw;
 use App\Models\Reward;
 use App\Models\MerchantPlan;
@@ -965,6 +966,40 @@ public function setTotalEarning(){
 public function rewards(){
     $reffRewards = Reward::where('user_id',Auth::Id())->whereNotIn('remarks',['eidi_reward'])->get();
     return view('user.logs.rewards',get_defined_vars());
+}
+
+// redeem Spin
+public function redeemSpin(Request $request)
+{
+    $user = Auth::user();
+    $spinCount = (int) $request->input('spin_count');
+    $spinCost = 1500;
+    $totalCost = $spinCount * $spinCost;
+
+    // Validation
+    if ($spinCount <= 0) {
+        return back()->with('error', 'Please enter a valid number of spins.');
+    }
+
+    if ($user->tp_points < $totalCost) {
+        return back()->with('error', 'You do not have enough TP Points to redeem this many spins.');
+    }
+
+    // Deduct TP Points
+    $user->tp_points -= $totalCost;
+
+    // Add spins (assume you have a column like `available_spins`)
+    $user->spin_chances = $user->spin_chances + $spinCount;
+
+    $user->save();
+
+    TpSpinRedeem::create([
+        'user_id' => $user->id,
+        'spin_count' => $spinCount,
+        'tp_used' => $totalCost,
+    ]);
+
+    return redirect()->back()->with('message', $spinCount . ' spin(s) redeemed successfully!');
 }
 
 

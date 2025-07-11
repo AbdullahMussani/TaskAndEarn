@@ -15,10 +15,49 @@
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <!-- Spin Button on Left -->
                 <div>
+                    <div class="btn-group">
                     <button id="openSpinPopup" class="btn btn-sm btn-success btn-lg">
                         🎯 Spin & Win (<span id="totalSpins">{{ auth()->user()->spin_chances }}</span> left)
                     </button>
+                    <button class="btn btn-danger btn-sm"  data-bs-toggle="modal" data-bs-target="#redeemModal">
+                        Redeem TP Points
+                    </button>
+                    </div>
                 </div>
+
+                
+
+                <!-- Modal -->
+                <div class="modal fade" id="redeemModal">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content p-3">
+                            <div class="modal-header justify-content-center">
+                                <h4 class="modal-title fw-6">Redeem TP Points</h4>
+                            </div>
+                            <div class="modal-body">
+                                <form method="POST" action="{{ route('user.redeem.spin') }}" id="redeemSpinForm">
+                                    @csrf
+
+                                    <p>Spin Price: <strong>1500 TP</strong> per spin</p>
+                                    <p>Your TP Points: <strong id="userTpPoints">{{ Auth::user()->tp_points ?? 0 }}</strong></p>
+
+                                    <div class="form-group mt-2">
+                                        <label for="spinCount">Enter number of spins</label>
+                                        <input type="number" min="1" name="spin_count" id="spinCount" class="form-control" required>
+                                    </div>
+
+                                    <div class="text-danger mt-2" id="tpWarning" style="display: none;"></div>
+
+                                    <div class="d-flex justify-content-end gap-2 mt-3">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                        <button type="submit" class="btn btn-success">Redeem</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
 
                 <!-- KYC + Account Buttons on Right -->
                 <div class="btn-group" role="group" aria-label="Action buttons">
@@ -703,6 +742,34 @@ function resetSpin() {
     spinning = false;
     $('#spinBtn').prop('disabled', false);
 }
+</script>
+<script>
+    $(document).ready(function () {
+        const spinPrice = 1500;
+
+        $('#spinCount').on('input', function () {
+            const spinCount = parseInt($(this).val()) || 0;
+            const userTp = parseInt($('#userTpPoints').text()) || 0;
+            const requiredTP = spinCount * spinPrice;
+
+            if (requiredTP > userTp) {
+                $('#tpWarning').text(`You need ${requiredTP} TP points, but only have ${userTp}.`).show();
+            } else {
+                $('#tpWarning').hide();
+            }
+        });
+
+        $('#redeemSpinForm').on('submit', function (e) {
+            const spinCount = parseInt($('#spinCount').val()) || 0;
+            const userTp = parseInt($('#userTpPoints').text()) || 0;
+            const requiredTP = spinCount * spinPrice;
+
+            if (requiredTP > userTp) {
+                e.preventDefault();
+                $('#tpWarning').text(`You need ${requiredTP} TP points, but only have ${userTp}.`).show();
+            }
+        });
+    });
 </script>
 
 @endsection
