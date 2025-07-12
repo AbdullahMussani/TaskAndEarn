@@ -23,10 +23,17 @@
 						$currentPlanId = Auth::user()->userPlan->id;
 					@endphp
 
-					@if(in_array($plan->id, [6, 7]))
-						<a href="{{ route('user.plans.upgrade', $plan->title) }}" class="btn btn-primary buy-btn mb-4 fw-bold">
-							<span>UPGRADE NOW</span>
-						</a>
+					@if(in_array($plan->id, [6, 7,5]))
+					
+					@if($currentPlanId == $plan->id)
+					<a href="{{ route('user.plans.upgrade', $plan->title) }}" class="btn btn-primary buy-btn mb-4 fw-bold">
+						<span>UPGRADE AGAIN</span>
+					</a>
+					@else 
+					<a href="{{ route('user.plans.upgrade', $plan->title) }}" class="btn btn-primary buy-btn mb-4 fw-bold">
+						<span>UPGRADE NOW</span>
+					</a>
+					@endif
 					@elseif($currentPlanId == $plan->id)
 						<a class="btn btn-success mb-4 fw-bold"><span> CURRENT PLAN</span></a>
 					@elseif($currentPlanId > $plan->id)
