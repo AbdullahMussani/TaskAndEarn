@@ -249,8 +249,6 @@ public function spin(Request $request)
             '50 TP',
             '100 TP',
             '1 TASK EXTRA',
-            '5 TASK SKIP',
-            '3 TASK SKIP',
             '500 TP',
             'BASIC CARD',
           
