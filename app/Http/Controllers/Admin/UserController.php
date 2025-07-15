@@ -47,12 +47,15 @@ class UserController extends Controller
     public function dashboard(){
       
     
-        if(Auth::user()->hasRole('Admin')){
-            $investments = Investment::where('status','approved')->get();
-            return view('admin.dashboard',get_defined_vars());
+        if(Auth::user()->hasRole('User')){
+            return redirect()->route('user.dashboard');
+        }
+        else if(Auth::user()->hasRole('Merchant')){
+            return redirect()->route('user.merchant.dashboard');
         }
         else{
-            return redirect()->route('user.dashboard');
+            $investments = Investment::where('status','approved')->get();
+            return view('admin.dashboard',get_defined_vars());
         }
        
     }
@@ -241,9 +244,12 @@ class UserController extends Controller
         if(Auth::user()->hasRole('Merchant')){
             return redirect()->route('user.merchant.dashboard');
         }
-        else{
+        elseif(Auth::user()->hasRole('User')){
             return redirect()->route('user.dashboard');
 
+        }
+        else{
+            return redirect()->route('admin.dashboard');
         }
       
     }

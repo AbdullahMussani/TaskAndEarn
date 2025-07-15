@@ -77,7 +77,15 @@ class AuthenticatedSessionController extends Controller
    
         return redirect()->route('admin.dashboard');
        }
-
+       elseif(Auth::user()->hasRole('Verification Team')){
+   
+        return redirect()->route('admin.dashboard');
+       }
+       elseif(Auth::user()->hasRole('Customers Support')){
+   
+        return redirect()->route('admin.dashboard');
+       }
+       
        elseif(Auth::user()->hasRole('Merchant')){
         return redirect()->route('user.merchant.dashboard');
     }

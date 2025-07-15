@@ -18,10 +18,11 @@
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="fa fa-users"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Users</span></span></div>
                   </a></div>
               @endcan
-               
+               @can('admin_browse_setting')
                 <div class="nav-item-wrapper"><a class="nav-link label-1" href="{{route('admin.tasks')}}" role="button" data-bs-toggle="" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="far fa-folder-open"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Manage Tasks</span></span></div>
                   </a></div>
+                @endcan
                   @can('admin_browse_deposits')
                   <div class="nav-item-wrapper"><a class="nav-link label-1" href="{{route('admin.pending.deposits')}}" role="button" data-bs-toggle="" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><i class="fa-solid fa-sack-dollar"></i></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Manage Deposits</span></span></div>
@@ -68,14 +69,16 @@
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="fas fa-credit-card"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Task Verification</span></span></div>
                   </a></div>
                   @endcan
+                  @can('admin_browse_setting')
                   <div class="nav-item-wrapper"><a class="nav-link label-1" href="{{route('admin.pioneer.achiever')}}" role="button" data-bs-toggle="" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="fa fa-user"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Pioneer Achievers</span></span></div>
                   </a></div>
-
+                  @endcan
+                  @can('admin_browse_setting')
                   <div class="nav-item-wrapper"><a class="nav-link label-1" href="{{route('admin.role')}}" role="button" data-bs-toggle="" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><span data-feather="monitor"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Roles & Permission</span></span></div>
                   </a></div>
-                
+                @endcan
                  @can('admin_browse_setting')
                 <div class="nav-item-wrapper"><a class="nav-link label-1" href="{{route('admin.setting')}}" role="button" data-bs-toggle="" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-icon"><span class="fas fa-cogs"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Setting</span></span></div>
