@@ -41,7 +41,8 @@ class UserController extends Controller
     public function __construct()
     {
         $this->middleware(['permission:browse_admin']);
-       
+        $this->middleware('permission:admin_browse_users', ['only' => ['users','usersAjax','changePassword','changeParent']]);
+
 
     }
     public function dashboard(){
