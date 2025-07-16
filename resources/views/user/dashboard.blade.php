@@ -27,36 +27,60 @@
 
                 
 
-                <!-- Modal -->
-                <div class="modal fade" id="redeemModal">
-                    <div class="modal-dialog" role="document">
-                        <div class="modal-content p-3">
-                            <div class="modal-header justify-content-center">
-                                <h4 class="modal-title fw-6">Redeem TP Points</h4>
-                            </div>
-                            <div class="modal-body">
-                                <form method="POST" action="{{ route('user.redeem.spin') }}" id="redeemSpinForm">
-                                    @csrf
-
-                                    <p>Spin Price: <strong>1500 TP</strong> per spin</p>
-                                    <p>Your TP Points: <strong id="userTpPoints">{{ Auth::user()->tp_points ?? 0 }}</strong></p>
-
-                                    <div class="form-group mt-2">
-                                        <label for="spinCount">Enter number of spins</label>
-                                        <input type="number" min="1" name="spin_count" id="spinCount" class="form-control" required>
+                        <!-- Modal -->
+                        <div class="modal fade" id="redeemModal">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content p-3">
+                                    <div class="modal-header justify-content-center">
+                                        <h4 class="modal-title fw-6">Redeem TP Points</h4>
                                     </div>
+                                    <div class="modal-body">
+                                        <form method="POST" action="{{ route('user.redeem.spin') }}" id="redeemForm">
+                                            @csrf
 
-                                    <div class="text-danger mt-2" id="tpWarning" style="display: none;"></div>
+                                            <p>Your TP Points: <strong id="userTpPoints">{{ Auth::user()->tp_points ?? 0 }}</strong></p>
 
-                                    <div class="d-flex justify-content-end gap-2 mt-3">
-                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                        <button type="submit" class="btn btn-success">Redeem</button>
+                                            <!-- Redeem Options -->
+                                            <div class="form-group mt-3">
+                                                <label>Choose Redeem Option:</label>
+                                                <div>
+                                                    <label><input type="radio" name="redeem_type" value="spin" checked> Redeem for Spins</label>
+                                                </div>
+                                                <div>
+                                                    <label><input type="radio" name="redeem_type" value="dollar"> Convert to Dollars</label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Spin Section -->
+                                            <div id="spinSection">
+                                                <p>Spin Price: <strong>1500 TP</strong> per spin</p>
+                                                <div class="form-group mt-2">
+                                                    <label for="spinCount">Enter number of spins</label>
+                                                    <input type="number" min="1" name="spin_count" id="spinCount" class="form-control">
+                                                </div>
+                                            </div>
+
+                                            <!-- Dollar Section -->
+                                            <div id="dollarSection" style="display: none;">
+                                                <p>Conversion Rate: <strong>2700 TP = $1</strong></p>
+                                                <div class="form-group mt-2">
+                                                    <label for="convertTp">Enter TP to convert</label>
+                                                    <input type="number" min="2700" step="100" name="convert_tp" id="convertTp" class="form-control">
+                                                </div>
+                                                <p class="mt-2">You will get: <strong id="convertedDollar">$0.00</strong></p>
+                                            </div>
+
+                                            <div class="text-danger mt-2" id="tpWarning" style="display: none;"></div>
+
+                                            <div class="d-flex justify-content-end gap-2 mt-3">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                <button type="submit" class="btn btn-success">Redeem</button>
+                                            </div>
+                                        </form>
                                     </div>
-                                </form>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
 
 
                 <!-- KYC + Account Buttons on Right -->
@@ -746,7 +770,22 @@ function resetSpin() {
 <script>
     $(document).ready(function () {
         const spinPrice = 1500;
+        const conversionRate = 2700;
 
+        // Toggle between sections
+        $('input[name="redeem_type"]').change(function () {
+            if ($(this).val() === 'spin') {
+                $('#spinSection').show();
+                $('#dollarSection').hide();
+                $('#tpWarning').hide();
+            } else {
+                $('#spinSection').hide();
+                $('#dollarSection').show();
+                $('#tpWarning').hide();
+            }
+        });
+
+        // Live spin validation
         $('#spinCount').on('input', function () {
             const spinCount = parseInt($(this).val()) || 0;
             const userTp = parseInt($('#userTpPoints').text()) || 0;
@@ -759,14 +798,41 @@ function resetSpin() {
             }
         });
 
-        $('#redeemSpinForm').on('submit', function (e) {
-            const spinCount = parseInt($('#spinCount').val()) || 0;
+        // Live dollar conversion calculation
+        $('#convertTp').on('input', function () {
+            const tp = parseInt($(this).val()) || 0;
             const userTp = parseInt($('#userTpPoints').text()) || 0;
-            const requiredTP = spinCount * spinPrice;
 
-            if (requiredTP > userTp) {
-                e.preventDefault();
-                $('#tpWarning').text(`You need ${requiredTP} TP points, but only have ${userTp}.`).show();
+            if (tp > userTp) {
+                $('#tpWarning').text(`You only have ${userTp} TP points.`).show();
+            } else {
+                $('#tpWarning').hide();
+            }
+
+            const dollar = (tp / conversionRate).toFixed(2);
+            $('#convertedDollar').text(`$${dollar}`);
+        });
+
+        // Form submission validation
+        $('#redeemForm').on('submit', function (e) {
+            const type = $('input[name="redeem_type"]:checked').val();
+            const userTp = parseInt($('#userTpPoints').text()) || 0;
+
+            if (type === 'spin') {
+                const spinCount = parseInt($('#spinCount').val()) || 0;
+                const requiredTP = spinCount * spinPrice;
+
+                if (spinCount < 1 || requiredTP > userTp) {
+                    e.preventDefault();
+                    $('#tpWarning').text(`You need ${requiredTP} TP points, but only have ${userTp}.`).show();
+                }
+            } else if (type === 'dollar') {
+                const convertTp = parseInt($('#convertTp').val()) || 0;
+
+                if (convertTp < conversionRate || convertTp > userTp) {
+                    e.preventDefault();
+                    $('#tpWarning').text(`Enter at least ${conversionRate} TP and make sure you have enough TP.`).show();
+                }
             }
         });
     });

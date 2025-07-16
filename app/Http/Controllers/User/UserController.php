@@ -10,6 +10,7 @@ use App\Models\Profit;
 use App\Models\Kyc;
 use App\Models\TpSpinRedeem;
 use App\Models\Withdraw;
+use App\Models\TpDollarConversion;
 use App\Models\Reward;
 use App\Models\MerchantPlan;
 use App\Models\Otp;
@@ -968,39 +969,107 @@ public function rewards(){
     return view('user.logs.rewards',get_defined_vars());
 }
 
-// redeem Spin
+
 public function redeemSpin(Request $request)
 {
     $user = Auth::user();
-    $spinCount = (int) $request->input('spin_count');
-    $spinCost = 1500;
-    $totalCost = $spinCount * $spinCost;
+    $redeemType = $request->input('redeem_type'); // "spin" or "dollar"
 
-    // Validation
-    if ($spinCount <= 0) {
-        return back()->with('error', 'Please enter a valid number of spins.');
+    // ✅ Handle Spin Redemption
+    if ($redeemType === 'spin') {
+        $spinCount = (int) $request->input('spin_count');
+        $spinCost = 1500;
+        $totalCost = $spinCount * $spinCost;
+
+        // Validation
+        if ($spinCount <= 0) {
+            return back()->with('error', 'Please enter a valid number of spins.');
+        }
+
+        if ($user->tp_points < $totalCost) {
+            return back()->with('error', 'You do not have enough TP Points to redeem this many spins.');
+        }
+
+        // Process Redemption
+        $user->tp_points -= $totalCost;
+        $user->spin_chances += $spinCount; // or however you track spins
+        $user->save();
+
+        // Log spin redemption
+        TpSpinRedeem::create([
+            'user_id' => $user->id,
+            'spin_count' => $spinCount,
+            'tp_used' => $totalCost,
+        ]);
+
+        return redirect()->back()->with('message', $spinCount . ' spin(s) redeemed successfully!');
     }
 
-    if ($user->tp_points < $totalCost) {
-        return back()->with('error', 'You do not have enough TP Points to redeem this many spins.');
+    // ✅ Handle TP to Dollar Conversion
+    elseif ($redeemType === 'dollar') {
+        $convertTp = (int) $request->input('convert_tp');
+        $conversionRate = 2700;
+
+        // Validation
+        if ($convertTp < $conversionRate) {
+            return back()->with('error', 'Minimum conversion is 2700 TP.');
+        }
+
+        if ($user->tp_points < $convertTp) {
+            return back()->with('error', 'You do not have enough TP Points for this conversion.');
+        }
+
+        // Calculate Dollar
+        $dollarAmount = round($convertTp / $conversionRate, 2);
+
+        // Process Conversion
+        $user->tp_points -= $convertTp;
+        $user->tp_balance += $dollarAmount; // Assuming user has a `wallet_balance` field
+        $user->save();
+
+        // Log conversion (optional)
+        TpDollarConversion::create([
+            'user_id' => $user->id,
+            'tp_converted' => $convertTp,
+            'dollar_amount' => $dollarAmount,
+        ]);
+
+        return redirect()->back()->with('message', "$convertTp TP converted to \$$dollarAmount successfully!");
     }
 
-    // Deduct TP Points
-    $user->tp_points -= $totalCost;
-
-    // Add spins (assume you have a column like `available_spins`)
-    $user->spin_chances = $user->spin_chances + $spinCount;
-
-    $user->save();
-
-    TpSpinRedeem::create([
-        'user_id' => $user->id,
-        'spin_count' => $spinCount,
-        'tp_used' => $totalCost,
-    ]);
-
-    return redirect()->back()->with('message', $spinCount . ' spin(s) redeemed successfully!');
+    // ❌ Invalid Type
+    return redirect()->back()->with('error', 'Invalid redeem option selected.');
 }
+
+
+public function redeemTP(Request $request)
+{
+    $data = Reward::find($request->id);
+
+    if (!$data) {
+        return response()->json(['error' => 'Data not found'], 404);
+    }
+   $user = User::find($data->user_id);
+    $tp = 0;
+    if ($data->remarks == '3 TASK SKIP') {
+        $tp = 30;
+        $user->tp_points += 30;
+    }
+    if ($data->remarks == '5 TASK SKIP') {
+        $tp = 50;
+        $user->tp_points += 50;
+    } 
+    elseif ($data->remarks == 'BASIC CARD') {
+        $tp = 13500;
+        $user->tp_points += 13500;
+    }
+    $user->update();
+    $data->status = 'redeem';
+    $data->update();
+    return response()->json(['success' => true]);
+    return redirect()->route('user.reward')->whith('message','TP Added Successfully!');
+}
+
 
 
 }

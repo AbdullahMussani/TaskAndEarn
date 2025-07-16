@@ -64,6 +64,7 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::get('/card-purchase','UserController@cardPurchase')->name('card.purchase');
 
     Route::post('/redeem-spin','UserController@redeemSpin')->name('redeem.spin');
+    Route::post('/redeem-tp','UserController@redeemTP')->name('redeem.tp');
 
 
     Route::get('back-to-admin-account', 'UserController@userLoginAdmin')->name('login.admin');
