@@ -29,7 +29,7 @@ class PurchaseCard extends Model
         }
     
         // Set the threshold date: April 22, 2025
-        $thresholdDate = \Carbon\Carbon::create(2025, 5, 15);
+        $thresholdDate = \Carbon\Carbon::create(2025, 5, 16);
         
         // Check if the purchase date is on or after the threshold date
         if ($purchaseDate >= $thresholdDate) {
@@ -38,19 +38,19 @@ class PurchaseCard extends Model
             // Define expiration logic based on plan ID
             switch ($this->plan_id) {
                 case '1': // Basic card
-                    $expirationPeriod = 32; // 42 days for Gold card
+                    $expirationPeriod = 32; // 32 days for Gold card
                     break;
                 case '2': // Silver card
-                    $expirationPeriod = 60; // 42 days for Gold card
+                    $expirationPeriod = 60; // 60 days for Gold card
                     break;
                 case '3': // Gold card
-                    $expirationPeriod = 60; // 42 days for Gold card
+                    $expirationPeriod = 60; // 60 days for Gold card
                     break;
                 case '4': // Platinum card
-                    $expirationPeriod = 60; // 39 days for Platinum card
+                    $expirationPeriod = 60; // 60 days for Platinum card
                     break;
                 case '5': // Diamond card
-                    $expirationPeriod = 60; // 32 days for Diamond card
+                    $expirationPeriod = 60; // 60 days for Diamond card
                     break;
                 case '6': // Diamond Pro card
                     $expirationPeriod = 90; // 90 days for Diamond card
