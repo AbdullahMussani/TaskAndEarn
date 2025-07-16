@@ -293,8 +293,8 @@ class TaskController extends Controller
     public function checkLimit(){
         $user = User::find(Auth::Id());
         $currentCard = PurchaseCard::where('user_id',Auth::Id())->where('plan_id',Auth::user()->plan)->first();
-        $beforeMay15 = PurchaseCard::where('user_id',Auth::Id())->whereDate('created_at', '<', '2025-05-15')->sum('amount');
-        $afterMay15Id = PurchaseCard::where('user_id',Auth::Id())->whereDate('created_at', '>=', '2025-05-15')->pluck('plan_id');
+        $beforeMay15 = PurchaseCard::where('user_id',Auth::Id())->whereDate('created_at', '<', '2025-05-16')->sum('amount');
+        $afterMay15Id = PurchaseCard::where('user_id',Auth::Id())->whereDate('created_at', '>=', '2025-05-16')->pluck('plan_id');
         $earningLimitBefore = $beforeMay15 * 3;
        
         $earningLimit = Plan::whereIn('id',$afterMay15Id)->sum('income');
