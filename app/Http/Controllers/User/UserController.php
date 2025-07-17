@@ -159,6 +159,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             11 => 100,
             12 => 100,
             13 => 100,
+            14 => 100,
         ][$level];
 
 
@@ -445,6 +446,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         if($transaction->plan_id >=2){
             $user->tp_points += 500;
             $user->update();
+            
             $rewards = new Reward();
             $rewards->user_id = $user->id;
             $rewards->trx = getTrx();

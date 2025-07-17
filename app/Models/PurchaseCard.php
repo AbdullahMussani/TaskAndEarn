@@ -76,6 +76,9 @@ class PurchaseCard extends Model
                 case '13': // primex  card
                     $expirationPeriod = 120; // 120 days for prime x card
                     break;
+                case '14': // primex  card
+                    $expirationPeriod = 90; // 90 days for fredom card card
+                    break;
                 default:
                     return true; // If the card type is invalid, consider it expired
             }
