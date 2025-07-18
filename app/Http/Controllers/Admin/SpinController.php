@@ -14,6 +14,12 @@ use App\Models\Investment;
 use App\Models\SpinPurchase;
 class SpinController extends Controller
 {
+    
+    public function __construct()
+    {
+        $this->middleware(['permission:admin_browse_spins']);
+       
+    }
     public function pendingSpins(){
         $spins = SpinPurchase::where('status','pending')->get();
         return view('admin.spins.pending',get_defined_vars());
