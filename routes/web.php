@@ -143,6 +143,9 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::get('/rewards','UserController@rewards')->name('reward');
 
 
+    // spin purchase module
+    Route::get('/spin-purchase', 'SpinController@create')->name('spin.purchase.form');
+    Route::post('/spin-purchase', 'SpinController@store')->name('spin.purchase.store'); 
 });
 
 Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->group(function() {
@@ -272,6 +275,16 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/merchant-account/approve/{id}','MerchantController@merchantApprove')->name('merchant.approve');
     Route::post('/merchant-account/reject','MerchantController@merchantReject')->name('merchant.reject');
 
+
+    // user spins deposit
+    Route::get('/pending-spins','SpinController@pendingSpins')->name('pending.spins');
+    Route::get('/approved-spins','SpinController@approvedSpins')->name('approved.spins');
+    Route::get('/rejected-spins','SpinController@rejectedSpin')->name('rejected.spins');
+
+    Route::get('/spin/approve/{id}','SpinController@spinDepositApprove')->name('spin.approve');
+    Route::post('/spin/reject','SpinController@spinDepositReject')->name('spin.reject');
+    Route::post('/spin/update/{id}','SpinController@spinDepositUpdate')->name('spin.update');
+   
 });
 
 require __DIR__.'/auth.php';

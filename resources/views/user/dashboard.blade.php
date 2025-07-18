@@ -108,7 +108,10 @@
                     <button id="spinBtn" class="btn btn-primary btn-lg">SPIN</button>
                     <div id="result" class="mt-3 h5 text-success"></div>
                     <div class="mt-2">Remaining Spins: <span id="remainingSpins">{{ auth()->user()->spin_chances }}</span></div>
-                    <button class="btn btn-secondary mt-3" data-bs-dismiss="modal">Close</button>
+                    <div class="d-flex justify-content-between gap-2 mt-3">
+                        <a class="btn btn-success w-50" href="{{ route('user.spin.purchase.form') }}">Purchase Spins</a>
+                        <button class="btn btn-secondary w-50" data-bs-dismiss="modal">Close</button>
+                    </div>
                     </div>
                 </div>
                 </div>
