@@ -378,6 +378,10 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $request->validate([
             'payment_method' => ['required', 'string', 'max:255'],
         ]);
+
+        if($id == 5){
+            return redirect()->back()->with('error','This card is not available!');
+        }
         
         $userPlan = Plan::find($id);
         $user = User::find(Auth::Id());
