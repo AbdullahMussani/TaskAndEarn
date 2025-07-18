@@ -154,6 +154,9 @@ class WalletController extends Controller
         $fromUser = User::find(Auth::Id());
         $plan = Plan::find($request->card);
         if($request->debit_type == 'card'){
+            if($plan->id == 5){
+                return redirect()->back()->with('error','This card is not available!');
+            }
             if(!isset($plan)){
                 return redirect()->back()->with('error','Card Plan Not Found!');
             }
