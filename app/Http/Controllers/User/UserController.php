@@ -381,7 +381,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         
         $userPlan = Plan::find($id);
         $user = User::find(Auth::Id());
-        if (!in_array($userPlan->id, [6, 7]) && $userPlan->id <= $user->plan) {
+        if (!in_array($userPlan->id, [5,6, 7]) && $userPlan->id <= $user->plan) {
             return redirect()->back()->with('error', 'You already purchased this card.');
         }
         
