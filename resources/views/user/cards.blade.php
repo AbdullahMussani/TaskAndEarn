@@ -29,15 +29,16 @@
 					<a href="{{ route('user.plans.upgrade', $plan->title) }}" class="btn btn-primary buy-btn mb-4 fw-bold">
 						<span>UPGRADE AGAIN</span>
 					</a>
-					@if($plan->id == 5)
+					@elseif($plan->id == 5)
 					<a  class="btn btn-primary buy-btn mb-4 fw-bold">
 						<span>NOT AVAILABLE</span>
 					</a>
-					@endif
+			
 					@else 
 					<a href="{{ route('user.plans.upgrade', $plan->title) }}" class="btn btn-primary buy-btn mb-4 fw-bold">
 						<span>UPGRADE NOW</span>
 					</a>
+					
 					@endif
 					@elseif($currentPlanId == $plan->id)
 						<a class="btn btn-success mb-4 fw-bold"><span> CURRENT PLAN</span></a>
