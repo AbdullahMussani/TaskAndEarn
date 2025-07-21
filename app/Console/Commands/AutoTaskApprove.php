@@ -9,6 +9,7 @@ use App\Models\Task;
 use App\Models\TaskView;
 use App\Models\PurchaseCard;
 use App\Models\ReffEarning;
+use App\Models\Reward;
 use App\Models\Plan;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -86,6 +87,9 @@ class AutoTaskApprove extends Command
         foreach($cards as $card){
              if($card->status != 'expire'){
                  $totalTaskEarning = $user->total_task_earning - 5;
+                 $rewards  = Reward::where('user_id',$user->id)->where('remarks','referral_reward')->sum('amount');
+                 $referralEarn = ReffEarning::where('user_id', $user->id)->sum('amount');
+
                  $cardDate = Carbon::parse($card->created_at);
                  $cutoffDate = Carbon::createFromDate(2025, 5, 16); 
                  if($cardDate->lt($cutoffDate)) {

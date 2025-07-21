@@ -53,7 +53,7 @@ class UserController extends Controller
     public function dashboard(){
   
         $user = auth()->user();
-
+   
         if ($user->created_at >= '2025-03-03 00:00:00' && $user->created_at < '2025-03-06 00:00:00') {
             if ($user->remarks != 'update-form') {
                 return view('user.form');
@@ -379,10 +379,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             'payment_method' => ['required', 'string', 'max:255'],
         ]);
 
-        // if($id == 5){
-        //     return redirect()->back()->with('error','This card is not available!');
-        // }
-        
+       
         $userPlan = Plan::find($id);
         $user = User::find(Auth::Id());
         if (!in_array($userPlan->id, [5,6, 7]) && $userPlan->id <= $user->plan) {
