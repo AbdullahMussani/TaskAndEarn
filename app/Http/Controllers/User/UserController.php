@@ -395,12 +395,12 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                 $user->total_deposits -= $amount;
                 $user->plan = $userPlan->id;
             }
-            else if($request->payment_method == 'balance'){
+            else if($request->payment_method == 'tpbalance'){
              
-                if($amount > $user->balance){
-                    return redirect()->back()->with('error','Your Balance amount is not enough to purchase this card.');
+                if($amount > $user->tp_balance){
+                    return redirect()->back()->with('error','Your TP Balance amount is not enough to purchase this card.');
                 }
-                $user->balance -= $amount;
+                $user->tp_balance -= $amount;
                 $user->plan = $userPlan->id;
             }
             else{

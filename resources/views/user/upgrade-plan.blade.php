@@ -37,9 +37,7 @@
                                  <select name="payment_method" class="form-select " id="payment-method" required>
                                  <option selected="" disabled="" value="">Choose...</option>
                                  <option value="deposit">Deposit Balance</option>
-                                 <!-- @if(Auth::user()->created_at->month === 3 && $plan->id == 1)
-                                 <option value="balance">Earning Balance</option>
-                                 @endif -->
+                                 <option value="tpbalance">TP Balance</option>
                                  </select>
                             </fieldset>
                             <div id="depositBalance" class="mt-4" style="display:none;">
@@ -47,7 +45,7 @@
                             </div>
                                 
                             <div id="reffBalance" class="mt-4" style="display:none;">
-                                <p class="text-danger"> <strong >Available Balance:</strong> {{Auth::user()->balance ?? '0'}}</p>
+                                <p class="text-danger"> <strong >TP Balance:</strong> {{Auth::user()->tp_balance ?? '0'}}</p>
                             </div>
 
                             <fieldset class="mt-20 input-fill">
@@ -76,7 +74,7 @@
           if (selectedMethod === 'deposit') {
             $('#depositBalance').show();
             $('#reffBalance').hide();
-          } else if (selectedMethod === 'balance') {
+          } else if (selectedMethod === 'tpbalance') {
             $('#depositBalance').hide();
             $('#reffBalance').show();
           }
