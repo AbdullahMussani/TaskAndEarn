@@ -62,7 +62,7 @@ class ReportController extends Controller
        
         $from = $request->from;
         $to   = $request->to;
-        $get_withdraw_report = Excel::download(new WithdrawExport($from, $to, $request ), date('d-M-Y').'_withdraw.csv');
+        $get_withdraw_report = Excel::download(new WithdrawExport($from, $to, $request ), date('d-M-Y').'_withdraw.xlsx');
         return  $get_withdraw_report;
 
     }

@@ -29,12 +29,17 @@
                 <td>{{$data->account_type ?? ''}}</td>
                 <td>{{ str_replace('_', ' ', $data->accounts->bank_name ?? 'n/a') }}</td>
                 <td>{{$data->accounts->account_title ?? 'n/a'}}</td>
-                <td>{{$data->account_number}}</td>
+                <td>{{"\t" . $data->account_number}}</td>
                 @php
-			    $account = DB::table('accounts')->where('user_id',$data->user_id)->where('account_type',$data->account_type)->where('status','active')->first();
+                $account = DB::table('accounts')
+                ->where('user_id', $data->user_id)
+                ->where('account_type', $data->account_type)
+                ->where('status', 'active')
+                ->orderBy('id', 'desc') 
+                ->first();
                 $kyc = DB::table('kycs')->where('user_id',$data->user_id)->where('status','approved')->first();
 			    @endphp
-                <td>{{$account->account_number ?? ''}}</td>
+                <td>{{"\t" . $account->account_number ?? ''}}</td>
                 <td>{{$kyc->full_name ?? 'n/a'}}</td>
                 <td>{{$data->status}}</td>
                 <td>{{$data->created_at}}</td>
