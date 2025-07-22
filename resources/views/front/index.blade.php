@@ -30,8 +30,21 @@
                     </div>
                 </div>
                 <div class="col-lg-5 col-md-12 d-flex justify-content-center align-items-center">
-                    
+                    <div class="card bg-white shadow rounded p-3 w-100" style="max-width: 400px;">
+                        <h5 class="text-center font-weight-bold mb-3">🔥 Spin Leaderboard</h5>
+
+                        <div class="btn-group btn-group-sm d-flex mb-3" role="group">
+                            <button type="button" class="btn btn-outline-primary w-100 active" data-range="today">Today</button>
+                            <button type="button" class="btn btn-outline-primary w-100" data-range="last_week">Last Week</button>
+                            <button type="button" class="btn btn-outline-primary w-100" data-range="last_month">Last Month</button>
+                        </div>
+
+                        <ul class="list-group" id="spinnerList">
+                            <li class="list-group-item text-center">Loading...</li>
+                        </ul>
+                    </div>
                 </div>
+
             </div>
         </div>
     </div>
@@ -488,6 +501,44 @@ Reward will be credited to your account within 24 hours</p>
     });
     
 	</script>
-    
+    <script>
+$(document).ready(function () {
+    function loadLeaderboard(range = 'today') {
+        $('#spinnerList').html('<li class="list-group-item text-center">Loading...</li>');
+
+        $.ajax({
+            url: '/leaderboard',
+            method: 'GET',
+            data: { range: range },
+            success: function (data) {
+                let html = '';
+                if (data.length === 0) {
+                    html = '<li class="list-group-item text-center">No data found</li>';
+                } else {
+                    $.each(data, function (i, user) {
+                        html += `<li class="list-group-item d-flex justify-content-between">
+                            <span>${i + 1}. ${user.username}</span>
+                            <span>${user.total_tp} TP</span>
+                        </li>`;
+                    });
+                }
+                $('#spinnerList').html(html);
+            }
+        });
+    }
+
+    // Initial load
+    loadLeaderboard('today');
+
+    // Handle range buttons
+    $('.btn-group button').click(function () {
+        $('.btn-group button').removeClass('active');
+        $(this).addClass('active');
+        let selectedRange = $(this).data('range');
+        loadLeaderboard(selectedRange);
+    });
+});
+</script>
+
 
 @endsection

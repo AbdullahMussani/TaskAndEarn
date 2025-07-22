@@ -304,4 +304,58 @@ public function spin(Request $request)
 }
 
    
+public function leaderboard(Request $request)
+{
+    $range = $request->get('range', 'today');
+
+    $query = DB::table('spin_results')
+        ->select('users.username',
+            DB::raw('COUNT(spin_results.id) as total_spins'),
+
+            // total TP only if reward has TP
+            DB::raw("SUM(
+                CASE
+                    WHEN reward LIKE '%TP%' THEN CAST(REPLACE(reward, ' TP', '') AS SIGNED)
+                    ELSE 0
+                END
+            ) as total_tp"),
+
+            // total score: TP + weighted other rewards
+            DB::raw("SUM(
+                CASE
+                    WHEN reward LIKE '%TP%' THEN CAST(REPLACE(reward, ' TP', '') AS SIGNED)
+                    WHEN reward = 'BASIC CARD' THEN 13500
+                    WHEN reward = '1 TASK EXTRA' THEN 20
+                    WHEN reward = '3 TASK SKIP' THEN 30
+                    WHEN reward = '5 TASK SKIP' THEN 50
+                    ELSE 0
+                END
+            ) as total_score")
+        )
+        ->join('users', 'users.id', '=', 'spin_results.user_id');
+
+    // Date filter
+    if ($range === 'today') {
+        $query->whereDate('spin_results.created_at', now()->toDateString());
+    } elseif ($range === 'last_week') {
+        $query->whereBetween('spin_results.created_at', [
+            now()->subWeek()->startOfWeek(),
+            now()->subWeek()->endOfWeek()
+        ]);
+    } elseif ($range === 'last_month') {
+        $query->whereMonth('spin_results.created_at', now()->subMonth()->month)
+              ->whereYear('spin_results.created_at', now()->subMonth()->year);
+    }
+
+    $leaderboard = $query
+        ->groupBy('users.username')
+        ->orderByDesc('total_score')
+        ->orderByDesc('total_spins')
+        ->limit(5)
+        ->get();
+
+    return response()->json($leaderboard);
+}
+
+
 }

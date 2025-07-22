@@ -89,7 +89,7 @@ class AutoTaskApprove extends Command
                  $totalTaskEarning = $user->total_task_earning - 5;
                  $rewards  = Reward::where('user_id',$user->id)->where('remarks','referral_reward')->sum('amount');
                  $referralEarn = ReffEarning::where('user_id', $user->id)->sum('amount');
-
+                 $totalTaskEarning = $user->total_task_earning + $rewards + $referralEarn - 5;
                  $cardDate = Carbon::parse($card->created_at);
                  $cutoffDate = Carbon::createFromDate(2025, 5, 16); 
                  if($cardDate->lt($cutoffDate)) {
