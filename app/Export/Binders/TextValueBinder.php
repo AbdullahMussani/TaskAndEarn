@@ -1,4 +1,4 @@
-namespace App\Exports\Binders;
+namespace app\Export\Binders;
 
 use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;

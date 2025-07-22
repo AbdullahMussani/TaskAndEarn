@@ -163,6 +163,8 @@ return [
         /*
          * Application Service Providers...
          */
+        App\Providers\ExcelServiceProvider::class,
+
         Spatie\Permission\PermissionServiceProvider::class,
         App\Providers\AppServiceProvider::class,
         Barryvdh\Debugbar\ServiceProvider::class,

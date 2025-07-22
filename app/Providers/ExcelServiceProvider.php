@@ -4,7 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Maatwebsite\Excel\Excel;
-use App\Exports\Binders\TextValueBinder;
+use app\Export\Binders\TextValueBinder;
 class ExcelServiceProvider extends ServiceProvider
 {
     /**
@@ -15,7 +15,7 @@ class ExcelServiceProvider extends ServiceProvider
 
      public function boot()
      {
-         Excel::useValueBinder(new TextValueBinder());
+        
      }
 
     public function register(): void
