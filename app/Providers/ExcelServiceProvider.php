@@ -15,7 +15,7 @@ class ExcelServiceProvider extends ServiceProvider
 
      public function boot()
      {
-        
+      
      }
 
     public function register(): void
