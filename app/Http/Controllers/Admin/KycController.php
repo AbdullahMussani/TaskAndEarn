@@ -33,6 +33,7 @@ class KycController extends Controller
     }
 
     public function approveKyc($id){
+        return redirect()->back()->with('error', '');
         $usersKyc = Kyc::find($id);
         if($usersKyc->status == 'approved'){
             return redirect()->back()->with('message','This Kyc detail already approved!');
@@ -60,6 +61,7 @@ class KycController extends Controller
                 
                 $referrer->total_earning += 1;
                 $referrer->referral_income += 1;
+                $referrer->total_task_earning +=1;
                 $referrer->balance += 1;
                 $referrer->kyc_count = 0;
                 $referrer->update();

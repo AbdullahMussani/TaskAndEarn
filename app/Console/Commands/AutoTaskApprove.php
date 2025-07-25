@@ -84,12 +84,22 @@ class AutoTaskApprove extends Command
 
     public function expiryCheck($user){
         $cards = PurchaseCard::where('user_id',$user->id)->orderBy('id','asc')->get();
+        $firstCard = $cards->first();
+        if ($firstCard) {
+        // check earning complete before card purchase
+        $freeEarnings = TaskView::where('user_id', $user->id)
+        ->where('created_at', '<', $firstCard->created_at)
+        ->sum('amount');
+
         foreach($cards as $card){
              if($card->status != 'expire'){
-                 $totalTaskEarning = $user->total_task_earning - 5;
-                 $rewards  = Reward::where('user_id',$user->id)->where('remarks','referral_reward')->sum('amount');
-                 $referralEarn = ReffEarning::where('user_id', $user->id)->sum('amount');
-                 $totalTaskEarning = $user->total_task_earning + $rewards + $referralEarn - 5;
+                if ($freeEarnings >= 5) {
+                    $totalTaskEarning = $user->total_task_earning - 5;
+                }
+                else{
+                    $totalTaskEarning = $user->total_task_earning;
+                }
+                
                  $cardDate = Carbon::parse($card->created_at);
                  $cutoffDate = Carbon::createFromDate(2025, 5, 16); 
                  if($cardDate->lt($cutoffDate)) {
@@ -106,7 +116,13 @@ class AutoTaskApprove extends Command
 
                  } else {
                      // Card on or after 15 May => 2x
-                     $earningLimit = $card->amount * 2;
+                     if($card->plan_id == 1){
+                        $earningLimit = $card->amount * 3;
+                     }
+                     else{
+                        $earningLimit = $card->amount * 2;
+                     }
+                
                      if($totalTaskEarning >= $earningLimit){
                          $card->status = 'expire';
                          $card->card_expired_at = now();
@@ -120,5 +136,6 @@ class AutoTaskApprove extends Command
                  
              }
         }
+    }
     }
 }

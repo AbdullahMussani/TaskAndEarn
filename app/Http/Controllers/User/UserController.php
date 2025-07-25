@@ -379,7 +379,8 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             'payment_method' => ['required', 'string', 'max:255'],
         ]);
 
-       
+        return redirect()->back()->with('error', '');
+
         $userPlan = Plan::find($id);
         $user = User::find(Auth::Id());
         if (!in_array($userPlan->id, [5,6, 7,10]) && $userPlan->id <= $user->plan) {
@@ -475,6 +476,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                $lvl1->total_earning += $per;
                $lvl1->balance += $per;
                $lvl1->referral_income += $per;
+               $lvl1->total_task_earning += $per;
                $lvl1->update();
                }
                if(isset($lvl1->referral_id)){
@@ -495,6 +497,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                     $lvl2->total_earning += $per;
                     $lvl2->balance += $per;
                     $lvl2->referral_income += $per;
+                    $lvl2->total_task_earning += $per;
                     $lvl2->update();
                     }
                     if(isset($lvl2->referral_id)){
@@ -515,6 +518,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
                             $lvl3->total_earning += $per;
                             $lvl3->balance += $per;
                             $lvl3->referral_income += $per;
+                            $lvl3->total_task_earning += $per;
                             $lvl3->update();
                             }
                         }

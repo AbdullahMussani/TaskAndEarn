@@ -376,6 +376,7 @@ class WalletController extends Controller
                $lvl1->total_earning += $per;
                $lvl1->balance += $per;
                $lvl1->referral_income += $per;
+               $lvl1->total_task_earning +=$per;
                $lvl1->update();
                }
                if(isset($lvl1->referral_id)){
@@ -396,6 +397,7 @@ class WalletController extends Controller
                     $lvl2->total_earning += $per;
                     $lvl2->balance += $per;
                     $lvl2->referral_income += $per;
+                    $lvl2->total_task_earning +=$per;
                     $lvl2->update();
                     }
                     if(isset($lvl2->referral_id)){
@@ -416,6 +418,7 @@ class WalletController extends Controller
                             $lvl3->total_earning += $per;
                             $lvl3->balance += $per;
                             $lvl3->referral_income += $per;
+                            $lvl3->total_task_earning +=$per;
                             $lvl3->update();
                             }
                         }
