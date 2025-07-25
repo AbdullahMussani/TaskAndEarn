@@ -50,15 +50,7 @@ class AddReffEarning extends Command
     {
 try{
     
-    User::orderBy('id','ASC')->chunk(500, function ($users) {
-        foreach($users as $user){
-            $rewards = Reward::where('user_id',$user->id)->where('remarks','referral_reward')->sum('amount');
-            $refferalEarn = ReffEarning::where('user_id',$user->id)->sum('amount');
-            $total = $rewards + $refferalEarn;
-            $user->total_task_earning += $total;
-            $user->update();
-        }
-    });
+  
     Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and referral cron run successfully');
 
     sendMail([

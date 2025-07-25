@@ -33,7 +33,6 @@ class KycController extends Controller
     }
 
     public function approveKyc($id){
-        return redirect()->back()->with('error', '');
         $usersKyc = Kyc::find($id);
         if($usersKyc->status == 'approved'){
             return redirect()->back()->with('message','This Kyc detail already approved!');

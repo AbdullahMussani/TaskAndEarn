@@ -379,8 +379,6 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             'payment_method' => ['required', 'string', 'max:255'],
         ]);
 
-        return redirect()->back()->with('error', '');
-
         $userPlan = Plan::find($id);
         $user = User::find(Auth::Id());
         if (!in_array($userPlan->id, [5,6, 7,10]) && $userPlan->id <= $user->plan) {
