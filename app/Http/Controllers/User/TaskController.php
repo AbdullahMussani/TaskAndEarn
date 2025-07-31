@@ -181,7 +181,7 @@ class TaskController extends Controller
 
         
         $user = auth()->user();
-        $card = PurchaseCard::where('user_id',Auth::Id())->where('plan_id',Auth::user()->plan)->first();
+        $card = PurchaseCard::where('user_id',Auth::Id())->where('plan_id',Auth::user()->plan)->latest()->first();
         if ($card && $card->isExpired()) {
             // If the card is expired, block access to tasks
             return redirect()->back()->with('error','Your card has expired. You cannot access tasks.');
