@@ -100,7 +100,7 @@ class UserController extends Controller
             $query->where('task_type', '!=', 'review');
         })
         ->when(isset($user->userPlan) && $user->userPlan->watch_videos < 10, function ($query) {
-            $query->where('duration', '>', 60);
+            $query->where('duration', '>', 30);
         })
         ->orderBy('task_type', 'asc')
         ->get();
