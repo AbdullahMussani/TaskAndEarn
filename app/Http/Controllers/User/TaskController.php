@@ -241,11 +241,13 @@ class TaskController extends Controller
             
 
         $checkWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->first();
+        
+
         $tasks = Task::where('status', 'active')
         ->when(!isset($checkWithdraw), function ($query) {
             $query->where('task_type', '!=', 'review');
         })
-        ->when($user->userPlan->watch_videos < 10, function ($query) {
+        ->when(isset($user->userPlan) && $user->userPlan->watch_videos < 10, function ($query) {
             $query->where('duration', '>', 60);
         })
         ->orderBy('task_type', 'asc')
