@@ -27,60 +27,60 @@
 
                 
 
-                        <!-- Modal -->
-                        <div class="modal fade" id="redeemModal">
-                            <div class="modal-dialog" role="document">
-                                <div class="modal-content p-3">
-                                    <div class="modal-header justify-content-center">
-                                        <h4 class="modal-title fw-6">Redeem TP Points</h4>
+                <!-- Modal -->
+                <div class="modal fade" id="redeemModal">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content p-3">
+                            <div class="modal-header justify-content-center">
+                                <h4 class="modal-title fw-6">Redeem TP Points</h4>
+                            </div>
+                            <div class="modal-body">
+                                <form method="POST" action="{{ route('user.redeem.spin') }}" id="redeemForm">
+                                    @csrf
+
+                                    <p>Your TP Points: <strong id="userTpPoints">{{ Auth::user()->tp_points ?? 0 }}</strong></p>
+
+                                    <!-- Redeem Options -->
+                                    <div class="form-group mt-3">
+                                        <label>Choose Redeem Option:</label>
+                                        <div>
+                                            <label><input type="radio" name="redeem_type" value="spin" checked> Redeem for Spins</label>
+                                        </div>
+                                        <div>
+                                            <label><input type="radio" name="redeem_type" value="dollar"> Convert to Dollars</label>
+                                        </div>
                                     </div>
-                                    <div class="modal-body">
-                                        <form method="POST" action="{{ route('user.redeem.spin') }}" id="redeemForm">
-                                            @csrf
 
-                                            <p>Your TP Points: <strong id="userTpPoints">{{ Auth::user()->tp_points ?? 0 }}</strong></p>
-
-                                            <!-- Redeem Options -->
-                                            <div class="form-group mt-3">
-                                                <label>Choose Redeem Option:</label>
-                                                <div>
-                                                    <label><input type="radio" name="redeem_type" value="spin" checked> Redeem for Spins</label>
-                                                </div>
-                                                <div>
-                                                    <label><input type="radio" name="redeem_type" value="dollar"> Convert to Dollars</label>
-                                                </div>
-                                            </div>
-
-                                            <!-- Spin Section -->
-                                            <div id="spinSection">
-                                                <p>Spin Price: <strong>1500 TP</strong> per spin</p>
-                                                <div class="form-group mt-2">
-                                                    <label for="spinCount">Enter number of spins</label>
-                                                    <input type="number" min="1" name="spin_count" id="spinCount" class="form-control">
-                                                </div>
-                                            </div>
-
-                                            <!-- Dollar Section -->
-                                            <div id="dollarSection" style="display: none;">
-                                                <p>Conversion Rate: <strong>2700 TP = $1</strong></p>
-                                                <div class="form-group mt-2">
-                                                    <label for="convertTp">Enter TP to convert</label>
-                                                    <input type="number" min="2700" step="100" name="convert_tp" id="convertTp" class="form-control">
-                                                </div>
-                                                <p class="mt-2">You will get: <strong id="convertedDollar">$0.00</strong></p>
-                                            </div>
-
-                                            <div class="text-danger mt-2" id="tpWarning" style="display: none;"></div>
-
-                                            <div class="d-flex justify-content-end gap-2 mt-3">
-                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                                <button type="submit" class="btn btn-success">Redeem</button>
-                                            </div>
-                                        </form>
+                                    <!-- Spin Section -->
+                                    <div id="spinSection">
+                                        <p>Spin Price: <strong>1500 TP</strong> per spin</p>
+                                        <div class="form-group mt-2">
+                                            <label for="spinCount">Enter number of spins</label>
+                                            <input type="number" min="1" name="spin_count" id="spinCount" class="form-control">
+                                        </div>
                                     </div>
-                                </div>
+
+                                    <!-- Dollar Section -->
+                                    <div id="dollarSection" style="display: none;">
+                                        <p>Conversion Rate: <strong>2700 TP = $1</strong></p>
+                                        <div class="form-group mt-2">
+                                            <label for="convertTp">Enter TP to convert</label>
+                                            <input type="number" min="2700" step="100" name="convert_tp" id="convertTp" class="form-control">
+                                        </div>
+                                        <p class="mt-2">You will get: <strong id="convertedDollar">$0.00</strong></p>
+                                    </div>
+
+                                    <div class="text-danger mt-2" id="tpWarning" style="display: none;"></div>
+
+                                    <div class="d-flex justify-content-end gap-2 mt-3">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                        <button type="submit" class="btn btn-success">Redeem</button>
+                                    </div>
+                                </form>
                             </div>
                         </div>
+                    </div>
+                </div>
 
 
                 <!-- KYC + Account Buttons on Right -->

@@ -95,12 +95,15 @@ class UserController extends Controller
         $threeX = $threeX + 5;
         
 
- $tasks = Task::where('status', 'active')
-    ->when(!isset($checkWithdraw), function ($query) {
-        $query->where('task_type', '!=', 'review');
-    })
-    ->orderBy('task_type', 'asc')
-    ->get();
+        $tasks = Task::where('status', 'active')
+        ->when(!isset($checkWithdraw), function ($query) {
+            $query->where('task_type', '!=', 'review');
+        })
+        ->when($user->userPlan->watch_videos < 10, function ($query) {
+            $query->where('duration', '>', 60);
+        })
+        ->orderBy('task_type', 'asc')
+        ->get();
 
 // Get all user-completed tasks
 $userTasks = TaskView::where('user_id', $user->id)->get();
