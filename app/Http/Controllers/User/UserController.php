@@ -99,12 +99,15 @@ class UserController extends Controller
         ->when(!isset($checkWithdraw), function ($query) {
             $query->where('task_type', '!=', 'review');
         })
-        ->when(isset($user->userPlan) && $user->userPlan->watch_videos < 10, function ($query) {
+        ->when(isset($user->userPlan) && $user->userPlan->watch_videos <= 10, function ($query) {
             $query->where('duration', '>', 30);
+        })
+        ->when(isset($user->userPlan) && $user->userPlan->watch_videos > 10, function ($query) {
+            $query->where('duration', '<', 30);
         })
         ->orderBy('task_type', 'asc')
         ->get();
-
+    
 // Get all user-completed tasks
 $userTasks = TaskView::where('user_id', $user->id)->get();
 
