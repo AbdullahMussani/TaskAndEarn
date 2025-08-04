@@ -644,7 +644,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $balancePurchase = PurchaseCard::where('payment_method','balance')->where('user_id',Auth::Id())->sum('amount');
         $depositPurchase = PurchaseCard::where('payment_method','deposit')->where('user_id',Auth::Id())->sum('amount');
         $walletPurchase = PurchaseCard::where('payment_method','wallet-balance')->where('user_id',Auth::Id())->sum('amount');
-
+        $paymentMethods = Account::where('user_id',Auth::Id())->get();
         $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->orderBy('created_at','asc')->get();
         return view('user.logs.card-purchase',get_defined_vars());
     }
@@ -1081,6 +1081,74 @@ public function redeemTP(Request $request)
     return redirect()->route('user.reward')->whith('message','TP Added Successfully!');
 }
 
+
+public function cardCashback(Request $request){
+ 
+        $card = PurchaseCard::find($request->cardid);
+        if(!isset($card)){
+            return redirect()->back()->with('error','Invalid request');
+    
+        }
+
+        if($card->detail == 'cashback'){
+            return redirect()->back()->with('error','Already receive cashback');
+    
+        }
+        $checkAccount = Account::find($request->account_type);
+        if(!isset($checkAccount)){
+            return redirect()->back()->with('error','Your account is invalid!');
+        }
+
+        if($card->plan_id == 14){
+            $cashback = 1;
+        }
+        else if($card->plan_id == 6){
+            $cashback = 3; 
+        }
+        else if($card->plan_id == 7){
+            $cashback = 5; 
+        }
+        else if($card->plan_id == 8){
+            $cashback = 10; 
+        }
+        else if($card->plan_id == 9){
+            $cashback = 20; 
+        }
+        else if($card->plan_id == 10){
+            $cashback = 30; 
+        }
+        else if($card->plan_id == 11){
+            $cashback = 50; 
+        }
+        else if($card->plan_id == 12){
+            $cashback = 75; 
+        }
+        else if($card->plan_id == 13){
+            $cashback = 100; 
+        }
+        else{
+            return redirect()->back();
+        }
+        $withdrawal = new Withdraw();
+        $withdrawal->user_id = Auth::Id();
+        $withdrawal->username = Auth::user()->username;
+        $withdrawal->withdraw_method = 'card-cashback';
+        $withdrawal->amount = $cashback;
+        $withdrawal->charges = 0;
+        $withdrawal->detail = 'card cashback for august';
+        $withdrawal->currency = 'USD';
+        $withdrawal->account_id = $checkAccount->id;
+        $withdrawal->account_type = $checkAccount->account_type;
+        $withdrawal->account_number = $checkAccount->account_number;
+        $withdrawal->trx = getTrx();
+        $withdrawal->save();
+        $card->detail = 'cashback';
+        $card->update();
+        
+        return redirect()->route('user.withdrawals')->with('message','Withdraw Request Submited');
+
+    
+}
 
 
 }

@@ -88,6 +88,7 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
     Route::get('/card/{plan}/upgrade', 'UserController@purchase')->name('plans.upgrade');
     Route::get('/upgrade-card/{plan}','UserController@upgradePlan')->name('upgrade.plan');
     Route::post('/purchase-card/{id}','UserController@purchasePlan')->name('purchase.plan');
+    Route::post('/card/cashback','UserController@cardCashback')->name('card.cashback');
 
     Route::get('/account','AccountController@account')->name('account');
     Route::post('/account/store','AccountController@accountStore')->name('account.store');

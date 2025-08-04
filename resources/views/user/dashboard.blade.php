@@ -46,9 +46,9 @@
                                         <div>
                                             <label><input type="radio" name="redeem_type" value="spin" checked> Redeem for Spins</label>
                                         </div>
-                                        <div>
+                                        <!-- <div>
                                             <label><input type="radio" name="redeem_type" value="dollar"> Convert to Dollars</label>
-                                        </div>
+                                        </div> -->
                                     </div>
 
                                     <!-- Spin Section -->

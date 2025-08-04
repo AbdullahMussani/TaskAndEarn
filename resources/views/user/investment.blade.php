@@ -93,8 +93,6 @@
                 <td>N/A</td>
                 @endif
                 <td>{{$data->created_at}}</td>
-              
-              
             </tr>
             @endforeach
            
@@ -109,8 +107,8 @@
 </div>
 
 
-     <!-- wallet modal -->
-     <div class="modal  fade" id="modal-wallet" >
+ <!-- cashback modal -->
+<div class="modal  fade" id="modal-wallet" >
     <div class="modal-dialog" role="document">
         <div class="modal-content p-16">
 				<div class="modal-header justify-content-center">
