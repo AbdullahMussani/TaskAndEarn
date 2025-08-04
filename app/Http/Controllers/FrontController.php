@@ -172,7 +172,7 @@ public function verifyOtp(Request $request)
 
 public function canWatchTask()
 {
-    $taskLimit = 8; // Set your task limit per batch
+    $taskLimit = 10; // Set your task limit per batch
     $cooldownMinutes = 120; // Set cooldown time
     $userId = Auth::id();
 
