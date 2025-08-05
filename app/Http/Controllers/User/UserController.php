@@ -1151,4 +1151,43 @@ public function cardCashback(Request $request){
 }
 
 
+public function emailVerification(Request $request){
+ $user = User::find(Auth::Id());
+ if($user->email_verified == 'verified'){
+    return redirect()->back()->with('message','Your email already verified!');
+
+ }
+
+ $user->email_verified = 'verified';
+ $user->update();
+ if($user->id > 218642 && $user->tp_points ==0){
+ 
+ $user->tp_points +=100;
+ $user->spin_chances += 1;
+ $user->update();
+ $rewards = new Reward();
+ $rewards->user_id = $user->id;
+ $rewards->trx = getTrx();
+ $rewards->amount = 0;
+ $rewards->detail = '100TP bonus on signup';
+ $rewards->remarks = 'signup_promo';
+ $rewards->save();
+
+ $parent = User::find($user->referral_id);
+ if(isset($parent)){
+     $parent->tp_points += 50;
+     $parent->update();
+     $rewards = new Reward();
+     $rewards->user_id = $parent->id;
+     $rewards->trx = getTrx();
+     $rewards->amount = 0;
+     $rewards->detail = '50TP bonus on referral ('.$user->username.')';
+     $rewards->remarks = 'signup_referral_promo';
+     $rewards->save();
+ }
+
+}
+ return redirect()->route('user.dashboard')->with('message','Your email verified successfully!');
+
+}
 }

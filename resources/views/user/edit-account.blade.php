@@ -75,6 +75,7 @@
 
 @endsection
 @section('js')
+
 <script>
 $(document).ready(function() {
     $('#send-otp-btn').click(function() {

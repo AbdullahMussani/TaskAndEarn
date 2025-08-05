@@ -81,8 +81,7 @@
                         </div>
                     </div>
                 </div>
-
-
+                    
                 <!-- KYC + Account Buttons on Right -->
                 <div class="btn-group" role="group" aria-label="Action buttons">
                     @can('user_browse_kyc')
@@ -116,7 +115,32 @@
                 </div>
                 </div>
                 <!-- end spin model -->
-            <div class="row">
+    @if($user->email_verified != 'verified' && $user->auth_provider == null)
+    <div class="card shadow-lg p-4 mb-4 border-left-primary">
+    <form action="{{route('user.email.verify.otp')}}" method="post" id="verify-account-form">
+        @csrf
+    <h4 class="mb-3">Email Verification Required</h4>
+    <p class="">Verify your email to unlock all features.</p>
+        <div class="form-group mt-3">
+            <button type="button" id="send-otp-btn" class="btn btn-success">
+                <span class="spinner-border spinner-border-sm d-none" id="otp-spinner" role="status" aria-hidden="true"></span>
+                Send OTP Code
+            </button>
+        </div>
+
+        <!-- OTP Input Field (hidden initially) -->
+        <div class="form-group mt-3" id="otp-input-group" style="display: none;">
+            <label for="otp_code">Enter OTP</label>
+            <input type="text" id="otp_code" name="otp_code" class="form-control" placeholder="Enter the OTP" required>
+            <div class="mt-16">
+            <button class="btn btn-primary " type="submit">Submit</button>
+            </div>
+        </div>
+       
+        </form> 
+        </div> 
+        @endif
+        <div class="row">
             <div class="col-md-4 mt-3">
                 <div class="card bg-dark">
                     <div class="card-body">
@@ -839,6 +863,107 @@ function resetSpin() {
             }
         });
     });
+</script>
+
+<script>
+$(document).ready(function() {
+    $('#send-otp-btn').click(function() {
+        $('#send-otp-btn').attr('disabled', true);
+        $('#otp-spinner').removeClass('d-none');
+
+        $.ajax({
+            url: '{{ route("user.sendOtp") }}',
+            type: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                type: 'change_account'
+            },
+            success: function(response) {
+                $('#otp-input-group').slideDown();
+                showToast('OTP sent successfully. Please check your email.', 'success');
+                startOtpCooldown(); // 🔁 Start cooldown here
+            },
+            error: function(xhr) {
+                showToast('Failed to send OTP. Try again.', 'error');
+                $('#send-otp-btn').attr('disabled', false); // Re-enable on failure
+            },
+            complete: function() {
+                $('#otp-spinner').addClass('d-none');
+            }
+        });
+    });
+
+    // Form submission with OTP validation
+    $('#verify-account-form').submit(function(e) {
+        e.preventDefault();
+
+        const otp = $('#otp_code').val();
+        const form = this;
+
+        if (!otp) {
+            showToast('Please enter the OTP before submitting.', 'error');
+            return;
+        }
+
+        $.ajax({
+            url: '{{ route("user.verifyOtp") }}',
+            type: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                otp: otp,
+                type: 'change_account'
+            },
+            success: function(response) {
+                showToast('OTP verified successfully!', 'success');
+                form.submit(); // Native submit after success
+            },
+            error: function(xhr) {
+                showToast('OTP verification failed. Please check your code.', 'error');
+            }
+        });
+    });
+
+    // 🔁 Cooldown logic
+    function startOtpCooldown() {
+        let timer = 60;
+        const btn = $('#send-otp-btn');
+        const originalText = 'Send OTP Code';
+
+        btn.prop('disabled', true);
+
+        const interval = setInterval(() => {
+            btn.text(`Wait (${timer}s)`);
+            timer--;
+
+            if (timer < 0) {
+                clearInterval(interval);
+                btn.text(originalText);
+                btn.prop('disabled', false);
+            }
+        }, 1000);
+    }
+
+    // ✅ Toast alert
+    function showToast(message, type = 'success') {
+        const color = type === 'success' ? '#4caf50' : '#f44336';
+        const toast = $('<div></div>')
+            .text(message)
+            .css({
+                position: 'fixed',
+                bottom: '30px',
+                right: '30px',
+                background: color,
+                color: 'white',
+                padding: '12px 20px',
+                borderRadius: '5px',
+                boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
+                zIndex: 9999,
+                opacity: 0,
+            }).appendTo('body').animate({opacity: 1}, 300);
+
+        setTimeout(() => toast.fadeOut(300, () => toast.remove()), 3000);
+    }
+});
 </script>
 
 @endsection

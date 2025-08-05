@@ -54,9 +54,9 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
 
     Route::get('/','UserController@dashboard')->name('dashboard');
     
-
     Route::get('user/data','UserController@userData')->name('ajax.data');
-    
+    Route::post('/email/verify-otp','UserController@emailVerification')->name('email.verify.otp');
+
     Route::get('/profits','UserController@userProfit')->name('daily.profit');
     Route::get('/level-income','UserController@levelIncome')->name('levelincome');
     Route::get('/team-bonus','UserController@teamBonus')->name('team.bonus');
