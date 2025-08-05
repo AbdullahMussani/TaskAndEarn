@@ -143,7 +143,7 @@ class WithdrawalController extends Controller
             }
 
         $investWithdraw = Withdraw::where('user_id', Auth::id())
-        ->whereNotIn('withdraw_method', ['task-earning','eid-reward'])
+        ->whereNotIn('withdraw_method', ['task-earning','eid-reward','card-cashback'])
         ->whereIn('status', ['pending', 'proccess', 'approved', 'paid'])
         ->sum(\DB::raw('amount + charges'));
         $totalInvestWithdraw = $investWithdraw + $request->amount;

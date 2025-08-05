@@ -84,9 +84,9 @@
                     $currentMonth = now()->format('Y-m');
                 @endphp
 
-                @if ($data->created_at->format('Y-m') === $currentMonth && $data->detail != 'cashback')
+                @if ($data->created_at->format('Y-m') === $currentMonth && $data->detail != 'cashback' && $data->payment_method == 'deposit')
                 <td>
-                    <!-- <button class="btn btn-success btn-sm modalWithdraw" data-id="{{$data->id}}">Cashback</button> -->
+                    <button class="btn btn-success btn-sm modalWithdraw" data-id="{{$data->id}}">Cashback</button>
                 </td>
                 @else
                 <td>N/A</td>
