@@ -81,7 +81,7 @@
                 @endif
                 <td>{{$data->created_at }}</td>
                 @php
-                    $cashbackStart = \Carbon\Carbon::create(2025, 8, 4); // 4 August 2025
+                    $cashbackStart = \Carbon\Carbon::create(2025, 8, 5); // 4 August 2025
                 @endphp
 
                 @if ($data->created_at->gte($cashbackStart) && $data->detail != 'cashback' && $data->payment_method == 'deposit')
