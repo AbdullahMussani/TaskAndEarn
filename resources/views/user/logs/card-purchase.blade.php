@@ -81,10 +81,11 @@
                 @endif
                 <td>{{$data->created_at }}</td>
                 @php
-                    $currentMonth = now()->format('Y-m');
+                    $cashbackStart = \Carbon\Carbon::create(2025, 8, 4); // 4 August 2025
                 @endphp
 
-                @if ($data->created_at->format('Y-m') === $currentMonth && $data->detail != 'cashback' && $data->payment_method == 'deposit')
+                @if ($data->created_at->gte($cashbackStart) && $data->detail != 'cashback' && $data->payment_method == 'deposit')
+
                 <td>
                     <button class="btn btn-success btn-sm modalWithdraw" data-id="{{$data->id}}">Cashback</button>
                 </td>
