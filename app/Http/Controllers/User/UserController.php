@@ -1160,7 +1160,7 @@ public function emailVerification(Request $request){
 
  $user->email_verified = 'verified';
  $user->update();
- if($user->id > 218642 && $user->tp_points ==0){
+ if($user->id > 218642 && $user->tp_points == 0){
  
  $user->tp_points +=100;
  $user->spin_chances += 1;
