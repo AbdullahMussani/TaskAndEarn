@@ -76,7 +76,7 @@ class RegisteredUserController extends Controller
             'country' => $request->country_name,
             'phone_number' => $request->phone,
             'referral_id' => $parentID ?? '0',
-            'auth_provider'     => '',
+            
             'password' => Hash::make($request->password),
             'role' => 'user',
             'ip_address' => getUserIpAddr(),
