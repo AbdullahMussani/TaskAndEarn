@@ -60,7 +60,7 @@ class TaskController extends Controller
             $lastBatch = $batches->last();
 
             // ✅ Safely handle null batch
-            if (!$lastBatch || $lastBatch->count() < 8) {
+            if (!$lastBatch || $lastBatch->count() < 10) {
                 // Not enough tasks watched in last batch — allow task
                 // Proceed to show the task
             } else {
@@ -73,7 +73,7 @@ class TaskController extends Controller
                 } else {
                     // Cooldown active — block
                     return redirect()->route('user.dashboard')
-                        ->with('error', 'You have completed a batch of 8 tasks. Please wait 2 Hour before continuing.');
+                        ->with('error', 'You have completed a batch of 10 tasks. Please wait 2 Hour before continuing.');
                 }
             }
 
