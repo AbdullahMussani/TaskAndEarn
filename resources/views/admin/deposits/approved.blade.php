@@ -23,7 +23,7 @@
 <div class="card mt-2">
     <div class="card-body">
         <div class="table-responsive">
-        <table class="table datatable">
+        <table class="table table-bordered" id="deposit-table">
         <thead>
             <tr>
                 <th>#</th>
@@ -39,46 +39,8 @@
                 <th>Attachment</th>
                 <th>Type</th>
                 <th>Date</th>
-               
             </tr>
         </thead>
-        <tbody>
-            @foreach($deposits as $data)
-            <tr>
-                <td>{{$data->id}}</td>
-                <td>{{$data->trx}}</td>
-                <td>{{$data->user->username ?? ''}}</td>
-                <td>{{$data->detail ?? 'n/a'}}</td>
-                <td>{{$data->currency ?? ''}}</td>
-                <td>{{$data->rate ?? ''}}</td>
-                <td>{{number_format($data->amount,3)}}</td>
-                <td>{{$data->payment_method ?? ''}}</td>
-                <td>{{$data->trans_id ?? ''}}</td>
-               
-                @if($data->status == 'pending')
-                <td><span class="badge bg-primary">Pending</span></td>
-                @elseif($data->status == 'cancel')
-                <td><span class="badge bg-danger">Cancel</span></td>
-                @elseif($data->status == 'approved')
-                <td><span class="badge bg-success">Approved</span></td>
-                @else
-                  <td><span class="badge bg-warning">{{$data->status}}</span></td>
-                @endif
-              
-                @if(isset($data->attachment))
-                <td>
-                   <button class="btn btn-sm btn-primary view-image" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/{{$data->attachment ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
-                </td>
-                @else 
-                <td>N/A</td>
-                @endif
-                <td><span class="badge bg-primary">{{$data->deposit_type}}</span></td>
-                <td>{{$data->created_at}}</td>
-               
-            </tr>
-             @endforeach
-           
-            </tbody>
         </table>
         </div>
     </div>
@@ -195,5 +157,29 @@ $(document).ready(function(){
             modal.modal('show');
         });
     </script>
-
+<script>
+$(document).ready(function () {
+    $('#deposit-table').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: '{{ route("admin.deposits.approved.ajax") }}',
+        order: [[12, 'desc']], // Sort by date column
+        columns: [
+            { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+            { data: 'trx', name: 'trx' },
+            { data: 'username', name: 'user.username' },
+            { data: 'detail', name: 'detail' },
+            { data: 'currency', name: 'currency' },
+            { data: 'rate', name: 'rate' },
+            { data: 'amount', name: 'amount' },
+            { data: 'payment_method', name: 'payment_method' },
+            { data: 'trans_id', name: 'trans_id' },
+            { data: 'status_badge', name: 'status', orderable: false, searchable: false },
+            { data: 'attachment_btn', name: 'attachment', orderable: false, searchable: false },
+            { data: 'deposit_type', name: 'deposit_type' },
+            { data: 'created_at', name: 'created_at' }
+        ]
+    });
+});
+</script>
 @endsection

@@ -46,6 +46,8 @@
         </tr>
     </thead>
 </table>
+
+        
         </div>
     </div>
 </div>
@@ -146,7 +148,7 @@
             modal.modal('show');
         });
     </script>
-
+    
 <script>
 $(document).ready(function () {
     $('#withdrawals-table').DataTable({
@@ -168,12 +170,7 @@ $(document).ready(function () {
             { data: 'account_title', name: 'accounts.account_title' },
             { data: 'account_number', name: 'account_number' },
             { data: 'status', name: 'status' },
-            {data: "created_at", "title": "Created At", "orderable": true, "searchable": true,
-            'render': function (data, type, row) {
-                var created_date = new Date(row.created_at);
-                            return created_date.toISOString().slice(0, 10);
-                    }
-            },
+            { data: 'created_at', name: 'created_at' },
             
             { data: 'action', name: 'action', orderable: false, searchable: false },
         ]

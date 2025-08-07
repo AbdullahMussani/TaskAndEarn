@@ -23,6 +23,7 @@
 <div class="card mt-2">
     <div class="card-body">
         <div class="table-responsive">
+            
         <table class="table datatable">
         <thead>
             <tr>
@@ -224,6 +225,7 @@ $(document).ready(function(){
             modal.find('.deposit-user').text($(this).data('username'));
             modal.modal('show');
         });
-    </script>
+</script>
+
 
 @endsection

@@ -10,6 +10,7 @@ use App\Models\Task;
 use App\Models\Withdraw;
 use App\Models\Deposit;
 use App\Models\TaskView;
+use Yajra\DataTables\Facades\DataTables;
 use App\Models\Plan;
 use App\Models\Account;
 use Carbon\Carbon;
@@ -99,5 +100,35 @@ class DepositController extends Controller
         $deposit->update();
         return redirect()->back()->with('message','This Deposit Updated Successfully!');
 
+    }
+
+    public function ajaxApprovedDeposits(Request $request){
+        $deposits = Deposit::where('status','approved')->with('user')->latest();
+
+        return DataTables::of($deposits)
+            ->addIndexColumn()
+            ->addColumn('username', fn($row) => $row->user->username ?? 'N/A')
+            ->editColumn('amount', fn($row) => number_format($row->amount, 2))
+
+            ->addColumn('status_badge', function ($row) {
+                return match ($row->status) {
+                    'pending' => '<span class="badge bg-primary">Pending</span>',
+                    'cancel'  => '<span class="badge bg-danger">Cancel</span>',
+                    'approved'=> '<span class="badge bg-success">Approved</span>',
+                    default   => '<span class="badge bg-warning">'.e($row->status).'</span>',
+                };
+            })
+            ->addColumn('attachment_btn', function ($row) {
+                if ($row->attachment) {
+                    $url = "https://taskandearn.sfo3.digitaloceanspaces.com/{$row->attachment}";
+                    return '<button class="btn btn-sm btn-primary view-image" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="'.$url.'" style="cursor:pointer;font-size:20px;"><i class="fa fa-eye"></i></button>';
+                }
+                return 'N/A';
+            })
+            ->editColumn('created_at', function ($row) {
+                return $row->created_at->format('d-M-Y h:i A');
+            })
+            ->rawColumns(['status_badge', 'attachment_btn'])
+            ->make(true);
     }
 }

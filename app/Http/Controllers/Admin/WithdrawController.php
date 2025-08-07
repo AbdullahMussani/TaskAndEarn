@@ -338,6 +338,9 @@ class WithdrawController extends Controller
                                 <i class="fas fa-ban"></i> Add Paid
                             </a>';
                 })
+                ->editColumn('created_at', function ($row) {
+                    return $row->created_at->format('d-M-Y h:i A');
+                })
                 ->editColumn('status', fn($row) => '<span class="badge bg-success">' . $row->status . '</span>')
                 ->rawColumns(['action', 'status'])
                 ->make(true);

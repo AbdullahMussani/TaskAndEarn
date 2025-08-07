@@ -215,6 +215,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/deposit/approve/{id}','DepositController@depositApprove')->name('deposit.approve');
     Route::post('/deposit/reject','DepositController@depositReject')->name('deposit.reject');
     Route::post('/deposit/update/{id}','DepositController@depositUpdate')->name('deposit.update');
+    Route::get('/deposits/approved/ajax','DepositController@ajaxApprovedDeposits')->name('deposits.approved.ajax');
 
     // Manage Users Investment
     Route::get('/manage-investment','InvestmentController@pendingInvestments')->name('pending.investments');
