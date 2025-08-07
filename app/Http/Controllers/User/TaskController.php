@@ -56,7 +56,7 @@ class TaskController extends Controller
         ->get();
 
             $taskViews = $taskViews ?? collect(); // make sure it's always a collection
-            $batches = $taskViews->chunk(8);
+            $batches = $taskViews->chunk(10);
             $lastBatch = $batches->last();
 
             // ✅ Safely handle null batch
@@ -104,8 +104,6 @@ class TaskController extends Controller
         if($remainingTasks < 1){
             return redirect()->route('user.dashboard')->with('error','Opps! Your limit is over.');
         }
-
-        
        
         $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
@@ -239,9 +237,7 @@ class TaskController extends Controller
             $user->update();
          }
             
-
         $checkWithdraw = Withdraw::where('user_id',Auth::Id())->where('status','approved')->first();
-        
 
         $tasks = Task::where('status', 'active')
         ->when(!isset($checkWithdraw), function ($query) {
