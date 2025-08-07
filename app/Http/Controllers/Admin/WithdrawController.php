@@ -319,7 +319,7 @@ class WithdrawController extends Controller
 
 
     public function ajaxApprovedWithdrawals(Request $request){
-            $query = Withdraw::with(['user', 'accounts']);
+            $query = Withdraw::where('status','approved')->with(['user', 'accounts']);
             return DataTables::of($query)
                 ->addIndexColumn()
                 ->editColumn('amount', fn($row) => number_format($row->amount, 4))
