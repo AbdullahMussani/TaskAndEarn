@@ -26,48 +26,26 @@
 <div class="card mt-2">
     <div class="card-body">
         <div class="table-responsive">
-        <table class="table datatable">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>trx</th>
-                <th>Username</th>
-                <th>Method</th>
-                <th>Amount</th>
-                <th>Charges</th>
-                <th>Currency</th>
-                <th>Account Type</th>
-                <th>Bank Name</th>
-                <th>Account title</th>
-                <th>Account Number</th>
-                <th>Status</th>
-                <th>Date</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($withdrawals as $data)
-            <tr>
-                <td>{{$data->id}}</td>
-                <td>{{$data->trx}}</td>
-                <td>{{$data->User->username ?? ''}}</td>
-                <td>{{$data->withdraw_method ?? 'N/A'}}</td>
-                <td>{{number_format($data->amount,4)}}</td>
-                <td>{{number_format($data->charges,4)}}</td>
-                <td>{{$data->currency}}</td>
-                <td>{{$data->account_type}}</td>
-                <td>{{ str_replace('_', ' ', $data->accounts->bank_name ?? 'n/a') }}</td>
-                <td>{{$data->accounts->account_title ?? 'n/a'}}</td>
-                <td>{{$data->account_number}}</td>
-                <td><span class="badge bg-success">{{$data->status}}</span></td>
-                <td>{{$data->created_at}}</td>
-                <td><a class="btn btn-outline-success btn-sm paidBtn" data-id="{{$data->id}}" data-username="{{$data->User->username}}"  data-amount="{{number_format($data->amount + $data->charges,2)}}"   data-action="{{route('admin.paid.withdraw')}}" > <i class="fas fa-ban"></i> Add Paid</a>
-                </td>
-            </tr>
-            @endforeach
-           
-            </tbody>
-        </table>
+        <table class="table table-bordered" id="withdrawals-table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>trx</th>
+            <th>Username</th>
+            <th>Method</th>
+            <th>Amount</th>
+            <th>Charges</th>
+            <th>Currency</th>
+            <th>Account Type</th>
+            <th>Bank Name</th>
+            <th>Account Title</th>
+            <th>Account Number</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+</table>
         </div>
     </div>
 </div>
@@ -168,5 +146,39 @@
             modal.modal('show');
         });
     </script>
+
+<script>
+$(document).ready(function () {
+    $('#withdrawals-table').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: '{{ route("admin.approved.withdrawals.ajax") }}',
+        order: [[12, 'desc']], 
+        columns: [
+            { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+
+            { data: 'trx', name: 'trx' },
+            { data: 'username', name: 'user.username' },
+            { data: 'withdraw_method', name: 'withdraw_method' },
+            { data: 'amount', name: 'amount' },
+            { data: 'charges', name: 'charges' },
+            { data: 'currency', name: 'currency' },
+            { data: 'account_type', name: 'account_type' },
+            { data: 'bank_name', name: 'accounts.bank_name' },
+            { data: 'account_title', name: 'accounts.account_title' },
+            { data: 'account_number', name: 'account_number' },
+            { data: 'status', name: 'status' },
+            {data: "created_at", "title": "Created At", "orderable": true, "searchable": true,
+            'render': function (data, type, row) {
+                var created_date = new Date(row.created_at);
+                            return created_date.toISOString().slice(0, 10);
+                    }
+            },
+            
+            { data: 'action', name: 'action', orderable: false, searchable: false },
+        ]
+    });
+});
+</script>
 
 @endsection

@@ -17,6 +17,7 @@ use App\Models\Plan;
 use App\Models\PurchaseCard;
 use App\Models\TaskView;
 use App\Export\WithdrawExport;
+use Yajra\DataTables\Facades\DataTables;
 use Validator;
 use Excel;
 use Image;
@@ -314,6 +315,33 @@ class WithdrawController extends Controller
         $user->wallet_balance += $withdrawal->amount;
         $user->update();
         return redirect()->back()->with('message','P2P Wallet Transfer Successfully!');
+    }
+
+
+    public function ajaxApprovedWithdrawals(Request $request){
+            $query = Withdraw::with(['user', 'accounts']);
+            return DataTables::of($query)
+                ->addIndexColumn()
+                ->editColumn('amount', fn($row) => number_format($row->amount, 4))
+                ->editColumn('charges', fn($row) => number_format($row->charges, 4))
+                ->editColumn('currency', fn($row) => $row->currency ?? 'N/A')
+                ->addColumn('username', fn($row) => $row->user->username ?? '')
+                ->addColumn('bank_name', fn($row) => str_replace('_', ' ', $row->accounts->bank_name ?? 'n/a'))
+                ->addColumn('account_title', fn($row) => $row->accounts->account_title ?? 'n/a')
+                ->addColumn('action', function ($row) {
+                    $totalAmount = number_format($row->amount + $row->charges, 2);
+                    return '<a class="btn btn-outline-success btn-sm paidBtn"
+                                data-id="' . $row->id . '"
+                                data-username="' . ($row->user->username ?? '') . '"
+                                data-amount="' . $totalAmount . '"
+                                data-action="' . route('admin.paid.withdraw') . '">
+                                <i class="fas fa-ban"></i> Add Paid
+                            </a>';
+                })
+                ->editColumn('status', fn($row) => '<span class="badge bg-success">' . $row->status . '</span>')
+                ->rawColumns(['action', 'status'])
+                ->make(true);
+            
     }
 
 }
