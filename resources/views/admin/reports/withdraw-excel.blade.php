@@ -1,7 +1,8 @@
 <table>
     <thead >
         <tr>
-        <th>#</th>
+        <th>id</th>
+        <th>trx</th>
         <th>Username</th>
         <th>Method</th>
         <th>Amount</th>
@@ -20,7 +21,8 @@
     <tbody>
         @foreach($withdraw_data as $data)
         <tr>
-        <td>{{$data->trx}}</td>
+                <td>{{$data->id}}</td>
+                <td>{{$data->trx}}</td>
                 <td>{{$data->User->username ?? ''}}</td>
                 <td>{{$data->withdraw_method ?? ''}}</td>
                 <td>{{number_format($data->amount,4)}}</td>
@@ -39,7 +41,11 @@
                 ->first();
                 $kyc = DB::table('kycs')->where('user_id',$data->user_id)->where('status','approved')->first();
 			    @endphp
+                @if(isset($account))
                 <td>{{"\t" . $account->account_number ?? ''}}</td>
+                @else 
+                <td></td>
+                @endif
                 <td>{{$kyc->full_name ?? 'n/a'}}</td>
                 <td>{{$data->status}}</td>
                 <td>{{$data->created_at}}</td>

@@ -45,7 +45,8 @@ class ReportController extends Controller
     }
 
     public function downloadWithdrawal(Request $request){
-        if($request->all == 'All Data'){
+  
+        if($request->all == 'All Data' || $request->all == 'Download'){
         $request->validate([
             'from' => ['required', 'string', 'max:255'],
             'to' => ['required', 'string', 'max:255'],

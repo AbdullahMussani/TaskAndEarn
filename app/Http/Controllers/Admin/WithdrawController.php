@@ -347,4 +347,34 @@ class WithdrawController extends Controller
             
     }
 
+
+    public function processWithdrawCsv(Request $request){
+        
+        $request->validate([
+            'csv_file' => 'required|mimes:csv,txt|max:2048',
+            'status' => 'required|in:approved,rejected,proccess,pending'
+        ]);
+    
+        $statusToUpdate = $request->status;
+        $file = fopen($request->file('csv_file'), 'r');
+        $header = fgetcsv($file); // skip header
+    
+        $updated = 0;
+    
+        while (($row = fgetcsv($file)) !== false) {
+            $trx = trim($row[0]);
+    
+            // You can limit to only update certain existing statuses if needed
+            $withdrawal = Withdraw::where('id', $trx)->first();
+    
+            if ($withdrawal) {
+                $withdrawal->status = $statusToUpdate;
+                $withdrawal->save();
+                $updated++;
+            }
+        }
+    
+        fclose($file);
+    
+    }
 }

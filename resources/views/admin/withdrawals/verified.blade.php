@@ -33,6 +33,7 @@
 </div>
 <div class="btn-group">
 <button data-bs-toggle="modal" data-bs-target="#downloadCsv" class="btn btn-sm btn-warning"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
+<button data-bs-toggle="modal" data-bs-target="#uploadCsv" class="btn btn-sm btn-danger"><i class="fa-solid fa-file-csv"></i> Upload CSV</button>
 
 </div>
 <div class="card mt-2">
@@ -168,6 +169,42 @@
       </form>
     </div>
   </div>
+</div>
+
+
+
+<!-- Upload Download Model -->
+<div class="modal fade" id="uploadCsv" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Upload Withdrawal CSV</h5><button class="btn btn-close p-1" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+            <div class="modal-body">
+            <form action="{{ route('admin.withdrawal.upload.process') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+
+            <div class="mb-3">
+                <label for="csv_file" class="form-label">Select CSV File</label>
+                <input type="file" name="csv_file" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="status" class="form-label">Select Status to Apply</label>
+                <select name="status" class="form-control" required>
+                    <option value="">-- Select Status --</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                    <option value="proccess">Verified</option>
+                    <option value="pending">Pending</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary">Upload & Update Status</button>
+        </form>
+            </div>
+        </div>
+    </div>
 </div>
 
 

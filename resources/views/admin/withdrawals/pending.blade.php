@@ -144,8 +144,8 @@
             </select>
         </div>
       </div>
-      <div class="modal-footer">
-      <button class="btn btn-outline-primary" type="submit" >Submit</button>  
+      <div class="modal-footer"> 
+      <input type="submit" value="Download" name="all" class="btn btn-primary btn-sm">  
       <button class="btn btn-outline-warning" type="button" data-bs-dismiss="modal">Cancel</button></div>
       </form>
     </div>

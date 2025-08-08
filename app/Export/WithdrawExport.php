@@ -27,7 +27,7 @@ class WithdrawExport implements  FromView
 
     public function view(): View
     {  
-    if($this->request->all == 'All Data'){
+    if($this->request->all == 'All Data' || $this->request->all == 'Download'){
         if(isset($this->request->username)){
             $user = User::where('username',$this->request->username)->first();
             $withdraw_data = Withdraw::where('user_id',$user->id)->where('status',$this->request->status)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();

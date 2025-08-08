@@ -250,6 +250,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::post('/add-withdraw/store','WithdrawController@addWithdraw')->name('add.withdraw');
     Route::post('/wallet-transfer','WithdrawController@walletTransfer')->name('wallet.transfer');
     Route::get('/withdrawals/approved/ajax','WithdrawController@ajaxApprovedWithdrawals')->name('approved.withdrawals.ajax');
+    Route::post('/admin/withdrawal/upload', 'WithdrawController@processWithdrawCsv')->name('withdrawal.upload.process');
+
 
     Route::get('/tasks/verification','TaskController@taskVerfication')->name('task.verification');
     Route::get('/tasks/verification/approve/{id}','TaskController@taskVerficationApprove')->name('task.verification.approve');
