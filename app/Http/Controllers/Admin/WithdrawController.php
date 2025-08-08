@@ -362,10 +362,17 @@ class WithdrawController extends Controller
         $updated = 0;
     
         while (($row = fgetcsv($file)) !== false) {
-            $trx = trim($row[0]);
+            $id = trim($row[0]);
+            $trx = trim($row[1]);
     
             // You can limit to only update certain existing statuses if needed
-            $withdrawal = Withdraw::where('id', $trx)->first();
+            if(isset($id)){
+                $withdrawal = Withdraw::where('id', $id)->first();
+            }
+            else{
+                $withdrawal = Withdraw::where('trx', $trx)->first();
+            }
+       
     
             if ($withdrawal) {
                 $withdrawal->status = $statusToUpdate;
