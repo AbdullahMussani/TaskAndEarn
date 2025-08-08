@@ -363,7 +363,7 @@ class WithdrawController extends Controller
     
         while (($row = fgetcsv($file)) !== false) {
             $id = trim($row[0]);
-            $trx = trim($row[1]);
+            $trx = trim($row[0]);
     
             // You can limit to only update certain existing statuses if needed
             if(isset($id)){
