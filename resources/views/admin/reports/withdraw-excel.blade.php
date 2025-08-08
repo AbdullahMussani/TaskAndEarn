@@ -1,7 +1,6 @@
 <table>
     <thead >
         <tr>
-        <th>id</th>
         <th>trx</th>
         <th>Username</th>
         <th>Method</th>
@@ -21,7 +20,6 @@
     <tbody>
         @foreach($withdraw_data as $data)
         <tr>
-                <td>{{$data->id}}</td>
                 <td>{{$data->trx}}</td>
                 <td>{{$data->User->username ?? ''}}</td>
                 <td>{{$data->withdraw_method ?? ''}}</td>
