@@ -23,7 +23,7 @@
 <div class="card mt-2">
     <div class="card-body">
         <div class="table-responsive">
-        <table class="table datatable">
+        <table class="table table-bordered" id="kyc-table">
         <thead>
             <tr>
                 <th>#</th>
@@ -37,53 +37,11 @@
                 <th>City</th>
                 <th>Status</th>
                 <th>Created At</th>
-               <th>Action</th>
+                <th>Action</th>
             </tr>
         </thead>
-        <tbody>
-            @foreach($usersKyc as $data)
-            <tr>
-                <td>{{$loop->iteration}}</td>
-                <td>{{$data->User->username ?? ''}}</td>
-                <td>{{$data->full_name ?? 'n/a'}}</td>
-                <td>{{$data->identity_type}}</td>
-                <td>{{$data->identity_number ?? ''}}</td>
-                @if(isset($data->front_side))
-                <td>
-                   <button class="btn btn-sm btn-primary view-image1" data-bs-toggle="modal" data-bs-target="#imageModal1" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/{{$data->front_side ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
-                </td>
-                @else 
-                <td>N/A</td>
-                @endif
-                @if(isset($data->back_side))
-                <td>
-                   <button class="btn btn-sm btn-primary view-image2" data-bs-toggle="modal" data-bs-target="#imageModal2" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/{{$data->back_side ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
-                </td>
-                @else 
-                <td>N/A</td>
-                @endif
-                <td>{{$data->country ?? ''}}</td>
-                <td>{{$data->city ?? ''}}</td>
-                @if($data->status == 'pending')
-                <td><span class="badge bg-primary">Pending</span></td>
-                @elseif($data->status == 'cancel')
-                <td><span class="badge bg-danger">Cancel</span></td>
-                @elseif($data->status == 'approved')
-                <td><span class="badge bg-success">Approved</span></td>
-                @else
-                  <td><span class="badge bg-warning">{{$data->status}}</span></td>
-                @endif
-                <td>{{$data->created_at}}</td>
-                @if($data->full_name == null)
-               <td> <a class="btn btn-outline-primary btn-sm editBtn" data-id="{{$data->id}}" data-fullname="{{$data->full_name}}" data-idnumber="{{$data->identity_number}}" data-user="{{$data->user->username}}"    data-route="{{route('admin.edit.kyc',$data->id)}}" > <i class="fas fa-pencil"></i> Edit</a></td>
-               @else
-               <td>N/A</td>
-               @endif
-            </tr>
-             @endforeach
-           
-            </tbody>
         </table>
+        
         </div>
     </div>
 </div>
@@ -227,4 +185,29 @@ $(document).ready(function(){
             modal.modal('show');
         });
     </script>
+
+<script>
+$(function () {
+    $('#kyc-table').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: '{{ route('admin.approved.kyc.ajax') }}',
+        order: [[10, 'desc']],
+        columns: [
+            { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+            { data: 'username', name: 'user.username' },
+            { data: 'full_name', name: 'full_name' },
+            { data: 'identity_type', name: 'identity_type' },
+            { data: 'identity_number', name: 'identity_number' },
+            { data: 'front_side', name: 'front_side', orderable: false, searchable: false },
+            { data: 'back_side', name: 'back_side', orderable: false, searchable: false },
+            { data: 'country', name: 'country' },
+            { data: 'city', name: 'city' },
+            { data: 'status', name: 'status', orderable: false, searchable: false },
+            { data: 'created_at', name: 'created_at' },
+            { data: 'action', name: 'action', orderable: false, searchable: false }
+        ]
+    });
+});
+</script>
 @endsection

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Kyc;
 use App\Models\User;
+use Yajra\DataTables\Facades\DataTables;
 use App\Models\Reward;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -96,5 +97,56 @@ class KycController extends Controller
         $usersKyc->identity_number = $request->identity_number;
         $usersKyc->update();
         return redirect()->back()->with('message','Kyc Update Successfully!');
+    }
+
+    public function approvedKycData(request $request){
+        $query = Kyc::with('user')->where('status','approved')->select('kycs.*');
+
+        return DataTables::of($query)
+            ->addIndexColumn()
+            ->addColumn('username', function ($data) {
+                return $data->user->username ?? '';
+            })
+            ->addColumn('front_side', function ($data) {
+                if ($data->front_side) {
+                    return '<button class="btn btn-sm btn-primary view-image1" data-bs-toggle="modal" data-bs-target="#imageModal1" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/'.$data->front_side.'"><i class="fa fa-eye"></i></button>';
+                }
+                return 'N/A';
+            })
+            ->addColumn('back_side', function ($data) {
+                if ($data->back_side) {
+                    return '<button class="btn btn-sm btn-primary view-image2" data-bs-toggle="modal" data-bs-target="#imageModal2" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/'.$data->back_side.'"><i class="fa fa-eye"></i></button>';
+                }
+                return 'N/A';
+            })
+            ->addColumn('status', function ($data) {
+                if ($data->status == 'pending') {
+                    return '<span class="badge bg-primary">Pending</span>';
+                } elseif ($data->status == 'cancel') {
+                    return '<span class="badge bg-danger">Cancel</span>';
+                } elseif ($data->status == 'approved') {
+                    return '<span class="badge bg-success">Approved</span>';
+                }
+                return '<span class="badge bg-warning">'.$data->status.'</span>';
+            })
+            ->addColumn('action', function ($data) {
+                if ($data->full_name == null) {
+                    return '<a class="btn btn-outline-primary btn-sm editBtn" 
+                                data-id="'.$data->id.'" 
+                                data-fullname="'.$data->full_name.'" 
+                                data-idnumber="'.$data->identity_number.'" 
+                                data-user="'.$data->user->username.'" 
+                                data-route="'.route('admin.edit.kyc',$data->id).'">
+                                <i class="fas fa-pencil"></i> Edit
+                            </a>';
+                }
+                return 'N/A';
+            })
+            ->editColumn('created_at', function ($row) {
+                return $row->created_at->format('d-M-Y h:i A');
+            })
+            ->rawColumns(['front_side', 'back_side', 'status', 'action','created_at'])
+            ->make(true);
+    
     }
 }
