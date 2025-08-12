@@ -131,6 +131,7 @@ class TaskController extends Controller
 
     public function taskConfirm(Request $request, $hash)
     {
+        $dedem = SDMEKDM::
         $request->validate([
             'num1'      => 'required|integer|between:0,10',
             'num2'      => 'required|integer|between:0,10',
