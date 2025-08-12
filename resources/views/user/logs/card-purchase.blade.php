@@ -84,7 +84,7 @@
                     $cashbackStart = \Carbon\Carbon::create(2025, 8, 5); // 4 August 2025
                 @endphp
 
-                @if ($data->created_at->gte($cashbackStart) && $data->detail != 'cashback' && $data->payment_method == 'deposit')
+                @if ($data->created_at->gte($cashbackStart) && $data->plan_id > 5 && $data->detail != 'cashback' && $data->payment_method == 'deposit')
 
                 <td>
                     <button class="btn btn-success btn-sm modalWithdraw" data-id="{{$data->id}}">Cashback</button>
