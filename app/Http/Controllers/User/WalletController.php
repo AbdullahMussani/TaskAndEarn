@@ -199,8 +199,8 @@ class WalletController extends Controller
                 }
     
             }
-            else if($request->amount < 5 ){
-                return redirect()->back()->with('error','Minimum Debit Limit is $5!');
+            else if($request->amount < 25 ){
+                return redirect()->back()->with('error','Minimum Debit Limit is $25!');
             }
 
             $toUser = User::where('username',$request->username)->first();
