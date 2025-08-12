@@ -29,7 +29,7 @@ class WalletController extends Controller
     }
 
     public function index(){
-        $plans = Plan::where('id','>','0')->get();
+        $plans = Plan::where('id','>','4')->get();
         $creditWallet = CreditWallet::where('user_id',Auth::Id())->get();
         $debitWallet = DebitWallet::where('from_id',Auth::Id())->get();
         $totalCredit = CreditWallet::where('user_id',Auth::Id())->sum('amount');
