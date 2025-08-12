@@ -143,7 +143,6 @@ class WalletController extends Controller
     // Wallet Debit Balance
     public function walletDebit(Request $request){
         $request->validate([
-      
             'debit_type' => ['required', 'string', 'max:255'],
         ]);
 
@@ -258,6 +257,11 @@ class WalletController extends Controller
         }
         // For card purchase
         elseif($request->debit_type == 'card'){
+            $checkCard = PurchaseCard::where('user_id',$fromUser->id)->where('plan_id',$plan->id)->first();
+            if(isset($checkCard)){
+                return redirect()->back()->with('error','Do not renew card with wallet balance!');
+
+            }
             $debitBalance->user_id = $fromUser->id;
             $transaction = new PurchaseCard();
             $transaction->user_id = $fromUser->id;
