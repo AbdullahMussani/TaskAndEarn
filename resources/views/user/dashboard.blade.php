@@ -581,7 +581,7 @@
                             <div class="mt-10 d-flex align-items-center gap-16">
                                 <ul class="list-stacked">
                                     <li class="avt-list">
-                                    $ + {{$plan->daily_income ?? '' }}
+                                    $ + {{$data->amount ?? '' }}
                                     </li>
                                 </ul>
                             </div>
