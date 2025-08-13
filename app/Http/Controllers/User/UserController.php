@@ -584,7 +584,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
     public function cards(){
-        $plans = Plan::get();
+        $plans = Plan::where('id','!=',1)->get();
         return view('user.cards',get_defined_vars());
     }
 
