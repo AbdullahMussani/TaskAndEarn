@@ -57,7 +57,7 @@ class WithdrawalController extends Controller
         $user = User::find(Auth::Id());
   
         $today = Carbon::now()->dayOfWeek;
-        if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY) {
+        if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY || $today == Carbon::THURSDAY) {
             return redirect()->back()->with('error','Withdrawals are not allowed on weekends.');
         } 
         $kyc = Kyc::where('user_id',Auth::Id())->first();
