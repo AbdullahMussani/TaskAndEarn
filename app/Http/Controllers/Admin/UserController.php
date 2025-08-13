@@ -315,16 +315,11 @@ class UserController extends Controller
     }
 
     public function testing(){
-        $users = User::withSum(['deposit as total_deposits' => function ($query) {
-            $query->where('status', 'approved');
-        }], 'amount')
-        ->withSum(['investment as total_investments' => function ($query) {
-            $query->where('status', 'approved');
-        }], 'amount')
-        ->withSum(['withdrawal as total_withdrawals' => function ($query) {
-            $query->whereIn('status', ['approve', 'paid']);
-        }], 'amount')
-        ->get();
+      
+        $from = '2025-02-01 00:00:00';
+        $to   = '2025-02-15 23:59:59';
+        $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');
+        return  $get_withdraw_report;
         dd($users);
         $usersWithoutRoles = User::doesntHave('roles')->get();
         foreach ($usersWithoutRoles as $user) {

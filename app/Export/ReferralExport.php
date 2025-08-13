@@ -26,9 +26,19 @@ class ReferralExport implements  FromView
 
     public function view(): View
     {
+        $users = User::withSum(['deposit as total_deposits' => function ($query) {
+            $query->where('status', 'approved');
+        }], 'amount')
+        ->withSum(['investment as total_investments' => function ($query) {
+            $query->where('status', 'approved');
+        }], 'amount')
+        ->withSum(['withdrawals as total_withdrawals' => function ($query) {
+            $query->whereIn('status', ['approve', 'paid']);
+        }], 'amount')
+        ->get();
 
-    $withdraw =  Withdraw::where('status','proccess')->pluck('user_id')->unique();
-    $users = User::whereIn('id',$withdraw)->get();
+    // $withdraw =  Withdraw::where('status','proccess')->pluck('user_id')->unique();
+    // $users = User::whereIn('id',$withdraw)->get();
 
     //     $topUsers = \App\Models\User::select('users.*', 
     //     DB::raw('(SELECT SUM(amount) FROM task_views WHERE task_views.user_id = users.id AND task_views.status = "approved") as total_earnings'),

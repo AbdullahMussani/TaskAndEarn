@@ -112,6 +112,16 @@ class User extends Authenticatable
         return $this->hasMany('App\Models\Account', 'user_id');
     }
 
+    public function deposit()
+    {
+        return $this->hasMany(Deposit::class);
+    }
+
+    public function investment()
+    {
+        return $this->hasMany(Investment::class);
+    }
+
     public function withdrawals()
     {
         return $this->hasMany(Withdraw::class);
