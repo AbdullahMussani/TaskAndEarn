@@ -316,7 +316,7 @@ class UserController extends Controller
 
     public function testing(){
       
-        $from = '2025-02-01 00:00:00';
+  $from = '2025-02-01 00:00:00';
         $to   = '2025-02-15 23:59:59';
         $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');
         return  $get_withdraw_report;
