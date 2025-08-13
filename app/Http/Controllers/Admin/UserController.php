@@ -315,6 +315,17 @@ class UserController extends Controller
     }
 
     public function testing(){
+        $users = User::withSum(['deposit as total_deposits' => function ($query) {
+            $query->where('status', 'approved');
+        }], 'amount')
+        ->withSum(['investment as total_investments' => function ($query) {
+            $query->where('status', 'approved');
+        }], 'amount')
+        ->withSum(['withdrawal as total_withdrawals' => function ($query) {
+            $query->whereIn('status', ['approve', 'paid']);
+        }], 'amount')
+        ->get();
+        dd($users);
         $usersWithoutRoles = User::doesntHave('roles')->get();
         foreach ($usersWithoutRoles as $user) {
             $user->assignRole('User');
