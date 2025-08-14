@@ -17,6 +17,7 @@ class ReferralExport implements FromQuery, WithHeadings, WithMapping, ShouldAuto
 
     protected $from;
     protected $to;
+    protected $totalsCache = [];
 
     public function __construct($from, $to)
     {
@@ -26,59 +27,67 @@ class ReferralExport implements FromQuery, WithHeadings, WithMapping, ShouldAuto
 
     public function query()
     {
-        return User::query()
-            ->select(
-                'users.id',
-                'users.name',
-                DB::raw('COALESCE(d.total_deposits, 0) as total_deposits'),
-                DB::raw('COALESCE(i.total_investments, 0) as total_investments'),
-                DB::raw('COALESCE(w.total_withdrawals, 0) as total_withdrawals')
-            )
-            ->leftJoin(
-                DB::raw('(
-                    SELECT user_id, SUM(amount) AS total_deposits
-                    FROM deposits
-                    WHERE status = "approved"
-                    GROUP BY user_id
-                ) AS d'),
-                'users.id',
-                '=',
-                'd.user_id'
-            )
-            ->leftJoin(
-                DB::raw('(
-                    SELECT user_id, SUM(amount) AS total_investments
-                    FROM investments
-                    WHERE status = "approved"
-                    GROUP BY user_id
-                ) AS i'),
-                'users.id',
-                '=',
-                'i.user_id'
-            )
-            ->leftJoin(
-                DB::raw('(
-                    SELECT user_id, SUM(amount) AS total_withdrawals
-                    FROM withdraws
-                    WHERE status IN ("approved", "paid")
-                    GROUP BY user_id
-                ) AS w'),
-                'users.id',
-                '=',
-                'w.user_id'
-            )
-            ->orderBy('users.id');
+        return User::query()->select('users.id', 'users.name');
     }
 
     public function map($user): array
     {
+        // Get totals for this user from cache prepared for current chunk
+        $totals = $this->totalsCache[$user->id] ?? [
+            'deposits' => 0,
+            'investments' => 0,
+            'withdrawals' => 0,
+        ];
+
         return [
             $user->id,
             $user->name,
-            $user->total_deposits,
-            $user->total_investments,
-            $user->total_withdrawals,
+            $totals['deposits'],
+            $totals['investments'],
+            $totals['withdrawals'],
         ];
+    }
+
+    public function prepareRows($rows)
+    {
+        // Extract user IDs in this chunk
+        $userIds = $rows->pluck('id')->toArray();
+
+        // Fetch totals for this chunk in one query per table
+        $deposits = DB::table('deposits')
+            ->select('user_id', DB::raw('SUM(amount) as total'))
+            ->whereIn('user_id', $userIds)
+            ->where('status', 'approved')
+            ->groupBy('user_id')
+            ->pluck('total', 'user_id')
+            ->toArray();
+
+        $investments = DB::table('investments')
+            ->select('user_id', DB::raw('SUM(amount) as total'))
+            ->whereIn('user_id', $userIds)
+            ->where('status', 'approved')
+            ->groupBy('user_id')
+            ->pluck('total', 'user_id')
+            ->toArray();
+
+        $withdrawals = DB::table('withdraws')
+            ->select('user_id', DB::raw('SUM(amount) as total'))
+            ->whereIn('user_id', $userIds)
+            ->whereIn('status', ['approved', 'paid'])
+            ->groupBy('user_id')
+            ->pluck('total', 'user_id')
+            ->toArray();
+
+        // Build cache for fast access in map()
+        foreach ($userIds as $id) {
+            $this->totalsCache[$id] = [
+                'deposits' => $deposits[$id] ?? 0,
+                'investments' => $investments[$id] ?? 0,
+                'withdrawals' => $withdrawals[$id] ?? 0,
+            ];
+        }
+
+        return $rows;
     }
 
     public function headings(): array
@@ -94,6 +103,6 @@ class ReferralExport implements FromQuery, WithHeadings, WithMapping, ShouldAuto
 
     public function chunkSize(): int
     {
-        return 1000; // Only load 1000 users at a time
+        return 1000;
     }
 }
