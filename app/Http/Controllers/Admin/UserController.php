@@ -363,7 +363,7 @@ class UserController extends Controller
                 foreach ($users as $user) {
                     fputcsv($handle, [
                         $user->id,
-                        $user->name,
+                        $user->username,
                         $deposits[$user->id] ?? 0,
                         $investments[$user->id] ?? 0,
                         $withdrawals[$user->id] ?? 0
