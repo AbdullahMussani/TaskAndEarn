@@ -30,21 +30,26 @@ class ReferralExport implements FromQuery, WithHeadings, WithMapping, ShouldAuto
         return User::select(
             'users.id',
             'users.name',
-            DB::raw('(SELECT COALESCE(SUM(amount), 0) 
-                      FROM deposits 
-                      WHERE user_id = users.id 
-                        AND status = "approved") as total_deposits'),
-            DB::raw('(SELECT COALESCE(SUM(amount), 0) 
-                      FROM investments 
-                      WHERE user_id = users.id 
-                        AND status = "approved") as total_investments'),
-            DB::raw('(SELECT COALESCE(SUM(amount), 0) 
-                      FROM withdraws
-                      WHERE user_id = users.id 
-                        AND status IN ("approved", "paid")) as total_withdrawals')
-        )->orderBy('users.id');
+            DB::raw('COALESCE(SUM(d.amount), 0) AS total_deposits'),
+            DB::raw('COALESCE(SUM(i.amount), 0) AS total_investments'),
+            DB::raw('COALESCE(SUM(w.amount), 0) AS total_withdrawals')
+        )
+        ->leftJoin('deposits as d', function ($join) {
+            $join->on('users.id', '=', 'd.user_id')
+                 ->where('d.status', '=', 'approved');
+        })
+        ->leftJoin('investments as i', function ($join) {
+            $join->on('users.id', '=', 'i.user_id')
+                 ->where('i.status', '=', 'approved');
+        })
+        ->leftJoin('withdraws as w', function ($join) {
+            $join->on('users.id', '=', 'w.user_id')
+                 ->whereIn('w.status', ['approved', 'paid']);
+        })
+        ->groupBy('users.id', 'users.name')
+        ->orderBy('users.id');
     }
-
+    
     public function headings(): array
     {
         return [
