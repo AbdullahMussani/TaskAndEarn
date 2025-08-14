@@ -58,7 +58,7 @@
                 <th>Amount</th>
                 <th>Status</th>
                 <th>Date</th>
-                <th>Action</th>
+            
             </tr>
         </thead>
         <tbody>
@@ -80,7 +80,7 @@
                   <td><span class="badge bg-warning">{{$data->status}}</span></td>
                 @endif
                 <td>{{$data->created_at }}</td>
-                @php
+                <!-- @php
                     $cashbackStart = \Carbon\Carbon::create(2025, 8, 5); // 4 August 2025
                 @endphp
 
@@ -91,7 +91,7 @@
                 </td>
                 @else
                 <td>N/A</td>
-                @endif
+                @endif -->
             </tr>
             @endforeach
            
