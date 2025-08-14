@@ -2,107 +2,68 @@
 
 namespace App\Export;
 
+use Auth;
 use App\Models\User;
+use App\Models\Deposit;
+use App\Models\Withdraw;
 use DB;
-use Maatwebsite\Excel\Concerns\FromQuery;
+use Illuminate\Contracts\View\View;
+use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\WithHeadings;
-use Maatwebsite\Excel\Concerns\WithMapping;
-use Maatwebsite\Excel\Concerns\ShouldAutoSize;
-use Maatwebsite\Excel\Concerns\Exportable;
-use Maatwebsite\Excel\Concerns\WithChunkReading;
+use Maatwebsite\Excel\Concerns\FromCollection;
 
-class ReferralExport implements FromQuery, WithHeadings, WithMapping, ShouldAutoSize, WithChunkReading
+class ReferralExport implements  FromView
 {
-    use Exportable;
 
-    protected $from;
-    protected $to;
-    protected $totalsCache = [];
+    public $from;
+    public $to;
 
-    public function __construct($from, $to)
+    public function __construct($from , $to)
     {
-        $this->from = $from;
-        $this->to   = $to;
+        $this->from= $from;
+        $this->to= $to;
     }
 
-    public function query()
+    public function view(): View
     {
-        return User::query()->select('users.id', 'users.name');
-    }
 
-    public function map($user): array
-    {
-        // Get totals for this user from cache prepared for current chunk
-        $totals = $this->totalsCache[$user->id] ?? [
-            'deposits' => 0,
-            'investments' => 0,
-            'withdrawals' => 0,
-        ];
+   
 
-        return [
-            $user->id,
-            $user->name,
-            $totals['deposits'],
-            $totals['investments'],
-            $totals['withdrawals'],
-        ];
-    }
+    //     $topUsers = \App\Models\User::select('users.*', 
+    //     DB::raw('(SELECT SUM(amount) FROM task_views WHERE task_views.user_id = users.id AND task_views.status = "approved") as total_earnings'),
+    //     DB::raw('(SELECT SUM(amount) FROM rewards WHERE rewards.user_id = users.id AND rewards.remarks = "referral_reward") as refferral_amt'),
+    //     DB::raw('(SELECT SUM(amount) FROM reff_earnings WHERE reff_earnings.user_id = users.id) as refferral_earn'),
+    //     DB::raw('COALESCE((SELECT SUM(amount + charges) FROM withdraws WHERE withdraws.user_id = users.id AND withdraws.status IN ("paid", "approved")), 0) as total_withdrawals'),
+    //     DB::raw('(SELECT COUNT(*) FROM users AS u WHERE u.referral_id = users.id) as total_referrals')
 
-    public function prepareRows($rows)
-    {
-        // Extract user IDs in this chunk
-        $userIds = $rows->pluck('id')->toArray();
+    // )
+    // ->orderByDesc(DB::raw('total_earnings + refferral_amt + refferral_earn'))
+    // ->orderByDesc('total_withdrawals')
+    // ->limit(20)
+    // ->get();
 
-        // Fetch totals for this chunk in one query per table
-        $deposits = DB::table('deposits')
-            ->select('user_id', DB::raw('SUM(amount) as total'))
-            ->whereIn('user_id', $userIds)
-            ->where('status', 'approved')
-            ->groupBy('user_id')
-            ->pluck('total', 'user_id')
-            ->toArray();
+        // $topReferrers = User::whereHas('userReferrals', function ($query) {
+        //     $query->where('level', 'level1');
+          
+        // })->withCount(['userReferrals as referral_count' => function ($query) {
+        //     $query->where('level', 'level1');
+        //     $query->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] );
 
-        $investments = DB::table('investments')
-            ->select('user_id', DB::raw('SUM(amount) as total'))
-            ->whereIn('user_id', $userIds)
-            ->where('status', 'approved')
-            ->groupBy('user_id')
-            ->pluck('total', 'user_id')
-            ->toArray();
+        // }])->orderBy('referral_count', 'desc')->with('withdrawals')->take(60)->get();
+        
+        // $threshold = 20; // adjust the threshold as needed
 
-        $withdrawals = DB::table('withdraws')
-            ->select('user_id', DB::raw('SUM(amount) as total'))
-            ->whereIn('user_id', $userIds)
-            ->whereIn('status', ['approved', 'paid'])
-            ->groupBy('user_id')
-            ->pluck('total', 'user_id')
-            ->toArray();
+    //     $users = User::with('userReferrals', 'userReferrals.transactions')
+    //    ->whereHas('userReferrals', function ($query) {
+    //        $query->whereHas('transactions', function ($query) {
+    //            $query->where('remarks', 'upgrade_plan');
+    //        });
+    //    })
+    //    ->get();
+       
+        return view('admin.referral-excel', get_defined_vars());
 
-        // Build cache for fast access in map()
-        foreach ($userIds as $id) {
-            $this->totalsCache[$id] = [
-                'deposits' => $deposits[$id] ?? 0,
-                'investments' => $investments[$id] ?? 0,
-                'withdrawals' => $withdrawals[$id] ?? 0,
-            ];
-        }
+     }
 
-        return $rows;
-    }
 
-    public function headings(): array
-    {
-        return [
-            'User ID',
-            'Name',
-            'Total Deposits',
-            'Total Investments',
-            'Total Withdrawals',
-        ];
-    }
-
-    public function chunkSize(): int
-    {
-        return 1000;
-    }
 }

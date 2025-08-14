@@ -17,6 +17,8 @@ use App\Mail\AppointmentLetterMail;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\PioneerForm;
 use App\Models\UserDetail;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
 use App\Models\ReffEarning;
 use App\Models\Reward;
 use App\Models\PurchaseCard;
@@ -315,10 +317,75 @@ class UserController extends Controller
     }
 
     public function testing(){
-      
+        $fileName = 'users_' . now()->format('Y-m-d_H-i-s') . '.csv';
+
+        $response = new StreamedResponse(function () {
+            $handle = fopen('php://output', 'w');
+
+            // Write CSV headers
+            fputcsv($handle, [
+                'User ID',
+                'Name',
+                'Total Deposits',
+                'Total Investments',
+                'Total Withdrawals'
+            ]);
+
+            // Process users in chunks
+            User::orderBy('id')->chunk(1000, function ($users) use ($handle) {
+                $ids = $users->pluck('id')->toArray();
+
+                // Get deposits for all users in this chunk
+                $deposits = DB::table('deposits')
+                    ->whereIn('user_id', $ids)
+                    ->where('status', 'approved')
+                    ->select('user_id', DB::raw('SUM(amount) as total'))
+                    ->groupBy('user_id')
+                    ->pluck('total', 'user_id');
+
+                // Get investments
+                $investments = DB::table('investments')
+                    ->whereIn('user_id', $ids)
+                    ->where('status', 'approved')
+                    ->select('user_id', DB::raw('SUM(amount) as total'))
+                    ->groupBy('user_id')
+                    ->pluck('total', 'user_id');
+
+                // Get withdrawals
+                $withdrawals = DB::table('withdraws')
+                    ->whereIn('user_id', $ids)
+                    ->whereIn('status', ['approved', 'paid'])
+                    ->select('user_id', DB::raw('SUM(amount) as total'))
+                    ->groupBy('user_id')
+                    ->pluck('total', 'user_id');
+
+                // Write CSV rows for this chunk
+                foreach ($users as $user) {
+                    fputcsv($handle, [
+                        $user->id,
+                        $user->name,
+                        $deposits[$user->id] ?? 0,
+                        $investments[$user->id] ?? 0,
+                        $withdrawals[$user->id] ?? 0
+                    ]);
+                }
+
+                flush(); // Send output to browser immediately
+            });
+
+            fclose($handle);
+        });
+
+        // Headers for CSV download
+        $response->headers->set('Content-Type', 'text/csv');
+        $response->headers->set('Content-Disposition', 'attachment; filename="' . $fileName . '"');
+        $response->headers->set('Cache-Control', 'no-store, no-cache');
+
+        return $response;
+    dd('ddd');
   $from = '2025-02-01 00:00:00';
         $to   = '2025-02-15 23:59:59';
-        $get_withdraw_report = Excel::download(new ReferralExport($from, $to ), date('d-M-Y').'referrals.csv');
+        $get_withdraw_report = Excel::queueExport(new ReferralExport($from, $to), 'referral_report.xlsx');
         return  $get_withdraw_report;
         dd($users);
         $usersWithoutRoles = User::doesntHave('roles')->get();
