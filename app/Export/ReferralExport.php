@@ -10,7 +10,6 @@ use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
-use Maatwebsite\Excel\Concerns\WithCustomChunkSize;
 
 class ReferralExport implements FromQuery, WithHeadings, WithMapping, ShouldAutoSize, WithChunkReading
 {
@@ -27,38 +26,48 @@ class ReferralExport implements FromQuery, WithHeadings, WithMapping, ShouldAuto
 
     public function query()
     {
-        return User::select(
-            'users.id',
-            'users.name',
-            DB::raw('COALESCE(SUM(d.amount), 0) AS total_deposits'),
-            DB::raw('COALESCE(SUM(i.amount), 0) AS total_investments'),
-            DB::raw('COALESCE(SUM(w.amount), 0) AS total_withdrawals')
-        )
-        ->leftJoin('deposits as d', function ($join) {
-            $join->on('users.id', '=', 'd.user_id')
-                 ->where('d.status', '=', 'approved');
-        })
-        ->leftJoin('investments as i', function ($join) {
-            $join->on('users.id', '=', 'i.user_id')
-                 ->where('i.status', '=', 'approved');
-        })
-        ->leftJoin('withdraws as w', function ($join) {
-            $join->on('users.id', '=', 'w.user_id')
-                 ->whereIn('w.status', ['approved', 'paid']);
-        })
-        ->groupBy('users.id', 'users.name')
-        ->orderBy('users.id');
-    }
-    
-    public function headings(): array
-    {
-        return [
-            'User ID',
-            'Name',
-            'Total Deposits',
-            'Total Investments',
-            'Total Withdrawals',
-        ];
+        return User::query()
+            ->select(
+                'users.id',
+                'users.name',
+                DB::raw('COALESCE(d.total_deposits, 0) as total_deposits'),
+                DB::raw('COALESCE(i.total_investments, 0) as total_investments'),
+                DB::raw('COALESCE(w.total_withdrawals, 0) as total_withdrawals')
+            )
+            ->leftJoin(
+                DB::raw('(
+                    SELECT user_id, SUM(amount) AS total_deposits
+                    FROM deposits
+                    WHERE status = "approved"
+                    GROUP BY user_id
+                ) AS d'),
+                'users.id',
+                '=',
+                'd.user_id'
+            )
+            ->leftJoin(
+                DB::raw('(
+                    SELECT user_id, SUM(amount) AS total_investments
+                    FROM investments
+                    WHERE status = "approved"
+                    GROUP BY user_id
+                ) AS i'),
+                'users.id',
+                '=',
+                'i.user_id'
+            )
+            ->leftJoin(
+                DB::raw('(
+                    SELECT user_id, SUM(amount) AS total_withdrawals
+                    FROM withdraws
+                    WHERE status IN ("approved", "paid")
+                    GROUP BY user_id
+                ) AS w'),
+                'users.id',
+                '=',
+                'w.user_id'
+            )
+            ->orderBy('users.id');
     }
 
     public function map($user): array
@@ -72,8 +81,19 @@ class ReferralExport implements FromQuery, WithHeadings, WithMapping, ShouldAuto
         ];
     }
 
+    public function headings(): array
+    {
+        return [
+            'User ID',
+            'Name',
+            'Total Deposits',
+            'Total Investments',
+            'Total Withdrawals',
+        ];
+    }
+
     public function chunkSize(): int
     {
-        return 1000; // processes 1000 users at a time
+        return 1000; // Only load 1000 users at a time
     }
 }
