@@ -317,6 +317,8 @@ class UserController extends Controller
     }
 
     public function testing(){
+       
+     
         $fileName = 'users_' . now()->format('Y-m-d_H-i-s') . '.csv';
 
         $response = new StreamedResponse(function () {
@@ -344,7 +346,7 @@ class UserController extends Controller
                     ->select('user_id', DB::raw('SUM(amount) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
-
+                  
                 $balanceCards = DB::table('purchase_cards')
                     ->whereIn('user_id', $ids)
                     ->where('payment_method', 'balance')
@@ -385,21 +387,21 @@ class UserController extends Controller
             
                 // Write CSV rows for this chunk
                 foreach ($users as $user) {
-                    $depositCards = $depositCards[$user->id] ?? 0;
-                    $balanceCards = $balanceCards[$user->id] ?? 0;
-                    $walletCards = $walletCards[$user->id] ?? 0;
-                    $tpCards = $tpCards[$user->id] ?? 0;
+                    $depositCard = $depositCards[$user->id] ?? 0;
+                    $balanceCard = $balanceCards[$user->id] ?? 0;
+                    $walletCard = $walletCards[$user->id] ?? 0;
+                    $tpCard = $tpCards[$user->id] ?? 0;
                     $withdrawal = $withdrawals[$user->id] ?? 0;
             
                     // Only export if at least one value is non-zero
-                    if ( $depositCards > 0 ||  $balanceCards > 0  || $walletCards > 0 ||  $tpCards > 0  || $withdrawal > 0) {
+                    if ( $depositCard > 0 ||  $balanceCard > 0  || $walletCard > 0 ||  $tpCard > 0  || $withdrawal > 0) {
                         fputcsv($handle, [
                             $user->id,
                             $user->username,
-                            $depositCards,
-                            $balanceCards,
-                            $walletCards,
-                            $tpCards,
+                            $depositCard,
+                            $balanceCard,
+                            $walletCard,
+                            $tpCard,
                             $withdrawal
                         ]);
                     }
