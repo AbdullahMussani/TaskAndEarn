@@ -325,7 +325,8 @@ class UserController extends Controller
             // Write CSV headers
             fputcsv($handle, [
                 'User ID',
-                'Name',
+                'Username',
+                'Current Balance',
                 'Total Deposits',
                 'Total Investments',
                 'Total Withdrawals'
@@ -334,7 +335,7 @@ class UserController extends Controller
             // Process users in chunks
             User::orderBy('id')->chunk(1000, function ($users) use ($handle) {
                 $ids = $users->pluck('id')->toArray();
-
+            
                 // Get deposits for all users in this chunk
                 $deposits = DB::table('deposits')
                     ->whereIn('user_id', $ids)
@@ -342,7 +343,7 @@ class UserController extends Controller
                     ->select('user_id', DB::raw('SUM(amount) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
-
+            
                 // Get investments
                 $investments = DB::table('investments')
                     ->whereIn('user_id', $ids)
@@ -350,7 +351,7 @@ class UserController extends Controller
                     ->select('user_id', DB::raw('SUM(amount) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
-
+            
                 // Get withdrawals
                 $withdrawals = DB::table('withdraws')
                     ->whereIn('user_id', $ids)
@@ -358,21 +359,29 @@ class UserController extends Controller
                     ->select('user_id', DB::raw('SUM(amount) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
-
+            
                 // Write CSV rows for this chunk
                 foreach ($users as $user) {
-                    fputcsv($handle, [
-                        $user->id,
-                        $user->username,
-                        $deposits[$user->id] ?? 0,
-                        $investments[$user->id] ?? 0,
-                        $withdrawals[$user->id] ?? 0
-                    ]);
+                    $deposit = $deposits[$user->id] ?? 0;
+                    $investment = $investments[$user->id] ?? 0;
+                    $withdrawal = $withdrawals[$user->id] ?? 0;
+            
+                    // Only export if at least one value is non-zero
+                    if ($deposit > 0 || $investment > 0 || $withdrawal > 0) {
+                        fputcsv($handle, [
+                            $user->id,
+                            $user->username,
+                            $user->balance,
+                            $deposit,
+                            $investment,
+                            $withdrawal
+                        ]);
+                    }
                 }
-
-                flush(); // Send output to browser immediately
+            
+                flush(); // push chunk output to browser immediately
             });
-
+            
             fclose($handle);
         });
 
