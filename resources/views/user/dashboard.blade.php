@@ -492,7 +492,7 @@
 
    
 
-
+                @if(!in_array($today, [Carbon::SATURDAY, Carbon::SUNDAY]))
                 <div id="task-timer-container" style="display: none; text-align:center; margin:20px; font-weight:bold;">
                     ⏳ You can watch more tasks in: <span id="task-timer" class="text-danger">Loading...</span>
                 </div>
@@ -561,6 +561,7 @@
                 </div>
                 @endif
                  </div>
+                 @endif
                 <div class="mt-32">
                     <div class="section-title d-flex justify-content-between align-items-center">
                         <h3>Today Completed Tasks</h3>

@@ -70,7 +70,7 @@
                         <i class="fa-solid fa-wallet me-1"></i> P2P Wallet
                     </button>
 
-                    @if(!in_array($today, [Carbon::SATURDAY, Carbon::SUNDAY, Carbon::THURSDAY]))
+                    @if(!in_array($today, [Carbon::SATURDAY, Carbon::SUNDAY]))
                         @if($paymentMethods->isNotEmpty())
                             <button type="button"
                                     class="btn btn-success flex-fill"
