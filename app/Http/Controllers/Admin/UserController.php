@@ -385,10 +385,10 @@ class UserController extends Controller
             
                 // Write CSV rows for this chunk
                 foreach ($users as $user) {
-                    $depositCards = $deposits[$user->id] ?? 0;
-                    $balanceCards = $investments[$user->id] ?? 0;
-                    $walletCards = $investments[$user->id] ?? 0;
-                    $tpCards = $investments[$user->id] ?? 0;
+                    $depositCards = $depositCards[$user->id] ?? 0;
+                    $balanceCards = $balanceCards[$user->id] ?? 0;
+                    $walletCards = $walletCards[$user->id] ?? 0;
+                    $tpCards = $tpCards[$user->id] ?? 0;
                     $withdrawal = $withdrawals[$user->id] ?? 0;
             
                     // Only export if at least one value is non-zero
