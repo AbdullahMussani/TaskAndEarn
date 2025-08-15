@@ -231,6 +231,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         ->where('tp_bonus_given', false)
         ->whereDate('card_expired_at', '>', Carbon::create(2025, 7, 6))
         ->first();
+     
         if(Auth::user()->hasRole('Admin')){
             return redirect()->route('admin.dashboard');
         }

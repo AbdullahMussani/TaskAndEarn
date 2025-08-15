@@ -44,7 +44,7 @@ class TaskController extends Controller
         $dcdata  = explode('|', $decrypted);
 
         $id = $dcdata[0];
-
+        $today = Carbon::now()->dayOfWeek;
         if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY ) {
             return redirect()->back()->with('error','Task are not allowed on weekends.');
         } 
