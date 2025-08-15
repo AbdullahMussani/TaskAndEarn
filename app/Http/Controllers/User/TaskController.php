@@ -45,6 +45,9 @@ class TaskController extends Controller
 
         $id = $dcdata[0];
 
+        if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY ) {
+            return redirect()->back()->with('error','Task are not allowed on weekends.');
+        } 
         if($dcdata[1] != auth()->user()->id){
             $notify[] = ['error',"Opps! You are not aligable for this link"];
             return redirect()->route('user.dashboard')->with($notify);
