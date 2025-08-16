@@ -257,6 +257,7 @@ class WalletController extends Controller
         }
         // For card purchase
         elseif($request->debit_type == 'card'){
+            return redirect()->back()->with('error','');
             $checkCard = PurchaseCard::where('user_id',$fromUser->id)->where('plan_id',$plan->id)->first();
             if(isset($checkCard)){
                 return redirect()->back()->with('error','Do not renew card with wallet balance!');

@@ -165,7 +165,6 @@
               <option selected="" disabled="" value="">Choose...</option>
               <option value="reinvest">Re Invest</option>
               <option value="p2p-transfer">P2P Transfer</option>
-              <option value="card">Buy Card</option>
               </select>
               </div>
               </fieldset>
