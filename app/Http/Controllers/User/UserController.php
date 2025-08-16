@@ -387,6 +387,9 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         ]);
 
         $userPlan = Plan::find($id);
+        if($id == 15){
+            return redirect()->back()->with('error', 'Contact with support.');
+        }
         $user = User::find(Auth::Id());
         if (!in_array($userPlan->id, [5,6, 7,10]) && $userPlan->id <= $user->plan) {
             return redirect()->back()->with('error', 'You already purchased this card.');
