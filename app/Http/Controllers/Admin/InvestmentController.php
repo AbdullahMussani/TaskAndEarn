@@ -64,6 +64,10 @@ class InvestmentController extends Controller
         $user->update();
         investPlan($user->id);
 
+        if($user->plan == 15){
+            $this->networkerBonus($user,$investment);
+        }
+
         if(isset($user->referral_id)){
             $lvl1 = User::find($user->referral_id);
             if(isset($lvl1) && $lvl1->status == 'active'){
@@ -409,4 +413,63 @@ public function addProfit(Request $request)
         return redirect()->back()->with('error', 'Issue: ' . $e->getMessage());
     }
 }
+
+public function networkerBonus($user,$investment){
+    $amount = $investment->amount;
+    if(isset($user->referral_id)){
+        $lvl1 = User::find($user->referral_id);
+        if(isset($lvl1) && $lvl1->plan == 15){
+           $per =  $amount * (10/100);
+           $addEarning = new LevelBonus();
+           $addEarning->user_id = $lvl1->id;
+           $addEarning->from = $user->id;
+           $addEarning->level = 1;
+           $addEarning->invest_id = $investment->id;
+           $addEarning->percentage = 10;
+           $addEarning->amount = $per;
+           $addEarning->save();
+           $lvl1->total_earning += $per;
+           $lvl1->level_income += $per;
+           $lvl1->update();
+
+           if(isset($lvl1->referral_id)){
+            $lvl2 = User::find($lvl1->referral_id);
+                if(isset($lvl2) && $lvl2->plan == 15){
+                    $per =  $amount * (5/100);
+                    $addEarning = new LevelBonus();
+                    $addEarning->user_id = $lvl2->id;
+                    $addEarning->from = $user->id;
+                    $addEarning->level = 2;
+                    $addEarning->invest_id = $investment->id;
+                    $addEarning->percentage = 5;
+                    $addEarning->amount = $per;
+                    $addEarning->save();
+                    $lvl2->total_earning += $per;
+                    $lvl2->level_income += $per;
+                    $lvl2->update();
+                if(isset($lvl2->referral_id)){
+                    $lvl3 = User::find($lvl2->referral_id);
+                        if(isset($lvl3) && $lvl3->plan == 15){
+                            $per =  $amount * (3/100);
+                            $addEarning = new LevelBonus();
+                            $addEarning->user_id = $lvl3->id;
+                            $addEarning->from = $user->id;
+                            $addEarning->level = 3;
+                            $addEarning->invest_id = $investment->id;
+                            $addEarning->percentage = 3;
+                            $addEarning->amount = $per;
+                            $addEarning->save();
+                            $lvl2->total_earning += $per;
+                            $lvl2->level_income += $per;
+                            $lvl2->update();
+        
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+}
+
 }

@@ -109,6 +109,12 @@ class UserController extends Controller
             return  $parentId;
         })
 
+        ->addColumn('balance', function($row) {
+            $balance = '';
+            $balance = number_format($row->balance,3 ?? ''); 
+            return  $balance;
+        })
+
         ->addColumn('role', function($row) {
             $role = '';
              if(!empty($row->getRoleNames())){
@@ -141,23 +147,29 @@ class UserController extends Controller
             $btn = '';
             $login = '';
             $login = ' <a href="'.route('admin.login.user',$row->id).'" class="btn btn-sm btn-danger">Login</a>';
+        
             $btn = '<div class="btn-group me-1">
-                    <button class="btn dropdown-toggle mb-1 btn-primary" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</button>
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item addPromo" data-userid="'.$row->id.'" data-user="'.$row->username.'" data-action="'.route('admin.add.promo').'">Add Promo</a>
-                        <a class="dropdown-item changeBtn" data-id="'.$row->id.'" data-userna="'.$row->username.'" data-action="'.route('admin.change.parent').'">Change Parent</a>
-                        <a class="dropdown-item changePassword" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.password').'">Change Password</a>
-                        <a class="dropdown-item "  href="'.route('admin.edit.role',$row->id).'">Edit Role</a>
-                        <a class="dropdown-item " onclick="confirmation(event)"  href="'.route('admin.user.activate',$row->id).'">Activate</a>
-                        <a class="dropdown-item blockBtn" data-usrid="'.$row->id.'"  data-link="'.route('admin.user.block').'">Block</a>
-                       </div>
+                        <button class="btn dropdown-toggle mb-1 btn-primary" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</button>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item addPromo" data-userid="'.$row->id.'" data-user="'.$row->username.'" data-action="'.route('admin.add.promo').'">Add Promo</a>
+                            <a class="dropdown-item changeBtn" data-id="'.$row->id.'" data-userna="'.$row->username.'" data-action="'.route('admin.change.parent').'">Change Parent</a>
+                            <a class="dropdown-item changePassword" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.password').'">Change Password</a>
+                            <a class="dropdown-item " href="'.route('admin.edit.role',$row->id).'">Edit Role</a>
+                            <a class="dropdown-item " onclick="confirmation(event)" href="'.route('admin.user.activate',$row->id).'">Activate</a>';
+        
+            // ✅ Show "Activate Networker Plan" only if plan != 15
+            if ($row->plan != 15) {
+                $btn .= '<a class="dropdown-item " onclick="confirmation(event)" href="'.route('admin.networker.activate',$row->id).'">Activate Networker Plan</a>';
+            }
+        
+            $btn .= '   <a class="dropdown-item blockBtn" data-usrid="'.$row->id.'" data-link="'.route('admin.user.block').'">Block</a>
+                        </div>
                     </div>';
         
-                    return '<div class="btn-group">'.$login.$btn.'</div>';
-
+            return '<div class="btn-group">'.$login.$btn.'</div>';
         })
        
-        ->rawColumns(['parentId','role','promo','referrals','plan','action'])
+        ->rawColumns(['balance','parentId','role','promo','referrals','plan','action'])
         ->toArray();
     }
 
@@ -953,6 +965,13 @@ public function calculateProfit(Request $request){
         'profit' => number_format($investmentProfit, 2),
     ]);
 
+}
+
+public function networkerPlanActivate($id){
+    $user = User::find($id);
+    $user->plan = 15;
+    $user->update();
+    return redirect()->back()->with('message','User plan has been successfully upgraded to the Networker plan!');
 }
 
 }

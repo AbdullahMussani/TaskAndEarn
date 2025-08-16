@@ -12,6 +12,15 @@
 		<h2>Our Cards</h2>
 		<p>Earn more with our referral program! Refer friends and family to our platform and get rewarded with a referral balance. referral balance used to buy these exclusive cards. Start referring now and boost your earnings!</p>
 		<div class="row justify-content-center mt-16">
+		<div class="col-12 col-lg-4 mt-2">
+					<div class="card">
+					<div class="thumbnail">
+						<img class="img1" width="100%" src="{{asset($networker->img1)}}" alt="basic packages">
+						<img class="img2" width="100%" src="{{asset($networker->img2)}}" alt="basic packages">
+					</div>
+				
+					</div>
+				</div>
 				@foreach($plans as $plan)
 				<div class="col-12 col-lg-4 mt-2">
 					<div class="card">

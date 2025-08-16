@@ -180,6 +180,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::post('/user/block','UserController@userBlock')->name('user.block');
     Route::get('/user/activate/{id}','UserController@userActivate')->name('user.activate');
     Route::post('/user/balance/update','UserController@balanceUpdate')->name('balance.update');
+    // For networker plan
+    Route::get('/networker/plan/{id}','UserController@networkerPlanActivate')->name('networker.activate');
 
 
     Route::get('/user-login/{id}', 'UserController@loginToUserAccount')->name('login.user');
