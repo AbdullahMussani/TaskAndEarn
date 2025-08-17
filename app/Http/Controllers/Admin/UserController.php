@@ -341,7 +341,7 @@ class UserController extends Controller
                 'User ID',
                 'Username',
                 'Investment',
-                'Total Withdrawals'
+              
             ]);
 
             // Process users in chunks
@@ -395,13 +395,13 @@ class UserController extends Controller
                 //     ->groupBy('user_id')
                 //     ->pluck('total', 'user_id');
 
-                    $withdrawals = DB::table('withdraws')
-                    ->whereIn('user_id', $ids)
-                    ->whereIn('status', ['approved', 'paid'])
-                    ->whereIn('withdraw_method', ['level-income', 'profit-balance','cashback','cow-share','full-camel','camel-share'])
-                    ->select('user_id', DB::raw('SUM(amount) as total'))
-                    ->groupBy('user_id')
-                    ->pluck('total', 'user_id');
+                    // $withdrawals = DB::table('withdraws')
+                    // ->whereIn('user_id', $ids)
+                    // ->whereIn('status', ['approved', 'paid'])
+                    // ->whereIn('withdraw_method', ['level-income', 'profit-balance','cashback','cow-share','full-camel','camel-share'])
+                    // ->select('user_id', DB::raw('SUM(amount) as total'))
+                    // ->groupBy('user_id')
+                    // ->pluck('total', 'user_id');
             
                 // Write CSV rows for this chunk
                 foreach ($users as $user) {
@@ -409,15 +409,15 @@ class UserController extends Controller
                     // $balanceCard = $balanceCards[$user->id] ?? 0;
                     // $walletCard = $walletCards[$user->id] ?? 0;
                     // $tpCard = $tpCards[$user->id] ?? 0;
-                    $withdrawal = $withdrawals[$user->id] ?? 0;
+                    // $withdrawal = $withdrawals[$user->id] ?? 0;
             
                     // Only export if at least one value is non-zero
-                    if ( $investment > 0 || $withdrawal > 0) {
+                    if ( $investment > 0 ) {
                         fputcsv($handle, [
                             $user->id,
                             $user->username,
                             $investment,
-                            $withdrawal
+                         
                         ]);
                     }
                 }
