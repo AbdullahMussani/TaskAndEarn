@@ -340,10 +340,7 @@ class UserController extends Controller
             fputcsv($handle, [
                 'User ID',
                 'Username',
-                'Deposit Cards',
-                'Balance Cards',
-                'Wallet Cards',
-                'TP Cards',
+                'Investment',
                 'Total Withdrawals'
             ]);
 
@@ -384,6 +381,7 @@ class UserController extends Controller
                 $investments = DB::table('investments')
                     ->whereIn('user_id', $ids)
                     ->where('status', 'approved')
+                    ->where('invest_type','real')
                     ->select('user_id', DB::raw('SUM(amount) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
