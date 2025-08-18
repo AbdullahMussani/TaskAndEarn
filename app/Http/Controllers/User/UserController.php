@@ -588,7 +588,9 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
     public function cards(){
-        $plans = Plan::whereIn('id','!=',[1,2,3,4])->where('title','!=','networker')->get();
+        $plans = Plan::whereNotIn('id', [1, 2, 3, 4])
+             ->where('title', '!=', 'networker')
+             ->get();
         $networker = Plan::where('title','networker')->first();
         return view('user.cards',get_defined_vars());
     }
