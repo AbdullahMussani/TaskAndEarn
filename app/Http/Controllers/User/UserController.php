@@ -386,6 +386,10 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             'payment_method' => ['required', 'string', 'max:255'],
         ]);
 
+        if (in_array($id, [1, 5, 2, 14])) {
+            return redirect()->back()->with('error', 'You are not allowed to access this plan.');
+        }
+
         $userPlan = Plan::find($id);
         if($id == 15){
             return redirect()->back()->with('error', 'Contact with support.');
