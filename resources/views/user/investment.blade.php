@@ -1,7 +1,6 @@
 @extends('layouts.user')
 @section('title','Investments')
 @section('content')
-
 <div class="main-section">
     <div class="tf-container">
     <div class="section-title d-flex justify-content-between align-items-center mt-16">
@@ -108,15 +107,12 @@
                 @endif
             </tr>
             @endforeach
-           
             </tbody>
         </table>
         </div>
     </div>
 </div>
-
-
-    </div>
+</div>
 </div>
 
 
