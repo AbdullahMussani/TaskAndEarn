@@ -35,7 +35,7 @@
             </div>
         </div>
         @if (count($errors) > 0)
-        <div class="alert alert-danger ">
+        <div class="alert alert-danger mt-16 ">
             <ul>
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -61,6 +61,7 @@
                 <th>Remarks</th>
                 <th>Attachment</th>
                 <th>Date</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -93,6 +94,18 @@
                 <td>N/A</td>
                 @endif
                 <td>{{$data->created_at}}</td>
+                  @php
+                    $cashbackStart = \Carbon\Carbon::create(2025, 8, 18); // 4 August 2025
+                @endphp
+
+                @if ($data->created_at->gte($cashbackStart)  && $data->detail != 'cashback' && $data->invest_type == 'real' && $data->status == 'approved')
+
+                <td>
+                    <button class="btn btn-success btn-sm modalWithdraw" data-id="{{$data->id}}">Cashback</button>
+                </td>
+                @else
+                <td>N/A</td>
+                @endif
             </tr>
             @endforeach
            

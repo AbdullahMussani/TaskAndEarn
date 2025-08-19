@@ -107,7 +107,7 @@ public function getPlanAmount(Request $request)
 
 public function cashback(Request $request){
     $investment = Investment::find($request->investid);
-    if(isset($investment->cashbackwithdraw)){
+    if($investment->detail == 'cashback'){
         return redirect()->back()->with('error','Cashback Already Received!');
 
     }
@@ -117,17 +117,20 @@ public function cashback(Request $request){
     }
 
     
-    if($investment->invest_plan == 2){
-        $cashback = $investment->amount * (10/100); 
+    if($investment->invest_plan == 1){
+        $cashback = 2;
+    }
+    else if($investment->invest_plan == 2){
+        $cashback = 8; 
     }
     else if($investment->invest_plan == 3){
-        $cashback = $investment->amount * (7/100); 
+        $cashback = 12; 
     }
     else if($investment->invest_plan == 4){
-        $cashback = $investment->amount * (5/100); 
+        $cashback = 15;
     }
     else if($investment->invest_plan == 5){
-        $cashback = $investment->amount * (5/100); 
+        $cashback = 20;
     }
     else{
         return redirect()->back();
@@ -146,6 +149,9 @@ public function cashback(Request $request){
     $withdrawal->account_number = $checkAccount->account_number;
     $withdrawal->trx = getTrx();
     $withdrawal->save();
+
+    $investment->detail = 'cashback';
+    $investment->update();
     
     return redirect()->route('user.withdrawals')->with('message','Withdraw Request Submited');
 }
