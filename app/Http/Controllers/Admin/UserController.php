@@ -383,7 +383,7 @@ class UserController extends Controller
                     ->whereIn('user_id', $ids)
                     ->where('status', 'approved')
                     ->where('invest_type','real')
-                    ->where('trans_id','!=','reinvest')
+               
                     ->select('user_id', DB::raw('SUM(amount) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
