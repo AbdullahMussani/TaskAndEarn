@@ -397,13 +397,13 @@ class UserController extends Controller
                 //     ->groupBy('user_id')
                 //     ->pluck('total', 'user_id');
 
-                    $withdrawals = DB::table('withdraws')
-                    ->whereIn('user_id', $ids)
-                    ->whereIn('status', ['approved', 'paid'])
-                    ->whereIn('withdraw_method', ['level-income', 'profit-balance','cashback','cow-share','full-camel','camel-share'])
-                    ->select('user_id', DB::raw('SUM(amount) as total'))
-                    ->groupBy('user_id')
-                    ->pluck('total', 'user_id');
+                $withdrawals = DB::table('withdraws')
+                ->whereIn('user_id', $ids)
+                ->whereIn('status', ['approved', 'paid'])
+                ->whereIn('withdraw_method', ['level-income', 'profit-balance', 'cashback', 'cow-share', 'full-camel', 'camel-share'])
+                ->select('user_id', DB::raw('SUM(amount + charges) as total'))
+                ->groupBy('user_id')
+                ->pluck('total', 'user_id');
             
                 // Write CSV rows for this chunk
                 foreach ($users as $user) {
