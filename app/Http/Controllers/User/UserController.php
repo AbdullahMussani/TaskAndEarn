@@ -385,6 +385,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         $request->validate([
             'payment_method' => ['required', 'string', 'max:255'],
         ]);
+        return redirect()->back()->with('error', 'You are not allowed to access this plan.');
 
         if (in_array($id, [1, 5, 2, 14])) {
             return redirect()->back()->with('error', 'You are not allowed to access this plan.');
