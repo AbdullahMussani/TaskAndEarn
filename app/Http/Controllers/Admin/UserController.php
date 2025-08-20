@@ -340,7 +340,10 @@ class UserController extends Controller
             fputcsv($handle, [
                 'User ID',
                 'Username',
-                'Investment',
+                'Deposit Cards',
+                'Balance Cards',
+                'Wallet Cards',
+                'TP Cards',
                 'Withdrawals'
               
             ]);
@@ -350,75 +353,79 @@ class UserController extends Controller
                 $ids = $users->pluck('id')->toArray();
             
                
-                // $depositCards = DB::table('purchase_cards')
-                //     ->whereIn('user_id', $ids)
-                //     ->where('payment_method', 'deposit')
-                //     ->select('user_id', DB::raw('SUM(amount) as total'))
-                //     ->groupBy('user_id')
-                //     ->pluck('total', 'user_id');
-                  
-                // $balanceCards = DB::table('purchase_cards')
-                //     ->whereIn('user_id', $ids)
-                //     ->where('payment_method', 'balance')
-                //     ->select('user_id', DB::raw('SUM(amount) as total'))
-                //     ->groupBy('user_id')
-                //     ->pluck('total', 'user_id');
-
-                // $walletCards = DB::table('purchase_cards')
-                //     ->whereIn('user_id', $ids)
-                //     ->where('payment_method', 'wallet-balance')
-                //     ->select('user_id', DB::raw('SUM(amount) as total'))
-                //     ->groupBy('user_id')
-                //     ->pluck('total', 'user_id');
-
-                // $tpCards = DB::table('purchase_cards')
-                //     ->whereIn('user_id', $ids)
-                //     ->where('payment_method', 'tpbalance')
-                //     ->select('user_id', DB::raw('SUM(amount) as total'))
-                //     ->groupBy('user_id')
-                //     ->pluck('total', 'user_id');
-            
-            
-                $investments = DB::table('investments')
+                $depositCards = DB::table('purchase_cards')
                     ->whereIn('user_id', $ids)
-                    ->where('status', 'approved')
-                    ->where('invest_type','real')
-               
+                    ->where('payment_method', 'deposit')
+                    ->select('user_id', DB::raw('SUM(amount) as total'))
+                    ->groupBy('user_id')
+                    ->pluck('total', 'user_id');
+                  
+                $balanceCards = DB::table('purchase_cards')
+                    ->whereIn('user_id', $ids)
+                    ->where('payment_method', 'balance')
+                    ->select('user_id', DB::raw('SUM(amount) as total'))
+                    ->groupBy('user_id')
+                    ->pluck('total', 'user_id');
+
+                $walletCards = DB::table('purchase_cards')
+                    ->whereIn('user_id', $ids)
+                    ->where('payment_method', 'wallet-balance')
+                    ->select('user_id', DB::raw('SUM(amount) as total'))
+                    ->groupBy('user_id')
+                    ->pluck('total', 'user_id');
+
+                $tpCards = DB::table('purchase_cards')
+                    ->whereIn('user_id', $ids)
+                    ->where('payment_method', 'tpbalance')
                     ->select('user_id', DB::raw('SUM(amount) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
             
-                // Get withdrawals
-                // $withdrawals = DB::table('withdraws')
+            
+                // $investments = DB::table('investments')
                 //     ->whereIn('user_id', $ids)
-                //     ->whereIn('status', ['approved', 'paid'])
-                //     ->whereIn('withdraw_method', ['task-earning', 'card-cashback'])
+                //     ->where('status', 'approved')
+                //     ->where('invest_type','real')
+               
                 //     ->select('user_id', DB::raw('SUM(amount) as total'))
                 //     ->groupBy('user_id')
                 //     ->pluck('total', 'user_id');
-
+            
+          
                 $withdrawals = DB::table('withdraws')
-                ->whereIn('user_id', $ids)
-                ->whereIn('status', ['approved', 'paid'])
-                ->whereIn('withdraw_method', ['level-income', 'profit-balance', 'cashback', 'cow-share', 'full-camel', 'camel-share'])
-                ->select('user_id', DB::raw('SUM(amount + charges) as total'))
-                ->groupBy('user_id')
-                ->pluck('total', 'user_id');
+                    ->whereIn('user_id', $ids)
+                    ->whereIn('status', ['approved', 'paid'])
+                    ->whereIn('withdraw_method', ['task-earning', 'card-cashback'])
+                    ->select('user_id', DB::raw('SUM(amount + charges) as total'))
+                    ->groupBy('user_id')
+                    ->pluck('total', 'user_id');
+
+                // $withdrawals = DB::table('withdraws')
+                // ->whereIn('user_id', $ids)
+                // ->whereIn('status', ['approved', 'paid'])
+                // ->whereIn('withdraw_method', ['level-income', 'profit-balance', 'cashback', 'cow-share', 'full-camel', 'camel-share'])
+                // ->select('user_id', DB::raw('SUM(amount + charges) as total'))
+                // ->groupBy('user_id')
+                // ->pluck('total', 'user_id');
             
                 // Write CSV rows for this chunk
                 foreach ($users as $user) {
-                    $investment = $investments[$user->id] ?? 0;
-                    // $balanceCard = $balanceCards[$user->id] ?? 0;
-                    // $walletCard = $walletCards[$user->id] ?? 0;
-                    // $tpCard = $tpCards[$user->id] ?? 0;
+                    // $investment = $investments[$user->id] ?? 0;
+                    $depositCard = $depositCards[$user->id] ?? 0;
+                    $balanceCard = $balanceCards[$user->id] ?? 0;
+                    $walletCard = $walletCards[$user->id] ?? 0;
+                    $tpCard = $tpCards[$user->id] ?? 0;
                     $withdrawal = $withdrawals[$user->id] ?? 0;
             
                     // Only export if at least one value is non-zero
-                    if ( $investment > 0 || $withdrawal > 0 ) {
+                    if ( $depositCard > 0 ||  $balanceCard > 0 ||   $walletCard > 0 ||  $tpCard > 0 || $withdrawal > 0 ) {
                         fputcsv($handle, [
                             $user->id,
                             $user->username,
-                            $investment,
+                            $depositCard,
+                            $balanceCard,
+                            $walletCard,
+                            $tpCard,
                             $withdrawal,
                          
                         ]);
