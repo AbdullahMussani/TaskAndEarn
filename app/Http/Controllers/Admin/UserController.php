@@ -344,6 +344,7 @@ class UserController extends Controller
                 'Balance Cards',
                 'Wallet Cards',
                 'TP Cards',
+                'Active Cards',
                 'Withdrawals'
               
             ]);
@@ -380,6 +381,9 @@ class UserController extends Controller
                     ->select('user_id', DB::raw('SUM(amount) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
+
+                    $activeCards = DB::table('purchase_cards')
+                   ->where('status','approved')->count();
             
             
                 // $investments = DB::table('investments')
@@ -416,7 +420,7 @@ class UserController extends Controller
                     $walletCard = $walletCards[$user->id] ?? 0;
                     $tpCard = $tpCards[$user->id] ?? 0;
                     $withdrawal = $withdrawals[$user->id] ?? 0;
-            
+                  
                     // Only export if at least one value is non-zero
                     if ( $depositCard > 0 ||  $balanceCard > 0 ||   $walletCard > 0 ||  $tpCard > 0 || $withdrawal > 0 ) {
                         fputcsv($handle, [
@@ -426,7 +430,9 @@ class UserController extends Controller
                             $balanceCard,
                             $walletCard,
                             $tpCard,
+                            $activeCards,
                             $withdrawal,
+                           
                          
                         ]);
                     }
