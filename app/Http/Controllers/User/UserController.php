@@ -592,7 +592,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
     public function cards(){
-        $plans = Plan::whereNotIn('id', [1,5, 2, 14])
+        $plans = Plan::whereIn('id', [50])
              ->where('title', '!=', 'networker')
              ->get();
         $networker = Plan::where('title','networker')->first();
