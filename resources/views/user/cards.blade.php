@@ -32,7 +32,7 @@
 						$currentPlanId = Auth::user()->userPlan->id;
 					@endphp
 
-					@if(in_array($plan->id, [6, 7,5,10]))
+					<!-- @if(in_array($plan->id, [6, 7,5,10]))
 					
 					@if($currentPlanId == $plan->id)
 					<a href="{{ route('user.plans.upgrade', $plan->title) }}" class="btn btn-primary buy-btn mb-4 fw-bold">
@@ -53,7 +53,7 @@
 						<a href="{{ route('user.plans.upgrade', $plan->title) }}" class="btn btn-primary buy-btn mb-4 fw-bold">
 							<span>UPGRADE NOW</span>
 						</a>
-					@endif
+					@endif -->
 					</div>
 				</div>
 				@endforeach
