@@ -101,6 +101,7 @@ class UserController extends Controller
         ->addColumn('plan', function($row) {
             $plan = '';
             $plan = '<span class="badge badge-phoenix badge-phoenix-success">'.$row->userPlan->title ?? ''.'</span>';
+
             return  $plan;
         })
         ->addColumn('parentId', function($row) {

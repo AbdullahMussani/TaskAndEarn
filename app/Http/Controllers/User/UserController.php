@@ -144,31 +144,19 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     $nextTask = $this->getCurrentTask($tasks, $userTasks);
 }
 
-        $countTodayTasks = TaskView::where('user_id', $user->id)
-        ->whereDate('created_at', Carbon::today())
-        ->count();
-        $remainingTasks = $plan->watch_videos - $countTodayTasks;     
-        $level = auth()->user()->plan;
-        $percentage = ( $countTodayTasks / $plan->watch_videos) * 100;
-        $progress = [
-            0 => 0,
-            1 => 20,
-            2 => 40,
-            3 => 60,
-            4 => 80,
-            5 => 100,
-            6 => 100,
-            7 => 100,
-            8 => 100,
-            9 => 100,
-            10 => 100,
-            11 => 100,
-            12 => 100,
-            13 => 100,
-            14 => 100,
-        ][$level];
+    $countTodayTasks = TaskView::where('user_id', $user->id)
+    ->whereDate('created_at', Carbon::today())
+    ->count();
 
+    $plan = $user->userPlan; // assuming relation user->userPlan
+    $remainingTasks = $plan->watch_videos - $countTodayTasks;
 
+    // avoid division by zero
+    if ($plan->watch_videos > 0) {
+    $percentage = min(100, ($countTodayTasks / $plan->watch_videos) * 100);
+    } else {
+    $percentage = 0;
+    }
     $twoHoursAgo = now()->subHours(2);
     $recentWatch = TaskView::where('user_id', Auth::id())
     ->where('created_at', '>=', $twoHoursAgo)
@@ -377,7 +365,6 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
      
     public function upgradePlan($plan){
         $plan = Plan::where('title',$plan)->first();
-        return redirect()->back()->with('error', 'You are not allowed to access this plan.');
         return view('user.upgrade-plan',get_defined_vars());
     }
 
@@ -392,11 +379,10 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             return redirect()->back()->with('error', 'Contact with support.');
         }
         $user = User::find(Auth::Id());
-        if (!in_array($userPlan->id, [5,6, 7,10]) && $userPlan->id <= $user->plan) {
-            return redirect()->back()->with('error', 'You already purchased this card.');
+        if (in_array($userPlan->id, [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]) ) {
+            return redirect()->back()->with('error', '');
         }
         
-
             $amount = $userPlan->amount;
             if($request->payment_method == 'deposit'){
                 if($amount > $user->total_deposits){
@@ -556,8 +542,8 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
             'date' =>  Carbon::now()->format('l, F j, Y'),
         ]
 ]);
-        Session::flash('message', 'Congratulation! Your account upgrade to Level'.$userPlan->id); 
-        return redirect()->route('user.dashboard')->with('message','Congratulation! Your account upgrade to Level'.$userPlan->id);
+        Session::flash('message', 'Congratulation! Your account upgrade to '.$userPlan->title); 
+        return redirect()->route('user.dashboard')->with('message','Congratulation! Your account upgrade to '.$userPlan->title);
     }
 
     
