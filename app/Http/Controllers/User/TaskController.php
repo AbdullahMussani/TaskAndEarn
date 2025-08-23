@@ -45,9 +45,10 @@ class TaskController extends Controller
 
         $id = $dcdata[0];
         $today = Carbon::now()->dayOfWeek;
-        if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY ) {
-            return redirect()->back()->with('error','Task are not allowed on weekends.');
-        } 
+        $plan = Plan::find(Auth::user()->plan);
+        if ($plan->id > 0 && ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY)) {
+            return redirect()->back()->with('error', 'Tasks are not allowed on weekends.');
+        }
         if($dcdata[1] != auth()->user()->id){
             $notify[] = ['error',"Opps! You are not aligable for this link"];
             return redirect()->route('user.dashboard')->with($notify);
@@ -86,7 +87,7 @@ class TaskController extends Controller
         $task = Task::where('id',$id)->where('status','active')->firstOrFail();
        
         $viewads = TaskView::where('user_id',auth()->user()->id)->get();
-        $plan = Plan::find(Auth::user()->plan);
+    
         $card = PurchaseCard::where('user_id', Auth::id())
         ->where('plan_id', Auth::user()->plan)
         ->latest()
