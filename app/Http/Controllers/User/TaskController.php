@@ -45,7 +45,7 @@ class TaskController extends Controller
 
         $id = $dcdata[0];
         $today = Carbon::now()->dayOfWeek;
-        if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY  && Auth::user()->plan != 0) {
+        if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY ) {
             return redirect()->back()->with('error','Task are not allowed on weekends.');
         } 
         if($dcdata[1] != auth()->user()->id){
