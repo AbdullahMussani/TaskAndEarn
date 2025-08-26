@@ -98,7 +98,7 @@
                 @endphp
 
                 @if ($data->created_at->gte($cashbackStart)  && $data->detail != 'cashback' && $data->status == 'approved')
-               @if($data->invest_type == 'real' )
+               @if($data->trans_id != 'reinvest' )
                 <td>
                     <button class="btn btn-success btn-sm modalWithdraw" data-id="{{$data->id}}">Cashback</button>
                 </td>
