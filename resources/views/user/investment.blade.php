@@ -97,12 +97,11 @@
                     $cashbackStart = \Carbon\Carbon::create(2025, 8, 18); // 4 August 2025
                 @endphp
 
-                @if ($data->created_at->gte($cashbackStart)  && $data->detail != 'cashback' && $data->status == 'approved')
-               @if($data->trans_id != 'reinvest' )
+                @if ($data->created_at->gte($cashbackStart)  && $data->detail != 'cashback' && $data->invest_type == 'real' && $data->trans_id != 'reinvest' && $data->status == 'approved')
+                
                 <td>
                     <button class="btn btn-success btn-sm modalWithdraw" data-id="{{$data->id}}">Cashback</button>
                 </td>
-                @endif
                 @else
                 <td>N/A</td>
                 @endif
