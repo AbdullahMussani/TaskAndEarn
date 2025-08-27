@@ -506,7 +506,7 @@
                 <p class="text-danger fw-bold mt-32">
                  Your earning limit has been reached. Please upgrade to the next card to unlock more tasks. Thank you!
                 </p>
-                @if($plan->id == 0)
+                <!-- @if($plan->id == 0)
                 <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
                 @elseif($plan->id == 1)
                 <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','silver')}}">Upgrade To Silver Card</a>
@@ -516,7 +516,7 @@
                 <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','platinum')}}">Upgrade To Platinum Card</a>
                 @elseif($plan->id == 4)
                 <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','diamond')}}">Upgrade To Diamond Card</a>
-                @endif
+                @endif -->
                 @elseif($plan->id == 0 && $totalEarning >= 5 )
                 <a class="btn btn-success btn-sm mt-16" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
                 @else
