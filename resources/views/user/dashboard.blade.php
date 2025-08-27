@@ -520,6 +520,8 @@
                 <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','viral')}}">Upgrade To Viral Card</a>
                 @elseif($plan->id == 21)
                 <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','star')}}">Upgrade To Star Card</a>
+                @else
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','viewer')}}">Upgrade To Viewer Card</a>
                 @endif
                 @elseif($plan->id == 0 && $totalEarning >= 5 )
                 <a class="btn btn-success btn-sm mt-16" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
