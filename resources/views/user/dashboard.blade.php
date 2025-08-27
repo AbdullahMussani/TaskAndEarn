@@ -506,17 +506,21 @@
                 <p class="text-danger fw-bold mt-32">
                  Your earning limit has been reached. Please upgrade to the next card to unlock more tasks. Thank you!
                 </p>
-                <!-- @if($plan->id == 0)
-                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
-                @elseif($plan->id == 1)
-                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','silver')}}">Upgrade To Silver Card</a>
-                @elseif($plan->id == 2)
-                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','gold')}}">Upgrade To Gold Card</a>
-                @elseif($plan->id == 3)
-                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','platinum')}}">Upgrade To Platinum Card</a>
-                @elseif($plan->id == 4)
-                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','diamond')}}">Upgrade To Diamond Card</a>
-                @endif -->
+                @if($plan->id == 0)
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','viewer')}}">Upgrade To Viewer Card</a>
+                @elseif($plan->id == 16)
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','creator')}}">Upgrade To Creator Card</a>
+                @elseif($plan->id == 17)
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','influencer')}}">Upgrade To Influencer Card</a>
+                @elseif($plan->id == 18)
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','monetizer')}}">Upgrade To Monetizer Card</a>
+                @elseif($plan->id == 19)
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','publisher')}}">Upgrade To Publisher Card</a>
+                @elseif($plan->id == 20)
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','viral')}}">Upgrade To Viral Card</a>
+                @elseif($plan->id == 21)
+                <a class="btn btn-success btn-sm" href="{{route('user.plans.upgrade','star')}}">Upgrade To Star Card</a>
+                @endif
                 @elseif($plan->id == 0 && $totalEarning >= 5 )
                 <a class="btn btn-success btn-sm mt-16" href="{{route('user.plans.upgrade','basic')}}">Upgrade To Basic Card</a>
                 @else
