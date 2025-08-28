@@ -38,67 +38,67 @@ class PurchaseCard extends Model
             // Define expiration logic based on plan ID
             switch ($this->plan_id) {
                 case '1': // Basic card
-                    $expirationPeriod = 32; // 32 days for Gold card
+                    $expirationPeriod = 43; // 32 days for Gold card
                     break;
                 case '2': // Silver card
-                    $expirationPeriod = 60; // 60 days for Gold card
+                    $expirationPeriod = 80; // 60 days for Gold card
                     break;
                 case '3': // Gold card
-                    $expirationPeriod = 60; // 60 days for Gold card
+                    $expirationPeriod = 80; // 60 days for Gold card
                     break;
                 case '4': // Platinum card
-                    $expirationPeriod = 60; // 60 days for Platinum card
+                    $expirationPeriod = 80; // 60 days for Platinum card
                     break;
                 case '5': // Diamond card
-                    $expirationPeriod = 60; // 60 days for Diamond card
+                    $expirationPeriod = 80; // 60 days for Diamond card
                     break;
                 case '6': // Diamond Pro card
-                    $expirationPeriod = 90; // 90 days for Diamond card
+                    $expirationPeriod = 115; // 90 days for Diamond card
                     break;
                 case '7': // Diamond elite card
-                    $expirationPeriod = 90; // 90 days for Diamond card
+                    $expirationPeriod = 115; // 90 days for Diamond card
                     break;
                 case '8': // Diamond elite card
-                    $expirationPeriod = 90; // 90 days for Diamond card
+                    $expirationPeriod = 115; // 90 days for Diamond card
                     break;
                 case '9': // Diamond elite card
-                    $expirationPeriod = 90; // 90 days for Diamond card
+                    $expirationPeriod = 115; // 90 days for Diamond card
                     break;
                 case '10': // Diamond elite card
-                    $expirationPeriod = 90; // 90 days for Diamond card
+                    $expirationPeriod = 115; // 90 days for Diamond card
                     break;
                 case '11': // primex  card
-                    $expirationPeriod = 120; // 120 days for prime x card
+                    $expirationPeriod = 160; // 120 days for prime x card
                     break;
                 case '12': // primex  card
-                    $expirationPeriod = 120; // 120 days for prime x card
+                    $expirationPeriod = 160; // 120 days for prime x card
                     break;
                 case '13': // primex  card
-                    $expirationPeriod = 120; // 120 days for prime x card
+                    $expirationPeriod = 160; // 120 days for prime x card
                     break;
                 case '14': // primex  card
-                    $expirationPeriod = 90; // 90 days for fredom card card
+                    $expirationPeriod = 160; // 90 days for fredom card card
                     break;
                     case '16': // primex  card
-                    $expirationPeriod = 160; // 90 days for fredom card card
+                    $expirationPeriod = 220; // 90 days for fredom card card
                     break;
                     case '17': // primex  card
-                    $expirationPeriod = 160; // 90 days for fredom card card
+                    $expirationPeriod = 220; // 90 days for fredom card card
                     break;
                     case '18': // primex  card
-                    $expirationPeriod = 160; // 90 days for fredom card card
+                    $expirationPeriod = 220; // 90 days for fredom card card
                     break;
                     case '19': // primex  card
-                    $expirationPeriod = 160; // 90 days for fredom card card
+                    $expirationPeriod = 220; // 90 days for fredom card card
                     break;
                     case '20': // primex  card
-                    $expirationPeriod = 160; // 90 days for fredom card card
+                    $expirationPeriod = 220; // 90 days for fredom card card
                     break;
                     case '21': // primex  card
-                    $expirationPeriod = 160; // 90 days for fredom card card
+                    $expirationPeriod = 220; // 90 days for fredom card card
                     break;
                     case '22': // primex  card
-                        $expirationPeriod = 160; // 90 days for fredom card card
+                        $expirationPeriod = 220; // 90 days for fredom card card
                         break;
                 default:
                     return true; // If the card type is invalid, consider it expired
