@@ -299,7 +299,7 @@
             @endphp
 
             @if($diff > 0)
-            <div class="alert d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mt-16 shadow-sm border-start border-4 border-primary bg-light">
+            <!-- <div class="alert d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mt-16 shadow-sm border-start border-4 border-primary bg-light">
                 <div>
                     <h5 class="mb-1 text-primary fw-semibold">🎁 Limited-Time Reward</h5>
                     <p class="mb-0 text-secondary">
@@ -313,7 +313,7 @@
                 <a href="{{route('user.cards')}}" class="btn btn-primary fw-semibold px-4">
                     Upgrade Now
                 </a>
-            </div>
+            </div> -->
 
 
             <script>
