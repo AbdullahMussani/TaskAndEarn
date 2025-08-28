@@ -45,10 +45,10 @@ class DepositController extends Controller
         }
 
         if($request->currency == "PKR"){
-            $amount = round($request->amount / 270,4);
+            $amount = round($request->amount / 270,2);
         }
         else{
-            $amount = round($request->amount,4); 
+            $amount = round($request->amount,2); 
         }
 
         if($request->deposit_type == 'eid_reward'){
