@@ -60,7 +60,7 @@
                 <th>Remarks</th>
                 <th>Attachment</th>
                 <th>Date</th>
-                <th>Action</th>
+             
             </tr>
         </thead>
         <tbody>
@@ -93,7 +93,7 @@
                 <td>N/A</td>
                 @endif
                 <td>{{$data->created_at}}</td>
-                  @php
+                <!-- @php
                     $cashbackStart = \Carbon\Carbon::create(2025, 8, 18); // 4 August 2025
                 @endphp
 
@@ -104,7 +104,7 @@
                 </td>
                 @else
                 <td>N/A</td>
-                @endif
+                @endif -->
             </tr>
             @endforeach
             </tbody>
