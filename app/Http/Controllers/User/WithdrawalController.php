@@ -92,7 +92,10 @@ class WithdrawalController extends Controller
         $threeX = $threeX + 5; 
 
         if($request->withdraw_method == 'task-earning'){
+            if($user->userPlan->title == 'starter'){
+                return redirect()->back()->with('error','!');
 
+            }
             $currentCard = PurchaseCard::where('user_id',Auth::Id())->where('plan_id',Auth::user()->plan)->first();
             $exemptedUsernames = ['hasnain123181544', 'hamza1234173666', 'rao-munib169362','hakim-khan171572'];
 
