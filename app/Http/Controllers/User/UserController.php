@@ -369,6 +369,8 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
     public function purchasePlan(Request $request,$id){
+        return redirect()->back()->with('error', '');
+
         $request->validate([
             'payment_method' => ['required', 'string', 'max:255'],
         ]);

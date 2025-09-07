@@ -21,23 +21,8 @@
 				</div>
 			</div>
 
-			<div class="col-12 col-lg-4 mt-2">
-				<div class="card">
-				<div class="thumbnail">
-					<img class="img1" width="100%" src="{{asset($starter->img1)}}" alt="starter packages">
-					<img class="img2" width="100%" src="{{asset($starter->img2)}}" alt="starter packages">
-				</div>
-				@if(isset($user->userPlan))
-				@if($user->userPlan->amount < $starter->amount)
-				<a href="{{ route('user.plans.upgrade', $starter->title) }}" class="btn btn-primary buy-btn mb-4 fw-bold">
-						<span>UPGRADE NOW</span>
-					</a>
-					@endif
-					@endif
-				</div>
 			
-			</div>
-				@foreach($plans as $plan)
+				<!-- @foreach($plans as $plan)
 				<div class="col-12 col-lg-4 mt-2">
 					<div class="card">
 					<div class="thumbnail">
@@ -72,7 +57,7 @@
 					@endif
 					</div>
 				</div>
-				@endforeach
+				@endforeach -->
 		    </div>
 		</div>
 	  </div>
