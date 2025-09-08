@@ -67,6 +67,9 @@ class UserController extends Controller
         $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
         if($user->check_balance == 0 || $user->check_balance == 1 || $user->check_balance == 2 || $user->check_balance == 3 ){
         $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
+        // add 1.1X limit
+        $setLimit = $cardPurchase * 1.1;
+        
         $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess','approved','paid'])->where('withdraw_method','task-earning')->sum(\DB::raw('amount + charges'));
         $totalExpense = $totalWithdraw + $cardPurchase ;
         $remBalance = $totalEarning - $totalExpense;
@@ -369,7 +372,7 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     }
 
     public function purchasePlan(Request $request,$id){
-        return redirect()->back()->with('error', '');
+        
 
         $request->validate([
             'payment_method' => ['required', 'string', 'max:255'],

@@ -22,7 +22,7 @@
 			</div>
 
 			
-				<!-- @foreach($plans as $plan)
+				@foreach($plans as $plan)
 				<div class="col-12 col-lg-4 mt-2">
 					<div class="card">
 					<div class="thumbnail">
@@ -57,7 +57,7 @@
 					@endif
 					</div>
 				</div>
-				@endforeach -->
+				@endforeach
 		    </div>
 		</div>
 	  </div>
