@@ -21,7 +21,7 @@
 				</div>
 			</div>
 
-			<div class="col-12 col-lg-4 mt-2">
+			<!-- <div class="col-12 col-lg-4 mt-2">
 				<div class="card">
 				<div class="thumbnail">
 					<img class="img1" width="100%" src="{{asset($starter->img1)}}" alt="basic packages">
@@ -69,7 +69,7 @@
 					@endif
 					</div>
 				</div>
-				@endforeach
+				@endforeach -->
 		    </div>
 		</div>
 	  </div>

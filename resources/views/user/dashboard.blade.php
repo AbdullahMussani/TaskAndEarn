@@ -490,11 +490,12 @@
                 </div>
                 @endif
 
-   
+                
                 @php
                     use Carbon\Carbon;
                     $today = Carbon::now()->dayOfWeek;
                 @endphp
+                @if($show)
                 @if($plan->id == 0 || ($plan->id > 0 && !in_array($today, [Carbon::SATURDAY, Carbon::SUNDAY])))
                 <div id="task-timer-container" style="display: none; text-align:center; margin:20px; font-weight:bold;">
                     ⏳ You can watch more tasks in: <span id="task-timer" class="text-danger">Loading...</span>
@@ -570,6 +571,7 @@
                 </div>
                 @endif
                  </div>
+                 @endif
                  @endif
                 <div class="mt-32">
                     <div class="section-title d-flex justify-content-between align-items-center">
