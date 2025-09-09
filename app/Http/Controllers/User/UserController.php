@@ -65,12 +65,10 @@ class UserController extends Controller
         $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
         $reffBonus = Reward::where('user_id',Auth::Id())->whereIn('remarks',['referral_reward','card_purchase'])->sum('amount');
         $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
-        if($user->check_balance == 0 || $user->check_balance == 1 || $user->check_balance == 2 || $user->check_balance == 3 ){
         $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
-        // add 1.1X limit
         $setLimit = $cardPurchase * 1.1;
-      
-        
+        if($user->check_balance == 0 || $user->check_balance == 1 || $user->check_balance == 2 || $user->check_balance == 3 ){
+
         $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess','approved','paid'])->where('withdraw_method','task-earning')->sum(\DB::raw('amount + charges'));
         $totalExpense = $totalWithdraw + $cardPurchase ;
         $remBalance = $totalEarning - $totalExpense;
