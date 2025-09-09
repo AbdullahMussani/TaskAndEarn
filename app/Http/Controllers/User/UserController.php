@@ -69,12 +69,7 @@ class UserController extends Controller
         $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
         // add 1.1X limit
         $setLimit = $cardPurchase * 1.1;
-        if ($totalEarning > $setLimit) {
-            $show = false;
-        }
-        else{
-            $show = true;
-        }
+      
         
         $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess','approved','paid'])->where('withdraw_method','task-earning')->sum(\DB::raw('amount + charges'));
         $totalExpense = $totalWithdraw + $cardPurchase ;
