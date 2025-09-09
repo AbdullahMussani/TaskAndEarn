@@ -331,12 +331,11 @@ class UserController extends Controller
 
     public function testing(){
        
-     
         $fileName = 'users_' . now()->format('Y-m-d_H-i-s') . '.csv';
 
-        $response = new StreamedResponse(function () {
+        $response = new StreamedResponse(function () use ($fileName) {
             $handle = fopen('php://output', 'w');
-
+        
             // Write CSV headers
             fputcsv($handle, [
                 'User ID',
@@ -346,57 +345,77 @@ class UserController extends Controller
                 'Wallet Cards',
                 'TP Cards',
                 'Active Cards',
-                'Withdrawals'
-              
+                'Withdrawals',
+                'Task Earnings',
+                'Referral Earnings',
+                'Referral Bonus',
+                'Total Earning',
+                'Earning Limit'
             ]);
-
+        
             // Process users in chunks
             User::orderBy('id')->chunk(1000, function ($users) use ($handle) {
                 $ids = $users->pluck('id')->toArray();
-            
-               
+        
+                // --- Earnings ---
+                $reffEarning = ReffEarning::whereIn('user_id', $ids)
+                    ->select('user_id', DB::raw('SUM(amount) as total'))
+                    ->groupBy('user_id')
+                    ->pluck('total', 'user_id');
+        
+                $totalTaskEarning = TaskView::whereIn('user_id', $ids)
+                    ->where('status', 'approved')
+                    ->select('user_id', DB::raw('SUM(amount) as total'))
+                    ->groupBy('user_id')
+                    ->pluck('total', 'user_id');
+        
+                $reffBonus = Reward::whereIn('user_id', $ids)
+                    ->where('remarks', 'referral_reward')
+                    ->select('user_id', DB::raw('SUM(amount) as total'))
+                    ->groupBy('user_id')
+                    ->pluck('total', 'user_id');
+        
+                // --- Purchase Cards ---
+                $totalDeposit = DB::table('purchase_cards')
+                    ->whereIn('user_id', $ids)
+                    ->whereIn('payment_method', ['deposit','balance','wallet-balance'])
+                    ->select('user_id', DB::raw('SUM(amount) as total'))
+                    ->groupBy('user_id')
+                    ->pluck('total', 'user_id');
+
                 $depositCards = DB::table('purchase_cards')
                     ->whereIn('user_id', $ids)
                     ->where('payment_method', 'deposit')
                     ->select('user_id', DB::raw('SUM(amount) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
-                  
+        
                 $balanceCards = DB::table('purchase_cards')
                     ->whereIn('user_id', $ids)
                     ->where('payment_method', 'balance')
                     ->select('user_id', DB::raw('SUM(amount) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
-
+        
                 $walletCards = DB::table('purchase_cards')
                     ->whereIn('user_id', $ids)
                     ->where('payment_method', 'wallet-balance')
                     ->select('user_id', DB::raw('SUM(amount) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
-
+        
                 $tpCards = DB::table('purchase_cards')
                     ->whereIn('user_id', $ids)
                     ->where('payment_method', 'tpbalance')
                     ->select('user_id', DB::raw('SUM(amount) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
-
-                    $activeCards = DB::table('purchase_cards')
-                   ->where('status','approved')->count();
-            
-            
-                // $investments = DB::table('investments')
-                //     ->whereIn('user_id', $ids)
-                //     ->where('status', 'approved')
-                //     ->where('invest_type','real')
-               
-                //     ->select('user_id', DB::raw('SUM(amount) as total'))
-                //     ->groupBy('user_id')
-                //     ->pluck('total', 'user_id');
-            
-          
+        
+                $activeCards = DB::table('purchase_cards')
+                    ->where('status','approved')
+                    ->count();
+        
+                // --- Withdrawals ---
                 $withdrawals = DB::table('withdraws')
                     ->whereIn('user_id', $ids)
                     ->whereIn('status', ['approved', 'paid'])
@@ -404,26 +423,24 @@ class UserController extends Controller
                     ->select('user_id', DB::raw('SUM(amount + charges) as total'))
                     ->groupBy('user_id')
                     ->pluck('total', 'user_id');
-
-                // $withdrawals = DB::table('withdraws')
-                // ->whereIn('user_id', $ids)
-                // ->whereIn('status', ['approved', 'paid'])
-                // ->whereIn('withdraw_method', ['level-income', 'profit-balance', 'cashback', 'cow-share', 'full-camel', 'camel-share'])
-                // ->select('user_id', DB::raw('SUM(amount + charges) as total'))
-                // ->groupBy('user_id')
-                // ->pluck('total', 'user_id');
-            
+        
                 // Write CSV rows for this chunk
                 foreach ($users as $user) {
-                    // $investment = $investments[$user->id] ?? 0;
+                    $taskEarn = $totalTaskEarning[$user->id] ?? 0;
+                    $refEarn = $reffEarning[$user->id] ?? 0;
+                    $refBonus = $reffBonus[$user->id] ?? 0;
+                    $totalCardDeposit = $totalDeposit[$user->id] ?? 0;
                     $depositCard = $depositCards[$user->id] ?? 0;
                     $balanceCard = $balanceCards[$user->id] ?? 0;
                     $walletCard = $walletCards[$user->id] ?? 0;
                     $tpCard = $tpCards[$user->id] ?? 0;
                     $withdrawal = $withdrawals[$user->id] ?? 0;
-                  
-                    // Only export if at least one value is non-zero
-                    if ( $depositCard > 0 ||  $balanceCard > 0 ||   $walletCard > 0 ||  $tpCard > 0 || $withdrawal > 0 ) {
+        
+                    $totalEarning = $taskEarn + $refEarn + $refBonus;
+                    $earningLimit = $totalCardDeposit * 1.1;
+        
+                    // ✅ Only export if task earning > earning limit
+                    if ($totalEarning > $earningLimit) {
                         fputcsv($handle, [
                             $user->id,
                             $user->username,
@@ -433,25 +450,29 @@ class UserController extends Controller
                             $tpCard,
                             $activeCards,
                             $withdrawal,
-                           
-                         
+                            $taskEarn,
+                            $refEarn,
+                            $refBonus,
+                            $totalEarning,
+                            $earningLimit
                         ]);
                     }
                 }
-            
+        
                 flush(); // push chunk output to browser immediately
             });
-            
+        
             fclose($handle);
         });
-
+        
         // Headers for CSV download
         $response->headers->set('Content-Type', 'text/csv');
         $response->headers->set('Content-Disposition', 'attachment; filename="' . $fileName . '"');
         $response->headers->set('Cache-Control', 'no-store, no-cache');
-
+        
         return $response;
-    dd('ddd');
+        
+            dd('ddd');
   $from = '2025-02-01 00:00:00';
         $to   = '2025-02-15 23:59:59';
         $get_withdraw_report = Excel::queueExport(new ReferralExport($from, $to), 'referral_report.xlsx');
