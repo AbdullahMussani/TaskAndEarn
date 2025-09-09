@@ -440,7 +440,7 @@ class UserController extends Controller
                     $earningLimit = $totalCardDeposit * 1.1;
         
                     // ✅ Only export if task earning > earning limit
-                    if ($totalEarning > $earningLimit) {
+                    if ($totalEarning < $earningLimit) {
                         fputcsv($handle, [
                             $user->id,
                             $user->username,
