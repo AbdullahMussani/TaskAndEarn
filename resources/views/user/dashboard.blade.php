@@ -573,6 +573,10 @@
                  </div>
                  @endif
                  @endif
+                 @else 
+                 <p class="text-danger fw-bold">Your 1.1x earning limit is complete..</p>
+                 
+               
                  @endif
                 <div class="mt-32">
                     <div class="section-title d-flex justify-content-between align-items-center">
