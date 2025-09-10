@@ -91,7 +91,16 @@ class WithdrawalController extends Controller
         $threeX = $cardsAmt * 3; 
         $threeX = $threeX + 5; 
 
+        $reffEarning = ReffEarning::where('user_id',Auth::Id())->sum('amount');
+        $totalTaskEarning = TaskView::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
+        $reffBonus = Reward::where('user_id',Auth::Id())->whereIn('remarks',['referral_reward','card_purchase'])->sum('amount');
+        $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
+        $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
+        $setLimit = $cardPurchase * 1.1;
         if($request->withdraw_method == 'task-earning'){
+            if($totalEarning > $setLimit){
+                return redirect()->back()->with('error','1.1X Earning Limit Complete.');
+            }
             if($user->userPlan->title == 'starter'){
                 return redirect()->back()->with('error','!');
 
