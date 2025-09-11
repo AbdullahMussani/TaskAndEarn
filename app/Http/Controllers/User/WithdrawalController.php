@@ -98,7 +98,7 @@ class WithdrawalController extends Controller
         $cardPurchase = PurchaseCard::where('user_id',Auth::Id())->sum('amount');
         $setLimit = $cardPurchase * 1.1;
         if($request->withdraw_method == 'task-earning'){
-            if($totalEarning > $setLimit){
+            if($totalEarning > $setLimit && $user->card_status == 'Normal'){
                 return redirect()->back()->with('error','1.1X Earning Limit Complete.');
             }
             if($user->userPlan->title == 'starter'){

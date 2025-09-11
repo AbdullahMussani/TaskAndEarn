@@ -171,6 +171,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::get('/edit/role/{id}','UserController@editRole')->name('edit.role');
     Route::post('/update/role/{id}','UserController@updateRole')->name('update.role');
 
+    Route::get('/activate/card-status/{id}','UserController@activateCardStatus')->name('activate.card');
+    Route::get('/disable/card-status/{id}','UserController@disableCardStatus')->name('disable.card');
+
     Route::get('/manage-cards','UserController@manageCards')->name('manage.cards');
     Route::get('/card/approve/{id}','UserController@cardApprove')->name('card.approve');
     Route::post('/card/reject','UserController@cardReject')->name('card.reject');

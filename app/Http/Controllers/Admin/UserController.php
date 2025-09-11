@@ -157,10 +157,18 @@ class UserController extends Controller
                             <a class="dropdown-item changePassword" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.password').'">Change Password</a>
                             <a class="dropdown-item " href="'.route('admin.edit.role',$row->id).'">Edit Role</a>
                             <a class="dropdown-item " onclick="confirmation(event)" href="'.route('admin.user.activate',$row->id).'">Activate</a>';
+                            
+                            
         
             // ✅ Show "Activate Networker Plan" only if plan != 15
             if ($row->plan != 15) {
                 $btn .= '<a class="dropdown-item " onclick="confirmation(event)" href="'.route('admin.networker.activate',$row->id).'">Activate Networker Plan</a>';
+            }
+            if ($row->card_status == 'Normal') {
+                $btn .= ' <a class="dropdown-item " onclick="confirmation(event)" href="'.route('admin.activate.card',$row->id).'">Activate Card Earning</a>';
+            }
+            else{
+                $btn .= ' <a class="dropdown-item " onclick="confirmation(event)" href="'.route('admin.disable.card',$row->id).'">Disable Card Earning</a>';
             }
         
             $btn .= '   <a class="dropdown-item blockBtn" data-usrid="'.$row->id.'" data-link="'.route('admin.user.block').'">Block</a>
@@ -1013,6 +1021,20 @@ public function networkerPlanActivate($id){
     $user->plan = 15;
     $user->update();
     return redirect()->back()->with('message','User plan has been successfully upgraded to the Networker plan!');
+}
+
+public function activateCardStatus($id){
+    $user = User::find($id);
+    $user->card_status = '2X';
+    $user->update();
+    return redirect()->back()->with('message','User Card Status Change!');
+}
+
+public function disableCardStatus($id){
+    $user = User::find($id);
+    $user->card_status = 'Normal';
+    $user->update();
+    return redirect()->back()->with('message','User Card Status Change!');
 }
 
 }
