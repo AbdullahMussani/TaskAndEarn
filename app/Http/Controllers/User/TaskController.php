@@ -144,7 +144,7 @@ class TaskController extends Controller
             
         ]);     
         if(decrypt($request->res) !== intval(decrypt(encrypt($request->result)))){
-            $notify[] = ['error',"Sorry the reuslt of your calculation is invalid"];
+            $notify[] = ['error',"Sorry the result of your calculation is invalid"];
             return redirect()->back()->with($notify);
         }
         $decrypted = Crypt::decryptString($hash);
@@ -218,9 +218,9 @@ class TaskController extends Controller
         ->whereDate('created_at', Carbon::today())
         ->count();
         $totalTasks =  $plan->watch_videos + auth::user()->reward_tasks;
-        $remainingTasks = $totalTasks - $countTodayTasks;
-        if($remainingTasks < 1){
-            return redirect()->back()->with('error','Your Today Tasks Completed!');
+       
+        if($countTodayTasks > $totalTasks){
+            return redirect()->route('user.dashboard')->with('error','Your Today Tasks Completed!');
         }
 
     
