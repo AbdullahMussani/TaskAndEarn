@@ -24,6 +24,7 @@ class DepositController extends Controller
         $this->middleware(['permission:user_browse_deposits']);
     }
     public function index(){
+        $paymentMethods = Account::where('user_id',Auth::Id())->get();
         $deposits = Deposit::where('user_id',Auth::Id())->orderBy('id','desc')->get();
         $pendingDeposits = Deposit::where('user_id',Auth::Id())->where('status','pending')->sum('amount');
         $approveddeposits = Deposit::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
@@ -108,5 +109,45 @@ class DepositController extends Controller
         }
 
         return redirect()->route('user.deposits')->with('message','Deposit Created Successfully.Thanks!');
+    }
+
+    public function depositReturn(Request $request){
+        dd($request);
+        $deposit = Deposit::find($request->depositId);
+        if($deposit->detail == 'cashback'){
+            return redirect()->back()->with('error','Return Deposit Already Received!');
+    
+        }
+
+        if($deposit->amount < 7.4){
+            return redirect()->back()->with('error','Return Deposit Mini Limit is 7.4$!');
+
+        }
+        $checkAccount = Account::find($request->account_type);
+        if(!isset($checkAccount)){
+            return redirect()->back()->with('error','Your account is invalid!');
+        }
+
+         
+    $withdrawal = new Withdraw();
+    $withdrawal->user_id = Auth::Id();
+    $withdrawal->username = Auth::user()->username;
+    $withdrawal->withdraw_method = 'return';
+    $withdrawal->amount = $deposit->amount;
+    $withdrawal->charges = 0;
+    $withdrawal->detail = $deposit->id;
+    $withdrawal->currency = 'USD';
+    $withdrawal->account_id = $checkAccount->id;
+    $withdrawal->account_type = $checkAccount->account_type;
+    $withdrawal->account_number = $checkAccount->account_number;
+    $withdrawal->trx = getTrx();
+    $withdrawal->save();
+
+    $deposit->detail = 'return';
+    $deposit->update();
+    return redirect()->route('user.withdrawals')->with('message','Deposit Return Withdrawal Request Submited');
+
+
+
     }
 }

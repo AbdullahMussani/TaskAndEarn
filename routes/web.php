@@ -101,7 +101,8 @@ Route::post('verification-form', 'UserController@verifyAccount')->name('verify.a
 
     Route::get('/card-deposits','DepositController@index')->name('deposits');
     Route::post('/card-deposit/add-new','DepositController@addDeposit')->name('add.deposit');
-  
+    Route::post('/deposit/return','DepositController@depositReturn')->name('deposit.return');
+
     // Investment Routes
     Route::get('/invest-now','InvestmentController@index')->name('investment');
     Route::post('/investment/add-new','InvestmentController@addInvestment')->name('add.investment');
