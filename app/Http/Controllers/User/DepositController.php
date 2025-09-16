@@ -112,7 +112,7 @@ class DepositController extends Controller
     }
 
     public function depositReturn(Request $request){
-        dd($request);
+
         $deposit = Deposit::find($request->depositId);
         if($deposit->detail == 'cashback'){
             return redirect()->back()->with('error','Return Deposit Already Received!');
