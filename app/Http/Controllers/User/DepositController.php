@@ -26,6 +26,7 @@ class DepositController extends Controller
     public function index(){
         $paymentMethods = Account::where('user_id',Auth::Id())->get();
         $deposits = Deposit::where('user_id',Auth::Id())->orderBy('id','desc')->get();
+        $returnDeposit = Deposit::where('user_id',Auth::Id())->where('payment_method','return')->first();
         $pendingDeposits = Deposit::where('user_id',Auth::Id())->where('status','pending')->sum('amount');
         $approveddeposits = Deposit::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
         return view('user.deposits',get_defined_vars());
