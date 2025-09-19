@@ -427,16 +427,22 @@ class UserController extends Controller
                 $activeCards = DB::table('purchase_cards')
                     ->where('status','approved')
                     ->count();
-
                 $investment = Investment::whereIn('user_id', $ids)
-                    ->where('status','approved')
-                    ->where('invest_type','real')
-                    ->sum('amount');
-                $profit = Profit::whereIn('user_id', $ids)
-                    ->sum('profit');
+                ->where('status', 'approved')
+                ->where('invest_type', 'real')
+                ->select('user_id', DB::raw('SUM(amount) as total'))
+                ->groupBy('user_id')
+                ->pluck('total', 'user_id');
+
+                 $profit = Profit::whereIn('user_id', $ids)
+                ->select('user_id', DB::raw('SUM(profit) as total'))
+                ->groupBy('user_id')
+                ->pluck('total', 'user_id');
 
                 $bonus = LevelBonus::whereIn('user_id', $ids)
-                    ->sum('amount');
+                ->select('user_id', DB::raw('SUM(amount) as total'))
+                ->groupBy('user_id')
+                ->pluck('total', 'user_id');
         
                 // --- Withdrawals ---
                 // $withdrawals = DB::table('withdraws')
