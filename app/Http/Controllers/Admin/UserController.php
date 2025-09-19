@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use App\Models\TaskView;
 use App\Models\Promo;
 use App\Models\Profit;
+use App\Models\LevelBonus;
 use Carbon\Carbon;
 use App\Models\Merchant;
 use Illuminate\Support\Facades\Mail;
@@ -348,17 +349,21 @@ class UserController extends Controller
             fputcsv($handle, [
                 'User ID',
                 'Username',
-                'Deposit Cards',
-                'Balance Cards',
-                'Wallet Cards',
-                'TP Cards',
-                'Active Cards',
+                // 'Deposit Cards',
+                // 'Balance Cards',
+                // 'Wallet Cards',
+                // 'TP Cards',
+                // 'Active Cards',
+                // 'Withdrawals',
+                // 'Task Earnings',
+                // 'Referral Earnings',
+                // 'Referral Bonus',
+                // 'Total Earning',
+                // 'Earning Limit',
+                'Investment',
+                'Profit',
+                'Level Bonus',
                 'Withdrawals',
-                'Task Earnings',
-                'Referral Earnings',
-                'Referral Bonus',
-                'Total Earning',
-                'Earning Limit'
             ]);
         
             // Process users in chunks
@@ -422,47 +427,74 @@ class UserController extends Controller
                 $activeCards = DB::table('purchase_cards')
                     ->where('status','approved')
                     ->count();
+
+                $investment = Investment::whereIn('user_id', $ids)
+                    ->where('status','approved')
+                    ->where('invest_type','real')
+                    ->sum('amount');
+                $profit = Profit::whereIn('user_id', $ids)
+                    ->sum('profit');
+
+                $bonus = LevelBonus::whereIn('user_id', $ids)
+                    ->sum('amount');
         
                 // --- Withdrawals ---
-                $withdrawals = DB::table('withdraws')
+                // $withdrawals = DB::table('withdraws')
+                //     ->whereIn('user_id', $ids)
+                //     ->whereIn('status', ['approved', 'paid'])
+                //     ->whereIn('withdraw_method', ['task-earning', 'card-cashback'])
+                //     ->select('user_id', DB::raw('SUM(amount + charges) as total'))
+                //     ->groupBy('user_id')
+                //     ->pluck('total', 'user_id');
+
+                    $withdrawals = DB::table('withdraws')
                     ->whereIn('user_id', $ids)
                     ->whereIn('status', ['approved', 'paid'])
-                    ->whereIn('withdraw_method', ['task-earning', 'card-cashback'])
+                    ->whereNotIn('withdraw_method', ['task-earning', 'card-cashback'])
                     ->select('user_id', DB::raw('SUM(amount + charges) as total'))
                     ->groupBy('user_id')
+
                     ->pluck('total', 'user_id');
         
                 // Write CSV rows for this chunk
                 foreach ($users as $user) {
-                    $taskEarn = $totalTaskEarning[$user->id] ?? 0;
-                    $refEarn = $reffEarning[$user->id] ?? 0;
-                    $refBonus = $reffBonus[$user->id] ?? 0;
-                    $totalCardDeposit = $totalDeposit[$user->id] ?? 0;
-                    $depositCard = $depositCards[$user->id] ?? 0;
-                    $balanceCard = $balanceCards[$user->id] ?? 0;
-                    $walletCard = $walletCards[$user->id] ?? 0;
-                    $tpCard = $tpCards[$user->id] ?? 0;
-                    $withdrawal = $withdrawals[$user->id] ?? 0;
+                    // $taskEarn = $totalTaskEarning[$user->id] ?? 0;
+                    // $refEarn = $reffEarning[$user->id] ?? 0;
+                    // $refBonus = $reffBonus[$user->id] ?? 0;
+                    // $totalCardDeposit = $totalDeposit[$user->id] ?? 0;
+                    // $depositCard = $depositCards[$user->id] ?? 0;
+                    // $balanceCard = $balanceCards[$user->id] ?? 0;
+                    // $walletCard = $walletCards[$user->id] ?? 0;
+                    // $tpCard = $tpCards[$user->id] ?? 0;
+                    // $withdrawal = $withdrawals[$user->id] ?? 0;
         
-                    $totalEarning = $taskEarn + $refEarn + $refBonus;
-                    $earningLimit = $totalCardDeposit * 1.1;
+                    // $totalEarning = $taskEarn + $refEarn + $refBonus;
+                    // $earningLimit = $totalCardDeposit * 1.1;
         
+                       $investments = $investment[$user->id] ?? 0;
+                       $profits = $profit[$user->id] ?? 0;
+                       $levelBonus = $bonus[$user->id] ?? 0;
+                       $withdrawal = $withdrawals[$user->id] ?? 0;
                     // ✅ Only export if task earning > earning limit
-                    if ($totalEarning < $earningLimit) {
+                    if ($investments > 0) {
                         fputcsv($handle, [
                             $user->id,
                             $user->username,
-                            $depositCard,
-                            $balanceCard,
-                            $walletCard,
-                            $tpCard,
-                            $activeCards,
-                            $withdrawal,
-                            $taskEarn,
-                            $refEarn,
-                            $refBonus,
-                            $totalEarning,
-                            $earningLimit
+                            // $depositCard,
+                            // $balanceCard,
+                            // $walletCard,
+                            // $tpCard,
+                            // $activeCards,
+                            // $withdrawal,
+                            // $taskEarn,
+                            // $refEarn,
+                            // $refBonus,
+                            // $totalEarning,
+                            // $earningLimit
+                            $investments,
+                            $profits,
+                            $levelBonus,
+                            $withdrawal
                         ]);
                     }
                 }
