@@ -49,10 +49,20 @@
   <div class="col-lg-4 col-md-6 col-12 mt-16">
     <div class="card shadow-lg border-0 rounded-4">
       <div class="card-body text-center">
-        <h3 class="fw-bold text-primary">{{ $plan->name }}</h3>
-        <p class="text-muted mb-2">Investment Amount</p>
-        <h4 class="badge bg-success fs-6 mb-3">{{ number_format($plan->amount, 2) }} PKR</h4>
+      <h3 class="fw-bold text-primary mb-3">{{ $plan->name }}</h3>
 
+        <div class="border rounded-3 p-2 bg-light">
+        <p class="text-muted mb-1 fw-semibold">Investment Amount</p>
+        <div class="d-flex justify-content-center align-items-center gap-2">
+            <span class="badge bg-success fs-6 px-3 py-2">
+                {{ number_format($plan->amount, 2) }} PKR
+            </span>
+            <span class="text-secondary fw-semibold">/</span>
+            <span class="badge bg-primary fs-6 px-3 py-2">
+                ${{ number_format($plan->amount / 270, 2) }}
+            </span>
+        </div>
+        </div>
         <button 
           type="button" 
           class="btn btn-primary btn-sm mt-2 btn-buy-package"
