@@ -42,7 +42,44 @@
             </ul>
         </div>
          @endif
-    <button type="button" data-bs-toggle="modal" class="btn btn-success mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-plus"></i> Add Investment</button>
+
+
+         <div class="row">
+@foreach($investPlans as $plan)
+  <div class="col-lg-4 col-md-6 col-12 mt-16">
+    <div class="card shadow-lg border-0 rounded-4">
+      <div class="card-body text-center">
+        <h3 class="fw-bold text-primary">{{ $plan->name }}</h3>
+        <p class="text-muted mb-2">Investment Amount</p>
+        <h4 class="badge bg-success fs-6 mb-3">{{ number_format($plan->amount, 2) }} PKR</h4>
+
+        <button 
+          type="button" 
+          class="btn btn-primary btn-sm mt-2 btn-buy-package"
+          data-bs-toggle="modal" 
+          data-bs-target="#modal-wallet"
+          data-id="{{ $plan->id }}"
+          data-name="{{ $plan->name }}"
+          data-amount="{{ $plan->amount }}">
+          <i class="fa-solid fa-plus"></i> Invest Now
+        </button>
+
+        <hr>
+
+        <table class="table table-sm text-start mb-0">
+          <tr><th>Earning Limit</th><td>{{ $plan->limit }}</td></tr>
+          <tr><th>Daily Earning</th><td>${{ $plan->daily_earning }}</td></tr>
+          <tr><th>Total Profit</th><td>${{ $plan->total_profit }}</td></tr>
+          <tr><th>Level 1 Bonus</th><td>{{ $plan->lvl1_bonus }}%</td></tr>
+          <tr><th>Level 2 Bonus</th><td>{{ $plan->lvl2_bonus }}%</td></tr>
+          <tr><th>Level 3 Bonus</th><td>{{ $plan->lvl3_bonus }}%</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+@endforeach
+</div>
+
     <div class="card mt-16">
     <div class="card-body">
         <div class="table-responsive">
@@ -127,15 +164,10 @@
           <form action="{{route('user.add.investment')}}" method="post" enctype="multipart/form-data">
             @csrf
             <fieldset class="mt-20 input-fill">
-                <label>Investment Plan <span class="text-danger">*</span></label>
-                <select name="plan_id"  class="form-select text-success" id="plan" required>
-                <option selected="" disabled="" value="">Choose Plan...</option>
-                @foreach($investPlans as $data)
-                <option value="{{$data->id}}">{{$data->name}}</option>
-                @endforeach
-            </select>
+            <label>Investment Plan <span class="text-danger">*</span></label>
+            <input type="text" id="plan_name_display" class="form-control text-success" readonly>
+            <input type="hidden" name="plan_id" id="plan_id_hidden" required>
             </fieldset>
-
 
             <fieldset class="mt-20 input-fill">
             <label>Currency <span class="text-danger">*</span></label>
@@ -293,30 +325,33 @@
 
 @section('js')
 <script>
-$(document).ready(function(){
-    $(document).on("click", ".view-image", function(e){
-        e.preventDefault();
-        var imageUrl = $(this).data("image");
-        $("#modalImage").attr("src", imageUrl);
-        $("#imageModal").modal("show");
-    });
-});
-
-</script>
-<script>
 $(document).ready(function() {
     var exchangeRate = 270;
-    $('#plan,#currency').change(function() {
-        var planId = $('#plan').val();
-        if ($('#plan').val() == '5') {
-       
-        }
-        else{
-       
-        }
+
+    // ✅ When "Invest Now" is clicked
+    $(document).on('click', '.btn-buy-package', function() {
+        var planId = $(this).data('id');
+        var planName = $(this).data('name');
+        var planAmount = $(this).data('amount');
+
+        // Update modal title & plan fields
+        $('.modal-title').text('Invest in ' + planName);
+        $('#plan_name_display').val(planName);
+        $('#plan_id_hidden').val(planId);
+
+        // Default amount (PKR)
+        $('#display-amount').val(planAmount);
+        $('.currAmt').text('( PKR )');
+    });
+
+    // ✅ When currency changes (convert amount)
+    $('#currency').on('change', function() {
+        var planId = $('#plan_id_hidden').val();
+        if (!planId) return;
+
         $.ajax({
             type: 'GET',
-            url: "{{route('user.plan.amount')}}",
+            url: "{{ route('user.plan.amount') }}",
             data: { plan_id: planId },
             success: function(data) {
                 var selectedCurrency = $('#currency').val();
@@ -331,33 +366,29 @@ $(document).ready(function() {
             }
         });
     });
+
+    // ✅ Payment method toggle
+    $('#payment-method').on('change', function() {
+        var method = $(this).val();
+        $('#bank-details, #usdt-wallet-details, #usdt-bep').hide();
+        if (method === 'bank-transfer') $('#bank-details').show();
+        if (method === 'usdt-wallet') $('#usdt-wallet-details').show();
+        if (method === 'usdt-bep') $('#usdt-bep').show();
+    });
 });
 </script>
+
 <script>
-      $(document).ready(function() {
-        $('#payment-method').on('change', function() {
+$(document).ready(function(){
+    $(document).on("click", ".view-image", function(e){
+        e.preventDefault();
+        var imageUrl = $(this).data("image");
+        $("#modalImage").attr("src", imageUrl);
+        $("#imageModal").modal("show");
+    });
+});
 
-          
-          var selectedMethod = $(this).val();
-          if (selectedMethod === 'bank-transfer') {
-            $('#bank-details').show();
-            $('#usdt-wallet-details').hide();
-            $('#usdt-bep').hide();
-          } else if (selectedMethod === 'usdt-wallet') {
-            $('#bank-details').hide();
-            $('#usdt-wallet-details').show();
-            $('#usdt-bep').hide();
-          }
-
-          else if (selectedMethod === 'usdt-bep') {
-            $('#bank-details').hide();
-            $('#usdt-wallet-details').hide();
-            $('#usdt-bep').show();
-          }
-        });
-      });
-    </script>
-
+</script>
 <script>
     "use strict";
     $('.detailBtn').on('click', function () {

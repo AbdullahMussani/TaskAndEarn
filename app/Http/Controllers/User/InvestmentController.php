@@ -27,7 +27,7 @@ class InvestmentController extends Controller
     }
   public function index(){
        
-       $investPlans = InvestPlan::get();
+       $investPlans = InvestPlan::orderByRaw('CAST(amount AS UNSIGNED) ASC')->get();
        $investments = Investment::where('user_id',Auth::Id())->orderBy('id','desc')->get();
        $approvedInvest = Investment::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
        $paymentMethods = Account::where('user_id',Auth::Id())->get();
@@ -35,6 +35,7 @@ class InvestmentController extends Controller
   }
 
   public function addInvestment(Request $request){
+ 
         $request->validate([
             'amount' => 'required|numeric|min:1|max:100000000',
             'plan_id' => ['required', 'string', 'max:255'],
@@ -70,7 +71,7 @@ class InvestmentController extends Controller
     $investment->trx = getTrx();
     $investment->invest_plan = $request->plan_id;
     $investment->currency = 'USD';
-    if($request->currency == "PKR"){
+    if($request->currency == 'PKR'){
        $investment->rate = 270;
 
        $amount = round($request->amount/270,4);
@@ -106,6 +107,7 @@ public function getPlanAmount(Request $request)
 }
 
 public function cashback(Request $request){
+    ddd('dd');
     $investment = Investment::find($request->investid);
     if($investment->detail == 'cashback'){
         return redirect()->back()->with('error','Cashback Already Received!');

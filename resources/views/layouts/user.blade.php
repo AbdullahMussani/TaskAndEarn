@@ -136,11 +136,11 @@
         
             <div class="mt-16- mb-32">
                 <div class="btn-group mb-16 w-100">
-                @can('user_browse_deposits')
+                <!-- @can('user_browse_deposits')
                 <a class="btn btn-primary" href="{{route('user.deposits')}}"> <i class="fa-solid fa-landmark"></i> Card Purchase</a>
-                  @endcan  
+                  @endcan   -->
                 @can('user_browse_investment')
-                <a class="btn btn-warning" href="{{route('user.investment')}}"><i class="fa-solid fa-dollar"></i> Investments</a>
+                <a class="btn btn-warning" href="{{route('user.investment')}}"><i class="fa-solid fa-dollar"></i> Invest Now</a>
                 @endcan
                 @can('user_browse_withdrawals')
                 <a class="btn btn-danger" href="{{route('user.withdrawals')}}"><i class="fa-solid fa-wallet"></i> Withdrawals</a>
