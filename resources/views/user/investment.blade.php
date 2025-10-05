@@ -338,23 +338,24 @@
 $(document).ready(function() {
     var exchangeRate = 270;
 
-    // ✅ When "Invest Now" is clicked
+    // ✅ When clicking "Invest Now"
     $(document).on('click', '.btn-buy-package', function() {
         var planId = $(this).data('id');
         var planName = $(this).data('name');
         var planAmount = $(this).data('amount');
 
-        // Update modal title & plan fields
+        // Reset modal before filling new data
+        resetModal();
+
+        // Set plan info
         $('.modal-title').text('Invest in ' + planName);
         $('#plan_name_display').val(planName);
         $('#plan_id_hidden').val(planId);
-
-        // Default amount (PKR)
         $('#display-amount').val(planAmount);
         $('.currAmt').text('( PKR )');
     });
 
-    // ✅ When currency changes (convert amount)
+    // ✅ Currency conversion logic
     $('#currency').on('change', function() {
         var planId = $('#plan_id_hidden').val();
         if (!planId) return;
@@ -385,6 +386,22 @@ $(document).ready(function() {
         if (method === 'usdt-wallet') $('#usdt-wallet-details').show();
         if (method === 'usdt-bep') $('#usdt-bep').show();
     });
+
+    // ✅ Reset modal on close
+    $('#modal-wallet').on('hidden.bs.modal', function() {
+        resetModal();
+    });
+
+    // ✅ Function to reset modal fields
+    function resetModal() {
+        $('#currency').val('PKR'); // default currency
+        $('#display-amount').val(''); 
+        $('.currAmt').text('');
+        $('#payment-method').val('');
+        $('#bank-details, #usdt-wallet-details, #usdt-bep').hide();
+        $('#trans_id').val('');
+        $('input[name="attachment"]').val('');
+    }
 });
 </script>
 
