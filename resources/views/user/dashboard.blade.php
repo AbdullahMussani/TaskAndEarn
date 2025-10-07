@@ -6,29 +6,32 @@
       font-family: 'Noto Nastaliq Urdu', 'Arial', sans-serif;
       text-align: right;
     }
-
     .progress {
   background-color: #e9ecef;
-  overflow: hidden;
   border-radius: 20px;
+  overflow: visible !important;
 }
 
 .progress-bar {
-  font-size: 0.95rem;
-  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
 }
 
 .card {
   background: #ffffff;
+  border: none;
   box-shadow: 0 3px 8px rgba(0,0,0,0.08);
 }
 
 .text-dark {
-  color: #2c3e50 !important;
+  color: #2d3436 !important;
 }
 
 .text-secondary {
-  color: #6c757d !important;
+  color: #636e72 !important;
 }
 
 
@@ -169,41 +172,39 @@
 
         <div class="card shadow-sm border-0 rounded-4 mb-4">
             <div class="card-body py-3 px-4">
-
-            <!-- Header -->
-            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
                 <h6 class="mb-0 text-secondary fw-semibold">
-                Total Investment: <span class="text-dark">${{ number_format($totalInvested, 2) }}</span>
+                    Total Investment: <span class="text-dark">${{ number_format($totalInvested, 2) }}</span>
                 </h6>
                 <h6 class="mb-0 text-secondary fw-semibold">
-                Earning Limit ({{ $multiplier }}x): <span class="text-dark">${{ number_format($totalEarningLimit, 2) }}</span>
+                    Earning Limit ({{ $multiplier }}x): <span class="text-dark">${{ number_format($totalEarningLimit, 2) }}</span>
                 </h6>
-            </div>
+                </div>
 
-            <!-- Progress Bar -->
-            <div class="position-relative" style="height: 38px;">
-                <div class="progress" style="height: 38px; border-radius: 20px; background-color: #f1f3f5;">
-                <div class="progress-bar fw-semibold text-white d-flex align-items-center justify-content-center"
+                <div class="position-relative" style="height: 38px;">
+                <div class="progress" style="height: 38px; border-radius: 20px; background-color: #f1f3f5; overflow: visible;">
+                    
+                    <!-- Progress fill -->
+                    <div class="progress-bar text-white fw-semibold d-flex align-items-center justify-content-start ps-3"
                         role="progressbar"
                         style="width: {{ $progress }}%; 
-                            border-radius: 20px; 
-                            background: linear-gradient(90deg, #007bff, #00b894); 
-                            transition: width 1s ease;">
-                    <span style="text-shadow: 0 1px 3px rgba(0,0,0,0.4);">
-                    Earned: ${{ number_format($totalEarned, 2) }}
+                                min-width: 60px;
+                                border-radius: 20px; 
+                                background: linear-gradient(90deg, #007bff, #00b894);
+                                transition: width 1s ease;">
+                    <span style="text-shadow: 0 1px 3px rgba(0,0,0,0.4); font-size: 0.9rem;">
+                        Earned: ${{ number_format($totalEarned, 2) }}
+                    </span>
+                    </div>
+                </div>
+
+                <!-- Remaining text above bar on right -->
+                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-end align-items-center px-3">
+                    <span class="fw-semibold small text-dark" style="z-index: 2;">
+                    Remaining: ${{ number_format($remainingEarning, 2) }}
                     </span>
                 </div>
                 </div>
-
-                <!-- Remaining text (on top of progress bar to the right) -->
-                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-between align-items-center px-3">
-                <span class="text-dark fw-semibold small" style="z-index:2;"></span>
-                <span class="fw-semibold small text-dark" style="z-index:2;">
-                    Remaining: ${{ number_format($remainingEarning, 2) }}
-                </span>
-                </div>
-            </div>
-
             </div>
             </div>
 
