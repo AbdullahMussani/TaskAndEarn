@@ -171,43 +171,48 @@
         @endif
 
         <div class="card shadow-sm border-0 rounded-4 mb-4">
-            <div class="card-body py-3 px-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="mb-0 text-secondary fw-semibold">
-                    Total Investment: <span class="text-dark">${{ number_format($totalInvested, 2) }}</span>
-                </h6>
-                <h6 class="mb-0 text-secondary fw-semibold">
-                    Earning Limit ({{ $multiplier }}x): <span class="text-dark">${{ number_format($totalEarningLimit, 2) }}</span>
-                </h6>
-                </div>
+  <div class="card-body py-3 px-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h6 class="mb-0 text-secondary fw-semibold">
+        Total Investment: <span class="text-dark">${{ number_format($totalInvested, 2) }}</span>
+      </h6>
+      <h6 class="mb-0 text-secondary fw-semibold">
+        Earning Limit ({{ $multiplier }}x): <span class="text-dark">${{ number_format($totalEarningLimit, 2) }}</span>
+      </h6>
+    </div>
 
-                <div class="position-relative" style="height: 38px;">
-                <div class="progress" style="height: 38px; border-radius: 20px; background-color: #f1f3f5; overflow: visible;">
-                    
-                    <!-- Progress fill -->
-                    <div class="progress-bar text-white fw-semibold d-flex align-items-center justify-content-start ps-3"
-                        role="progressbar"
-                        style="width: {{ $progress }}%; 
-                                min-width: 60px;
-                                border-radius: 20px; 
-                                background: linear-gradient(90deg, #007bff, #00b894);
-                                transition: width 1s ease;">
-                    <span style="text-shadow: 0 1px 3px rgba(0,0,0,0.4); font-size: 0.9rem;">
-                        Earned: ${{ number_format($totalEarned, 2) }}
-                    </span>
-                    </div>
-                </div>
+    <!-- Progress Bar -->
+    <div class="position-relative" style="height: 42px;">
+      <div class="progress" style="height: 42px; border-radius: 25px; background-color: #f1f3f5; overflow: visible;">
 
-                <!-- Remaining text above bar on right -->
-                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-end align-items-center px-3">
-                    <span class="fw-semibold small text-dark" style="z-index: 2;">
-                    Remaining: ${{ number_format($remainingEarning, 2) }}
-                    </span>
-                </div>
-                </div>
-            </div>
-            </div>
+        <!-- Filled Progress Section -->
+        <div class="progress-bar fw-semibold text-white"
+             role="progressbar"
+             style="width: {{ $progress }}%;
+                    min-width: 70px;
+                    border-radius: 25px;
+                    background: linear-gradient(90deg, #007bff, #00b894);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: width 0.8s ease;">
+          <span class="progress-text" style="white-space: nowrap;">
+            Earned: ${{ number_format($totalEarned, 2) }}
+          </span>
+        </div>
+      </div>
 
+      <!-- Remaining text on right -->
+      <div class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-between align-items-center px-3">
+        <span></span>
+        <span class="fw-semibold small text-dark">
+          Remaining: ${{ number_format($remainingEarning, 2) }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
 
         <div class="row">
             <div class="col-md-4 mt-3">
