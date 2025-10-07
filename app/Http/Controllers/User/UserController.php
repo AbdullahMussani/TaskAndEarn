@@ -221,7 +221,24 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         ->where('tp_bonus_given', false)
         ->whereDate('card_expired_at', '>', Carbon::create(2025, 7, 6))
         ->first();
-     
+
+
+       
+      
+    $totalInvested  = Investment::where('user_id', $user->id)
+    ->where('status', 'approved')
+    ->sum('amount');
+    $totalProfit    = Profit::where('user_id', $user->id)->sum('profit');
+    $levelBonus     = LevelBonus::where('user_id', $user->id)->sum('amount');
+    $investWithdraw = Withdraw::where('user_id', $user->id)
+    ->whereNotIn('withdraw_method', ['profit-balance','level-income','task-earning', 'return', 'eid-reward', 'card-cashback']);
+    $totalWithdrawn = $investWithdraw->sum('amount');
+    $anyInvestment = Investment::where('user_id', $user->id)->where('status','approved')->first();
+    $multiplier = ($anyInvestment && $anyInvestment->plan_id <= 5) ? 3 : 2;
+    $totalEarningLimit = $totalInvested * $multiplier;
+    $totalEarned = $totalProfit + $levelBonus + $totalWithdrawn;
+    $remainingEarning = max($totalEarningLimit - $totalEarned, 0);
+    $progress = $totalEarningLimit > 0 ? round(($totalEarned / $totalEarningLimit) * 100, 2) : 0;
         if(Auth::user()->hasRole('Admin')){
             return redirect()->route('admin.dashboard');
         }
