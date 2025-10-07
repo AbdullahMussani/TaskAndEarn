@@ -8,22 +8,31 @@
     }
     .progress {
   background-color: #e9ecef;
-  border-radius: 20px;
+  border-radius: 25px;
   overflow: visible !important;
+  position: relative;
 }
 
 .progress-bar {
-  display: flex;
-  align-items: center;
+  height: 100%;
+  border-radius: 25px;
+}
+
+.earned-text {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
   font-size: 0.9rem;
-  letter-spacing: 0.2px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   white-space: nowrap;
+  z-index: 2;
 }
 
 .card {
   background: #ffffff;
   border: none;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
 .text-dark {
@@ -182,30 +191,25 @@
       </h6>
     </div>
 
-    <!-- Progress Bar -->
+    <!-- Progress bar section -->
     <div class="position-relative" style="height: 42px;">
-      <div class="progress" style="height: 42px; border-radius: 25px; background-color: #f1f3f5; overflow: visible;">
-
-        <!-- Filled Progress Section -->
-        <div class="progress-bar fw-semibold text-white"
+      <div class="progress" style="height: 42px; border-radius: 25px; overflow: visible; background-color: #f1f3f5;">
+        <div class="progress-bar"
              role="progressbar"
              style="width: {{ $progress }}%;
-                    min-width: 70px;
                     border-radius: 25px;
                     background: linear-gradient(90deg, #007bff, #00b894);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
                     transition: width 0.8s ease;">
-          <span class="progress-text" style="white-space: nowrap;">
-            Earned: ${{ number_format($totalEarned, 2) }}
-          </span>
         </div>
+
+        <!-- Earned Text (always visible, inside bar) -->
+        <span class="earned-text fw-semibold text-white px-3">
+          Earned: ${{ number_format($totalEarned, 2) }}
+        </span>
       </div>
 
-      <!-- Remaining text on right -->
-      <div class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-between align-items-center px-3">
-        <span></span>
+      <!-- Remaining Text (right side) -->
+      <div class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-end align-items-center px-3">
         <span class="fw-semibold small text-dark">
           Remaining: ${{ number_format($remainingEarning, 2) }}
         </span>
@@ -213,6 +217,8 @@
     </div>
   </div>
 </div>
+
+
 
         <div class="row">
             <div class="col-md-4 mt-3">
