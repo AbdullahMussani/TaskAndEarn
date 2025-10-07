@@ -249,7 +249,7 @@
                         </a>
                     </div>
                 </div>
-                <div class="col-md-4 mt-3">
+                <!-- <div class="col-md-4 mt-3">
                     <div class="card bg-dark">
                         <a href="">
                         <div class="card-body">
@@ -278,7 +278,7 @@
                         </div>
                         </a>
                     </div>
-                </div>
+                </div> -->
             </div>
            
         @if(Auth::user()->email_verified == null && Auth::user()->auth_provider != 'google' )
