@@ -14,7 +14,7 @@
             
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <!-- Spin Button on Left -->
-                <div>
+                <!-- <div>
                     <div class="btn-group">
                     <button id="openSpinPopup" class="btn btn-sm btn-success btn-lg">
                         🎯 Spin & Win (<span id="totalSpins">{{ auth()->user()->spin_chances }}</span> left)
@@ -23,7 +23,7 @@
                         Redeem TP Points
                     </button>
                     </div>
-                </div>
+                </div> -->
 
                 
 
