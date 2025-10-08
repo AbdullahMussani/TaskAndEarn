@@ -194,16 +194,7 @@
                             </a>
                         </li>
 
-                        <li class="mt-16" id="">
-                            <a href="{{route('user.deposits')}}"  class="nav-link-item not-link" >
-                            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M6 14h2m3 0h5M3 7v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1Z"/>
-                            </svg>
-
-
-                                <span>Card Purchase</span>
-                            </a>
-                        </li>
+                       
 
                         <li class="mt-16 ">
                             <a href="{{route('user.withdrawals')}}"   class="nav-link-item not-link">
@@ -214,17 +205,7 @@
                                 <span>Withdrawals</span>
                             </a>
                         </li>
-                        <li class="mt-16" >
-                            <a href="{{route('user.cards')}}"  class="nav-link-item not-link" >
-                            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <path fill="currentColor" d="M2 7c0-1.10457.89543-2 2-2h16c1.1046 0 2 .89543 2 2v4c0 .5523-.4477 1-1 1s-1-.4477-1-1v-1H4v7h10c.5523 0 1 .4477 1 1s-.4477 1-1 1H4c-1.10457 0-2-.8954-2-2V7Z"/>
-                            <path fill="currentColor" d="M5 14c0-.5523.44772-1 1-1h2c.55228 0 1 .4477 1 1s-.44772 1-1 1H6c-.55228 0-1-.4477-1-1Zm5 0c0-.5523.4477-1 1-1h4c.5523 0 1 .4477 1 1s-.4477 1-1 1h-4c-.5523 0-1-.4477-1-1Zm9-1c.5523 0 1 .4477 1 1v1h1c.5523 0 1 .4477 1 1s-.4477 1-1 1h-1v1c0 .5523-.4477 1-1 1s-1-.4477-1-1v-1h-1c-.5523 0-1-.4477-1-1s.4477-1 1-1h1v-1c0-.5523.4477-1 1-1Z"/>
-                          </svg>
-
-                                <span>Upgrade Card</span>
-                            </a>
-                        </li>
-
+                      
                         <li class="mt-16" >
                             <a href="{{route('user.referrals')}}"  class="nav-link-item not-link" >
                             <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">

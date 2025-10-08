@@ -24,7 +24,7 @@
   left: 15px;
   transform: translateY(-50%);
   font-size: 0.9rem;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 2px rgba(2, 0, 0, 0.3);
   white-space: nowrap;
   z-index: 2;
 }
