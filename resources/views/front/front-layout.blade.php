@@ -168,7 +168,7 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
         </ol>
             <div class="carousel-inner">
                     <div class="carousel-item active">
-                        <img src="{{asset('front/images/offers/newoffer.jpg')}}" class="d-block w-100 h-100" alt="reward">
+                        <img src="{{asset('front/images/offers/newoffer.JPG')}}" class="d-block w-100 h-100" alt="reward">
                     </div>
                  
                    
