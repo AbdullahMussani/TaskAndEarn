@@ -5,6 +5,7 @@ use Illuminate\Console\Command;
 use App\Models\User;
 use App\Models\Profit;
 use App\Models\Investment;
+use App\Models\InvestPlan;
 use Illuminate\Support\Facades\Log;
 
 class addProfitCron extends Command
@@ -39,21 +40,37 @@ class addProfitCron extends Command
             Investment::where('status', 'approved')->chunk(500, function ($investments) use ($todayPercentage) {
                 foreach ($investments as $data) {
                     $user = User::find($data->user_id);
-
-                    if ($user && $user->status == 'active') {
-                        $calDailyProfit = round($data->amount * ($todayPercentage / 100), 2);
-
-                        $profit = new Profit();
-                        $profit->user_id = $user->id;
-                        $profit->invest_id = $data->id;
-                        $profit->amount = $data->amount;
-                        $profit->percentage = $todayPercentage;
-                        $profit->profit = $calDailyProfit;
-                        $profit->save();
-
-                        $user->profit += $calDailyProfit;
-                        $user->update();
+                    if (!$user || $user->status !== 'active') {
+                        continue;
                     }
+
+                    // Check for plan-specific percentage
+                    if (in_array($data->invest_plan, [5, 6])) {
+                        $plan = InvestPlan::find($data->invest_plan);
+                        if ($plan && $plan->daily_per) {
+                            $profitPercentage = $plan->daily_per; // use plan-defined percentage
+                        } else {
+                            $profitPercentage = $todayPercentage; // fallback
+                        }
+                    } else {
+                        $profitPercentage = $todayPercentage;
+                    }
+
+                    // Calculate profit
+                    $calDailyProfit = round($data->amount * ($profitPercentage / 100), 2);
+
+                    // Save profit record
+                    $profit = new Profit();
+                    $profit->user_id = $user->id;
+                    $profit->invest_id = $data->id;
+                    $profit->amount = $data->amount;
+                    $profit->percentage = $profitPercentage;
+                    $profit->profit = $calDailyProfit;
+                    $profit->save();
+
+                    // Update user's total profit
+                    $user->profit += $calDailyProfit;
+                    $user->save();
                 }
             });
 
