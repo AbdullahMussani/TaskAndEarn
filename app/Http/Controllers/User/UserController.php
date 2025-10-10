@@ -239,6 +239,10 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
     $totalEarned = $totalProfit + $levelBonus + $totalWithdrawn;
     $remainingEarning = max($totalEarningLimit - $totalEarned, 0);
     $progress = $totalEarningLimit > 0 ? round(($totalEarned / $totalEarningLimit) * 100, 2) : 0;
+    $currentMonthProfit = Profit::where('user_id', $user->id)
+    ->whereMonth('created_at', Carbon::now()->month)
+    ->whereYear('created_at', Carbon::now()->year)
+    ->sum('percentage');
         if(Auth::user()->hasRole('Admin')){
             return redirect()->route('admin.dashboard');
         }
