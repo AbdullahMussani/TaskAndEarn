@@ -108,6 +108,7 @@
                 <th>Remarks</th>
                 <th>Attachment</th>
                 <th>Date</th>
+                <th>Action</th>
              
             </tr>
         </thead>
@@ -141,18 +142,29 @@
                 <td>N/A</td>
                 @endif
                 <td>{{$data->created_at}}</td>
-                <!-- @php
-                    $cashbackStart = \Carbon\Carbon::create(2025, 8, 18); // 4 August 2025
+                @php
+                    $cashbackStart = \Carbon\Carbon::create(2025, 10, 10);
+                    $cashbackEnd   = \Carbon\Carbon::create(2025, 10, 20)->endOfDay();
+                    $today         = now();
                 @endphp
 
-                @if ($data->created_at->gte($cashbackStart)  && $data->detail != 'cashback' && $data->invest_type == 'real' && $data->trans_id != 'reinvest' && $data->status == 'approved')
-                
-                <td>
-                    <button class="btn btn-success btn-sm modalWithdraw" data-id="{{$data->id}}">Cashback</button>
-                </td>
+                @if (
+                    $today->between($cashbackStart, $cashbackEnd) &&
+                    $data->created_at->gte($cashbackStart) &&
+                    $data->detail != 'cashback' &&
+                    $data->invest_type == 'real' &&
+                    $data->trans_id != 'reinvest' &&
+                    $data->status == 'approved'
+                )
+                    <td>
+                        <button class="btn btn-success btn-sm modalWithdraw" data-id="{{ $data->id }}">
+                            Cashback
+                        </button>
+                    </td>
                 @else
-                <td>N/A</td>
-                @endif -->
+                    <td>N/A</td>
+                @endif
+
             </tr>
             @endforeach
             </tbody>
@@ -190,7 +202,7 @@
 
             <fieldset class="mt-20 input-fill">
               <label class="" for="">Amount <span class="text-danger currAmt"></span></label>
-              <input type="text"  class="form-control" id="display-amount"value="" name="amount" required>
+              <input type="text" readonly  class="form-control" id="display-amount" value="" name="amount" required>
               </fieldset>
             <p class="text-danger" id="result"></p>
           

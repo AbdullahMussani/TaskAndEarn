@@ -107,7 +107,15 @@ public function getPlanAmount(Request $request)
 }
 
 public function cashback(Request $request){
-    ddd('dd');
+
+    $cashbackStart = Carbon::create(2025, 10, 10);
+    $cashbackEnd   = Carbon::create(2025, 10, 20)->endOfDay();
+    $today         = now();
+
+    if (! $today->between($cashbackStart, $cashbackEnd)) {
+        return back()->with('error', 'Cashback offer is not active at this time.');
+    }
+
     $investment = Investment::find($request->investid);
     if($investment->detail == 'cashback'){
         return redirect()->back()->with('error','Cashback Already Received!');
@@ -120,10 +128,10 @@ public function cashback(Request $request){
 
     
     if($investment->invest_plan == 1){
-        $cashback = 2;
+        $cashback = 5;
     }
     else if($investment->invest_plan == 2){
-        $cashback = 8; 
+        $cashback = 10; 
     }
     else if($investment->invest_plan == 3){
         $cashback = 12; 

@@ -156,7 +156,7 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
 <!--footer end-->
 
 
-<!-- 
+
    
 <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="imageModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -165,18 +165,10 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
 		<div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
         <ol class="carousel-indicators">
             <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
-            <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
-            <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
-            <li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
-            <li data-target="#carouselExampleIndicators" data-slide-to="4"></li>
-            <li data-target="#carouselExampleIndicators" data-slide-to="5"></li>
-            <li data-target="#carouselExampleIndicators" data-slide-to="6"></li>
-            <li data-target="#carouselExampleIndicators" data-slide-to="7"></li>
-            <li data-target="#carouselExampleIndicators" data-slide-to="8"></li>
         </ol>
             <div class="carousel-inner">
                     <div class="carousel-item active">
-                        <img src="{{asset('front/images/offers/offer22.jpeg')}}" class="d-block w-100 h-100" alt="reward">
+                        <img src="{{asset('front/images/offers/newoffer.jpg')}}" class="d-block w-100 h-100" alt="reward">
                     </div>
                  
                    
@@ -185,7 +177,7 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
     </div>
     </div>
 </div>
-</div> -->
+</div>
 
 <!--js initialized-->
 <script src="{{asset('front/assets/vendor/jquery/jquery.min.js')}}"></script>
