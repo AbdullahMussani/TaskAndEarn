@@ -6,33 +6,58 @@
       font-family: 'Noto Nastaliq Urdu', 'Arial', sans-serif;
       text-align: right;
     }
-    .progress {
+/* Base Progress Styles */
+.progress {
   background-color: #e9ecef;
   border-radius: 25px;
   overflow: visible !important;
   position: relative;
+  height: 42px;
+  transition: all 0.3s ease;
 }
 
 .progress-bar {
   height: 100%;
   border-radius: 25px;
+  background: linear-gradient(90deg, #007bff, #00b894);
+  transition: width 0.8s ease;
 }
 
+/* Earned text always visible inside the bar */
 .earned-text {
   position: absolute;
   top: 50%;
   left: 15px;
   transform: translateY(-50%);
-  font-size: 0.9rem;
-  text-shadow: 0 1px 2px rgba(2, 0, 0, 0.3);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   white-space: nowrap;
-  z-index: 2;
+  z-index: 3;
+  pointer-events: none;
 }
 
+/* Remaining text stays aligned right side */
+.remaining-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2d3436;
+  white-space: nowrap;
+}
+
+/* Card Styling */
 .card {
   background: #ffffff;
   border: none;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
 
 .text-dark {
@@ -41,6 +66,37 @@
 
 .text-secondary {
   color: #636e72 !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .progress {
+    height: 36px;
+  }
+
+  .earned-text {
+    font-size: 0.85rem;
+    left: 10px;
+  }
+
+  .remaining-text {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .progress {
+    height: 32px;
+  }
+
+  .earned-text {
+    font-size: 0.8rem;
+    left: 8px;
+  }
+
+  .remaining-text {
+    font-size: 0.75rem;
+  }
 }
 
 
@@ -180,43 +236,48 @@
         @endif
 
         <div class="card shadow-sm border-0 rounded-4 mb-4">
-  <div class="card-body py-3 px-4">
-    <!-- Header -->
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <h6 class="mb-0 text-secondary fw-semibold">
-        Total Investment: <span class="text-dark">${{ number_format($totalInvested, 2) }}</span>
-      </h6>
-      <h6 class="mb-0 text-secondary fw-semibold">
-        Earning Limit ({{ $multiplier }}x): <span class="text-dark">${{ number_format($totalEarningLimit, 2) }}</span>
-      </h6>
-    </div>
+            <div class="card-body py-3 px-3 px-md-4">
 
-    <!-- Progress bar section -->
-    <div class="position-relative" style="height: 42px;">
-      <div class="progress" style="height: 42px; border-radius: 25px; overflow: visible; background-color: #f1f3f5;">
-        <div class="progress-bar"
-             role="progressbar"
-             style="width: {{ $progress }}%;
-                    border-radius: 25px;
-                    background: linear-gradient(90deg, #007bff, #00b894);
-                    transition: width 0.8s ease;">
-        </div>
+                <!-- Header -->
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3">
+                <h6 class="mb-1 text-secondary fw-semibold text-center text-md-start">
+                    Total Investment: <span class="text-dark">${{ number_format($totalInvested, 2) }}</span>
+                </h6>
+                <h6 class="mb-0 text-secondary fw-semibold text-center text-md-end">
+                    Earning Limit ({{ $multiplier }}x): <span class="text-dark">${{ number_format($totalEarningLimit, 2) }}</span>
+                </h6>
+                </div>
 
-        <!-- Earned Text (always visible, inside bar) -->
-        <span class="earned-text fw-semibold text-white px-3">
-          Earned: ${{ number_format($totalEarned, 2) }}
-        </span>
-      </div>
+                <!-- Progress bar section -->
+                <div class="position-relative" style="height: 42px;">
+                <div class="progress position-relative" 
+                    style="height: 42px; border-radius: 25px; overflow: visible; background-color: #f1f3f5;">
+                    
+                    <!-- Filled Bar -->
+                    <div class="progress-bar"
+                        role="progressbar"
+                        style="width: {{ $progress }}%;
+                                border-radius: 25px;
+                                background: linear-gradient(90deg, #007bff, #00b894);
+                                transition: width 0.8s ease;">
+                    </div>
 
-      <!-- Remaining Text (right side) -->
-      <div class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-end align-items-center px-3">
-        <span class="fw-semibold small text-dark">
-          Remaining: ${{ number_format($remainingEarning, 2) }}
-        </span>
-      </div>
-    </div>
-  </div>
-</div>
+                    <!-- Earned Text -->
+                    <span class="earned-text fw-semibold text-white">
+                    Earned: ${{ number_format($totalEarned, 2) }}
+                    </span>
+                </div>
+
+                <!-- Remaining Text -->
+                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-end align-items-center pe-3">
+                    <span class="fw-semibold small text-dark remaining-text">
+                    Remaining: ${{ number_format($remainingEarning, 2) }}
+                    </span>
+                </div>
+                </div>
+            </div>
+            </div>
+
 
 
 
