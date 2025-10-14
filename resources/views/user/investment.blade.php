@@ -78,8 +78,9 @@
 
         <table class="table table-sm text-start mb-0">
           <tr><th>Earning Limit</th><td>{{ $plan->limit }}</td></tr>
-          <tr><th>Daily Earning</th><td>${{ $plan->daily_earning }}</td></tr>
-          <tr><th>Total Profit</th><td>${{ $plan->total_profit }}</td></tr>
+          <tr><th>Monthly Mini Earng</th><td>${{ $plan->monthly_earning }}</td></tr>
+          <tr><th>Monthly Max Earn</th><td>${{ $plan->monthly_max_earn }}</td></tr>
+          <tr><th>Return Amount</th><td>${{ $plan->total_profit }}</td></tr>
           <tr><th>Duration</th><td>{{ $plan->duration }} Month</td></tr>
           <tr><th>Level 1 Bonus</th><td>{{ $plan->lvl1_bonus }}%</td></tr>
           <tr><th>Level 2 Bonus</th><td>{{ $plan->lvl2_bonus }}%</td></tr>
@@ -202,7 +203,7 @@
 
             <fieldset class="mt-20 input-fill">
               <label class="" for="">Amount <span class="text-danger currAmt"></span></label>
-              <input type="text" readonly  class="form-control" id="display-amount" value="" name="amount" required>
+              <input type="text"   class="form-control" id="display-amount" value="" name="amount" required>
               </fieldset>
             <p class="text-danger" id="result"></p>
           
