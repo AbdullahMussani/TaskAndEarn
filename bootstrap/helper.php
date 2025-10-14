@@ -56,8 +56,10 @@ function checkAccount($account, $newUser){
     $user = User::find($id);
    
     $investment = Investment::where('user_id',$id)->where('status','approved')->sum('amount');
- 
-    if($investment >= 37 && $investment < 92 ){
+    if($investment >= 18 && $investment < 37 ){
+        $user->invest_plan = 6;
+    }
+    elseif($investment >= 37 && $investment < 92 ){
         $user->invest_plan = 1;
     }
     elseif($investment >= 92 && $investment < 185 ){
