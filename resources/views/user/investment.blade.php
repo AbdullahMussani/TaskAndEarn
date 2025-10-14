@@ -155,6 +155,7 @@
                     $data->detail != 'cashback' &&
                     $data->invest_type == 'real' &&
                     $data->trans_id != 'reinvest' &&
+                    $data->invest_plan != '6' &&
                     $data->status == 'approved'
                 )
                     <td>
