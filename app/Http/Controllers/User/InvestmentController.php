@@ -65,6 +65,16 @@ class InvestmentController extends Controller
             return redirect()->back()->with('error', 'This Transaction ID Already Exist!');
 
         }
+
+    $checkPlan6 = Investment::where('user_id', Auth::id())
+        ->where('invest_plan', 6)
+        ->first();
+    
+    if ($request->plan_id == 6) {
+        if ($checkPlan6) {
+            return redirect()->back()->with('error', 'Fast Track Plan can only be activated once per account.');
+        }
+    }
     $investment = new Investment();
     $investment->user_id = Auth::Id();
     $investment->payment_method = $request->payment_method;
