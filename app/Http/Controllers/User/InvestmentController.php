@@ -81,14 +81,12 @@ class InvestmentController extends Controller
     $investment->trx = getTrx();
     $investment->invest_plan = $request->plan_id;
     $investment->currency = 'USD';
-    if($request->currency == 'PKR'){
-       $investment->rate = 270;
-
-       $amount = round($request->amount/270,4);
-    }
-    else{
+    if ($request->currency == 'PKR') {
+        $investment->rate = 270;
+        $amount = floor(($request->amount / 270) * 100) / 100;
+    } else {
         $investment->rate = 1;
-        $amount = $request->amount;
+        $amount = floor($request->amount * 100) / 100;
     }
     $investment->amount = $amount;
     $investment->trans_id = $request->trans_id;
