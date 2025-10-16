@@ -223,30 +223,45 @@ if ($completedTaskIds->intersect($allTaskIds)->count() == $allTaskIds->count()) 
         ->first();
 
 
-       
-      
-        $totalInvested  = Investment::where('user_id', $user->id)
-        ->where('status', 'approved')
-        ->sum('amount');
     
-    $totalProfit    = Profit::where('user_id', $user->id)->sum('profit');
-    $levelBonus     = LevelBonus::where('user_id', $user->id)->sum('amount');
-    
-    $investWithdraw = Withdraw::where('user_id', $user->id)
-        ->whereNotIn('withdraw_method', ['profit-balance','level-income','task-earning', 'return', 'eid-reward', 'card-cashback']);
-    
-    $totalWithdrawn = $investWithdraw->sum('amount');
-    
-    $anyInvestment = Investment::where('user_id', $user->id)->where('status','approved')->first();
-    
-    // ✅ Set multiplier: if plan_id = 6 → 2x, otherwise → 3x
-    $multiplier = ($anyInvestment && $anyInvestment->plan_id == 6) ? 2 : 3;
-    
+        // Check user's current plan from user table
+$currentPlanId = $user->invest_plan ?? null;
+
+// ✅ If plan_id == 6 → 2x, otherwise 3x
+$multiplier = ($currentPlanId == 6) ? 2 : 3;
+
+// --- Calculate investments and earnings only if user has an active plan ---
+$totalInvested = Investment::where('user_id', $user->id)
+    ->where('status', 'approved')
+    ->sum('amount');
+
+$totalProfit = Profit::where('user_id', $user->id)->sum('profit');
+$levelBonus = LevelBonus::where('user_id', $user->id)->sum('amount');
+
+$investWithdraw = Withdraw::where('user_id', $user->id)
+    ->whereNotIn('withdraw_method', [
+        'profit-balance', 'level-income', 'task-earning', 
+        'return', 'eid-reward', 'card-cashback'
+    ]);
+
+$totalWithdrawn = $investWithdraw->sum('amount');
+
+// ✅ Only calculate earning limit if total invested > 0
+if ($totalInvested > 0) {
     $totalEarningLimit = $totalInvested * $multiplier;
     $totalEarned = $totalProfit + $levelBonus + $totalWithdrawn;
     $remainingEarning = max($totalEarningLimit - $totalEarned, 0);
-    $progress = $totalEarningLimit > 0 ? round(($totalEarned / $totalEarningLimit) * 100, 2) : 0;
-    
+    $progress = $totalEarningLimit > 0 
+        ? round(($totalEarned / $totalEarningLimit) * 100, 2)
+        : 0;
+} else {
+    // No investment yet — hide progress and values
+    $totalEarningLimit = 0;
+    $totalEarned = 0;
+    $remainingEarning = 0;
+    $progress = 0;
+}
+
     $currentMonthProfit = Profit::where('user_id', $user->id)
     ->whereMonth('created_at', Carbon::now()->month)
     ->whereYear('created_at', Carbon::now()->year)
