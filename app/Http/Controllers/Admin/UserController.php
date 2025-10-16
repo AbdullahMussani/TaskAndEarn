@@ -339,7 +339,87 @@ class UserController extends Controller
     }
 
     public function testing(){
-       
+ 
+        
+        // Step 1: Build base totals per user
+        $baseQuery = User::select(
+                'users.id',
+                'users.name',
+        
+                // 🔹 Investment from investments table (approved)
+                DB::raw('COALESCE(invest.total_investment, 0) as total_investment'),
+        
+                // 🔹 Withdraws that count as earning
+                DB::raw('COALESCE(withdraw_data.total_withdraw_earning, 0) as total_withdraw_earning'),
+        
+                // 🔹 Profits
+                DB::raw('COALESCE(profit.total_profit, 0) as total_profit'),
+        
+                // 🔹 Level income
+                DB::raw('COALESCE(level.total_level_income, 0) as total_level_income'),
+        
+                // 🔹 Total earning = profit + level + withdraws
+                DB::raw('
+                    (COALESCE(profit.total_profit, 0)
+                    + COALESCE(level.total_level_income, 0)
+                    + COALESCE(withdraw_data.total_withdraw_earning, 0))
+                    as total_earning
+                ')
+            )
+        
+            // ✅ 1. Total investment (approved)
+            ->leftJoinSub(
+                Investment::select('user_id', DB::raw('SUM(amount) as total_investment'))
+                    ->where('status', 'approved')
+                    ->groupBy('user_id'),
+                'invest',
+                'invest.user_id',
+                '=',
+                'users.id'
+            )
+        
+            // ✅ 2. Withdrawals that count as *earning* (exclude internal types)
+            ->leftJoinSub(
+                Withdraw::select('user_id', DB::raw('SUM(amount) as total_withdraw_earning'))
+                    ->whereNotIn('withdraw_method', [
+                        'profit-balance', 'level-income', 'task-earning',
+                        'return', 'eid-reward', 'card-cashback'
+                    ])
+                    ->groupBy('user_id'),
+                'withdraw_data',
+                'withdraw_data.user_id',
+                '=',
+                'users.id'
+            )
+        
+            // ✅ 3. Profits
+            ->leftJoinSub(
+                Profit::select('user_id', DB::raw('SUM(profit) as total_profit'))
+                    ->groupBy('user_id'),
+                'profit',
+                'profit.user_id',
+                '=',
+                'users.id'
+            )
+        
+            // ✅ 4. Level income
+            ->leftJoinSub(
+                LevelBonus::select('user_id', DB::raw('SUM(amount) as total_level_income'))
+                    ->groupBy('user_id'),
+                'level',
+                'level.user_id',
+                '=',
+                'users.id'
+            );
+        
+        // Step 2: Filter only those users who reached ≥ 3×
+        $users = DB::query()
+            ->fromSub($baseQuery, 'summary')
+            ->whereRaw('summary.total_investment > 0')
+            ->whereRaw('summary.total_earning >= 3 * summary.total_investment')
+            ->get();
+                  
+               dd($users);
         $fileName = 'users_' . now()->format('Y-m-d_H-i-s') . '.csv';
 
         $response = new StreamedResponse(function () use ($fileName) {
