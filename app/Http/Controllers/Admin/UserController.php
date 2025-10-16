@@ -344,7 +344,7 @@ class UserController extends Controller
         // Step 1: Build base totals per user
         $baseQuery = User::select(
                 'users.id',
-                'users.name',
+                'users.username',
         
                 // 🔹 Investment from investments table (approved)
                 DB::raw('COALESCE(invest.total_investment, 0) as total_investment'),
