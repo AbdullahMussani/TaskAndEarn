@@ -50,6 +50,7 @@
         <thead>
             <tr>
                 <th>#</th>
+                <th>Invest ID</th>
                 <th>Username</th>
                 <th>Currency</th>
                 <th>Invest Amount</th>
@@ -63,6 +64,7 @@
             @foreach($profits as $data)
             <tr>
                 <td>{{$loop->iteration}}</td>
+                <td>{{$data->invest_id}}</td>
                 <td>{{$data->User->username}}</td>
                 <td>USD</td>
                 <td>${{number_format($data->amount,2 ?? '')}}</td>

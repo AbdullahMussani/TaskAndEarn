@@ -50,6 +50,7 @@
         <thead>
             <tr>
                 <th>#</th>
+                <th>Invest ID</th>
                 <th>Username</th>
                 <th>From</th>
                 <th>Currency</th>
@@ -64,6 +65,7 @@
             @foreach($levelIncome as $data)
             <tr>
                 <td>{{$loop->iteration ?? ''}}</td>
+                <td>{{$data->invest_id ?? ''}}</td>
                 <td>{{$data->User->username ?? 'N/A'}}</td>
                 <td>{{$data->From->username  ?? 'N/A'}}</td>
                 <td>USD</td>
