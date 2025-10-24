@@ -109,8 +109,7 @@
                 <th>Remarks</th>
                 <th>Attachment</th>
                 <th>Date</th>
-              
-             
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -142,10 +141,10 @@
                 @else 
                 <td>N/A</td>
                 @endif
-                <!-- <td>{{$data->created_at}}</td>
+                <td>{{$data->created_at}}</td>
                 @php
                     $cashbackStart = \Carbon\Carbon::create(2025, 10, 10);
-                    $cashbackEnd   = \Carbon\Carbon::create(2025, 10, 20)->endOfDay();
+                    $cashbackEnd   = \Carbon\Carbon::create(2025, 10, 27)->endOfDay();
                     $today         = now();
                 @endphp
 
@@ -165,7 +164,7 @@
                     </td>
                 @else
                     <td>N/A</td>
-                @endif -->
+                @endif
 
             </tr>
             @endforeach

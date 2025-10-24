@@ -115,9 +115,9 @@ public function getPlanAmount(Request $request)
 }
 
 public function cashback(Request $request){
-dd('hh');
+
     $cashbackStart = Carbon::create(2025, 10, 10);
-    $cashbackEnd   = Carbon::create(2025, 10, 20)->endOfDay();
+    $cashbackEnd   = Carbon::create(2025, 10, 27)->endOfDay();
     $today         = now();
 
     if (! $today->between($cashbackStart, $cashbackEnd)) {
