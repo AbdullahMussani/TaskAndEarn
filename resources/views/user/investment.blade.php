@@ -144,7 +144,7 @@
                 <td>{{$data->created_at}}</td>
                 @php
                     $cashbackStart = \Carbon\Carbon::create(2025, 10, 10);
-                    $cashbackEnd   = \Carbon\Carbon::create(2025, 10, 27)->endOfDay();
+                    $cashbackEnd   = \Carbon\Carbon::create(2025, 10, 28)->endOfDay();
                     $today         = now();
                 @endphp
 
