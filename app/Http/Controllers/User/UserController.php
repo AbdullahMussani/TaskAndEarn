@@ -287,7 +287,21 @@ if ($totalInvested > 0) {
         $reffBonus = Reward::where('user_id',Auth::Id())->where('remarks','referral_reward')->sum('amount');
         $totalEarning = $totalTaskEarning + $reffEarning + $reffBonus;
         $totalDeposit = Deposit::where('user_id',Auth::Id())->where('status','approved')->sum('amount');
-        $totalWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['approved','paid'])->sum(\DB::raw('amount + charges'));
+        $specialUsernames = [
+            'ghazala-wa157980',
+            'mohammad-w176109',
+            'saifee-akh186785'
+        ];
+        $query = Withdraw::where('user_id', $user->id)
+        ->whereIn('status', ['approved', 'paid']);
+    
+        // If username is in the special list, filter by specific payment methods
+        if (in_array($user->username, $specialUsernames)) {
+            $query->whereIn('withdraw_method', ['profit-balance', 'level-income']);
+        }
+    
+        // Finally, calculate total withdraw (amount + charges)
+        $totalWithdraw = $query->sum(\DB::raw('amount + charges'));        
         $pendingWithdraw = Withdraw::where('user_id',Auth::Id())->whereIn('status',['pending','proccess'])->sum(\DB::raw('amount + charges'));
         $todayEarning = TaskView::where('user_id',Auth::Id())->whereDate('created_at', Carbon::today())->where('status','approved')->sum('amount');
         $lvl1Reff = User::where('referral_id',$user->id)->count();
