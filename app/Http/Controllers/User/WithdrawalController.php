@@ -182,7 +182,7 @@ class WithdrawalController extends Controller
                 }
 
                 if(Withdraw::where('user_id', Auth::Id())->where('withdraw_method','profit-balance')->where('created_at', '>', \Carbon\Carbon::now()->subDays(15))->where('status','!=','cancel')->count()) {
-                    return redirect()->back()->with('error', 'Profit withdraw available one time in a month!');
+                    return redirect()->back()->with('error', 'Profit withdraw available every 15 days!');
                 }
                 $user->profit -= $request->amount;
             }
