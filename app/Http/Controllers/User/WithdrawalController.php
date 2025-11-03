@@ -56,6 +56,9 @@ class WithdrawalController extends Controller
         ]);
         $user = User::find(Auth::Id());
   
+        if($request->amount > 150 ){
+            return redirect()->back()->with('error','');
+        }
         $today = Carbon::now()->dayOfWeek;
         if ($today == Carbon::SATURDAY || $today == Carbon::SUNDAY ) {
             return redirect()->back()->with('error','Withdrawals are not allowed on weekends.');
