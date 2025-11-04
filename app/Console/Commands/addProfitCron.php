@@ -45,7 +45,7 @@ class addProfitCron extends Command
                     }
 
                     // Check for plan-specific percentage
-                    if (in_array($data->invest_plan, [5, 6])) {
+                    if (in_array($data->invest_plan, [1, 6])) {
                         $plan = InvestPlan::find($data->invest_plan);
                         if ($plan && $plan->daily_per) {
                             $profitPercentage = $plan->daily_per; // use plan-defined percentage
