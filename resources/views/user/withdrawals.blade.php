@@ -61,14 +61,14 @@
             @if(isset($kyc) && $kyc->status === 'approved')
                 <div class="d-flex flex-wrap gap-2 mt-16">
                   
-                    <button type="button"
+                    <!-- <button type="button"
                             class="btn btn-warning flex-fill"
                             data-bs-toggle="modal"
                             data-bs-target="#modal-wallet"
                             data-bs-toggle="tooltip"
                             title="Send or receive funds via secure P2P Wallet">
                         <i class="fa-solid fa-wallet me-1"></i> P2P Wallet
-                    </button>
+                    </button> -->
 
                     @if(!in_array($today, [Carbon::SATURDAY, Carbon::SUNDAY]))
                         @if($paymentMethods->isNotEmpty())

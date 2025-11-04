@@ -44,7 +44,7 @@
             </ul>
         </div>
          @endif
-    <button type="button" data-bs-toggle="modal" class="btn btn-warning mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> Debit Wallet</button>
+    <!-- <button type="button" data-bs-toggle="modal" class="btn btn-warning mt-16" data-bs-target="#modal-wallet"><i class="fa-solid fa-sack-dollar"></i> Debit Wallet</button> -->
     <div class="card mt-16">
     <div class="card-body">
     <ul class="nav nav-underline fs-9" id="myTab" role="tablist">
