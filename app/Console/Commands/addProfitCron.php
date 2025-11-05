@@ -44,6 +44,11 @@ class addProfitCron extends Command
                         continue;
                     }
 
+                    if ($data->created_at->addYear() <= now()) {
+                        $data->status = 'expire';
+                        $data->update();
+                    }
+
                     // Check for plan-specific percentage
                     if (in_array($data->invest_plan, [1, 6])) {
                         $plan = InvestPlan::find($data->invest_plan);
