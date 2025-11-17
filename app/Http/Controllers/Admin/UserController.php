@@ -339,7 +339,7 @@ class UserController extends Controller
     }
 
     public function testing(){
-        dd('testing');
+        dd('testing123313');
      
         // Step 1: Build base totals per user
         $baseQuery = User::select(
