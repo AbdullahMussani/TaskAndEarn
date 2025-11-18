@@ -36,7 +36,7 @@
                                     <div class="col-md-6">
                                         <div class="mb-1">
                                             <label>Favicon</label>
-                                            <input type="file" class=" dropify dropify-event" id="fileChooser" name="favicon" data-default-file="{{asset(setting()['favicon'] ?? ''}}">
+                                            <input type="file" class=" dropify dropify-event" id="fileChooser" name="favicon" data-default-file="{{asset(setting()['favicon'] ?? '')}}">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
