@@ -617,19 +617,21 @@ if ($totalInvested > 0) {
             'avatar' => 'image|mimes:jpeg,png,jpg|max:2048',
         ]);
         $user = User::where('id' , Auth::Id())->first();
-        if($request->hasfile('avatar')){
-              $string = mt_rand(300000, 400000);
+        
+           if($request->hasfile('avatar')){
+            $string = mt_rand(300000, 400000);
+           
               $image = $request->file('avatar');
               $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
               $img = Image::make($image);
-              $img->encode('jpg', 75); 
-              $filePath = 'uploads/users/'. $name;
-              Storage::disk('spaces')->put($filePath, $img,'public');
-              $user->avatar = 'uploads/users/'.$name;
+              $image_name = $img->save('uploads/users'.'/'.$name, 20);
+              $user->avatar = 'uploads/users'.'/'.$name;
               $user->update();
-          }else {
-              $user->update();
-          }
+            }
+            else{
+                $user->update();
+            }
+      
           return redirect()->route('user.profile')->with('message', 'Profile Image Upload Succesfully');
     }
 

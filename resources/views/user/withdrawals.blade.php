@@ -157,7 +157,7 @@
                         data-admin_feedback="{{$data->admin_feedback}}"><i
                 class="fas fa-info"></i></button></td>
                 @if(isset($data->attachment))
-                <td><a target="_blank" href="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}"><img width="80" height="80" src="https://taskandearn.s3.us-east-1.amazonaws.com/{{$data->attachment ?? ''}}" alt=""></a></td>
+                <td><a target="_blank" href="{{asset($data->attachment ?? '')}}"><img width="80" height="80" src="{{asset($data->attachment ?? '')}}" alt=""></a></td>
                 @else 
                 <td>N/A</td>
                 @endif

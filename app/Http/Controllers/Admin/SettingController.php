@@ -40,16 +40,17 @@ class SettingController extends Controller
                     if (File::exists($ex_path)) {
                         File::delete($ex_path);
                     }
-                    $string = mt_rand(300000, 400000);
-                    $image = $request->file($key);
-                    $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-                    $img = Image::make($image);
-                    $img->encode('jpg', 75); 
-                    $filePath = 'uploads/cms/'. $name;
-                    Storage::disk('spaces')->put($filePath, file_get_contents($image),'public');
-                    Setting::where('key', '=', $key)->update([
-                      'value' => "uploads/cms/".$name
-                  ]);
+             
+              $string = mt_rand(300000, 400000);
+              $image = $request->file($key);
+              $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+              $img = Image::make($image);
+            //   $filePath = 'uploads/cms/'. $name;
+            //   Storage::disk('s3')->put($filePath, file_get_contents($image));
+               $image_name = $img->save('uploads/cms'.'/'.$name, 20);
+              Setting::where('key', '=', $key)->update([
+                'value' => "uploads/cms/".$name
+            ]);
 
                 }
             }

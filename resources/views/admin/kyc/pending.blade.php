@@ -50,14 +50,14 @@
                 <td>{{$data->identity_number ?? ''}}</td>
                 @if(isset($data->front_side))
                 <td>
-                   <button class="btn btn-sm btn-primary view-image1" data-bs-toggle="modal" data-bs-target="#imageModal1" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/{{$data->front_side ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
+                   <button class="btn btn-sm btn-primary view-image1" data-bs-toggle="modal" data-bs-target="#imageModal1" data-image="{{asset($data->front_side ?? '')}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
                 </td>
                 @else 
                 <td>N/A</td>
                 @endif
                 @if(isset($data->back_side))
                 <td>
-                   <button class="btn btn-sm btn-primary view-image2" data-bs-toggle="modal" data-bs-target="#imageModal2" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/{{$data->back_side ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
+                   <button class="btn btn-sm btn-primary view-image2" data-bs-toggle="modal" data-bs-target="#imageModal2" data-image="{{asset($data->back_side ?? '')}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
                 </td>
                 @else 
                 <td>N/A</td>

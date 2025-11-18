@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Task;
 use App\Models\Withdraw;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\File;
 use App\Models\Deposit;
 use App\Models\Investment;
 use App\Models\TaskView;
@@ -99,16 +100,18 @@ class DepositController extends Controller
 
         if($request->hasfile('attachment')){
             $string = mt_rand(300000, 400000);
-            $image = $request->file('attachment');
-            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-            $img = Image::make($image);
-            $img->encode('jpg', 75); 
-            $filePath = 'uploads/deposits/'. $name;
-            Storage::disk('spaces')->put($filePath, $img,'public');
-            $deposit->attachment = 'uploads/deposits/'.$name;
-            $deposit->save();
-        }
-
+            $ex_path = $deposit->attachment;
+              if (File::exists($ex_path)) {
+                  File::delete($ex_path);
+              }
+              $image = $request->file('attachment');
+              $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+              $img = Image::make($image);
+              $image_name = $img->save('uploads/deposits'.'/'.$name, 20);
+              $deposit->attachment = 'uploads/deposits'.'/'.$name;
+            }
+        
+        $deposit->save();
         return redirect()->route('user.deposits')->with('message','Deposit Created Successfully.Thanks!');
     }
 

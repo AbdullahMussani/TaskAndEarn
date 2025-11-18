@@ -9,7 +9,7 @@
       </div>
       <div class="box-profile">
             <div class="avatar avt-100">
-                <img src="https://taskandearn.sfo3.digitaloceanspaces.com/{{Auth::user()->avatar}}" alt="img">
+                <img src="{{asset(Auth::user()->avatar)}}" alt="img">
 
              
                 <form id="profile-picture-form" action="{{route('user.merchant.avatar.update')}}" method="post" enctype="multipart/form-data" >

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <meta name="description" content="Task & Earn - Your Gateway to Infinite Earnings Online!">
     <meta name="author" content="task and earn">
-    <link rel="icon" type="image/png" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}">
+    <link rel="icon" type="image/png" href="{{asset(setting()['favicon'] ?? '') }}">
     <link href="http://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800" rel="stylesheet">
     <link href="http://fonts.googleapis.com/css?family=Roboto+Slab:300,400,700" rel="stylesheet">
     <link href="{{asset('front/assets/vendor/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
@@ -46,7 +46,7 @@ src="https://www.facebook.com/tr?id=1007464864781903&ev=PageView&noscript=1"
                 <nav class="navbar navbar-expand-md" id="mainNav">
                     <!--logo-->
                     <a class="navbar-brand mr-5" href="/">
-                        <img class="" width="80px" height="80px" src="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['logo'] ?? '' }}" alt=""/>
+                        <img class="" width="80px" height="80px" src="{{asset(setting()['logo'] ?? '') }}" alt=""/>
                     </a>
                     <!--logo-->
 

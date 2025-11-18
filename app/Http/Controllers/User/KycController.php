@@ -61,26 +61,26 @@ class KycController extends Controller
 
         if($request->hasfile('identity_front_side')){
             $string = mt_rand(300000, 400000);
-            $image = $request->file('identity_front_side');
-            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-            $img = Image::make($image);
-       
-            $filePath = 'uploads/kyc/'. $name;
-            Storage::disk('spaces')->put($filePath, file_get_contents($image),'public');
-            $kyc->front_side = 'uploads/kyc/'.$name;
-           
-        }
+         
+              $image = $request->file('identity_front_side');
+              $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+              $img = Image::make($image);
+              $image_name = $img->save('uploads/kyc'.'/'.$name, 20);
+              $kyc->front_side  = 'uploads/kyc'.'/'.$name;
+            }
 
-        if($request->hasfile('identity_back_side')){
-            $string = mt_rand(300000, 400000);
-            $image = $request->file('identity_back_side');
-            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-            $img = Image::make($image);
-            $filePath = 'uploads/kyc/'. $name;
-            Storage::disk('spaces')->put($filePath, file_get_contents($image),'public');
-            $kyc->back_side = 'uploads/kyc/'.$name;
-           
-        }
+            if($request->hasfile('identity_back_side')){
+                $string = mt_rand(300000, 400000);
+             
+                  $image = $request->file('identity_back_side');
+                  $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+                  $img = Image::make($image);
+                  $image_name = $img->save('uploads/kyc'.'/'.$name, 20);
+                  $kyc->back_side  = 'uploads/kyc'.'/'.$name;
+                }
+     
+
+       
         $kyc->save();
         $user->country = $request->country;
         $user->update();
@@ -124,25 +124,24 @@ class KycController extends Controller
         $kyc->status = 'pending';
         if($request->hasfile('identity_front_side')){
             $string = mt_rand(300000, 400000);
-            $image = $request->file('identity_front_side');
-            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-            $img = Image::make($image);
-            $filePath = 'uploads/kyc/'. $name;
-            Storage::disk('spaces')->put($filePath, file_get_contents($image),'public');
-            $kyc->front_side = 'uploads/kyc/'.$name;
-           
-        }
+         
+              $image = $request->file('identity_front_side');
+              $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+              $img = Image::make($image);
+              $image_name = $img->save('uploads/kyc'.'/'.$name, 20);
+              $kyc->front_side  = 'uploads/kyc'.'/'.$name;
+            }
 
+    
         if($request->hasfile('identity_back_side')){
             $string = mt_rand(300000, 400000);
-            $image = $request->file('identity_back_side');
-            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-            $img = Image::make($image);
-            $filePath = 'uploads/kyc/'. $name;
-            Storage::disk('spaces')->put($filePath, file_get_contents($image),'public');
-            $kyc->back_side = 'uploads/kyc/'.$name;
-           
-        }
+            
+                $image = $request->file('identity_back_side');
+                $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+                $img = Image::make($image);
+                $image_name = $img->save('uploads/kyc'.'/'.$name, 20);
+                $kyc->back_side  = 'uploads/kyc'.'/'.$name;
+            }
         $kyc->update();
         $user->country = $request->country;
         $user->update();

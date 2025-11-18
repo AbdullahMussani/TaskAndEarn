@@ -109,13 +109,16 @@ class KycController extends Controller
             })
             ->addColumn('front_side', function ($data) {
                 if ($data->front_side) {
-                    return '<button class="btn btn-sm btn-primary view-image1" data-bs-toggle="modal" data-bs-target="#imageModal1" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/'.$data->front_side.'"><i class="fa fa-eye"></i></button>';
+                    return '<button class="btn btn-sm btn-primary view-image1" data-bs-toggle="modal" data-bs-target="#imageModal1" data-image="'.asset($data->front_side).'">
+                    <i class="fa fa-eye"></i>
+                </button>';
+        
                 }
                 return 'N/A';
             })
             ->addColumn('back_side', function ($data) {
                 if ($data->back_side) {
-                    return '<button class="btn btn-sm btn-primary view-image2" data-bs-toggle="modal" data-bs-target="#imageModal2" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/'.$data->back_side.'"><i class="fa fa-eye"></i></button>';
+                    return '<button class="btn btn-sm btn-primary view-image2" data-bs-toggle="modal" data-bs-target="#imageModal2" data-image="'.asset($data->back_side).'"><i class="fa fa-eye"></i></button>';
                 }
                 return 'N/A';
             })

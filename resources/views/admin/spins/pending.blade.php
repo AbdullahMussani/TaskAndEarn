@@ -62,7 +62,7 @@
                 class="fas fa-info"></i></button></td>
                 @if(isset($data->payment_proof))
                 <td>
-                   <button class="btn btn-sm btn-primary view-image" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/{{$data->payment_proof ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
+                   <button class="btn btn-sm btn-primary view-image" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="{{asset($data->payment_proof ?? '')}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
                 </td>
                 @else 
                 <td>N/A</td>

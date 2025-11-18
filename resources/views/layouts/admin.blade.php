@@ -6,8 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') - {{ setting()['title_name'] ?? ''  }}</title>
-    <link rel="apple-touch-icon" sizes="180x180" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{asset(setting()['favicon'] ?? '' )}}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{asset(setting()['favicon'] ?? '' )}}">
     <link rel="manifest" href="{{asset('admin/assets/img/favicons/manifest.json')}}">
     <meta name="msapplication-TileImage" content="../assets/img/favicons/mstile-150x150.png">
     <meta name="theme-color" content="#ffffff">

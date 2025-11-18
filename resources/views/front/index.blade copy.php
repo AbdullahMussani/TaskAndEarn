@@ -44,7 +44,7 @@
 		    <div class="row m-0">
 			<div class="col-12 p-0">
 			<div class="promotion-image">
-				<img src="https://taskandearn.sfo3.digitaloceanspaces.com/uploads/promotions/promotioanlbanner.jpg" alt="Promotion Image" class="img-fluid w-100 mt-4">
+				<img src="={{asset('uploads/promotions/promotioanlbanner.jpg')}}" alt="Promotion Image" class="img-fluid w-100 mt-4">
 			</div>
 			</div>
 		</div>

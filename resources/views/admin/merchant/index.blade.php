@@ -45,7 +45,7 @@
                 <td>{{$data->trans_id ?? ''}}</td>
                 @if(isset($data->attachment))
                 <td>
-                   <button class="btn btn-sm btn-primary view-image" data-bs-toggle="modal" data-bs-target="#imageModal1" data-image="https://taskandearn.sfo3.digitaloceanspaces.com/{{$data->attachment ?? ''}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
+                   <button class="btn btn-sm btn-primary view-image" data-bs-toggle="modal" data-bs-target="#imageModal1" data-image="{{asset($data->attachment ?? '')}}" style="cursor: pointer; font-size: 20px;"><i class="fa fa-eye " ></i></button>
                 </td>
                 @else 
                 <td>N/A</td>

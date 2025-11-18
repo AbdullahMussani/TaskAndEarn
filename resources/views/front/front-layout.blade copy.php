@@ -17,8 +17,8 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css" integrity="sha512-58P9Hy7II0YeXLv+iFiLCv1rtLW47xmiRpC1oFafeKNShp8V5bKV/ciVtYqbk2YfxXQMt58DjNfkXFOn62xE+g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<!-- Favicons -->
-	<link rel="icon" type="image/png" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}" sizes="32x32">
-	<link rel="apple-touch-icon" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}">
+	<link rel="icon" type="image/png" href="{{asset(setting()['favicon'] ?? '') }}" sizes="32x32">
+	<link rel="apple-touch-icon" href="{{asset(setting()['favicon'] ?? '') }}">
 	<link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
 	<meta name="description" content="Your Gateway to Earning Money Online!">
 	<meta name="keywords" content="">
@@ -46,7 +46,7 @@
 
 						<!-- logo -->
 						<a href="/" class="header__logo">
-							<img src="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['logo'] ?? '' }}"  alt="logo">
+							<img src="{{asset(setting()['logo'] ?? '') }}"  alt="logo">
 						</a>
 						<!-- end logo -->
 						@if(isset(Auth::user()->id))

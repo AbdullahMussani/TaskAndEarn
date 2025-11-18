@@ -8,7 +8,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Task;
 use App\Models\Withdraw;
-
+use Illuminate\Support\Facades\File;
 use Carbon\Carbon;
 use App\Models\Deposit;
 use App\Models\TaskView;
@@ -93,15 +93,28 @@ class InvestmentController extends Controller
 
     if($request->hasfile('attachment')){
         $string = mt_rand(300000, 400000);
-        $image = $request->file('attachment');
-        $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-        $img = Image::make($image);
-        $img->encode('jpg', 75); 
-        $filePath = 'uploads/deposits/'. $name;
-        Storage::disk('spaces')->put($filePath, $img,'public');
-        $investment->attachment = 'uploads/deposits/'.$name;
-        $investment->save();
-    }
+        $ex_path = $investment->attachment;
+          if (File::exists($ex_path)) {
+              File::delete($ex_path);
+          }
+          $image = $request->file('attachment');
+          $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+          $img = Image::make($image);
+          $image_name = $img->save('uploads/deposits'.'/'.$name, 20);
+          $investment->attachment = 'uploads/deposits'.'/'.$name;
+        }
+    // if($request->hasfile('attachment')){
+    //     $string = mt_rand(300000, 400000);
+    //     $image = $request->file('attachment');
+    //     $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+    //     $img = Image::make($image);
+    //     $img->encode('jpg', 75); 
+    //     $filePath = 'uploads/deposits/'. $name;
+    //     Storage::disk('spaces')->put($filePath, $img,'public');
+    //     $investment->attachment = 'uploads/deposits/'.$name;
+    //     $investment->save();
+    // }
+    $investment->save();
 
     return redirect()->route('user.investment')->with('message','Investment Plan Purchase Successfully.Thanks!');
 }
