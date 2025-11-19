@@ -12,7 +12,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        $schedule->command('autotaskapprove:daily')->everyThirtyMinutes();	
+        $schedule->command('autotaskapprove:daily')->everyTwoMinutes();	
         $schedule->command('profitcron:daily')->dailyAt('09:20');	
         // $schedule->command('reffEarning:daily')->dailyAt('20:18');	
         // $schedule->command('inspire')->hourly();
