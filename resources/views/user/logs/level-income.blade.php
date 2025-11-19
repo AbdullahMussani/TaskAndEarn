@@ -62,19 +62,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($levelIncome as $data)
-            <tr>
-                <td>{{$loop->iteration ?? ''}}</td>
-                <td>{{$data->invest_id ?? ''}}</td>
-                <td>{{$data->User->username ?? 'N/A'}}</td>
-                <td>{{$data->From->username  ?? 'N/A'}}</td>
-                <td>USD</td>
-                <td>${{$data->invest->amount ?? '0' }}</td>
-                <td>${{number_format($data->amount,3 ?? '')}}</td>
-                <td>{{$data->percentage ?? ''}}%</td>
-                <td>{{$data->created_at ?? ''}}</td>
-            </tr>
-            @endforeach
+          
            
             </tbody>
         </table>
