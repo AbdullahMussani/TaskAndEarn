@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Jobs\RunAutoTaskJob;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +14,10 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+Route::get('/run-auto-task', function () {
+    RunAutoTaskJob::dispatch(); // Adds job to queue
+    return "AutoTaskApprove Job dispatched!";
+});
 
 Route::get('/','FrontController@index')->name('home');
 Route::get('/top-withdrawals','FrontController@getTopWithdrawals');

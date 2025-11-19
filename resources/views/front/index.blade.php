@@ -1,544 +1,405 @@
-
 @extends('front.front-layout')
 @section('title','home')
 @section('content')
-    
-<!--banner start-->
-<div class="hero-banner creative-banner" id="home">
-    <div class="bubble-set">
-        <div class="bubble-lg"></div>
-        <div class="bubble-md"></div>
-        <div class="bubble-sm"></div>
-    </div>
-
-    <div id="particles-js"></div>
-
-    <div class="hero-text ">
+    {{-- HERO --}}
+    <section class="hero-section text-white py-5" style="background:#031428;">
         <div class="container">
-            <div class="row ">
-                <div class="col-lg-7 col-md-12">
-                    <h1 class="hero-title  text-light" >Complete Daily Task & Earn</h1>
-                    <p class="here-sub-title  text-light" >
-					Task & Earn - Your Gateway to Infinite Earnings Online!
+            <div class="row align-items-center">
+                {{-- Left --}}
+                <div class="col-lg-6 text-center text-lg-start mb-4 mb-lg-0">
+                    <p class="badge rounded-pill px-3 py-2 mb-3" style="background:#152334;color:#d3d3d3">
+                        Stay productive and get rewarded!
                     </p>
-                    <div class="mb-3 mb-lg-3">
-                        <a href="{{asset('uploads/pdf/task-and-earn.pdf')}}" download="task-and-earn.pdf" onmouseover="this.title='task and earn';" class="btn btn-gradient btn-pill text-uppercase mr-3 mb-3 " >Download PDF</a>
-                        <a href="{{route('register')}}" class="btn btn-white btn-pill mb-3 text-uppercase " >Register Now</a>
+                    <h1 class="display-5 fw-bold">
+                        Complete Daily<br>
+                        <span class="text-white">Task And</span> <span style="color:#7BC63A;">Earn</span>
+                    </h1>
+                    <p class="lead text-light mt-3">Task & Earn - Your Gateway to Infinite Earnings Online!</p>
+                    <div class="d-flex flex-wrap gap-3 mt-4 justify-content-center justify-content-lg-start">
+                        <a href="{{ route('register') }}" class="btn btn-primary btn-lg px-4">Register Now</a>
+                        <a href="{{ asset('uploads/pdf/task-and-earn.pdf') }}" download="task-and-earn.pdf"
+                            class="btn btn-outline-light btn-lg px-4">Download PDF</a>
                     </div>
-                    <div>
-                        <a href="https://www.youtube.com/watch?v=Q-9EwXLepws" class="text-light popup-youtube " > Watch Video <i class="fa fa-play-circle pl-2"></i></a>
+                    <div class="mt-4 d-flex align-items-center justify-content-center justify-content-lg-start">
+                        <span
+                            class="me-2 bg-dark text-light rounded-circle d-inline-flex align-items-center justify-content-center"
+                            style="width:30px;height:30px;">▶</span>
+                        <a href="https://www.youtube.com/@taskandearninfo" class="text-light text-decoration-none">Watch
+                            Video</a>
                     </div>
-                </div>
-                <div class="col-lg-5 col-md-12 d-flex justify-content-center align-items-center">
-                    <div class="card bg-white shadow rounded p-3 w-100" style="max-width: 400px;">
-                        <h5 class="text-center font-weight-bold mb-3">🔥 Spin Leaderboard</h5>
 
-                        <div class="btn-group btn-group-sm d-flex mb-3" role="group">
-                            <button type="button" class="btn btn-outline-primary w-100 active" data-range="today">Today</button>
-                            <button type="button" class="btn btn-outline-primary w-100" data-range="last_week">Last Week</button>
-                            <button type="button" class="btn btn-outline-primary w-100" data-range="last_month">Last Month</button>
-                        </div>
-
-                        <ul class="list-group" id="spinnerList">
-                            <li class="list-group-item text-center">Loading...</li>
-                        </ul>
-                    </div>
+                    {{-- Spin Leaderboard --}}
+                    
                 </div>
 
+                {{-- Right --}}
+                <div class="col-lg-6 d-flex align-items-center justify-content-center position-relative text-center">
+                    <img src="{{ asset('front/images/11.png') }}"
+                        class="img-fluid rounded pulse hero-image" alt="Hero">
+                    <span class="floating-badge d-md-block" style="top:10%; left:1%; transform:rotate(-15deg);">
+                        <span class="badge pop-up"
+                            style="background:#152334;color:#068acd;border:1px solid #363636;font-size:small;">
+                            <img src="{{ asset('front/images/layers.png') }}" height="40" alt=""> Complete Tasks
+                        </span>
+                    </span>
+                    <span class="floating-badge d-md-block" style="top:10%; right:1%; transform:rotate(15deg);">
+                        <span class="badge pop-up"
+                            style="background:#152334;color:#74bb39;border:1px solid #363636;font-size:small;">
+                            <img src="{{ asset('front/images/gift.png') }}" height="40" alt=""> Earn Money
+                        </span>
+                    </span>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="hero-footer" style="background-image: url('{{asset('front/assets/img/banner-curve.png')}}')"></div>
-</div>
-<!--banner end-->
-<!--section start-->
-<div id="">
-    <section class="section-gap section-gray-bg">
-        <div class="container">
-            <!--section title-->
-            <div class="row text-center">
-                <div class="col-12">
-                    <div class="section-title">
-                        <h2 class="" >Boost Your Social Media With Us!</h2>
+    </section>
+    @php
+        $payments = [
+            ['jazzcash.png', 'JazzCash'],
+            ['easypaisa.png', 'Easypaisa'],
+            ['paypal.png', 'PayPal'],
+            ['usdt.png', 'USDT'],
+            ['banks.png', 'Banks'], // Online icon
+        ];
+    @endphp
 
-                    </div>
-                </div>
-            </div><!--section title-->
+    <section class="py-5 bg-transparent text-white">
+        <div class="container text-center">
+            <span class="badge mb-2 text-dark" style="font-size:medium;background:#0591D7;">Payment Methods</span>
+            <h2 class="mb-4">
+                This following <span class="text-white fw-bold">Payment</span><br>
+                Method For <span style="color:#7BC63A;">Withdrawal.</span>
+            </h2>
 
-            <div class="row justify-content-md-center">
-                <div class="col-md-10 mb-md-5 mb-3">
-                    <div class="card text-center " >
-                        <div class="card-body">
-						<img src="{{asset('front/assets/img/banner1.gif')}}" alt="Promotion Image" class="img-fluid w-100 mt-4">
-                        
-                       </div>
+            {{-- Desktop --}}
+            <div class="row g-3 justify-content-center d-none d-md-flex">
+                @foreach ($payments as [$file, $label])
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <div class="payment-card h-100 text-center p-3 bg-dark rounded shadow-sm">
+                            <img src="{{asset('front/images/' . $file) }}"
+                                class="img-fluid mb-2" alt="{{ $label }}" style="max-height:60px;">
+                            <h6 class="small text-white mb-0">{{ $label }}</h6>
+                        </div>
                     </div>
-                </div>
+                @endforeach
             </div>
 
-            <!--currency icons-->
-            <div class="row justify-content-md-center text-center accept-card">
-                <div class="col-md-10">
-                    <div class="row">
-                        <div class="col-12">
-                            <h3 class="" >We Accept</h3>
-                            <p class=" " > This following Payment Method For Withdrawal.</p>
-                        </div>
-                        <div class="col">
-                            <div class="card " >
-                                <div class="card-body py-md-4"><img src="{{asset('uploads/cms/jazzcash.png')}}" width="70" alt=""/></div>
+            {{-- Mobile Carousel --}}
+            <div id="pmCarouselMobile" class="d-md-none mt-3 carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    @foreach (array_chunk($payments, 3) as $chunkIndex => $chunk)
+                        <div class="carousel-item {{ $chunkIndex === 0 ? 'active' : '' }}">
+                            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                                @foreach ($chunk as [$file, $label])
+                                    <div class="pm-card bg-dark rounded p-2 text-center flex-fill" style="max-width:100px;">
+                                        <img src="{{asset('front/images/' . $file) }}"
+                                            class="img-fluid mb-1" alt="{{ $label }}" style="max-height:50px;">
+                                        <div class="pm-label text-white small">{{ $label }}</div>
+                                    </div>
+                                @endforeach
                             </div>
                         </div>
-                        <div class="col">
-                            <div class="card " >
-                                <div class="card-body py-md-4"><img src="{{asset('uploads/cms/easypaisa.png')}}" width="70" alt=""/></div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="card " >
-                                <div class="card-body py-md-4"><img src="{{asset('uploads/cms/paypal.png')}}" width="70" alt=""/></div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="card " >
-                                <div class="card-body py-md-4"><img src="{{asset('uploads/cms/usdt.png')}}" width="70" alt=""/></div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="card " >
-                                <div class="card-body py-md-4"><img src="{{asset('uploads/cms/banks.png')}}" width="70" alt=""/></div>
-                            </div>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#pmCarouselMobile"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#pmCarouselMobile"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
             </div>
-            <!--currency icons-->
         </div>
     </section>
 
-</div>
-<!--section end-->
+    <style>
+        /* Optional: Smooth rounded cards for mobile */
+        .pm-card img {
+            object-fit: contain;
+        }
 
-<div id="about">
-    <!--section start-->
-    <section class="section-gap">
+        @media (max-width: 576px) {
+            .pm-card {
+                flex: 1 1 45%;
+                /* Two items per row on very small devices */
+            }
+        }
+    </style>
+
+
+    {{-- About Section --}}
+    <section data-aos="fade-up" id="about" class="about-section py-5 text-white bg-transparent">
         <div class="container">
-            <div class="row d-flex align-items-center">
-                <div class="col-lg-5 col-md-12 col-gap mb-md-0 mb-3">
-                    <div class="row text-center mb-lg-0 mb-5">
-                        <div class="col-6 mt-lg-5 pt-lg-5 mt-0 pt-0">
-                            <div class="row">
-                                <div class="col-12 mb-4">
-                                    <div class="card box-show py-md-5 " >
-									<p class="mb-0" id="">Withdrawal</p>
-                                        <div class="card-body">
-									
-                                            <h3 class="text-paste-color withdrawal-amount" id="withdrawal-1"></h3>
-                                            <p class="mb-0" id="withdrawal-1-user"></p>
-                                        </div>
+            <span class="badge px-3 py-2 mb-3 text-dark" style="font-size:medium;background:#0591D7;">About Us</span>
+            <h2 class="display-5 fw-bold mb-4">Turn tasks into <span style="color:#7BC63A;">cash</span></h2>
+
+            <div class="row mb-5">
+                <div class="col-md-6">
+                    <p class="text-muted">At Task & Earn, our mission is simple – to connect people like you with opportunities to earn money through easy online tasks. We understand the value of flexibility and convenience, so we’ve created a platform where anyone can earn extra income, regardless of experience or background.</p>
+                </div>
+                <div class="col-md-6">
+                    <p class="text-muted">Our platform is trusted by users worldwide, and we’re committed to providing a safe, transparent, and rewarding experience for everyone. From surveys and social media tasks to content creation and product testing, Task & Earn offers something for everyone.</p>
+                </div>
+            </div>
+
+            <div class="about-image-container">
+                <div class="glass-card refer-card">
+                    <h5 class="text-white">
+                        <img src="{{ asset('front/images/33.png') }}" alt=""> &nbsp;&nbsp;Refer & Earn!
+                    </h5>
+                    <p class="text-light small mb-0">Refer 10 friends to Task & Earn and get rewarded with $1! Share
+                        the opportunity with your network and start earning today!</p>
+                </div>
+
+                <div class="earn-fast-wrapper">
+                    <div class="glass-card">
+                        <h5 class="text-white">
+                            <img src="{{ asset('front/images/44.png') }}" alt=""> &nbsp;&nbsp;Earn Fast!
+                        </h5>
+                        <p class="text-light small mb-0">Referral reward of $1 for every 10 successful referrals.
+                            Referrals must sign up and complete tasks to qualify. Reward will be credited within 24 hours.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Roadmap --}}
+    <section data-aos="fade-up" id="roadmap" class="roadmap-section text-white py-5">
+        <div class="container text-center">
+            <span class="badge px-3 py-2 mb-3 text-dark" style="font-size:medium;background:#0591D7;">Road Map</span>
+            <h2 class="display-5 fw-bold mb-2">Empowering your <span style="color:#7BC63A">earnings</span></h2>
+            <h4 class="mb-4">step by step.</h4>
+            <p class="text-light mb-5">At Task & Earn, our vision is to empower individuals worldwide by providing flexible opportunities to earn money online. As we continue to grow, we are dedicated to creating a better user experience, expanding task opportunities, and building a thriving community</p>
+
+            <div class="timeline-carousel-outer">
+                <div class="timeline-carousel-view">
+                    <div class="timeline-carousel-track">
+                        @php
+                            $road = [
+                                ['May 2025', 'Global Networking'],
+                                ['Jul 2025', 'Advance Platform Features'],
+                                ['Sep 2025', 'Sustainable Growth'],
+                                ['Dec 2025', 'Social Impact & Mentorship'],
+                                ['Mar 2026', 'Interactive User Experience'],
+                                ['May 2026', 'Corporate Task Partnership'],
+                            ];
+                        @endphp
+                        @foreach (array_merge($road, $road) as $index => [$m, $t])
+                            <div class="timeline-card {{ $index % 2 == 0 ? 'active' : 'alt' }}">
+                                <div class="timeline-circle mb-2"></div>
+                                <h5 class="mb-1" style="color:#7BC63A;">{{ $m }}</h5>
+                                <div class="fw-bold mb-1">{{ $t }}</div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Steps --}}
+    @php
+        $steps = [
+            [
+                'step1.png',
+                'STEP 1',
+                'Sign Up',
+                'Create an account and get access to hundreds of social media tasks that fit your preferences.',
+            ],
+            [
+                'step2.png',
+                'STEP 2',
+                'Complete Tasks',
+                'Choose from social media tasks and more. Complete tasks and start earning!',
+            ],
+            [
+                'step3.png',
+                'STEP 3',
+                'Get Paid',
+                'Once you\'ve finished tasks, your earnings are credited quickly. Multiple payment methods are available.',
+            ],
+            [
+                'step4.png',
+                'STEP 4',
+                'Referral Bonus',
+                'Invite friends and receive rewards for every successful referral.',
+            ],
+            [
+                'step5.png',
+                'STEP 5',
+                'Track Your Progress',
+                'Track tasks and earnings through your dashboard, monitor your success, and set goals!',
+            ],
+        ];
+    @endphp
+
+    <section data-aos="fade-up" class="py-5 text-white">
+        <div class="container text-center">
+            <span class="badge text-dark px-3 py-2 mb-3" style="font-size:medium;background:#0591D7;">Steps</span>
+            <h2 class="display-5 fw-bold mb-4">How <span style="color:#7BC63A;">Task & Earn</span> Works</h2>
+
+            {{-- Desktop --}}
+            <div class="d-none d-md-block">
+                @foreach ($steps as $i => [$img, $num, $title, $desc])
+                    <div class="row align-items-center step-box mb-4 {{ $i % 2 ? 'flex-md-row-reverse' : '' }}">
+                        <div class="col-md-6 mb-3 mb-md-0 text-center">
+                            <img src="{{ asset('front/images/' . $img) }}" alt="{{ $title }}"
+                                class="img-fluid step-box-img">
+                        </div>
+                        <div class="col-md-6 text-md-start">
+                            <h5 class="step-number" style="color:#7BC63A;">{{ $num }}</h5>
+                            <h3>{{ $title }}</h3>
+                            <p>{{ $desc }}</p>
+                            <a href="{{ route('register') }}"><button class="btn btn-custom">Register Now</button></a>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            {{-- Mobile Carousel --}}
+            <div class="d-md-none">
+                <div id="stepsCarousel" class="carousel slide carousel-fade" data-bs-ride="false">
+                    <div class="carousel-inner">
+                        @foreach ($steps as $idx => [$img, $num, $title, $desc])
+                            <div class="carousel-item {{ $idx === 0 ? 'active' : '' }}">
+                                <div class="step-slide card bg-transparent border-0">
+                                    <img src="{{ asset('front/images/' . $img) }}" class="img-fluid step-slide-img"
+                                        alt="{{ $title }}">
+                                    <div class="step-number mb-1" style="color:#7BC63A;font-weight:700;">
+                                        {{ $num }}</div>
+                                    <h4 class="fw-semibold mb-2">{{ $title }}</h4>
+                                    <p class="mb-4 px-2">{{ $desc }}</p>
+                                    <a href="{{ route('register') }}" class="btn btn-step">Register Now</a>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <button class="carousel-control-prev" type="button" data-bs-target="#stepsCarousel"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#stepsCarousel"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- FAQ --}}
+    <section data-aos="fade-up" id="faq" class="text-white py-5">
+        <div class="container">
+            <div class="row g-5 align-items-start">
+                <div class="col-md-6">
+                    <span class="badge text-dark fw-bold px-3 py-2 mb-2"
+                        style="font-size:medium;background:#0591D7;">FAQs</span>
+                    <h2 class="fw-bold display-6">Answers to Common <br> Questions about Our <br> <span
+                            class="text-white-50">Services</span></h2>
+                    <p class="text-white-50 mt-3">If you’re new to Scaler or looking to optimize team workflows, these answers will help you get the most out of our platform.</p>
+                    <img src="{{ asset('front/images/55.jpg') }}" alt="FAQ"
+                        class="img-fluid rounded mt-4 shadow">
+                </div>
+
+                <div class="col-md-6">
+                    <div class="accordion" id="faqAccordion">
+                        @php
+                            $faqs = [
+                                'Is Task & Earn free to join?',
+                                'How to join?',
+                                'What kind of tasks are available?',
+                                'How much can I earn?',
+                                'How do I get paid?',
+                                'How long does it take to approve my tasks?',
+                            ];
+                        @endphp
+                        @foreach ($faqs as $i => $q)
+                            <div class="accordion-item border rounded mb-2"
+                                style="background-color: {{ $i === 0 ? '#0591D7' : '#212529' }};">
+                                <h2 class="accordion-header">
+                                    <button
+                                        class="accordion-button {{ $i === 0 ? '' : 'collapsed' }} text-white fw-semibold rounded"
+                                        style="background-color: inherit;" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq{{ $i + 1 }}"
+                                        aria-expanded="{{ $i === 0 ? 'true' : 'false' }}">
+                                        {{ $q }}
+                                    </button>
+                                </h2>
+                                <div id="faq{{ $i + 1 }}"
+                                    class="accordion-collapse collapse {{ $i === 0 ? 'show' : '' }}"
+                                    data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-white">
+                                        @if ($i == 0)
+                                        Yes! Joining Task & Earn is absolutely free. You won’t need to pay anything to start earning.
+                                        @elseif ($i == 1)
+                                        Simply Signup your account with your email address and Login to your account.
+                                        @elseif ($i == 2)
+                                        We offer a variety of social media tasks, including surveys, youtube channel subscribe, post likes, watch videos, product reviews, and more.
+                                        @elseif ($i == 3)
+                                        Earnings vary by task. Some tasks may pay a few dollars, while others pay more depending on the complexity and time required. We always display the payment amount before you choose a task.
+                                        @elseif ($i == 4)
+                                        You can withdraw your earnings once you reach the minimum balance. We offer usdt wallet option to withdraw your balance.
+                                        @elseif ($i == 5)
+                                        Tasks are usually reviewed within 24–48 hours. Once approved, the earnings are credited to your account instantly.
+                                        @else
+                                            Lorem ipsum dolor sit amet consectetur.
+                                        @endif
                                     </div>
                                 </div>
-                                <div class="col-12">
-                                    <div class="card box-show py-md-5 " >
-									<p class="mb-0" id="">Withdrawal</p>
-                                        <div class="card-body">
-                                            <h3 class="text-paste-color withdrawal-amount" id="withdrawal-2"></h3>
-                                            <p class="mb-0" id="withdrawal-2-user"></p>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="row">
-                                <div class="col-12 mb-4">
-                                    <div class="card box-show py-md-5 " >
-									<p class="mb-0" id="">Withdrawal</p>
-                                        <div class="card-body">
-                                            <h3 class="text-paste-color withdrawal-amount" id="withdrawal-3"></h3>
-                                            <p class="mb-0" id="withdrawal-3-user"></p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="card box-show py-md-5 " >
-									<p class="mb-0" id="">Withdrawal</p>
-                                        <div class="card-body">
-                                            <h3 class="text-paste-color withdrawal-amount" id="withdrawal-4"></h3>
-                                            <p class="mb-0" id="withdrawal-4-user"></p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
-                <div class="col-lg-7 col-md-12 col-gap">
-                    <h2 class="mb-md-5 " >ABOUT US</h2>
 
-                    <p class="" >At Task & Earn, our mission is simple – to connect people like you with opportunities to earn money through easy online tasks. We understand the value of flexibility and convenience, so we’ve created a platform where anyone can earn extra income, regardless of experience or background. Our platform is trusted by users worldwide, and we’re committed to providing a safe, transparent, and rewarding experience for everyone. From surveys and social media tasks to content creation and product testing, Task & Earn offers something for everyone.</p>
-					
-                    <div class="row">
-                        <div class="col-md-6 " >
-                        
-                            <p class="mb-3">Refer 10 friends to Task & Earn and get rewarded with $1!
-							Share the opportunity with your network and start earning today!</p>
-                            
-                        </div>
-                        <div class="col-md-6 " >
-                           
-                            <p class="mb-3">Referral reward of $1 for every 10 successful referrals.
-
-Referrals must sign up and complete tasks to qualify
-
-Reward will be credited to your account within 24 hours</p>
-                           
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
-    <!--section end-->
-</div>
-
-
-<div id="roadmap">
-    <!--section start-->
-    <section class="section-gap road-map-bg">
-        <div class="container">
-            <!--section title-->
-            <div class="row text-center">
-                <div class="col-12">
-                    <div class="section-title">
-                        <h3 class="" >Roadmap</h3>
-                        <p class="" >At Task & Earn, our vision is to empower individuals worldwide by providing flexible opportunities to earn money online. As we continue to grow, we are dedicated to creating a better user experience, expanding task opportunities, and building a thriving community</p>
-                    </div>
-                </div>
-            </div><!--section title-->
-            <div class="row text-center">
-                <div class="owl-carousel owl-theme js_road_map " >
-                     <div class="roadmap-timeline-list">
-                         <div class="rm-info">Global Networking</div>
-                         <div class="rm-date"><span>May 2025</span></div>
-                     </div>
-                    <div class="roadmap-timeline-list alt">
-                        <div class="rm-date"><span>July 2025</span></div>
-                        <div class="rm-info">Advanced Platform Features</div>
-                    </div>
-                    <div class="roadmap-timeline-list active">
-                        <div class="rm-info">Sustainable Growth</div>
-                        <div class="rm-date"><span>September 2025</span></div>
-                    </div>
-                    <div class="roadmap-timeline-list alt ">
-                        <div class="rm-date"><span>December 2025</span></div>
-                        <div class="rm-info">Social Impact and Mentorship</div>
-                    </div>
-                    <div class="roadmap-timeline-list">
-                        <div class="rm-info"> Interactive User Experience</div>
-                        <div class="rm-date"><span>March 2026</span></div>
-                    </div>
-
-                    <div class="roadmap-timeline-list alt">
-                        <div class="rm-date"><span>May 2026</span></div>
-                        <div class="rm-info">Corporate Task Partnerships</div>
-                    </div>
-                    <div class="roadmap-timeline-list">
-                        <div class="rm-info">Advanced Task & Earning Ecosystem</div>
-                        <div class="rm-date"><span>June 2026</span></div>
-                    </div>
-                    <div class="roadmap-timeline-list alt">
-                        <div class="rm-date"><span>August 2026</span></div>
-                        <div class="rm-info">Community-Driven Features</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--section end-->
-</div>
-
-<div id="ico">
-    <!--section start-->
-    <section class="section-gap">
-        <div class="container">
-            <!--section title-->
-            <div class="row text-center">
-                <div class="col-12">
-                    <div class="section-title">
-                        <h2 class="" >Why Task and Earn? </h2>
-                        <p class=" " >Task and Earn is a unique platform designed to help users earn money by completing simple tasks. Whether you are looking to make some extra cash or explore online earning opportunities, Task and Earn provides a hassle-free way to achieve your financial goals.</p>
-                    </div>
-                </div>
-            </div><!--section title-->
-            <div class="row text-md-left text-center">
-                <div class="col-md-4 col-sm-6 " >
-                    <i class="bi bi-money f-icon text-paste-color"></i>
-                    <h5 class="my-4">Complete Simple Tasks</h5>
-                    <p>Earn money by completing easy tasks such as subscribing to YouTube channels, following Instagram pages, liking TikTok videos, and engaging with Facebook content. No special skills are required!</p>
-                </div>
-                <div class="col-md-4 col-sm-6 " >
-                    <i class="bi bi-money-bag f-icon text-paste-color"></i>
-                    <h5 class="my-4">Instant Earnings</h5>
-                    <p>Get rewarded instantly after completing tasks. Your efforts are recognized in real time, ensuring you receive your earnings without unnecessary delays.</p>
-                </div>
-                <div class="col-md-4 col-sm-6 " >
-                    <i class="bi bi-office-bag f-icon text-paste-color"></i>
-                    <h5 class="my-4">Low-Cost & Free Participation</h5>
-                    <p>Task and Earn allows users to start without any investment. Just sign up, complete tasks, and start earning without spending a single penny.</p>
-                </div>
-                <div class="col-md-4 col-sm-6 " >
-                    <i class="bi bi-refresh-time f-icon text-paste-color"></i>
-                    <h5 class="my-4">24/7 Access & Convenience</h5>
-                    <p>Work at your own pace, anytime and anywhere. Task and Earn is accessible 24/7, so you can complete tasks whenever it suits you.</p>
-                </div>
-                <div class="col-md-4 col-sm-6 " >
-                    <i class="bi bi-bond f-icon text-paste-color"></i>
-                    <h5 class="my-4">Stability & Reliability</h5>
-                    <p>With a secure system and a transparent payout process, Task and Earn is a reliable platform that ensures users get paid for their efforts.</p>
-                </div>
-                <div class="col-md-4 col-sm-6 " >
-                    <i class="bi bi-shield f-icon text-paste-color"></i>
-                    <h5 class="my-4">Security</h5>
-                    <p>Your safety is our priority. Task and Earn employs robust security measures to protect your personal information and transactions. We ensure that your data is encrypted and handled with the utmost care.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--section end-->
-</div>
-
-<div id="how_works">
-    <!--section start-->
-    <section class="section-gap section-gray-bg">
-        <div class="container">
-            <!--section title-->
-            <div class="row text-center">
-                <div class="col-12">
-                    <div class="section-title">
-                        <h2 class=" " >How Task & Earn Works</h2>
-                      
-                    </div>
-                </div>
-            </div><!--section title-->
-            <div class="row d-flex align-items-center " >
-                <div class="col-md-12 col-gap">
-                    <div class="owl-carousel owl-theme js_steps_carousel steps-shadow">
-                        <div class="row" >
-                            <div class="col-md-12" data-dot="<i class='bi bi-bond'></i> ">
-                                <div class="steps-content text-dark">
-                                    <h3 class="mb-md-3">Sign Up</h3>
-                                    <p>Create an account with Task & Earn and get access to hundreds of social media tasks that fit your preferences.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row" >
-                            <div class="col-md-12" data-dot="<i class='bi bi-server'></i>">
-                                <div class="steps-content text-dark">
-                                    <h3 class="mb-md-3">Complete Tasks</h3>
-                                    <p>Choose from social media tasks and more. Complete tasks and start earning!.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row" >
-                            <div class="col-md-12" data-dot=" <i class='bi bi-target-arrow'></i> ">
-                                <div class="steps-content text-dark">
-                                    <h3 class="mb-md-3">Get Paid</h3>
-                                    <p>Once you’ve finished tasks, your earnings are credited to your account quickly. We offer multiple payment methods to ensure you can access your funds easily.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row" >
-                            <div class="col-md-12" data-dot="<i class='bi bi-finger-print'></i> ">
-                                <div class="steps-content text-dark">
-                                    <h3 class="mb-md-3">Track Your Progress</h3>
-                                    <p>Stay motivated by tracking your task completions and earnings through your personal dashboard. Monitor your success and set goals to maximize your income!</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row" >
-                            <div class="col-md-12" data-dot="<i class='bi bi-hand'></i>">
-                                <div class="steps-content text-dark">
-                                    <h3 class="mb-md-3">Referral Bonus</h3>
-                                    <p>Earn even more by inviting friends to join Task & Earn. For every successful referral, you’ll receive a reward, helping you boost your income with minimal effort.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--section end-->
-</div>
-
-
-
-<!--faq section start-->
-<section class="section-gap pb-0" id="faq">
-    <div class="container">
-        <!--section title-->
-        <div class="row text-center">
-            <div class="col-12">
-                <div class="section-title">
-                    <h2 class="" >Frequently Asked Question</h2>
-                   
-                </div>
-            </div>
-        </div><!--section title-->
-        <div class="row">
-            <div class="col-md-6 col-gap">
-                <div class="accordion "  id="accordion-1">
-                    <div class="card">
-                        <div class="card-header">
-                            <h5>
-                                <a class="collapsed" data-toggle="collapse" data-target="#collapse-1-1">
-								Is Task & Earn free to join?
-                                </a>
-                            </h5>
-                        </div>
-                        <div id="collapse-1-1" class="collapse" data-parent="#accordion-1">
-                            <div class="card-body pt-0">
-                                <p>Yes! Joining Task & Earn is absolutely free. You won’t need to pay anything to start earning.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <h5>
-                                <a class="collapsed" data-toggle="collapse"  data-target="#collapse-1-2">
-								How to join?
-                                </a>
-                            </h5>
-                        </div>
-                        <div id="collapse-1-2" class="collapse" data-parent="#accordion-1">
-                            <div class="card-body pt-0">
-                                <p>Simply Signup your account with your email address and Login to your account.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <h5>
-                                <a class="collapsed" data-toggle="collapse" data-target="#collapse-1-3">
-								What kind of tasks are available?
-                                </a>
-                            </h5>
-                        </div>
-                        <div id="collapse-1-3" class="collapse" data-parent="#accordion-1">
-                            <div class="card-body pt-0">
-                                <p>We offer a variety of social media tasks, including surveys, youtube channel subscribe, post likes, watch videos, product reviews, and more.</p>
-                            </div>
-                        </div>
-                    </div>
-            
-                </div>
-            </div>
-            <div class="col-md-6 col-gap">
-
-                <div class="accordion "  id="accordion-2">
-                    <div class="card">
-                        <div class="card-header">
-                            <h5>
-                                <a class="collapsed" data-toggle="collapse" data-target="#collapse-2-1">
-								How much can I earn?
-                                </a>
-                            </h5>
-                        </div>
-                        <div id="collapse-2-1" class="collapse" data-parent="#accordion-2">
-                            <div class="card-body pt-0">
-                                <p>Earnings vary by task. Some tasks may pay a few dollars, while others pay more depending on the complexity and time required. We always display the payment amount before you choose a task.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <h5>
-                                <a class="collapsed" data-toggle="collapse"  data-target="#collapse-2-2">
-								How do I get paid?
-                                </a>
-                            </h5>
-                        </div>
-                        <div id="collapse-2-2" class="collapse" data-parent="#accordion-2">
-                            <div class="card-body pt-0">
-                                <p>You can withdraw your earnings once you reach the minimum balance. We offer usdt wallet option to withdraw your balance.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header">
-                            <h5>
-                                <a class="collapsed" data-toggle="collapse" data-target="#collapse-2-3">
-								How long does it take to approve my tasks?
-                                </a>
-                            </h5>
-                        </div>
-                        <div id="collapse-2-3" class="collapse" data-parent="#accordion-2">
-                            <div class="card-body pt-0">
-                                <p>Tasks are usually reviewed within 24–48 hours. Once approved, the earnings are credited to your account instantly.</p>
-                            </div>
-                        </div>
-                    </div>
-              
-                </div>
-
-            </div>
-
-           
-        </div>
-    </div>
-</section>
-<!--faq section end-->
-
-</div>
-
-
 @endsection
-@section('js')
-<!-- <script>
-    $(document).ready(function(){
-        $("#myModal").modal('show');
-    });
-    
-	</script> -->
-    <script>
-$(document).ready(function () {
-    function loadLeaderboard(range = 'today') {
-        $('#spinnerList').html('<li class="list-group-item text-center">Loading...</li>');
 
-        $.ajax({
-            url: '/leaderboard',
-            method: 'GET',
-            data: { range: range },
-            success: function (data) {
-                let html = '';
-                if (data.length === 0) {
-                    html = '<li class="list-group-item text-center">No data found</li>';
-                } else {
-                    $.each(data, function (i, user) {
-                        html += `<li class="list-group-item d-flex justify-content-between">
+@section('js')
+    <script>
+        $(document).ready(function() {
+            function loadLeaderboard(range = 'today') {
+                $('#spinnerList').html('<li class="list-group-item text-center">Loading...</li>');
+
+                $.ajax({
+                    url: '/leaderboard',
+                    method: 'GET',
+                    data: {
+                        range: range
+                    },
+                    success: function(data) {
+                        let html = '';
+                        if (data.length === 0) {
+                            html = '<li class="list-group-item text-center">No data found</li>';
+                        } else {
+                            $.each(data, function(i, user) {
+                                html += `<li class="list-group-item d-flex justify-content-between">
                             <span>${i + 1}. ${user.username}</span>
                             <span>${user.total_tp} TP</span>
                         </li>`;
-                    });
-                }
-                $('#spinnerList').html(html);
+                            });
+                        }
+                        $('#spinnerList').html(html);
+                    }
+                });
             }
+
+            loadLeaderboard('today');
+
+            $('.btn-group button').click(function() {
+                $('.btn-group button').removeClass('active');
+                $(this).addClass('active');
+                loadLeaderboard($(this).data('range'));
+            });
         });
-    }
-
-    // Initial load
-    loadLeaderboard('today');
-
-    // Handle range buttons
-    $('.btn-group button').click(function () {
-        $('.btn-group button').removeClass('active');
-        $(this).addClass('active');
-        let selectedRange = $(this).data('range');
-        loadLeaderboard(selectedRange);
-    });
-});
-</script>
-
-
+    </script>
 @endsection
