@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use App\Models\TaskView;
 use App\Models\Promo;
 use App\Models\Profit;
+use App\Models\Kyc;
 use App\Models\LevelBonus;
 use Carbon\Carbon;
 use App\Models\Merchant;
@@ -157,8 +158,8 @@ class UserController extends Controller
                             <a class="dropdown-item changeBtn" data-id="'.$row->id.'" data-userna="'.$row->username.'" data-action="'.route('admin.change.parent').'">Change Parent</a>
                             <a class="dropdown-item changePassword" data-id="'.$row->id.'" data-username="'.$row->username.'" data-action="'.route('admin.change.password').'">Change Password</a>
                             <a class="dropdown-item " href="'.route('admin.edit.role',$row->id).'">Edit Role</a>
-                            <a class="dropdown-item " onclick="confirmation(event)" href="'.route('admin.user.activate',$row->id).'">Activate</a>';
-                            
+                            <a class="dropdown-item " onclick="confirmation(event)" href="'.route('admin.user.activate',$row->id).'">Activate</a>
+                             <a class="dropdown-item " onclick="confirmation(event)" href="'.route('admin.kyc.activate',$row->id).'">KYC Activate</a>';   
                             
         
             // ✅ Show "Activate Networker Plan" only if plan != 15
@@ -1152,6 +1153,36 @@ public function disableCardStatus($id){
     $user->card_status = 'Normal';
     $user->update();
     return redirect()->back()->with('message','User Card Status Change!');
+}
+
+public function kycActivate($id)
+{
+   $user = User::find($id);
+   $user->email_verified = 'verified';
+   $checkKyc = Kyc::where('user_id', $user->id)->first();
+    if(isset($checkKyc) && $checkKyc->status != 'approved'){
+        $checkKyc->status = 'approved';
+        $checkKyc->update();
+    }
+    else{
+        if(!isset($checkKyc)){
+        $kyc = new Kyc();
+        $kyc->user_id = $user->id;
+        $kyc->full_name = 'lorem';
+        $kyc->identity_number = 'lorem';
+        $kyc->phone_number ='lorem';
+        $kyc->identity_type = 'lorem';
+        $kyc->country = 'lorem';
+        $kyc->city ='lorem';
+        $kyc->status = 'approved';
+        $kyc->country = 'lorem';
+        $kyc->save();
+        }
+    }
+    $user->update();
+    return redirect()->back()->with('message','User KYC Activated!');
+
+
 }
 
 }

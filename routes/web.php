@@ -188,6 +188,8 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->namespace('Admin')->
     Route::post('/change-password','UserController@changePassword')->name('change.password');
     Route::post('/user/block','UserController@userBlock')->name('user.block');
     Route::get('/user/activate/{id}','UserController@userActivate')->name('user.activate');
+    Route::get('/kyc/activate/{id}','UserController@kycActivate')->name('kyc.activate');
+
     Route::post('/user/balance/update','UserController@balanceUpdate')->name('balance.update');
     // For networker plan
     Route::get('/networker/plan/{id}','UserController@networkerPlanActivate')->name('networker.activate');

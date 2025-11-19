@@ -53,20 +53,7 @@ try{
   
     Log::info('Today date is ' . date('d-m-Y h:i:s') . ' and referral cron run successfully');
 
-    sendMail([
-
-            'view' => 'mail.deposit-approve',
-            'to' => 'jibranashiq1999@gmail.com',
-            'name' => 'testing',
-            'subject' => 'Deposit Approved at '.env('APP_NAME'),
-            'data' => [
-                'id'=> 22,
-                'name'=> 'dededed',
-                'email'=> 'testing@gmail.com',
-                'amount'=>2324,
-                'date' =>  Carbon::now()->format('l, F j, Y'),
-            ]
-    ]);
+    
     
     
 }
