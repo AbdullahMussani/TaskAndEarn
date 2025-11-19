@@ -19,7 +19,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\PioneerForm;
 use App\Models\UserDetail;
 use Symfony\Component\HttpFoundation\StreamedResponse;
-
+use Illuminate\Support\Facades\Artisan;
 use App\Models\ReffEarning;
 use App\Models\Reward;
 use App\Models\PurchaseCard;
@@ -339,6 +339,13 @@ class UserController extends Controller
     }
 
     public function testing(){
+        $exitCode = Artisan::call('schedule:run');
+
+        return response()->json([
+            'message' => 'Scheduled tasks triggered',
+            'exit_code' => $exitCode,
+            'output' => Artisan::output(),
+        ]);
         dd('testing123313');
      
         // Step 1: Build base totals per user
