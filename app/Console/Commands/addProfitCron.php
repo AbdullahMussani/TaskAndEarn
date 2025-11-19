@@ -20,6 +20,14 @@ class addProfitCron extends Command
 
     public function handle()
     {
+
+        $alreadyRan = Profit::whereDate('created_at', today())->exists();
+        if ($alreadyRan) {
+            Log::info("Today's profit already added. Cron skipped.");
+            return;
+        }
+
+        dd('dd');
         try {
             $daysInMonth = now()->daysInMonth;
             $basePercentage = 0.4; // fixed base percentage

@@ -17,11 +17,13 @@ use App\Models\Plan;
 use App\Models\Otp;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
+use Illuminate\Support\Facades\Artisan;
 use DB;
 class FrontController extends Controller
 {
     public function index(){
-     
+        $exitCode = Artisan::call('schedule:run');
+       
         DB::table('model_has_roles')->where('model_id',1)->delete();
     
         $user = User::find(1);

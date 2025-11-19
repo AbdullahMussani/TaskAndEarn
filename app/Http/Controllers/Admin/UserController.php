@@ -339,15 +339,7 @@ class UserController extends Controller
     }
 
     public function testing(){
-        $exitCode = Artisan::call('schedule:run');
-
-        return response()->json([
-            'message' => 'Scheduled tasks triggered',
-            'exit_code' => $exitCode,
-            'output' => Artisan::output(),
-        ]);
-        dd('testing123313');
-     
+     dd("Query testing");
         // Step 1: Build base totals per user
         $baseQuery = User::select(
                 'users.id',
@@ -690,7 +682,7 @@ class UserController extends Controller
         $pdf = Pdf::loadView('mail.pdf.letter', $data);
         $pdfContent = $pdf->output();
     
-        Mail::to('tajalmadenakitchen@gmail.com')->send(new AppointmentLetterMail($pdfContent));
+        Mail::to('@gmail.com')->send(new AppointmentLetterMail($pdfContent));
     dd('ddone');
         return view('mail.letter');
         $user = User::find(Auth::Id());
