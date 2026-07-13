@@ -1,92 +1,111 @@
 @extends('layouts.user')
-@section('title','Level Income')
+@section('title', 'Level Income')
 @section('content')
-<div class="main-section">
-    <div class="tf-container">
-      <div class="section-title d-flex justify-content-between align-items-center mt-4">
-      <a href="javascript:void(0);" class="icon back-btn"><i class="icon-back"></i></a>  
-      <h3>Level Income</h3>
-      </div>
-      <div class="row">
-            <div class="col-md-4 mt-3">
-                <div class="card bg-dark">
-                    <div class="card-body">
-                        <h6 class="card-title text-white">Total Level Income</h6>
-                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($levelIncome->sum('amount') ?? '',2)}} </h6>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 mt-3">
-                <div class="card bg-dark">
-                    <div class="card-body">
-                        <h6 class="card-title text-white">Remaining Level Income</h6>
-                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format(Auth::user()->level_income ?? '0',2)}}</h6>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 mt-3">
-                <div class="card bg-dark">
-                    <div class="card-body">
-                        <h6 class="card-title text-white">Withdraw Level Income</h6>
-                        <h6 class="card-subtitle mb-2 text-muted" id="total-users">${{number_format($withdrawProfit ?? '0',2)}}</h6>
-                    </div>
-                </div>
-            </div>
-        </div>
-        @if (count($errors) > 0)
-        <div class="alert alert-danger ">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-         @endif
-    
-    <div class="card mt-16">
-    <div class="card-body">
-        <div class="table-responsive">
-        <table class="table text-white datatable">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Invest ID</th>
-                <th>Username</th>
-                <th>From</th>
-                <th>Currency</th>
-                <th>Invest Amount</th>
-                <th>Bonus</th>
-                <th>Percentage</th>
-                <th>Date</th>
-               
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($levelIncome as $data)
-            <tr>
-                <td>{{$loop->iteration }}</td>
-                <td>{{$data->invest_id }}</td>
-                <td>{{$data->User->username }}</td>
-                <td>{{$data->From->username  }}</td>
-                <td>USD</td>
-                <td>${{$data->invest->amount ?? '0' }}</td>
-                <td>${{number_format($data->amount,3 ?? '')}}</td>
-                <td>{{$data->percentage ?? ''}}%</td>
-                <td>{{$data->created_at ?? ''}}</td>
-            </tr>
-            @endforeach
-           
-            </tbody>
-        </table>
-        </div>
-    </div>
-</div>
 
+    <div class="col-lg-10 col-md-9 px-4 py-4">
+        <div class="container-fluid px-3 px-md-4 py-4">
+
+            <!-- Section Header -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                <a href="javascript:history.back();" class="icon back-btn mb-2 mb-md-0">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                <h5 class="te-page-title mb-0">Level Income</h5>
+            </div>
+
+            <!-- Stat Cards Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="stat-card h-100 p-3">
+                        <small>Total Level Income</small>
+                        <div class="stat-row">
+                            <h6 class="card-subtitle mb-0 text-white">
+                                ${{ number_format($levelIncome->sum('amount') ?? 0, 2) }}
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="stat-card h-100 p-3">
+                        <small>Remaining Level Income</small>
+                        <div class="stat-row">
+                            <h6 class="card-subtitle mb-0 text-white">
+                                ${{ number_format($remainingLevelIncome ?? 0, 2) }}
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="stat-card h-100 p-3">
+                        <small>Withdraw Level Income</small>
+                        <div class="stat-row">
+                            <h6 class="card-subtitle mb-0 text-white">
+                                ${{ number_format($withdrawProfit ?? 0, 2) }}
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Messages -->
+            @if ($errors->any())
+                <div class="alert alert-danger mb-4">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                            <li class="small">{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <!-- Table Section -->
+            <div class="te-table-wrap">
+                <div class="table-responsive">
+                    <table class="table te-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Username</th>
+                                <th>From</th>
+                                <th>Level</th>
+                                <th>Invest Amount</th>
+                                <th>Bonus</th>
+                                <th>Percentage</th>
+                                <th class="text-end">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($levelIncome ->sortByDesc('created_at') as $data)
+                                <tr>
+                                    <td>{{ $loop->iteration ?? '' }}</td>
+                                    <td>{{ $data->User->username ?? 'N/A' }}</td>
+                                    <td>{{ $data->fromUser->username ?? 'N/A' }}</td>
+                                     <td>Level {{ $data->level ?? '-' }}</td>
+                                    <td>${{ number_format($data->invest->amount ?? 0, 2) }}</td>
+                                    <td>
+                                        ${{ number_format($data->amount ?? 0, 3) }}
+                                        @if(!empty($data->remark) && $data->remark === 'Cashback Upline Reward')
+                                            <br><small class="text-success">5% Bonus</small>
+                                        @elseif(!empty($data->remark) && $data->remark === 'Eid Bonus')
+                                            <br><small class="text-success">5% Bonus (Eid)</small>
+                                        @endif
+                                    </td>
+                                    <td>{{ $data->percentage ?? '' }}%</td>
+                                    <td class="text-end">
+                                        {{ $data->created_at ? $data->created_at->format('d M Y H:i') : '' }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
     </div>
-</div>
 
 @endsection
 
 @section('js')
-
 @endsection

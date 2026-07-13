@@ -12,17 +12,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('phone_number')->nullable()->after('country');
+            if (!Schema::hasColumn('users', 'country')) {
+                $table->string('country')->nullable()->after('email');
+            }
         });
     }
-
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            if (Schema::hasColumn('users', 'country')) {
+                $table->dropColumn('country');
+            }
         });
     }
 };

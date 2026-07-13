@@ -12,24 +12,36 @@
     </thead>
     <tbody>
         @foreach($withdraw_data as $data)
-        @if($data->accounts->bank_name != 'Faysal_Bank')
+        @if(optional($data->accounts)->bank_name != 'Faysal_Bank')
         @php
-            if($data->account_type == 'bank'){
-            $bankNames = \App\Models\Bank::where('bank',$data->accounts->bank_name)->first();
+            $isEidReward = ($data->withdraw_method ?? null) === 'eid-reward';
+            $bankPayoutPkr = $isEidReward ? (float) $data->amount : (float) $data->amount * 270;
+
+            // Determine account type with fallback
+            $accType = $data->account_type ?? optional($data->accounts)->account_type;
+            
+            // Determine bank name for lookup
+            $bankNameLookup = null;
+            if($accType == 'bank'){
+                $bankNameLookup = optional($data->accounts)->bank_name;
+            } else {
+                $bankNameLookup = $accType;
             }
-            else{
-            $bankNames = \App\Models\Bank::where('bank',$data->account_type)->first();
+
+            if($bankNameLookup) {
+                $bankNames = \App\Models\Bank::where('bank', $bankNameLookup)->first();
+            } else {
+                $bankNames = null;
             }
-          
         @endphp
         <tr>
-            <td>{{$data->accounts->account_title ?? ''}}</td>
-                 <td>{{ '="' . $data->accounts->account_number. '"' }}</td>
-            <td>{{$bankNames->bank_code ?? ''}}</td>
-            <td>{{number_format($data->amount * 270,2)}}</td>
+            <td>{{ optional($data->accounts)->account_title ?? ''}}</td>
+            <td>{{ '="' . (optional($data->accounts)->account_number ?? $data->account_number ?? '') . '"' }}</td>
+            <td>{{ optional($bankNames)->bank_code ?? ''}}</td>
+            <td>{{number_format($bankPayoutPkr,2)}}</td>
             <td>{{$data->trx}}</td>
-            <td>{{$data->user->username ?? ''}}</td>
-            <td>{{$data->accounts->account_title ?? 'n/a'}}</td>
+            <td>{{ optional($data->user)->username ?? ''}}</td>
+            <td>{{ optional($data->accounts)->account_title ?? 'n/a'}}</td>
         </tr>
         @endif
         @endforeach

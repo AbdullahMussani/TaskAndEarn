@@ -171,7 +171,7 @@ html {
 }
 
 .hero-section {
-  background: radial-gradient(circle at top left, #0b274a, #031428 70%);
+  background: radial-gradient(circle at top left, rgba(0, 13, 30, 0.6), #000D1E 60%, #01060C 100%);
   background-size: cover;
   overflow: hidden;
   background-image: url('/front/images/Frame 1618871764.png');
@@ -180,13 +180,68 @@ html {
   background-size: cover;
 }
 
-
 .hero-image {
   margin-top: 60px !important;
   /* You can adjust this value (e.g., 40px–100px) */
 }
 
+/* Mobile ke liye alag background image */
+@media (max-width: 768px) {
+  .hero-section {
+    background-image: url('/front/images/Mobile bg.png');
+  }
+}
+
 @media (max-width: 576px) {
+
+  /* Text content ko center align karo */
+  .hero-section .row {
+    text-align: center;
+  }
+
+  /* Text column ko center mein rakho */
+  .hero-section .col-lg-6:first-child {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Headings ko proper center */
+  .hero-section h1,
+  .hero-section h2,
+  .hero-section h3,
+  .hero-section p {
+    text-align: center !important;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Badge ko center */
+  .hero-section .badge {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: inline-block;
+  }
+
+  /* Buttons ko center align */
+  .hero-section .btn {
+    padding: 6px 16px !important;
+    font-size: 0.875rem !important;
+    border-radius: 6px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Button container ko flex center */
+  .hero-section .d-flex,
+  .hero-section .btn-group {
+    justify-content: center !important;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
 
   /* Enlarge hero image */
   .hero-image {
@@ -208,17 +263,16 @@ html {
 
   .hero-section {
     padding-bottom: 3rem !important;
+    padding-left: 15px;
+    padding-right: 15px;
   }
 
-  /* Shrink the action buttons */
-  .hero-section .btn {
-    padding: 6px 16px !important;
-    font-size: 0.875rem !important;
-    border-radius: 6px;
+  /* Container ko full width center */
+  .hero-section .container {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
   }
 }
-
-
 
 .hero-section h1 span.text-success {
   color: #50fa7b !important;
@@ -269,8 +323,6 @@ html {
   }
 }
 
-
-
 .seesaw {
   text-align: center;
   animation: animate 1s linear infinite;
@@ -311,16 +363,12 @@ html {
   }
 }
 
-
 /* Extra Small Devices (phones < 576px) */
 @media (max-width: 576px) {
   .hero-section {
     display: block;
   }
-
 }
-
-
 /* ===== Desktop/Tablet cards ===== */
 .payment-card {
   background: #181818;

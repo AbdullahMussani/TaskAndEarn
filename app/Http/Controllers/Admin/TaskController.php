@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Task;
 use App\Models\TaskView;
+use App\Models\Plan;
+use App\Models\ReffEarning;
 use Validator;
 use Illuminate\Support\Facades\Auth;
 class TaskController extends Controller

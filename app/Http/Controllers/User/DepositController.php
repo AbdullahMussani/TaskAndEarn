@@ -99,17 +99,12 @@ class DepositController extends Controller
         $deposit->trans_id = $transId;
 
         if($request->hasfile('attachment')){
-            $string = mt_rand(300000, 400000);
-            $ex_path = $deposit->attachment;
-              if (File::exists($ex_path)) {
-                  File::delete($ex_path);
-              }
-              $image = $request->file('attachment');
-              $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-              $img = Image::make($image);
-              $image_name = $img->save('uploads/deposits'.'/'.$name, 20);
-              $deposit->attachment = 'uploads/deposits'.'/'.$name;
-            }
+            $image = $request->file('attachment');
+            $contents = file_get_contents($image->getRealPath());
+            $deposit->attachment_data = base64_encode($contents);
+            $deposit->attachment_mime = $image->getClientMimeType();
+            $deposit->attachment = $image->getClientOriginalName();
+        }
         
         $deposit->save();
         return redirect()->route('user.deposits')->with('message','Deposit Created Successfully.Thanks!');

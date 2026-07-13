@@ -27,19 +27,49 @@ class WebsiteExport implements  FromView
     }
 
     public function view(): View
-    {  
-        $totalUsers = User::whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->count();
-        $totalWithdraw = Withdraw::whereIn('status',['approved','paid'])->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->sum(\DB::raw('amount + charges'));
-        $totalInvestment = Investment::where('status','approved')->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->sum('amount');
-        $totalDeposit= Deposit::where('status','approved')->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->sum('amount');
-        $depositCards =  PurchaseCard::where('payment_method','deposit')->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->count();
-        $balanceCards =  PurchaseCard::where('payment_method','balance')->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->count();
-        $totalTaskViews = TaskView::whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->count();
-        $totalTaskEarning = TaskView::whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->sum('amount');
+    {
+        $from = $this->from;
+        $to   = $this->to;
+
+        $totalUsers = User::whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->count();
+
+        $totalWithdraw = Withdraw::whereIn('status', ['approved', 'paid'])
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->sum(\DB::raw('amount + charges'));
+
+        $totalInvestment = Investment::where('status', 'approved')
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->sum('amount');
+
+        $totalDeposit = Deposit::where('status', 'approved')
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->sum('amount');
+
+        $depositCards = PurchaseCard::where('payment_method', 'deposit')
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->count();
+
+        $balanceCards = PurchaseCard::where('payment_method', 'balance')
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->count();
+
+        $totalTaskViews = TaskView::whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->count();
+
+        $totalTaskEarning = TaskView::whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->sum('amount');
 
         return view('admin.reports.website-report', get_defined_vars());
-
-     }
+    }
 
 
 }

@@ -15,8 +15,8 @@
     <link rel="stylesheet" type="text/css" href="{{asset('admin/assets/css/ext-component-toastr.css')}}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css" integrity="sha512-58P9Hy7II0YeXLv+iFiLCv1rtLW47xmiRpC1oFafeKNShp8V5bKV/ciVtYqbk2YfxXQMt58DjNfkXFOn62xE+g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="shortcut icon" href="{{asset(setting()['favicon'] ?? '' )}}" />
-    <link rel="apple-touch-icon-precomposed" href="{{asset(setting()['favicon'] ?? '') }}" />
+    <link rel="shortcut icon" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}" />
+    <link rel="apple-touch-icon-precomposed" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}" />
     <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
     <link rel="stylesheet" type="text/css" href="{{asset('admin/dropify/css/dropify.min.css')}}">
 	<meta name="description" content="Your Gateway to Earning Money Online!">
@@ -34,7 +34,7 @@
     <!-- preloade -->
     <div class="preload preload-container">
         <div class="logo-img">
-            <img src="{{asset(setting()['logo'] ?? '') }}" alt="logo">
+            <img src="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['logo'] ?? '' }}" alt="logo">
         </div>
         <div class="spinner-circle lg success">
             <span class="spinner-circle1 spinner-child"></span>
@@ -52,7 +52,7 @@
         
             <div class="left">
                 <div class="avt">
-                    <img src="{{asset(Auth::user()->avatar)}}" alt="avatar">
+                    <img src="https://taskandearn.sfo3.digitaloceanspaces.com/{{Auth::user()->avatar}}" alt="avatar">
                     <span class="dot-status"></span>
                 </div>
                 <div class="content">
@@ -78,7 +78,7 @@
                
                 <a href="{{route('user.merchant.dashboard')}}" class="box-noti" data-bs-toggle="offcanvas" aria-controls="offcanvasRight">
                 <div class="logo-img">
-                  <img src="{{asset(setting()['logo'] ?? '') }}" alt="logo">
+                  <img src="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['logo'] ?? '' }}" alt="logo">
               </div>
                 </a>
             </div>
@@ -124,16 +124,16 @@
     <div class="modal fade modalLeft" id="sidebar">
         <div class="modal-dialog" role="document">
             <div class="modal-content modal-sidebar">
-                <div class="sidebar-header" style="background-image: url('{{asset(setting()['logo'] ?? '' )}}')">
+                <div class="sidebar-header" style="background-image: url('https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['logo'] ?? '' }}')">
                     <a href="{{route('user.merchant.dashboard')}}" class="sidebar-logo">
-                        <img src="{{asset(setting()['logo'] ?? '') }}" alt="img">
+                        <img src="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['logo'] ?? '' }}" alt="img">
                     </a>
                     <p>Task & Earn</p>
                 </div>
                 <div class="sidebar-content">
                     <div class="d-flex gap-10 align-items-center pb-20 line-bt">
                         <div class="avatar avt-40">
-                            <img src="{{asset(Auth::user()->avatar)}}" alt="img">
+                            <img src="https://taskandearn.sfo3.digitaloceanspaces.com/{{Auth::user()->avatar}}" alt="img">
                         </div>
                         <div class="content-right">
                             <p class="text-1">{{greetings()}}</p>

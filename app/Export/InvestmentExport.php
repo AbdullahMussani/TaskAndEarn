@@ -27,18 +27,30 @@ class InvestmentExport implements  FromView
     }
 
     public function view(): View
-    {  
-        if(isset($this->request->username)){
-            $user = User::where('username',$this->request->username)->first();
-            $investments = Investment::where('user_id',$user->id)->where('status',$this->request->status)->where('invest_type',$this->request->invest_type)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
+    {
+        $from = $this->from;
+        $to   = $this->to;
+
+        $query = Investment::where('status', $this->request->status)
+            ->where('invest_type', $this->request->invest_type)
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to);
+
+        if (isset($this->request->username) && !empty($this->request->username)) {
+            $user = User::where('username', $this->request->username)->first();
+
+            if ($user) {
+                $query->where('user_id', $user->id);
+            } else {
+                $investments = collect([]);
+                return view('admin.reports.investment-csv', get_defined_vars());
+            }
         }
-        else{
-            $investments = Investment::where('status',$this->request->status)->where('invest_type',$this->request->invest_type)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
-        }
+
+        $investments = $query->get();
 
         return view('admin.reports.investment-csv', get_defined_vars());
-
-     }
+    }
 
 
 }

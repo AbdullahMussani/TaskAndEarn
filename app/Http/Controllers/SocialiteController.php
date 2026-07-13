@@ -45,16 +45,15 @@ public function googleRedirect(Request $request)
         }
         $userVerify->email_verified = 'verified';
         $userVerify->update();
+        $request->session()->put('user_fresh_login', true);
         return redirect()->route('user.dashboard')->with('message', 'Your Email Verified Successfully. Thanks!');
     }
 
     if (!$user)
     {
-
-        $ref_id = Session::has('referral_id')? Session::get('referral_id'): 0;
-        if(!isset($ref_id)){
-            return redirect()->route('register')->with('error', 'Please Enter Referral ID.');
-
+        $ref_id = Session::has('referral_id') ? Session::get('referral_id') : 0;
+        if (!$ref_id || $ref_id == 0) {
+            return redirect()->route('register')->with('error', 'Please enter Referral ID and register again with Google.');
         }
         $password = Str::random(12);
       
@@ -101,8 +100,9 @@ public function googleRedirect(Request $request)
     }
 
     Auth::login($user);
-    
+
     if(Auth::user()->hasRole('User')){
+        $request->session()->put('user_fresh_login', true);
         return redirect()->route('user.dashboard');
     }
     elseif(Auth::user()->hasRole('Admin')){

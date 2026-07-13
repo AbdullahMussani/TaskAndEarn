@@ -27,12 +27,18 @@ class DepositExport implements  FromView
     }
 
     public function view(): View
-    {  
-        
-        $investments = Deposit::where('status',$this->request->status)->where('deposit_type',$this->request->deposit_type)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
-        return view('admin.reports.deposit-csv', get_defined_vars());
+    {
+        $from = $this->from;
+        $to   = $this->to;
 
-     }
+        $investments = Deposit::where('status', $this->request->status)
+            ->where('deposit_type', $this->request->deposit_type)
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to)
+            ->get();
+
+        return view('admin.reports.deposit-csv', get_defined_vars());
+    }
 
 
 }

@@ -14,8 +14,8 @@
     <link rel="stylesheet" type="text/css" href="{{asset('admin/assets/css/ext-component-toastr.css')}}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css" integrity="sha512-58P9Hy7II0YeXLv+iFiLCv1rtLW47xmiRpC1oFafeKNShp8V5bKV/ciVtYqbk2YfxXQMt58DjNfkXFOn62xE+g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="shortcut icon" href="{{asset(setting()['favicon'] ?? '') }}" />
-    <link rel="apple-touch-icon-precomposed" href="{{asset(setting()['favicon'] ?? '') }}" />
+    <link rel="shortcut icon" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}" />
+    <link rel="apple-touch-icon-precomposed" href="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['favicon'] ?? '' }}" />
     <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
 	<meta name="description" content="Your Gateway to Earning Money Online!">
 	<title>Verification Form - {{ setting()['title_name'] ?? ''  }}</title>
@@ -26,7 +26,7 @@
     <!-- preloade -->
     <div class="preload preload-container">
         <div class="logo-img">
-            <img src="{{asset(setting()['logo'] ?? '') }}" alt="logo">
+            <img src="https://taskandearn.sfo3.digitaloceanspaces.com/{{setting()['logo'] ?? '' }}" alt="logo">
         </div>
         <div class="spinner-circle lg success">
             <span class="spinner-circle1 spinner-child"></span>

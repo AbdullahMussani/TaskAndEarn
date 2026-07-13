@@ -8,8 +8,22 @@ use Illuminate\Database\Eloquent\Model;
 class Profit extends Model
 {
     use HasFactory;
-    public function User()
+
+    protected $fillable = [
+        'user_id',
+        'invest_id',
+        'amount',
+        'percentage',
+        'profit',
+    ];
+
+    public function user()
     {
-        return $this->belongsTo('App\Models\User', 'user_id');
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function investment()
+    {
+        return $this->belongsTo(Investment::class, 'invest_id');
     }
 }

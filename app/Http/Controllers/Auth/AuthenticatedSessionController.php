@@ -65,12 +65,13 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
-       
+
        if(Auth::user()->hasRole('User')){
         if(Auth::user()->status == 'blocked'){
             Auth::guard('web')->logout();
             return redirect()->route('login')->with('error', 'You are blocked by the admin.');
            }
+        $request->session()->put('user_fresh_login', true);
         return redirect()->route('user.dashboard');
        }
        elseif(Auth::user()->hasRole('Admin')){
@@ -106,6 +107,13 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        // Clear wallet address before logout
+        if (Auth::check()) {
+            $user = Auth::user();
+            $user->wallet_address = null;
+            $user->save();
+        }
+        
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();

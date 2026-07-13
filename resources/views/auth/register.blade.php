@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <meta name="description" content="Task & Earn - Your Gateway to Infinite Earnings Online!">
-    <meta name="author" content="task and earn">
-    <title>Signup - {{ setting()['title_name'] ?? ''  }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.min.css" />
@@ -213,12 +210,13 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('register') }}">
+        <form method="POST" action="{{ route('register') }}" id="register-form">
             @csrf
+            <input type="hidden" name="submit_button" id="submit_button" value="">
 
             <div class="mb-field">
                 <label>Referral ID <span class="text-danger">*</span></label>
-                <input type="text" class="form-control" name="referral_id"
+                <input type="text" class="form-control" name="referral_id" id="referral_id"
                     @if (isset($request->ref)) readonly value="{{ $request->ref }}" @endif
                     placeholder="Enter Referral ID" required>
             </div>
@@ -270,7 +268,7 @@
             <div class="divider"><span class="divider-text">or continue with</span></div>
 
             <div class="d-flex justify-content-center gap-3 mb-3">
-                <a href="{{ route('google.login') }}" class="social-btn"><i class="fab fa-google"></i></a>
+                <button type="button" class="social-btn border-0" id="google-register-btn" title="Register with Google"><i class="fab fa-google"></i></button>
             </div>
 
             <p class="text-center mb-0">Already have an account?
@@ -307,8 +305,26 @@
                 icon.classList.replace('fa-eye-slash', 'fa-eye');
             }
         }
+
+        // Google register: referral ID required, submit via same form so server can set session before redirecting to Google
+        document.getElementById('google-register-btn').addEventListener('click', function() {
+            var form = document.getElementById('register-form');
+            var referralInput = document.getElementById('referral_id');
+            if (!referralInput.value.trim()) {
+                alert('Please enter Referral ID first.');
+                referralInput.focus();
+                return;
+            }
+            document.getElementById('submit_button').value = 'google';
+            var inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            inputs.forEach(function(inp) {
+                if (inp.name !== 'referral_id') {
+                    inp.removeAttribute('required');
+                }
+            });
+            form.submit();
+        });
     </script>
 </body>
 
 </html>
-

@@ -8,18 +8,29 @@ use Illuminate\Database\Eloquent\Model;
 class LevelBonus extends Model
 {
     use HasFactory;
-    public function User()
+
+    protected $fillable = [
+        'user_id',
+        'from',
+        'invest_id',
+        'level',
+        'percentage',
+        'amount',
+        'remark',
+    ];
+
+    public function user()
     {
-        return $this->belongsTo('App\Models\User', 'user_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function From()
+    public function fromUser()
     {
-        return $this->belongsTo('App\Models\User', 'from');
+        return $this->belongsTo(User::class, 'from');
     }
 
     public function invest()
     {
-        return $this->belongsTo('App\Models\Investment', 'invest_id');
+        return $this->belongsTo(Investment::class, 'invest_id');
     }
 }

@@ -137,7 +137,12 @@ class User extends Authenticatable
         return $this->hasMany(PurchaseCard::class);
     }
 
-   
-
+    /**
+     * User's current rank (nullable if no rank or rank record missing).
+     */
+    public function currentRank()
+    {
+        return $this->belongsTo(Rank::class, 'rank');
+    }
 
 }

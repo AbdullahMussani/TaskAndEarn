@@ -287,10 +287,11 @@ class WalletController extends Controller
             }
             $debitBalance->user_id = $fromUser->id;
             $debitBalance->amount = $request->amount;
+            $reinvestFee = round($request->amount * (5 / 100), 2);
         }
 
         $debitBalance->from_id = Auth::Id();
-        $debitBalance->fee = 0;
+        $debitBalance->fee = $reinvestFee ?? 0;
         $debitBalance->source = 'wallet-balance';
         $debitBalance->remarks = $request->debit_type;
         $debitBalance->status = 'approved';
@@ -331,7 +332,7 @@ class WalletController extends Controller
             $investment->update();
             $debitBalance->invest_id =$investment->id;
             $debitBalance->save();
-            $fromUser->wallet_balance -= $request->amount;
+            $fromUser->wallet_balance -= ($request->amount + ($reinvestFee ?? 0));
         }
      
         $fromUser->update();

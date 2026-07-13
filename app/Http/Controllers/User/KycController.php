@@ -18,10 +18,8 @@ class KycController extends Controller
     }
 
     public function kyc(){
-        $user = User::find(Auth::Id());
-        $userkyc = Kyc::where('user_id',Auth::Id())->first();
-        $countries  = DB::table('countries')->get();
-        return view('user.profile.kyc',get_defined_vars());
+        // Always show KYC inside main Settings screen (profile tabs)
+        return redirect()->route('user.profile', ['tab' => 'kyc']);
     }
     public function store(Request $request){
         $request->validate([
@@ -61,23 +59,33 @@ class KycController extends Controller
 
         if($request->hasfile('identity_front_side')){
             $string = mt_rand(300000, 400000);
-         
-              $image = $request->file('identity_front_side');
-              $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-              $img = Image::make($image);
-              $image_name = $img->save('uploads/kyc'.'/'.$name, 20);
-              $kyc->front_side  = 'uploads/kyc'.'/'.$name;
+            $image = $request->file('identity_front_side');
+            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+            $img = Image::make($image);
+
+            $destinationPath = public_path('uploads/kyc');
+            if (!file_exists($destinationPath)) {
+                mkdir($destinationPath, 0755, true);
             }
 
-            if($request->hasfile('identity_back_side')){
-                $string = mt_rand(300000, 400000);
-             
-                  $image = $request->file('identity_back_side');
-                  $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-                  $img = Image::make($image);
-                  $image_name = $img->save('uploads/kyc'.'/'.$name, 20);
-                  $kyc->back_side  = 'uploads/kyc'.'/'.$name;
-                }
+            $img->save($destinationPath.DIRECTORY_SEPARATOR.$name, 20);
+            $kyc->front_side  = 'uploads/kyc'.'/'.$name;
+        }
+
+        if($request->hasfile('identity_back_side')){
+            $string = mt_rand(300000, 400000);
+            $image = $request->file('identity_back_side');
+            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+            $img = Image::make($image);
+
+            $destinationPath = public_path('uploads/kyc');
+            if (!file_exists($destinationPath)) {
+                mkdir($destinationPath, 0755, true);
+            }
+
+            $img->save($destinationPath.DIRECTORY_SEPARATOR.$name, 20);
+            $kyc->back_side  = 'uploads/kyc'.'/'.$name;
+        }
      
 
        
@@ -88,7 +96,8 @@ class KycController extends Controller
             return redirect()->route('user.merchant.profile');
         }
         else{
-            return redirect()->route('user.kyc')->with('message','Your Kyc Submited Successfully!');
+            // Go back to Settings screen with KYC tab active
+            return redirect()->route('user.profile', ['tab' => 'kyc'])->with('message','Your Kyc Submited Successfully!');
         }
       
     }
@@ -124,24 +133,33 @@ class KycController extends Controller
         $kyc->status = 'pending';
         if($request->hasfile('identity_front_side')){
             $string = mt_rand(300000, 400000);
-         
-              $image = $request->file('identity_front_side');
-              $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-              $img = Image::make($image);
-              $image_name = $img->save('uploads/kyc'.'/'.$name, 20);
-              $kyc->front_side  = 'uploads/kyc'.'/'.$name;
+            $image = $request->file('identity_front_side');
+            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+            $img = Image::make($image);
+
+            $destinationPath = public_path('uploads/kyc');
+            if (!file_exists($destinationPath)) {
+                mkdir($destinationPath, 0755, true);
             }
 
-    
+            $img->save($destinationPath.DIRECTORY_SEPARATOR.$name, 20);
+            $kyc->front_side  = 'uploads/kyc'.'/'.$name;
+        }
+
         if($request->hasfile('identity_back_side')){
             $string = mt_rand(300000, 400000);
-            
-                $image = $request->file('identity_back_side');
-                $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
-                $img = Image::make($image);
-                $image_name = $img->save('uploads/kyc'.'/'.$name, 20);
-                $kyc->back_side  = 'uploads/kyc'.'/'.$name;
+            $image = $request->file('identity_back_side');
+            $name= date('d-M-Y-h-i-s').$string++.'-'.str_replace(' ', '-', $image->getClientOriginalName());
+            $img = Image::make($image);
+
+            $destinationPath = public_path('uploads/kyc');
+            if (!file_exists($destinationPath)) {
+                mkdir($destinationPath, 0755, true);
             }
+
+            $img->save($destinationPath.DIRECTORY_SEPARATOR.$name, 20);
+            $kyc->back_side  = 'uploads/kyc'.'/'.$name;
+        }
         $kyc->update();
         $user->country = $request->country;
         $user->update();
@@ -150,7 +168,8 @@ class KycController extends Controller
             return redirect()->route('user.merchant.profile');
         }
         else{
-            return redirect()->route('user.kyc')->with('message','Your Kyc Submited Successfully!');
+            // Go back to Settings screen with KYC tab active
+            return redirect()->route('user.profile', ['tab' => 'kyc'])->with('message','Your Kyc Submited Successfully!');
         }
     }
 }

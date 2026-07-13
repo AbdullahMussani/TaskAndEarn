@@ -6,26 +6,39 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
+        // NOTE: type change requires doctrine/dbal
+        // composer require doctrine/dbal --no-interaction
+
         Schema::table('users', function (Blueprint $table) {
-            $table->decimal('balance', 16, 8)->change();
-            $table->decimal('total_earning', 16, 8)->change(); // optional
+            // balance
+            if (!Schema::hasColumn('users', 'balance')) {
+                $table->decimal('balance', 16, 8)->default(0);
+            } else {
+                // if already exists, change type
+                $table->decimal('balance', 16, 8)->default(0)->change();
+            }
+
+            // total_earning
+            if (!Schema::hasColumn('users', 'total_earning')) {
+                $table->decimal('total_earning', 16, 8)->default(0);
+            } else {
+                $table->decimal('total_earning', 16, 8)->default(0)->change();
+            }
         });
-      
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
-    {   
+    {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('balance')->change();
-            $table->string('total_earning')->change(); // optional
+            // Revert conservatively (optional):
+            if (Schema::hasColumn('users', 'balance')) {
+                $table->string('balance')->change();
+            }
+            if (Schema::hasColumn('users', 'total_earning')) {
+                $table->string('total_earning')->change();
+            }
         });
     }
 };

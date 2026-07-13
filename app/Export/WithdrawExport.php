@@ -26,44 +26,128 @@ class WithdrawExport implements  FromView
     }
 
     public function view(): View
-    {  
-    if($this->request->all == 'All Data' || $this->request->all == 'Download'){
-        if(isset($this->request->username)){
-            $user = User::where('username',$this->request->username)->first();
-            $withdraw_data = Withdraw::where('user_id',$user->id)->where('status',$this->request->status)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
+    {
+        // Common date range for all exports
+        $from = $this->from;
+        $to   = $this->to;
+        $applyExcludedUsers = ($this->request->all == 'All Data' || $this->request->all == 'Download');
+        $excludedUsernames = collect(explode(',', (string) ($this->request->excluded_usernames ?? '')))
+            ->map(fn($name) => trim($name))
+            ->filter()
+            ->unique()
+            ->values(); 
+        $excludedUserIds = ($applyExcludedUsers && $excludedUsernames->isNotEmpty())
+            ? User::whereIn('username', $excludedUsernames)->pluck('id')
+            : collect();
+
+        if ($this->request->all == 'All Data' || $this->request->all == 'Download') {
+            if (isset($this->request->username)) {
+                $user = User::where('username', $this->request->username)->first();
+                if (!$user) {
+                    $withdraw_data = collect([]);
+                    return view('admin.reports.withdraw-excel', get_defined_vars());
+                }
+
+                $query = Withdraw::with(['accounts', 'User'])
+                    ->where('user_id', $user->id)
+                    ->where('status', $this->request->status)
+                    ->whereDate('created_at', '>=', $from)
+                    ->whereDate('created_at', '<=', $to);
+
+                if ($applyExcludedUsers && $excludedUserIds->isNotEmpty()) {
+                    $query->whereNotIn('user_id', $excludedUserIds);
+                }
+
+                $withdraw_data = $query->get();
+            } else {
+                $query = Withdraw::with(['accounts', 'User'])
+                    ->where('status', $this->request->status)
+                    ->whereDate('created_at', '>=', $from)
+                    ->whereDate('created_at', '<=', $to);
+
+                if ($applyExcludedUsers && $excludedUserIds->isNotEmpty()) {
+                    $query->whereNotIn('user_id', $excludedUserIds);
+                }
+
+                $withdraw_data = $query->get();
+            }
+
+            return view('admin.reports.withdraw-excel', get_defined_vars());
+        } elseif ($this->request->faysal == 'Faysal To Faysal') {
+            $status = $this->request->status;
+
+            if (isset($this->request->username)) {
+                $user = User::where('username', $this->request->username)->first();
+                if (!$user) {
+                    $withdraw_data = collect([]);
+                    return view('admin.reports.faysal-withdraw-excel', get_defined_vars());
+                }
+
+                $query = Withdraw::with(['accounts', 'User'])
+                    ->where('user_id', $user->id)
+                    ->where('status', $status)
+                    ->whereDate('created_at', '>=', $from)
+                    ->whereDate('created_at', '<=', $to);
+
+                $withdraw_data = $query->get();
+            } else {
+                $query = Withdraw::with(['accounts', 'User'])
+                    ->where('status', $status)
+                    ->whereDate('created_at', '>=', $from)
+                    ->whereDate('created_at', '<=', $to);
+
+                $withdraw_data = $query->get();
+            }
+
+            return view('admin.reports.faysal-withdraw-excel', get_defined_vars());
+        } elseif ($this->request->other == 'Other Banks') {
+            $status = $this->request->status;
+
+            if (isset($this->request->username)) {
+                $user = User::where('username', $this->request->username)->first();
+                if (!$user) {
+                    $withdraw_data = collect([]);
+                    return view('admin.reports.other-withdraw-excel', get_defined_vars());
+                }
+
+                $query = Withdraw::with(['accounts', 'User'])
+                    ->where('user_id', $user->id)
+                    ->where('status', $status)
+                    ->whereDate('created_at', '>=', $from)
+                    ->whereDate('created_at', '<=', $to);
+
+                $withdraw_data = $query->get();
+            } else {
+                $query = Withdraw::with(['accounts', 'User'])
+                    ->where('status', $status)
+                    ->whereDate('created_at', '>=', $from)
+                    ->whereDate('created_at', '<=', $to);
+
+                $withdraw_data = $query->get();
+            }
+
+            return view('admin.reports.other-withdraw-excel', get_defined_vars());
         }
-        else{
-            $withdraw_data = Withdraw::where('status',$this->request->status)->whereRaw( "(created_at >= ? AND created_at <= ?)",[$this->from." 00:00:00", $this->to." 23:59:59"] )->get();
+
+        // 📊 Default path: used from Reports page (no "all/faysal/other" button)
+        $query = Withdraw::with(['accounts', 'User'])
+            ->where('status', $this->request->status)
+            ->whereDate('created_at', '>=', $from)
+            ->whereDate('created_at', '<=', $to);
+
+        if (!empty($this->request->username)) {
+            $user = User::where('username', $this->request->username)->first();
+            if ($user) {
+                $query->where('user_id', $user->id);
+            } else {
+                // No user found for this username – return empty dataset with proper headers
+                $withdraw_data = collect([]);
+                return view('admin.reports.withdraw-excel', get_defined_vars());
+            }
         }
+
+        $withdraw_data = $query->get();
+
         return view('admin.reports.withdraw-excel', get_defined_vars());
     }
-    elseif($this->request->faysal == 'Faysal To Faysal'){
-     
-        if(isset($this->request->username)){
-     
-            $withdraw_data = Withdraw::where('account_type','bank')->where('status','proccess')->get();
-        }
-        else{
-            $withdraw_data = Withdraw::where('status','proccess')->where('account_type','bank')->get();
-        }
-    
-        return view('admin.reports.faysal-withdraw-excel', get_defined_vars());
-  
-    }
-
-    elseif($this->request->other == 'Other Banks'){
-        if(isset($this->request->username)){
-            $user = User::where('username',$this->request->username)->first();
-            $withdraw_data = Withdraw::whereIn('account_type',['bank','easypaisa','jazzcash'])->where('status','proccess')->get();
-        }
-        else{
-            $withdraw_data = Withdraw::where('status','proccess')->whereIn('account_type',['bank','easypaisa','jazzcash'])->get();
-        }
-        return view('admin.reports.other-withdraw-excel', get_defined_vars());
-  
-    }
-
-     }
-
-
 }

@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\User;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Kyc;
@@ -20,86 +18,129 @@ class AccountController extends Controller
 {
     public function __construct()
     {
-        $this->middleware(['permission:browse_user']);
+        $this->middleware(['auth']);
     }
-    public function account(){
+    public function account()
+    {
         $banks = Bank::all();
-        $accounts = Account::where('user_id',Auth::Id())->where('status','active')->get();
-        return view('user.profile.account',get_defined_vars());
+        $accounts = Account::where('user_id', Auth::id())
+            ->where('status', 'active')
+            ->get();
+        $user = Auth::user();
+        return view('user.profile.account', compact('banks', 'accounts', 'user'));
     }
+public function accountStore(Request $request)
+{
+    try {
+        // Log incoming request for debugging
+        \Log::info('Account Store Attempt', $request->all());
 
-    public function accountStore(Request $request){
-    
+        // Validate account type first
         $request->validate([
-            'account_type' => ['required', 'string', 'max:555'],
+            'account_type' => 'required|string'
         ]);
-        if($request->account_type == 'paypal'){
+
+        $type = $request->account_type;
+        $title = null;
+        $number = null;
+        $bankName = null;
+
+        // Conditional validation based on account type
+        if ($type == 'bank') {
             $request->validate([
-                'account_number' => ['required', 'string', 'max:255'],
+                'bank_name' => 'required|string',
+                'bank_title' => 'required|string|max:255',
+                'bank_number' => 'required|string|max:255',
             ]);
+
+            $bankName = $request->bank_name;
+            $title = $request->bank_title;
+            $number = $request->bank_number;
+            
+        } elseif (in_array($type, ['jazzcash', 'easypaisa'])) {
+            $request->validate([
+                'jazz_title' => 'required|string|max:255',
+                'jazz_number' => 'required|string|max:255',
+            ]);
+
+            $title = $request->jazz_title;
+            $number = $request->jazz_number;
+            
+        } elseif ($type == 'paypal') {
+            $request->validate([
+                'paypal_account' => 'required|string|max:255'
+            ]);
+
+            $title = "Paypal";
+            $number = $request->paypal_account;
+            
+        } elseif ($type == 'usdt') {
+            $request->validate([
+                'usdt_account' => 'required|string|max:255'
+            ]);
+
+            $title = "USDT";
+            $number = $request->usdt_account;
+        } else {
+            return back()->with('error', 'Invalid account type selected.');
         }
 
-        else if($request->account_type == 'usdt'){
-            $request->validate([
-                'account_number' => ['required', 'string', 'max:255'],
-            ]);
+        // Check for duplicate accounts
+        $checkDuplicate = Account::where('user_id', Auth::id())
+            ->where('account_type', $type)
+            ->where('account_title', $title)
+            ->where('account_number', $number)
+            ->where('status', 'active')
+            ->first();
+
+        if ($checkDuplicate) {
+            return back()->with('error', 'This account already exists. Duplicate accounts cannot be added.');
         }
 
-        else if($request->account_type == 'bank'){
-            $request->validate([
-                'bank_name' => ['required', 'string', 'max:555'], 
-                'account_title' => ['required', 'string', 'max:555'],          
-                'account_number' => ['required', 'string', 'max:255'],
-            ]);
-        }
+        // Create the account
+        Account::create([
+            'user_id' => Auth::id(),
+            'account_type' => $type,
+            'bank_name' => $bankName,
+            'account_title' => $title,
+            'account_number' => $number,
+            'status' => 'active'
+        ]);
 
-        else{
-            $request->validate([
-                'account_title' => ['required', 'string', 'max:555'],          
-                'account_number' => ['required', 'string', 'max:255'],
-            ]);
-        }
-       
+        \Log::info('Account created successfully');
 
-        $user = User::find(Auth::Id());
-        $chckAccount = Account::where('account_number',$request->account_number)->where('status','active')->first();
-        // if(isset($chckAccount)){
-        // Session::flash('message', 'Your '.$request->account_number.' Account Already Exist!'); 
-        // return redirect()->back()->with('error','Your '.$request->account_number.' Account Already Exist!');
-        // }
-
-        $chckAccountType = Account::where('user_id',Auth::Id())->where('account_type',$request->account_type)->where('status','active')->first();
-        // if(isset($chckAccount)){
-        // Session::flash('message', 'Your '.$request->account_type.' Account Already Exist!'); 
-        // return redirect()->back()->with('error','Your '.$request->account_type.' Account Already Exist!');
-        // }
-        $account = new Account();
-        $account->user_id = $user->id;
-        $account->bank_name = $request->bank_name;
-        $account->account_type = $request->account_type;
-        $account->account_title = $request->account_title;
-        $account->account_number = $request->account_number;
-        $account->save();
-
-        Session::flash('message', 'Your '.$request->account_type.' Account Updated Successfully!'); 
-        return redirect()->route('user.account')->with('message','Your '.$request->account_type.' Account Updated Successfully!');
-
+        return back()->with('message', 'Account added successfully!');
+        
+    } catch (\Illuminate\Validation\ValidationException $e) {
+        // Validation errors
+        \Log::error('Validation failed:', $e->errors());
+        return back()->withErrors($e->errors())->withInput();
+        
+    } catch (\Exception $e) {
+        // Any other errors
+        \Log::error('Account creation failed: ' . $e->getMessage());
+        \Log::error('Stack trace: ' . $e->getTraceAsString());
+        
+        return back()->with('error', 'Failed to add account: ' . $e->getMessage());
     }
-
-     // edit account detail
-     public function accountEdit($id){
+}
+    // ===========================================
+    // EDIT ACCOUNT
+    // ===========================================
+    public function accountEdit($id)
+    {
         $decrypted = Crypt::decryptString($id);
-        $dcdata  = explode('|', $decrypted);
-
+        $dcdata    = explode('|', $decrypted);
         $id = $dcdata[0];
         $userId = $dcdata[1];
         $account = Account::find($id);
         $banks = Bank::all();
-        return view('user.edit-account',get_defined_vars());
-   
+        return view('user.edit-account', get_defined_vars());
     }
-
-    public function accountUpdate(Request $request){
+    // ===========================================
+    // UPDATE ACCOUNT
+    // ===========================================
+ public function accountUpdate(Request $request){
         
         $request->validate([
             'account_type' => ['required', 'string', 'max:555'],
@@ -154,5 +195,4 @@ class AccountController extends Controller
         return redirect()->route('user.account')->with('message','Your '.$request->account_type.' Account Updated Successfully!');
 
     }
-
 }

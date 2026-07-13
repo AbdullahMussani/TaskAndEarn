@@ -119,8 +119,8 @@ class DepositController extends Controller
                 };
             })
             ->addColumn('attachment_btn', function ($row) {
-                if ($row->attachment) {
-                    $url = asset($row->attachment);
+                if ($row->attachment_data) {
+                    $url = route('attachment.deposit', $row->id);
                     return '<button class="btn btn-sm btn-primary view-image" data-bs-toggle="modal" data-bs-target="#imageModal" data-image="'.$url.'" style="cursor:pointer;font-size:20px;"><i class="fa fa-eye"></i></button>';
                 }
                 return 'N/A';

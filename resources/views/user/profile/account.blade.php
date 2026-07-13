@@ -1,238 +1,215 @@
 @extends('layouts.user')
-@section('title','Account')
+@section('title', 'Account Wallet')
 @section('content')
-<div class="main-section">
-    <div class="tf-container">
-      <div class="section-title d-flex justify-content-between align-items-center mt-16">
-      <a href="javascript:void(0);" class="icon back-btn"><i class="icon-back"></i></a>  
-      <h3>Account</h3>
-      </div>
 
-      <div class="card mt-16">
-        <div class="card-body">
-        <div class="section-title d-flex justify-content-between align-items-center">
-                    <h3 class="text-success">Active Accounts</h3>
-                </div>
-                <div class="row">
-                @foreach($accounts as $data)
-                    <div class="col-md-6">
-                    <div class="mt-16 box-task style-3">
-                        <div class="top">
-                            <div class="d-flex justify-content-between">
-                                <div class="title-task h8 fw-bold text-black-2 type-1">{{ucfirst($data->account_type ?? '')}} @if($data->account_type == 'bank') <small class="text-success">({{ str_replace('_', ' ', $data->bank_name  ?? 'n/a') }})</small>@endif</div>
-                               <a href="{{route('user.account.edit',Crypt::encryptString($data->id.'|'.auth()->user()->id)) }})}}" class="btn btn-sm btn-primary"><i class="fa-solid fa-pen-to-square"></i> </a>
-                            </div>
-                            <p class="text-caption-2 mt-4 text-black-4">Account Title: {{ucfirst($data->account_title ?? 'N/A')}}</p>
+    <div class="col-lg-10 col-md-9 px-4 py-4">
+
+        <div class="set-panel" id="paneWallet">
+
+                    <div class="set-title mb-2">Wallet</div>
+                    <p class="text-white-50 mb-1">
+                        To facilitate secure and efficient withdrawals, please ensure that you
+                        have added a valid payment method to your profile.
+                    </p>
+                    <p class="text-white-50 mb-4">
+                        <strong>Note:</strong> You can add multiple payment methods (JazzCash, Easypaisa, Bank, etc.).
+                    </p>
+
+                    {{-- Duplicate Account Alert --}}
+
+                    @if (session('error'))
+                        <div class="alert alert-danger mt-3">
+                            {{ session('error') }}
                         </div>
-                        <div class="mt-16 d-flex justify-content-between">
-                            <p class="text-caption-2 text-black-4">Account Number: {{$data->account_number ?? ''}}</p>
-                            
+                    @endif
+
+                    @if (session('message'))
+                        <div class="alert alert-success mt-3">
+                            {{ session('message') }}
+                        </div>
+                    @endif
+
+                    {{-- ✅ Active Accounts --}}
+                    <div class="card bg-dark p-3 mb-4">
+                        <h6 class="text-success">Active Accounts</h6>
+                        <div class="row">
+                            @forelse($accounts as $data)
+                                <div class="col-md-6 mt-2">
+                                    <div class="p-3 rounded border border-success">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <strong class="text-success">
+                                                    {{ ucfirst($data->account_type ?? '') }}
+                                                </strong>
+                                                @if ($data->account_type == 'bank')
+                                                    <small class="text-success">
+                                                        ({{ $data->bank_name ?? 'n/a' }})
+                                                    </small>
+                                                @endif
+                                                <p class="mb-0 small text-white">
+                                                    Title: {{ ucfirst($data->account_title ?? 'N/A') }}
+                                                </p>
+                                                <p class="mb-0 small text-white">
+                                                    Number: {{ $data->account_number ?? '' }}
+                                                </p>
+                                            </div>
+                                            <a href="{{ route('user.account.edit', Crypt::encryptString($data->id . '|' . auth()->id())) }}"
+                                                class="">
+                                                <i class="btn-warning bi bi-pencil-square"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @empty
+                                <p class="text-white">No active accounts yet.</p>
+                            @endforelse
                         </div>
                     </div>
-                    </div>
-                    @endforeach
-                    <!-- col -->
-                </div>
-        </div>
-      </div>
-        @if (count($errors) > 0)
-        <div class="alert alert-danger ">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-         @endif  
-        <div class="card mt-16">
-            <div class="card-body">
-            <p>To facilitate secure and efficient withdrawals, please ensure that you have added a valid payment method to your profile. We currently support the following payment methods:</p>
-                    <ul>
-                        <li>JazzCash</li>
-                        <li>Easypaisa</li>
-                        <li>Paypal</li>
-                        <li>USDT Wallet</li>
-                        <li>Bank Transfer</li>
-                    </ul>
-                    <p class="fw-bold text-danger">Please note that only one payment method can be added to your profile. This will enable us to process your withdrawals accurately and promptly.</p>
-                    <form action="{{route('user.account.store')}}" method="post">
-                    @csrf
-                        <div class="payouts-list">
-                        <div class="item">
-                        <input type="radio" name="account_type"
-                                    id="system_payouts_1"
-                                    value="jazzcash"
-                                    checked>
-                            <label for="system_payouts_1" >
-                            <div class="imitation-radio-btn"></div>
-                            <img src="{{asset('uploads/cms/jazzcash.png')}}">
-                            <div class="payouts-name">
-                            Jazzcash   </div>
-                            <div class="payouts-text">
-                                Min withdrawal amount: 5$                                                                 
-                            </div>
-                            </label>
+
+                    {{-- ✅ SINGLE FORM - NO NESTED FORM --}}
+                    <form action="{{ route('user.account.store') }}" method="POST">
+                        @csrf
+
+                        <input type="hidden" name="account_type" id="account_type">
+
+                        {{-- Wallet Grid --}}
+                        <div class="row g-3 wallet-grid">
+
+                            <div class="col-12 col-md-4">
+                                <div class="wcard text-center p-3" onclick="selectWallet('easypaisa')">
+                                    <img src="{{ asset('front/images/easypaisa.png') }}" class="wlogo mb-2">
+                                    <h6 class="text-white">Easypaisa</h6>
+                                    <button type="button" class="btn wallet-btn">Connect Wallet</button>
+                                </div>
                             </div>
 
-                            <div class="item">
-                            <input type="radio" name="account_type"
-                                    id="system_payouts_3"
-                                    value="easypaisa">
-                            <label for="system_payouts_3" >
-                            <div class="imitation-radio-btn"></div>
-                            <img src="{{asset('uploads/cms/easypaisa.png')}}">
-                            <div class="payouts-name">
-                            Easy Paisa   </div>
-                            <div class="payouts-text">
-                                Min withdrawal amount: 5$                                                                 
-                            </div>
-                            </label>
-                            </div>  
-                            <div class="item">
-                                <input type="radio" name="account_type"
-                                    id="system_payouts_2"
-                                    value="paypal">
-                            <label for="system_payouts_2" >
-                            <div class="imitation-radio-btn"></div>
-                            <img src="{{asset('uploads/cms/paypal.png')}}">
-                            <div class="payouts-name">
-                            Paypal   </div>
-                            <div class="payouts-text">
-                                Min withdrawal amount: 5$                                                                 
-                            </div>
-                            </label>
-                            </div>
-                            <div class="item">
-                                <input type="radio" name="account_type"
-                                    id="system_payouts_4"
-                                    value="usdt">
-                            <label for="system_payouts_4" >
-                            <div class="imitation-radio-btn"></div>
-                            <img src="{{asset('uploads/cms/usdt.png')}}">
-                            <div class="payouts-name">
-                            USDT   </div>
-                            <div class="payouts-text">
-                                Min withdrawal amount: 5$                                                                 
-                            </div>
-                            </label>
-                            </div>    
-                            <div class="item">
-                                <input type="radio" name="account_type"
-                                    id="system_payouts_5"
-                                    value="bank">
-                            <label for="system_payouts_5" >
-                            <div class="imitation-radio-btn"></div>
-                            <img src="{{asset('uploads/cms/banks.png')}}">
-                            <div class="payouts-name">
-                            Bank Transfer   </div>
-                            <div class="payouts-text">
-                                Min withdrawal amount: 5$                                                                 
-                            </div>
-                            </label>
-                            </div>                                                            
+                            <div class="col-12 col-md-4">
+                                <div class="wcard text-center p-3" onclick="selectWallet('jazzcash')">
+                                    <img src="{{ asset('front/images/jazzcash.png') }}" class="wlogo mb-2">
+                                    <h6 class="text-white">JazzCash</h6>
+                                    <button type="button" class="btn wallet-btn">Connect Wallet</button>
+                                </div>
                             </div>
 
-                            
-                            <div class="account">
-                            <div class="form-group bankTransfer" style="display:none;">
-                                <label class="form-label"  for="">Select Bank</label>
-                                <select  id="bank" name="bank_name" class="form-select " >
-                                <option value="" selected disabled="">Select ...</option>
-                                @foreach($banks as $data)
-                                <option value="{{$data->bank}}">{{$data->bank_name ?? ''}}</option>
-                                @endforeach
-                              
+                            <div class="col-12 col-md-4">
+                                <div class="wcard text-center p-3" onclick="selectWallet('paypal')">
+                                    <img src="{{ asset('front/images/paypal.png') }}" class="wlogo mb-2">
+                                    <h6 class="text-white">Paypal</h6>
+                                    <button type="button" class="btn wallet-btn">Connect Wallet</button>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-4">
+                                <div class="wcard text-center p-3" onclick="selectWallet('bank')">
+                                    <img src="{{ asset('front/images/bank.png') }}" class="wlogo mb-2">
+                                    <h6 class="text-white">Bank Transfer</h6>
+                                    <button type="button" class="btn wallet-btn">Connect Wallet</button>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-4">
+                                <div class="wcard text-center p-3" onclick="selectWallet('usdt')">
+                                    <img src="{{ asset('front/images/usdt.png') }}" class="wlogo mb-2">
+                                    <h6 class="text-white">USDT</h6>
+                                    <button type="button" class="btn wallet-btn">Connect Wallet</button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        {{-- ✅ FORM FIELDS - NO NESTED FORM TAG HERE --}}
+                        <div class="card bg-dark p-3 mt-4" id="walletForm" style="display:none;">
+
+                            {{-- BANK FIELDS --}}
+                            <div class="bankField mb-2" style="display:none;">
+                                <label class="set-label text-white">Select Bank</label>
+                                <select name="bank_name" class="form-select">
+                                    <option disabled selected>Select ...</option>
+                                    @foreach ($banks as $b)
+                                        <option value="{{ $b->bank }}">{{ $b->bank_name }}</option>
+                                    @endforeach
                                 </select>
-                                <x-input-error :messages="$errors->get('bank_name')" class="mt-2 text-danger" />
-                            </div>  
-                            <div class="form-group">
-                                <label class="form-label"  for="">Account Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control accTitle" name="account_title" value=""  placeholder="Enter Account Name">
-                                <x-input-error :messages="$errors->get('account_title')" class="mt-2 text-danger" />
-                                <small class="text-danger">Note! To ensure a seamless transaction process, please enter your account name (e.g. Ali Raza) instead of the payment method (e.g. Easypaisa, JazzCash). This will enable us to accurately process your payment and update your account accordingly.
-                                </small>
-                            </div>  
-                            <div class="form-group">
-                                <label class="form-label "  for="">Account Number</label>
-                                <input type="text" id="account1" class="form-control" name="account_number" value=""  placeholder="Enter Valid Account Number">
-                                <x-input-error :messages="$errors->get('account_number')" class="mt-2 text-danger" />
-                            </div>  
                             </div>
 
-                            
-
-                            <div class="paypal" style="display:none;">
-                            <div class="form-group">
-                                <label class="form-label"  for="">Paypal Email Address OR Username</label>
-                                <input type="text" id="account2" class="form-control" name="account_number" value=""  placeholder="Enter paypal account email or username">
-                                <x-input-error :messages="$errors->get('account_number')" class="mt-2 text-danger" />
-                            </div>  
+                            <div class="bankField mb-2" style="display:none;">
+                                <label class="set-label text-white">Account Title</label>
+                                <input type="text" name="bank_title" class="form-control">
                             </div>
 
-                            <div class="usdt" style="display:none;">
-                            <div class="form-group">
-                                <label class="form-label"  for="">USDT (TRC20) Wallet Address</label>
-                                <input type="text" id="account3" class="form-control" name="account_number" value=""  placeholder="Enter USDT Wallet Address">
-                                <x-input-error :messages="$errors->get('account_number')" class="mt-2 text-danger" />
-                            </div>  
+                            <div class="bankField mb-2" style="display:none;">
+                                <label class="set-label text-white">Account Number</label>
+                                <input type="text" name="bank_number" class="form-control">
                             </div>
 
-                            <div class="form-group mt-16">
-
-                                <button type="submit" class="btn btn-success">Submit</button>
+                            {{-- EASYPAISA / JAZZCASH --}}
+                            <div class="jazzField mb-2" style="display:none;">
+                                <label class="set-label text-white">Account Title</label>
+                                <input type="text" name="jazz_title" class="form-control">
                             </div>
-                        </form> 
+
+                            <div class="jazzField mb-2" style="display:none;">
+                                <label class="set-label text-white">Account Number</label>
+                                <input type="text" name="jazz_number" class="form-control">
+                            </div>
+
+                            {{-- PAYPAL --}}
+                            <div class="paypalField mb-2" style="display:none;">
+                                <label class="set-label text-white">Paypal Email / Username</label>
+                                <input type="text" name="paypal_account" class="form-control">
+                            </div>
+
+                            {{-- USDT --}}
+                            <div class="usdtField mb-2" style="display:none;">
+                                <label class="set-label text-white">USDT (TRC20) Wallet Address</label>
+                                <input type="text" name="usdt_account" class="form-control">
+                            </div>
+
+                            <button type="submit" class="btn btn-success mt-3">Save Account</button>
+                        </div>
+
+
+                    </form>
+                    {{-- ✅ FORM ENDS HERE --}}
+
+                </div>
             </div>
         </div>
-
     </div>
-</div>
-@endsection
-@section('js')
 
-<script>
-    $(document).ready(function() {
-        $('#account2').prop('disabled', 'disabled');
-        $('#account3').prop('disabled', 'disabled');
-  $('input[type="radio"]').change(function() {
-    if ($(this).val() === 'easypaisa' || $(this).val() === 'jazzcash' || $(this).val() === 'bank') {
-      $('.account').show();
-      $('.paypal').hide();
-      $('.usdt').hide();
-      $('.bankTransfer').hide();
-      $('.accTitle').prop('disabled', false);
-      $('#account1').prop('disabled', false);
-      $('#account2').prop('disabled', 'disabled');
-      $('#account3').prop('disabled', 'disabled');
-      $('#bank').prop('disabled', 'disabled');
-      if ($(this).val() === 'bank' ){
-        $('.bankTransfer').show();
-        $('#bank').prop('disabled', false);
-        $('.accTitle').prop('disabled', false);
-      }
-    } 
-    
-    else if ($(this).val() === 'paypal') {
-        $('.account').hide();
-        $('.paypal').show();
-        $('.usdt').hide();
-        $('#bank').prop('disabled', 'disabled');
-        $('.accTitle').prop('disabled', 'disabled');
-        $('#account1').prop('disabled', 'disabled');
-        $('#account3').prop('disabled', 'disabled');
-        $('#account2').prop('disabled', false);
-    }
-    else if ($(this).val() === 'usdt') {
-        $('.account').hide();
-        $('.paypal').hide();
-        $('.usdt').show();
-        $('.accTitle').prop('disabled', 'disabled');
-        $('#bank').prop('disabled', 'disabled');
-        $('#account1').prop('disabled', 'disabled');
-        $('#account2').prop('disabled', 'disabled');
-        $('#account3').prop('disabled', false);
-    }
-  });
-});
-</script>
+@endsection
+
+@section('js')
+    <script>
+        function selectWallet(type) {
+            const formCard = document.getElementById('walletForm');
+            const accountTypeInput = document.getElementById('account_type');
+
+            // Show form
+            formCard.style.display = 'block';
+
+            // Set selected account type
+            accountTypeInput.value = type;
+
+            // Hide all field groups
+            document.querySelectorAll('.bankField, .jazzField, .paypalField, .usdtField')
+                .forEach(el => el.style.display = 'none');
+
+            // Show only relevant fields
+            if (type === 'bank') {
+                document.querySelectorAll('.bankField').forEach(el => el.style.display = 'block');
+            }
+
+            if (type === 'jazzcash' || type === 'easypaisa') {
+                document.querySelectorAll('.jazzField').forEach(el => el.style.display = 'block');
+            }
+
+            if (type === 'paypal') {
+                document.querySelectorAll('.paypalField').forEach(el => el.style.display = 'block');
+            }
+
+            if (type === 'usdt') {
+                document.querySelectorAll('.usdtField').forEach(el => el.style.display = 'block');
+            }
+        }
+    </script>
 @endsection

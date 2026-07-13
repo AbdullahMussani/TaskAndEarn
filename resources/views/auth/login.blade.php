@@ -3,10 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <meta name="description" content="Task & Earn - Your Gateway to Infinite Earnings Online!">
-    <meta name="author" content="task and earn">
-    <title>Signin - {{ setting()['title_name'] ?? ''  }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signin</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
@@ -210,13 +208,13 @@
 
             <div class="mb-3">
                 <input type="email" name="email" value="{{ old('email') }}"
-                    class="form-control @error('email') is-invalid @enderror" placeholder="Enter email address" required
+                    class="text-white form-control @error('email') is-invalid @enderror" placeholder="Enter email address" required
                     autofocus>
                 <x-input-error :messages="$errors->get('email')" class="mt-2 text-danger" />
             </div>
 
             <div class="mb-3 password-input-group">
-                <input type="password" name="password" class="form-control @error('password') is-invalid @enderror"
+                <input type="password" name="password" class="text-white form-control @error('password') is-invalid @enderror"
                     placeholder="Enter password" required>
                 <button type="button" class="password-toggle" onclick="togglePassword(this)">
                     <i class="far fa-eye"></i>
@@ -277,4 +275,3 @@
 </body>
 
 </html>
-

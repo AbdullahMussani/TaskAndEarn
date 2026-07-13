@@ -3,10 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <meta name="description" content="Task & Earn - Your Gateway to Infinite Earnings Online!">
-    <meta name="author" content="task and earn">
-    <title>Forgot Password - {{ setting()['title_name'] ?? ''  }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
     <style>
@@ -148,13 +146,10 @@
             link that will allow you to choose a new one.
         </p>
 
-        
-        <form method="POST" action="{{ route('password.email') }}">
-                @csrf
+        <form>
             <div class="mb-3">
                 <label for="email">Email</label>
-                <input type="email" name="email" placeholder="Enter your email" class="form-control" :value="old('email')" required autofocus>
-                  <x-input-error :messages="$errors->get('email')" class="mt-2 text-danger" />
+                <input id="email" type="email" name="email" placeholder="Enter email address" required autofocus>
             </div>
 
             <button type="submit" class="submit-btn">Send Link</button>

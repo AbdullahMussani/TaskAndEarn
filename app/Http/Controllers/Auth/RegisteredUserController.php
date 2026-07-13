@@ -93,6 +93,7 @@ class RegisteredUserController extends Controller
        
         $user->update();
         Auth::login($user);
+        $request->session()->put('user_fresh_login', true);
 
         if(Auth::user()->hasRole('User')){
             return redirect()->route('user.dashboard');

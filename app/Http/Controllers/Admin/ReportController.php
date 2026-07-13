@@ -16,6 +16,12 @@ use App\Export\WebsiteExport;
 use App\Export\DepositExport;
 use App\Export\WithdrawExport;
 use App\Export\InvestmentExport;
+use App\Export\RealInvestmentProfitWithdrawReportExport;
+use App\Export\RealInvestmentRecoveryReportExport;
+use App\Export\RealInvestmentDepositWithdrawReportExport;
+use App\Services\RealInvestmentProfitWithdrawReportService;
+use App\Services\RealInvestmentRecoveryReportService;
+use App\Services\RealInvestmentDepositWithdrawReportService;
 use Validator;
 use Excel;
 use Image;
@@ -86,5 +92,35 @@ class ReportController extends Controller
         $to   = $request->to;
         $get_withdraw_report = Excel::download(new DepositExport($from, $to, $request ), date('d-M-Y').'card-deposits.csv');
         return  $get_withdraw_report;
+    }
+
+    public function downloadRealProfitWithdrawReport(RealInvestmentProfitWithdrawReportService $reportService)
+    {
+        $report = $reportService->build();
+
+        return Excel::download(
+            new RealInvestmentProfitWithdrawReportExport($report),
+            date('d-M-Y') . '_real-profit-withdraw-report.xlsx'
+        );
+    }
+
+    public function downloadRealInvestmentRecoveryReport(RealInvestmentRecoveryReportService $reportService)
+    {
+        $report = $reportService->build();
+
+        return Excel::download(
+            new RealInvestmentRecoveryReportExport($report),
+            date('d-M-Y') . '_real-investment-recovery-report.xlsx'
+        );
+    }
+
+    public function downloadRealDepositWithdrawReport(RealInvestmentDepositWithdrawReportService $reportService)
+    {
+        $report = $reportService->build();
+
+        return Excel::download(
+            new RealInvestmentDepositWithdrawReportExport($report),
+            date('d-M-Y') . '_real-deposit-withdraw-report.xlsx'
+        );
     }
 }
